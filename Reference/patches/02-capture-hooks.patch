@@ -1,0 +1,72 @@
+--- a/cmake/shared_sources.cmake
++++ b/cmake/shared_sources.cmake
+@@ -29,6 +29,8 @@
+     ${SOURCE_DIR}/qcommon/vm_powerpc.c
+     ${SOURCE_DIR}/qcommon/vm_sparc.c
+     ${SOURCE_DIR}/qcommon/vm_x86.c
++    # SwiftQuake3 reference: injected clock and seed, and the sq3_* capture commands.
++    ${SOURCE_DIR}/qcommon/sq3_capture.c
+ )
+ 
+ disable_warnings(
+--- a/code/qcommon/common.c
++++ b/code/qcommon/common.c
+@@ -23,6 +23,7 @@
+ 
+ #include "q_shared.h"
+ #include "qcommon.h"
++#include "sq3_capture.h"
+ #include <setjmp.h>
+ #ifndef _WIN32
+ #include <netinet/in.h>
+@@ -2651,6 +2652,10 @@
+ {
+ 	unsigned int seed;
+ 
++	// SwiftQuake3 reference: a capture run names its seed.
++	if(SQ3_SeedRandom())
++		return;
++
+ 	if(Sys_RandomBytes((byte *) &seed, sizeof(seed)))
+ 		srand(seed);
+ 	else
+@@ -2698,6 +2703,7 @@
+ 
+ 	Com_InitZoneMemory();
+ 	Cmd_Init ();
++	SQ3_RegisterCaptureCommands();
+ 
+ 	// get the developer cvar set as early as possible
+ 	com_developer = Cvar_Get("developer", "0", CVAR_TEMP);
+@@ -3587,7 +3593,8 @@
+ {
+ 	int i;
+ 
+-	if( Sys_RandomBytes( string, len ) )
++	// SwiftQuake3 reference: with an injected seed, system randomness would break repeatability.
++	if( !SQ3_SeedIsInjected() && Sys_RandomBytes( string, len ) )
+ 		return;
+ 
+ 	Com_Printf( "Com_RandomBytes: using weak randomization\n" );
+--- a/code/sys/sys_unix.c
++++ b/code/sys/sys_unix.c
+@@ -22,6 +22,7 @@
+ 
+ #include "../qcommon/q_shared.h"
+ #include "../qcommon/qcommon.h"
++#include "../qcommon/sq3_capture.h"
+ #include "sys_local.h"
+ 
+ #include <signal.h>
+@@ -530,6 +531,11 @@
+ int Sys_Milliseconds (void)
+ {
+ 	struct timeval tp;
++	int injected;
++
++	// SwiftQuake3 reference: a capture run supplies its own clock.
++	if( SQ3_Milliseconds( &injected ) )
++		return injected;
+ 
+ 	gettimeofday(&tp, NULL);
+ 

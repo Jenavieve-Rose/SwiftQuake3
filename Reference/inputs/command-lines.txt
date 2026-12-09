@@ -1,0 +1,32 @@
+map q3dm1
+set name "Player One"
+bind x "say hello; wave"
+seta   r_mode    -1
+   leading   spaces
+echo one // trailing comment
+// whole-line comment
+
+echo a//b
+echo /* block */ two
+echo x/*y*/z
+echo /* never closed
+echo "/* not a comment */"
+echo "// not a comment"
+echo unterminated "quote
+echo "" empty
+echo a"b"c
+echo "a""b"
+say "semi;colon" ; next
++set fs_game missionpack
+echo \"escaped\"
+echo back\slash
+callvote map_restart; vstr nextmap
+echo /
+echo / / /
+echo tab	separated	words
+echo "tab	inside quotes"
+echo carriage return
+say café au lait
+say "café" quoted
+echo controlbyte
+echo last line without a newline

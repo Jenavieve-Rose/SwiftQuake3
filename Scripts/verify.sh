@@ -1,0 +1,73 @@
+#!/bin/zsh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# The phase gate's one command (design doc 7.3): lint, check the Xcode project is current, check
+# imports against the Apple-only allow-list, check that no target skips tests, build Debug and Release for arm64, then run every
+# package test and the app tests. Any failure stops the script with a non-zero exit status.
+#
+# Retail-data tests run when SWIFTQUAKE3_DATA, or a Game3/baseq3 or "Game Files/baseq3" folder above
+# the project, holds pak0.pk3 … pak8.pk3; otherwise they are skipped, which the summary reports.
+set -euo pipefail
+
+root=${0:A:h:h}
+cd "$root"
+build_root="$root/build/verify"
+derived_data="$build_root/DerivedData"
+destination='platform=macOS,arch=arm64'
+mkdir -p "$build_root"
+
+step() { print -P "\n%B==> $1%b" }
+
+step "Lint (swift-format --strict)"
+swift format lint --strict --recursive Engine/Package.swift Engine/Sources Engine/Tests App AppTests
+
+step "Imports are Apple frameworks only"
+Scripts/check-imports.sh --self-test
+Scripts/check-imports.sh
+
+step "No target skips tests"
+Scripts/check-test-targets.sh
+
+step "Xcode project matches project.yml"
+# XcodeGen writes paths relative to the project, so regenerate in place against a saved copy.
+committed="$build_root/committed-project"
+rm -rf "$committed" && cp -R SwiftQuake3.xcodeproj "$committed"
+xcodegen generate --quiet --spec project.yml
+if ! diff -r -q "$committed" SwiftQuake3.xcodeproj -x xcuserdata -x project.xcworkspace; then
+    rm -rf SwiftQuake3.xcodeproj && mv "$committed" SwiftQuake3.xcodeproj
+    print "SwiftQuake3.xcodeproj is stale: run 'xcodegen generate' and commit the result." >&2
+    exit 1
+fi
+
+for configuration in debug release; do
+    step "Engine package build ($configuration, arm64)"
+    swift build --package-path Engine --configuration "$configuration" --arch arm64 \
+        --scratch-path "$build_root/swiftpm-$configuration"
+done
+
+step "q3tool runs"
+tool_directory=$(swift build --package-path Engine --configuration release --arch arm64 \
+    --scratch-path "$build_root/swiftpm-release" --show-bin-path)
+tool_banner=$("$tool_directory/q3tool")
+print "$tool_banner"
+[[ $tool_banner == "SwiftQuake3 (behaviour target Q3 1.32b, protocol 68)" ]]
+
+for configuration in Debug Release; do
+    step "App build ($configuration, arm64)"
+    xcodebuild -quiet -project SwiftQuake3.xcodeproj -scheme SwiftQuake3 -configuration "$configuration" \
+        -destination "$destination" -derivedDataPath "$derived_data" build
+done
+
+step "Engine package tests"
+package_log="$build_root/package-tests.log"
+swift test --package-path Engine --scratch-path "$build_root/swiftpm-debug" 2>&1 | tee "$package_log"
+
+step "App and package tests through the SwiftQuake3 scheme"
+rm -rf "$build_root/app-tests.xcresult"
+xcodebuild -quiet -project SwiftQuake3.xcodeproj -scheme SwiftQuake3 -destination "$destination" \
+    -derivedDataPath "$derived_data" -resultBundlePath "$build_root/app-tests.xcresult" test
+
+step "Summary"
+grep -E 'Test run with' "$package_log" || true
+print "Skipped package tests: $(grep -c ' skipped' "$package_log" || true)"
+print "verify.sh: all steps passed."

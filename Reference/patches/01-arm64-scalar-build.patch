@@ -1,0 +1,28 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -43,9 +43,12 @@
+ endif()
+ 
+ # Try to enable LTO by default
++# SwiftQuake3 reference: no link-time optimisation, so every object keeps the floating-point
++# rules it was compiled with (-ffp-contract=off).
++option(USE_LTO "Link-time optimisation" OFF)
+ include(CheckIPOSupported)
+ check_ipo_supported(RESULT IPO_SUPPORTED)
+-if(IPO_SUPPORTED)
++if(IPO_SUPPORTED AND USE_LTO)
+     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_DEBUG FALSE)
+ endif()
+--- a/cmake/platforms/macos.cmake
++++ b/cmake/platforms/macos.cmake
+@@ -15,7 +15,8 @@
+ list(APPEND RENDERER_LIBRARIES "-framework OpenGL")
+ 
+ set(CMAKE_OSX_DEPLOYMENT_TARGET 11.0)
+-set(CMAKE_OSX_ARCHITECTURES arm64;x86_64)
++# SwiftQuake3 reference: Apple Silicon only, the one architecture the port targets.
++set(CMAKE_OSX_ARCHITECTURES arm64)
+ 
+ if(BUILD_MACOS_APP)
+     set(CLIENT_EXECUTABLE_OPTIONS MACOSX_BUNDLE)

@@ -1,0 +1,33 @@
+line	argc	args	argv
+1	2	q3dm1	map	q3dm1
+2	3	name Player One	set	name	Player One
+3	3	x say hello; wave	bind	x	say hello; wave
+4	3	r_mode -1	seta	r_mode	-1
+5	2	spaces	leading	spaces
+6	2	one	echo	one
+7	0	
+8	0	
+9	2	a	echo	a
+10	2	two	echo	two
+11	3	x z	echo	x	z
+12	1		echo
+13	2	/* not a comment */	echo	/* not a comment */
+14	2	// not a comment	echo	// not a comment
+15	3	unterminated quote	echo	unterminated	quote
+16	3	 empty	echo		empty
+17	4	a b c	echo	a	b	c
+18	3	a b	echo	a	b
+19	4	semi;colon ; next	say	semi;colon	;	next
+20	3	fs_game missionpack	+set	fs_game	missionpack
+21	3	\\ escaped\\	echo	\\	escaped\\
+22	2	back\\slash	echo	back\\slash
+23	4	map_restart; vstr nextmap	callvote	map_restart;	vstr	nextmap
+24	2	/	echo	/
+25	4	/ / /	echo	/	/	/
+26	4	tab separated words	echo	tab	separated	words
+27	2	tab\x09inside quotes	echo	tab\x09inside quotes
+28	3	carriage return	echo	carriage	return
+29	4	caf au lait	say	caf	au	lait
+30	3	caf\xc3\xa9 quoted	say	caf\xc3\xa9	quoted
+31	3	control byte	echo	control	byte
+32	6	last line without a newline	echo	last	line	without	a	newline

@@ -1,0 +1,9 @@
+version	ioq3 1.36_sq3-reference
+architecture	arm64
+protocol	68
+com_protocol	71
+com_legacyprotocol	68
+seed injected	1
+seeded rand	16807	282475249	1622650073
+clock step injected	1
+clock intervals	1	1

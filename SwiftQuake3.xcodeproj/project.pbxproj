@@ -1,0 +1,527 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DC45D93649A083933F99E01 /* COPYING in Resources */ = {isa = PBXBuildFile; fileRef = F4C6A8FE5ABD97D9F572CCD8 /* COPYING */; };
+		10BDFC1EFA64F5BB1F7F6858 /* Quake3Foundation in Frameworks */ = {isa = PBXBuildFile; productRef = 6CB22CE998D097F7A80087B7 /* Quake3Foundation */; };
+		1F6632D27BDFC97194894CEC /* GameDataFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D52337D6AA4BB63E7E93DD49 /* GameDataFolder.swift */; };
+		6203986CF37D8141F9F035F9 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE311B08CD3B5A0F71F2882 /* LaunchView.swift */; };
+		772FD91B982CA744E56DFCB2 /* GameDataSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B0F43592E517A1C245AEB8 /* GameDataSelection.swift */; };
+		7DBCEF1BD3A823CB321C1A54 /* Quake3FileSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 4EBE28ACB00E25122AF96A26 /* Quake3FileSystem */; };
+		8E5C7A430AEED6F923B52928 /* Quake3FileSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 4F76DAB8DD332975DE45C3C8 /* Quake3FileSystem */; };
+		B13E5F484A1B8EDEC895CD89 /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = 665B9EA3C7DF54F9DC63888A /* NOTICE */; };
+		D86B1B180E32948A76C79B02 /* GameDataFolderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB131E7513383D4C3C212F3 /* GameDataFolderTests.swift */; };
+		DFACB6E0BCC887F2F1AE1A4E /* SwiftQuake3App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02291E59BEDA75AB5A03A220 /* SwiftQuake3App.swift */; };
+		E83889056FF0C1C15B5E5872 /* Quake3TestSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 1496F24BF980ECA43790BB64 /* Quake3TestSupport */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6A74CF5CD8AC1CB7FC306CD4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 61D8AC4639EE10B36D66643E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0D9F46ABC796952976DB8A83;
+			remoteInfo = SwiftQuake3;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02291E59BEDA75AB5A03A220 /* SwiftQuake3App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftQuake3App.swift; sourceTree = "<group>"; };
+		5A4D83733169BCE007D6F847 /* Engine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Engine; path = Engine; sourceTree = SOURCE_ROOT; };
+		665B9EA3C7DF54F9DC63888A /* NOTICE */ = {isa = PBXFileReference; path = NOTICE; sourceTree = "<group>"; };
+		9AB131E7513383D4C3C212F3 /* GameDataFolderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDataFolderTests.swift; sourceTree = "<group>"; };
+		ABBF6DD7B0BA202F9FE9EF20 /* SwiftQuake3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftQuake3.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1B0F43592E517A1C245AEB8 /* GameDataSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDataSelection.swift; sourceTree = "<group>"; };
+		D52337D6AA4BB63E7E93DD49 /* GameDataFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDataFolder.swift; sourceTree = "<group>"; };
+		DEE311B08CD3B5A0F71F2882 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
+		F4C6A8FE5ABD97D9F572CCD8 /* COPYING */ = {isa = PBXFileReference; path = COPYING; sourceTree = "<group>"; };
+		FBCD62612E381B2CAFCB7648 /* SwiftQuake3Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftQuake3Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4D7C54CF4E200AD8228B6B35 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10BDFC1EFA64F5BB1F7F6858 /* Quake3Foundation in Frameworks */,
+				7DBCEF1BD3A823CB321C1A54 /* Quake3FileSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81FFEBD6FDCEECC227EDCDA3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E83889056FF0C1C15B5E5872 /* Quake3TestSupport in Frameworks */,
+				8E5C7A430AEED6F923B52928 /* Quake3FileSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A15C88010EA05F9D56D2B44 = {
+			isa = PBXGroup;
+			children = (
+				4C21CB9CDB536356D587E4B3 /* App */,
+				E5D012A062AF0E8D65846E7C /* AppTests */,
+				4771D9994F50CF2D7040C605 /* Packages */,
+				F4C6A8FE5ABD97D9F572CCD8 /* COPYING */,
+				665B9EA3C7DF54F9DC63888A /* NOTICE */,
+				B4D57C0FAD93DA463430E626 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4771D9994F50CF2D7040C605 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				5A4D83733169BCE007D6F847 /* Engine */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		4C21CB9CDB536356D587E4B3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D52337D6AA4BB63E7E93DD49 /* GameDataFolder.swift */,
+				B1B0F43592E517A1C245AEB8 /* GameDataSelection.swift */,
+				DEE311B08CD3B5A0F71F2882 /* LaunchView.swift */,
+				02291E59BEDA75AB5A03A220 /* SwiftQuake3App.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B4D57C0FAD93DA463430E626 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ABBF6DD7B0BA202F9FE9EF20 /* SwiftQuake3.app */,
+				FBCD62612E381B2CAFCB7648 /* SwiftQuake3Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E5D012A062AF0E8D65846E7C /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				9AB131E7513383D4C3C212F3 /* GameDataFolderTests.swift */,
+			);
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0D9F46ABC796952976DB8A83 /* SwiftQuake3 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E3A1670FBE13AFF14E75455A /* Build configuration list for PBXNativeTarget "SwiftQuake3" */;
+			buildPhases = (
+				5FDD98C46F0C90036A72B204 /* Sources */,
+				3923A589D340D1C6E9535176 /* Resources */,
+				4D7C54CF4E200AD8228B6B35 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SwiftQuake3;
+			packageProductDependencies = (
+				6CB22CE998D097F7A80087B7 /* Quake3Foundation */,
+				4EBE28ACB00E25122AF96A26 /* Quake3FileSystem */,
+			);
+			productName = SwiftQuake3;
+			productReference = ABBF6DD7B0BA202F9FE9EF20 /* SwiftQuake3.app */;
+			productType = "com.apple.product-type.application";
+		};
+		704D52CF73B58ED0822A9796 /* SwiftQuake3Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E0B80CC9250840FBDE32AD3 /* Build configuration list for PBXNativeTarget "SwiftQuake3Tests" */;
+			buildPhases = (
+				146704C35F6AF5FE7B169174 /* Sources */,
+				81FFEBD6FDCEECC227EDCDA3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A55290336C71B1275EFA4509 /* PBXTargetDependency */,
+			);
+			name = SwiftQuake3Tests;
+			packageProductDependencies = (
+				1496F24BF980ECA43790BB64 /* Quake3TestSupport */,
+				4F76DAB8DD332975DE45C3C8 /* Quake3FileSystem */,
+			);
+			productName = SwiftQuake3Tests;
+			productReference = FBCD62612E381B2CAFCB7648 /* SwiftQuake3Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		61D8AC4639EE10B36D66643E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0D9F46ABC796952976DB8A83 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					704D52CF73B58ED0822A9796 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = C6580815E35E94177A717003 /* Build configuration list for PBXProject "SwiftQuake3" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0A15C88010EA05F9D56D2B44;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C892F7C82CF88B0BF201D12B /* XCLocalSwiftPackageReference "Engine" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B4D57C0FAD93DA463430E626 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0D9F46ABC796952976DB8A83 /* SwiftQuake3 */,
+				704D52CF73B58ED0822A9796 /* SwiftQuake3Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3923A589D340D1C6E9535176 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0DC45D93649A083933F99E01 /* COPYING in Resources */,
+				B13E5F484A1B8EDEC895CD89 /* NOTICE in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		146704C35F6AF5FE7B169174 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D86B1B180E32948A76C79B02 /* GameDataFolderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5FDD98C46F0C90036A72B204 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F6632D27BDFC97194894CEC /* GameDataFolder.swift in Sources */,
+				772FD91B982CA744E56DFCB2 /* GameDataSelection.swift in Sources */,
+				6203986CF37D8141F9F035F9 /* LaunchView.swift in Sources */,
+				DFACB6E0BCC887F2F1AE1A4E /* SwiftQuake3App.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A55290336C71B1275EFA4509 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0D9F46ABC796952976DB8A83 /* SwiftQuake3 */;
+			targetProxy = 6A74CF5CD8AC1CB7FC306CD4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6B699D80F9CD71289485675B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.action-games";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Based on Quake III Arena by id Software. GPL-2.0-or-later; see COPYING and NOTICE.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftquake3.SwiftQuake3;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7E4DDCFDB2F0B0F452941532 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftquake3.SwiftQuake3Tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SwiftQuake3.app/Contents/MacOS/SwiftQuake3";
+			};
+			name = Release;
+		};
+		8128A9BDF9BCA22EC0389DBC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES;
+				SWIFT_UPCOMING_FEATURE_INFER_ISOLATED_CONFORMANCES = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_UPCOMING_FEATURE_NONISOLATED_NONSENDING_BY_DEFAULT = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A2B7636F9473F5DD8EC5FC1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftquake3.SwiftQuake3Tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SwiftQuake3.app/Contents/MacOS/SwiftQuake3";
+			};
+			name = Debug;
+		};
+		C359456EDA8FAC9B4DC3B238 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.action-games";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Based on Quake III Arena by id Software. GPL-2.0-or-later; see COPYING and NOTICE.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftquake3.SwiftQuake3;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		EC7C9554448593EE929888AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES;
+				SWIFT_UPCOMING_FEATURE_INFER_ISOLATED_CONFORMANCES = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_UPCOMING_FEATURE_NONISOLATED_NONSENDING_BY_DEFAULT = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7E0B80CC9250840FBDE32AD3 /* Build configuration list for PBXNativeTarget "SwiftQuake3Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2B7636F9473F5DD8EC5FC1D /* Debug */,
+				7E4DDCFDB2F0B0F452941532 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C6580815E35E94177A717003 /* Build configuration list for PBXProject "SwiftQuake3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8128A9BDF9BCA22EC0389DBC /* Debug */,
+				EC7C9554448593EE929888AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E3A1670FBE13AFF14E75455A /* Build configuration list for PBXNativeTarget "SwiftQuake3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C359456EDA8FAC9B4DC3B238 /* Debug */,
+				6B699D80F9CD71289485675B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C892F7C82CF88B0BF201D12B /* XCLocalSwiftPackageReference "Engine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Engine;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1496F24BF980ECA43790BB64 /* Quake3TestSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Quake3TestSupport;
+		};
+		4EBE28ACB00E25122AF96A26 /* Quake3FileSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Quake3FileSystem;
+		};
+		4F76DAB8DD332975DE45C3C8 /* Quake3FileSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Quake3FileSystem;
+		};
+		6CB22CE998D097F7A80087B7 /* Quake3Foundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Quake3Foundation;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 61D8AC4639EE10B36D66643E /* Project object */;
+}

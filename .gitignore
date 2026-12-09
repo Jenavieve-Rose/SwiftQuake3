@@ -1,0 +1,35 @@
+# Build output
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcresult
+xcuserdata/
+*.xcuserstate
+
+# Retail game data is never committed (design doc, audit S9)
+*.pk3
+*.qvm
+*.bsp
+*.aas
+*.md3
+*.roq
+*.dm_6[0-9]
+baseq3/
+missionpack/
+Game3/
+Game Files/
+
+# Pinned synthetic fixtures (not retail data) stay tracked
+!Engine/Tests/**/Fixtures/**
+!AppTests/**/Fixtures/**
+
+# Parity captures and the comparison build
+Reference/build/
+Reference/captures/
+
+# macOS
+.DS_Store
+
+# Python bytecode from the Reference scripts
+__pycache__/

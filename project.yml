@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# XcodeGen spec: the source of truth for SwiftQuake3.xcodeproj (design doc D-7).
+# Regenerate with `xcodegen generate`; the generated project is committed.
+name: SwiftQuake3
+options:
+  bundleIdPrefix: org.swiftquake3
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+packages:
+  SwiftQuake3Engine:
+    path: Engine
+settings:
+  base:
+    # Apple Silicon only, Swift 6 mode on the Swift 6.4 toolchain, strict concurrency and memory safety,
+    # warnings as errors (design doc 5.1, 6.6).
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_STRICT_MEMORY_SAFETY: YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    SWIFT_UPCOMING_FEATURE_INFER_ISOLATED_CONFORMANCES: YES
+    SWIFT_UPCOMING_FEATURE_NONISOLATED_NONSENDING_BY_DEFAULT: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # Players build from source; no Developer ID signing (design doc Q-1).
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  SwiftQuake3:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      # The GPL and the source notice travel with every built app (design doc 17.5).
+      - path: COPYING
+        buildPhase: resources
+      - path: NOTICE
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.swiftquake3.SwiftQuake3
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.action-games
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Based on Quake III Arena by id Software. GPL-2.0-or-later; see COPYING and NOTICE."
+        ENABLE_HARDENED_RUNTIME: YES
+        # The player's data folder is arbitrary, so the App Sandbox is off (design doc D-8).
+        ENABLE_APP_SANDBOX: NO
+    dependencies:
+      - package: SwiftQuake3Engine
+        product: Quake3Foundation
+      - package: SwiftQuake3Engine
+        product: Quake3FileSystem
+  SwiftQuake3Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [AppTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.swiftquake3.SwiftQuake3Tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: SwiftQuake3
+      - package: SwiftQuake3Engine
+        product: Quake3TestSupport
+      - package: SwiftQuake3Engine
+        product: Quake3FileSystem
+schemes:
+  SwiftQuake3:
+    build:
+      targets:
+        SwiftQuake3: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - SwiftQuake3Tests
+        - package: SwiftQuake3Engine/Quake3TestSupportTests
+        - package: SwiftQuake3Engine/Quake3FoundationTests
+        - package: SwiftQuake3Engine/Quake3FileSystemTests
+    archive:
+      config: Release

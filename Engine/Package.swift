@@ -1,0 +1,111 @@
+// swift-tools-version: 6.4
+// SPDX-License-Identifier: GPL-2.0-or-later
+import PackageDescription
+
+/// Settings every SwiftQuake3 module compiles with. Strictness is a project rule, not a per-target choice
+/// (design doc, section 5.1).
+let strictSwiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("ExistentialAny"),
+    .enableUpcomingFeature("MemberImportVisibility"),
+    .enableUpcomingFeature("InferIsolatedConformances"),
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    .strictMemorySafety(),
+    .treatAllWarnings(as: .error),
+]
+
+/// An engine module and the modules it may import. This table *is* the layering of design doc section 6:
+/// a module can only reach what is listed here, so nothing depends upward.
+struct EngineModule {
+    let name: String
+    let dependencies: [String]
+}
+
+let engineModules: [EngineModule] = [
+    // Core
+    EngineModule(name: "Quake3Foundation", dependencies: []),
+    EngineModule(name: "Quake3Commands", dependencies: ["Quake3Foundation"]),
+    // Data
+    EngineModule(name: "Quake3FileSystem", dependencies: ["Quake3Commands", "Quake3Foundation"]),
+    EngineModule(name: "Quake3Assets", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
+    // Runtime
+    EngineModule(name: "Quake3Collision", dependencies: ["Quake3Assets", "Quake3Foundation"]),
+    EngineModule(name: "Quake3VM", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
+    EngineModule(name: "Quake3Networking", dependencies: ["Quake3Foundation"]),
+    // Game
+    EngineModule(name: "Quake3BotLibrary", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
+    EngineModule(
+        name: "Quake3Server",
+        dependencies: [
+            "Quake3BotLibrary", "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets",
+            "Quake3FileSystem", "Quake3Commands", "Quake3Foundation",
+        ]
+    ),
+    EngineModule(
+        name: "Quake3Client",
+        dependencies: [
+            "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets", "Quake3FileSystem",
+            "Quake3Commands", "Quake3Foundation",
+        ]
+    ),
+    EngineModule(
+        name: "Quake3Host",
+        dependencies: [
+            "Quake3Client", "Quake3Server", "Quake3Networking", "Quake3FileSystem", "Quake3Commands",
+            "Quake3Foundation",
+        ]
+    ),
+    // Backends
+    EngineModule(
+        name: "Quake3MetalRenderer",
+        dependencies: ["Quake3Client", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation"]
+    ),
+    EngineModule(
+        name: "Quake3Audio",
+        dependencies: ["Quake3Client", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation"]
+    ),
+]
+
+/// Modules that already have a test target. A phase adds its module here with its first test (audit A0.2).
+let testedModules = ["Quake3Foundation", "Quake3FileSystem"]
+
+let package = Package(
+    name: "SwiftQuake3Engine",
+    platforms: [.macOS(.v27)],
+    products: engineModules.map { .library(name: $0.name, targets: [$0.name]) } + [
+        .executable(name: "q3tool", targets: ["q3tool"]),
+        // Test-only: lets the app test target share retail-data discovery and tags.
+        .library(name: "Quake3TestSupport", targets: ["Quake3TestSupport"]),
+    ],
+    targets: engineModules.map { module in
+        .target(
+            name: module.name,
+            dependencies: module.dependencies.map { .byName(name: $0) },
+            swiftSettings: strictSwiftSettings
+        )
+    } + [
+        .executableTarget(
+            name: "q3tool",
+            dependencies: ["Quake3Host", "Quake3FileSystem", "Quake3Foundation"],
+            swiftSettings: strictSwiftSettings
+        ),
+        .target(
+            name: "Quake3TestSupport",
+            dependencies: ["Quake3FileSystem", "Quake3Foundation"],
+            path: "Tests/Quake3TestSupport",
+            swiftSettings: strictSwiftSettings
+        ),
+        .testTarget(
+            name: "Quake3TestSupportTests",
+            dependencies: ["Quake3TestSupport", "Quake3FileSystem"],
+            swiftSettings: strictSwiftSettings
+        ),
+    ]
+        + testedModules.map { name in
+            .testTarget(
+                name: "\(name)Tests",
+                dependencies: [.byName(name: name), "Quake3TestSupport"],
+                swiftSettings: strictSwiftSettings
+            )
+        },
+    swiftLanguageModes: [.v6]
+)
