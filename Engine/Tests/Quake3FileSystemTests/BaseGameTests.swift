@@ -4,6 +4,9 @@ import Quake3FileSystem
 import Quake3TestSupport
 import Testing
 
+/// Tests of the base game's archive names and the search for missing ones.
+///
+/// The last test reads the player's own data and is skipped when there is none; the others need no data.
 @Suite("BaseGame")
 struct BaseGameTests {
     @Test("The id archives are pak0.pk3 through pak8.pk3")

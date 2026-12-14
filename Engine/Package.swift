@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import PackageDescription
 
-/// Settings every SwiftQuake3 module compiles with. Strictness is a project rule, not a per-target choice
-/// (design doc, section 5.1).
+/// The settings every SwiftQuake3 module compiles with.
+///
+/// They turn on four upcoming language features and strict memory safety, and make every warning an error.
+/// Strictness is a project rule, not a per-target choice (design doc, section 5.1).
 let strictSwiftSettings: [SwiftSetting] = [
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("MemberImportVisibility"),
@@ -13,13 +15,26 @@ let strictSwiftSettings: [SwiftSetting] = [
     .treatAllWarnings(as: .error),
 ]
 
-/// An engine module and the modules it may import. This table *is* the layering of design doc section 6:
-/// a module can only reach what is listed here, so nothing depends upward.
+/// An engine module and the modules it may import.
+///
+/// ``engineModules`` lists one for each module, and the package makes a library product and a target from
+/// each entry.
+///
+/// ```swift
+/// EngineModule(name: "Quake3Commands", dependencies: ["Quake3Foundation"])
+/// ```
 struct EngineModule {
+    /// The module's name, which is also its target, its library product and its folder in `Sources`.
     let name: String
+
+    /// The names of the engine modules this one may import.
     let dependencies: [String]
 }
 
+/// The engine's modules, from the lowest layer to the highest.
+///
+/// This table *is* the layering of design doc section 6: a module can only reach what is listed here, so
+/// nothing depends upward.
 let engineModules: [EngineModule] = [
     // Core
     EngineModule(name: "Quake3Foundation", dependencies: []),
@@ -65,9 +80,12 @@ let engineModules: [EngineModule] = [
     ),
 ]
 
-/// Modules that already have a test target. A phase adds its module here with its first test (audit A0.2).
+/// The names of the engine modules that have a test target, `Tests/<Module>Tests`.
+///
+/// A phase adds its module here with its first test (audit A0.2).
 let testedModules = ["Quake3Foundation", "Quake3FileSystem"]
 
+/// The engine package: a library for each engine module, the `q3tool` executable and the test targets.
 let package = Package(
     name: "SwiftQuake3Engine",
     platforms: [.macOS(.v27)],

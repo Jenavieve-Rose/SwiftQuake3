@@ -3,6 +3,10 @@ import Foundation
 import Quake3TestSupport
 import Testing
 
+/// Tests of the byte layouts that `ByteBuilder` writes.
+///
+/// Later suites trust the builder to make their fixtures, so its output is compared with bytes written out
+/// by hand.
 @Suite("ByteBuilder")
 struct ByteBuilderTests {
     @Test("Integers and floats are written little-endian")

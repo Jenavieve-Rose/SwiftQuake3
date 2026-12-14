@@ -4,7 +4,9 @@ import Quake3FileSystem
 import Quake3TestSupport
 import Testing
 
-/// Design doc tests T0.2 and T0.3.
+/// Tests of the search for the player's retail data (design doc tests T0.2 and T0.3).
+///
+/// Each test lays out its own folders in a ``TemporaryWorkspace``, so none needs the real data.
 @Suite("RetailData")
 struct RetailDataTests {
     @Test("A folder above the start that holds all nine id archives is found")
@@ -56,19 +58,39 @@ struct RetailDataTests {
     }
 }
 
-/// A throwaway directory tree for one test, removed when the test ends.
+/// A throwaway directory tree for one test.
+///
+/// A test creates one and fills it through ``makeDirectory(_:)`` and ``makeBaseGame(inFolder:archives:)``,
+/// whose paths are relative to ``root``. It is a class so that the tree is removed when the last reference
+/// to it goes away.
+///
+/// ```swift
+/// let workspace = try TemporaryWorkspace()
+/// let baseGame = try workspace.makeBaseGame(inFolder: "Game3", archives: BaseGame.idArchiveNames)
+/// let start = try workspace.makeDirectory("SwiftQuake3")
+/// ```
 private final class TemporaryWorkspace {
+    /// The top of the tree, a uniquely named folder in the temporary directory.
     let root: URL
 
+    /// Creates a workspace with an empty ``root``.
+    ///
+    /// - Throws: The file system's error when the folder cannot be created.
     init() throws {
         root = FileManager.default.temporaryDirectory.appending(path: "swiftquake3-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     }
 
+    /// Removes ``root`` and everything in it, ignoring any failure.
     deinit {
         try? FileManager.default.removeItem(at: root)
     }
 
+    /// Creates a directory, with any missing parents, and returns its location.
+    ///
+    /// - Parameter relativePath: The directory's path below ``root``.
+    /// - Returns: The directory's URL.
+    /// - Throws: The file system's error when the directory cannot be created.
     @discardableResult
     func makeDirectory(_ relativePath: String) throws -> URL {
         let directory = root.appending(path: relativePath, directoryHint: .isDirectory)
@@ -76,7 +98,13 @@ private final class TemporaryWorkspace {
         return directory
     }
 
-    /// Creates `<folder>/baseq3` holding empty files with the given archive names.
+    /// Creates a `baseq3` directory that holds empty archives, and returns its location.
+    ///
+    /// - Parameters:
+    ///   - folder: The path below ``root`` of the folder to put `baseq3` in.
+    ///   - archives: The file names to create, such as `pak0.pk3`.
+    /// - Returns: The `baseq3` directory's URL.
+    /// - Throws: The file system's error when a directory or file cannot be created.
     @discardableResult
     func makeBaseGame(inFolder folder: String, archives: [String]) throws -> URL {
         let baseGame = try makeDirectory("\(folder)/\(BaseGame.directoryName)")

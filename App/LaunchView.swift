@@ -3,10 +3,22 @@ import Quake3Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The first window: says what the app is and gets the player's own game data selected.
-/// The game view replaces this once the engine can run a map (design doc, Phase 13).
+/// The first window's content, which says what the app is and gets the player's own game data selected.
+///
+/// It shows the engine's name and banner, the state of ``dataSelection``, and a button that opens a folder
+/// picker and hands the result to ``GameDataSelection/choose(_:)``. The game view replaces this once the
+/// engine can run a map (design doc, Phase 13).
+///
+/// ```swift
+/// WindowGroup {
+///     LaunchView(dataSelection: dataSelection)
+/// }
+/// ```
 struct LaunchView: View {
+    /// The model this view shows and updates, owned by ``SwiftQuake3App``.
     let dataSelection: GameDataSelection
+
+    /// A Boolean value that indicates whether the folder picker is open.
     @State private var isChoosingFolder = false
 
     var body: some View {
@@ -34,7 +46,12 @@ struct LaunchView: View {
     }
 }
 
+/// A one-line label that tells the player the state of their game data.
+///
+/// ``LaunchView`` makes one from its selection's folder. Each ``GameDataFolder`` case has its own wording and
+/// symbol: a prompt to choose, the list of missing archives, or the path where the data was found.
 private struct GameDataStatusView: View {
+    /// The state to describe.
     let folder: GameDataFolder
 
     var body: some View {

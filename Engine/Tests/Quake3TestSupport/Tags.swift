@@ -2,12 +2,18 @@
 public import Testing
 
 extension Tag {
-    /// Needs the player's own Quake III data; skipped when `RetailData.isAvailable` is false.
+    /// The tag for tests that need the player's own Quake III data.
+    ///
+    /// The tag only labels a test. Add `.enabled(if: RetailData.isAvailable)` so that it is skipped when the
+    /// data is absent.
     @Tag public static var retailData: Self
-    /// Compares Swift output with a capture from the reference build.
+
+    /// The tag for tests that compare Swift output with a capture from the reference build.
     @Tag public static var parity: Self
-    /// Needs a Metal device.
+
+    /// The tag for tests that need a Metal device.
     @Tag public static var gpu: Self
-    /// Needs an audio output device.
+
+    /// The tag for tests that need an audio output device.
     @Tag public static var audioDevice: Self
 }

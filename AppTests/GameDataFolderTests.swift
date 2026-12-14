@@ -5,6 +5,10 @@ import Testing
 
 @testable import SwiftQuake3
 
+/// Tests of how the launcher classifies a picked folder and remembers it.
+///
+/// They cover `GameDataFolder` and `GameDataSelection`. Each test builds its own installation of empty
+/// archives in the temporary directory, so none needs the player's data.
 @Suite("GameDataFolder")
 struct GameDataFolderTests {
     @Test("An installation folder that contains a complete baseq3 is ready")
@@ -52,7 +56,13 @@ struct GameDataFolderTests {
         }
     }
 
-    /// Creates `<temporary>/baseq3` holding empty files with the given archive names.
+    /// Creates an installation folder whose `baseq3` holds empty archives, and returns the folder.
+    ///
+    /// The folder has a unique name in the temporary directory. The caller removes it.
+    ///
+    /// - Parameter archives: The file names to create in `baseq3`, such as `pak0.pk3`.
+    /// - Returns: The installation folder, the one that contains `baseq3`.
+    /// - Throws: The file system's error when a directory or file cannot be created.
     private func makeInstallation(archives: [String]) throws -> URL {
         let installation = FileManager.default.temporaryDirectory
             .appending(path: "swiftquake3-\(UUID().uuidString)", directoryHint: .isDirectory)
