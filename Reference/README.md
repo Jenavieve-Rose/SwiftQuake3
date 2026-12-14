@@ -1,12 +1,18 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Comparison harness
 
-The runnable reference for SwiftQuake3's parity tests: ioquake3, built from the workspace's
-`ioq3-main` for arm64 with small capture hooks. It is used for **comparison only**. No ioquake3
-code is ported, linked or shipped, and where ioquake3 and id's 1.32b source disagree, the id source
-wins ([DIFFERENCES.md](DIFFERENCES.md)).
+The runnable references for SwiftQuake3's parity tests. There are two, both used for **comparison
+only**: nothing built here is linked into or shipped with the port.
 
-Run it with `Scripts/parity.sh`.
+- **id's own C files** (`idcapture.py`), for code that runs without the rest of the engine. Seven files
+  of `Quake-III-Arena/code` compile for arm64 with the few edits listed in `EDITS`. This is the oracle
+  for Phase 1 (owner's decision, 14 December 2026), because ioquake3 changed much of that code.
+- **ioquake3** (`build.py`), built from the workspace's `ioq3-main` for arm64 with small capture hooks,
+  for what needs a whole engine. Where it and id's 1.32b source disagree, the id source wins
+  ([DIFFERENCES.md](DIFFERENCES.md)).
+
+Run both with `Scripts/parity.sh`, or only the first, which needs no retail data, cmake or SDL2, with
+`python3 Reference/reproduce.py --id-only`.
 
 | File | Purpose |
 | --- | --- |
@@ -15,21 +21,43 @@ Run it with `Scripts/parity.sh`.
 | `patches/01-arm64-scalar-build.patch` | Build settings ioquake3 hard-codes: arm64 only, no link-time optimisation |
 | `patches/02-capture-hooks.patch` | The five call sites of the hooks: seed, system randomness, clock, command registration, source list |
 | `capture/sq3_capture.c`, `.h` | The injected seed (`SQ3_SEED`), the injected clock (`SQ3_CLOCK_STEP_MSEC`: every read advances it by that many milliseconds) and the `sq3_*` capture commands |
-| `reproduce.py` | Builds, runs the captures in a private folder that links only `pak0.pk3` … `pak8.pk3`, and compares them with `Fixtures/` byte for byte. Stops if ioquake3 reports an archive that fails id's checksum |
+| `idcapture.py` | Copies id's files and headers into `Reference/build/id`, makes the `EDITS` in the copies, builds them with the capture program and runs every script. id's tree is never written to. A call to an engine function that isn't linked stops the capture |
+| `id/*.c`, `capture.h` | The capture program: one file of script verbs per subject (`console.c`, `keys.c`, `text.c`, `host.c`), the maths capture (`math.c`), and what stands in for the rest of the engine (`main.c`) |
+| `id/scripts/*.script` | The capture scripts, one step to a line: a verb and tab-separated fields |
+| `reproduce.py` | Builds, runs the ioquake3 captures in a private folder that links only `pak0.pk3` … `pak8.pk3`, and compares every capture with its pinned fixture byte for byte. Stops if ioquake3 reports an archive that fails id's checksum |
 | `inputs/` | Capture inputs |
-| `Fixtures/` | Pinned traces. A fixture moves into the test target that consumes it when that test is written |
+| `Fixtures/` | Pinned traces that only `reproduce.py` reads. Every other fixture is in `Engine/Tests/<Module>Tests/Fixtures`, beside the tests that read it |
 | `captures/` | The latest run's output and `reference.log` (ignored by git) |
 
 ## Traces
 
 Tab-separated text. A backslash is written `\\` and every byte outside printable ASCII `\xNN`.
 
+### From ioquake3
+
 | Fixture | Command | Rows | Consumer |
 | --- | --- | --- | --- |
 | `reference-identity.tsv` | `sq3_identity` | Version, architecture, protocols, the first three values of the seeded generator, two clock intervals | The harness itself: proves the build settings and both injections |
-| `command-tokens.tsv` | `sq3_tokens` over `inputs/command-lines.txt` | Per input line: `Cmd_Argc()`, `Cmd_Args()`, then each `Cmd_Argv()` | T1.2, `CommandTokenizer` (Phase 1) |
+| `command-tokens.tsv` | `sq3_tokens` over `inputs/command-lines.txt` | Per input line: `Cmd_Argc()`, `Cmd_Args()`, then each `Cmd_Argv()` | T1.2 |
 
-What `command-tokens.tsv` already shows about `Cmd_TokenizeString` (`cmd.c`), all of which the
+### From id's C files
+
+A script trace repeats each step after `> `, then lists what the step did: `print` (console text), `probe`
+(a test command and its arguments), `forward` (a line for the server), or the rows the verb asks for.
+
+| Fixture | Covers | Consumer |
+| --- | --- | --- |
+| `math.txt` | 1,000 seeded inputs for each `q_math.c` function, as bit patterns; the 162 byte directions; the random generators | T1.5 |
+| `script-tokens.txt` | `COM_ParseExt`, `COM_Compress`, `SkipBracedSection`, with line counts | T1.3 |
+| `text.txt` | Comparison, colour codes, info strings, paths, `Com_Filter`, `Com_BlockChecksum` | T1.3, T1.4, T1.7 |
+| `command-buffer.txt` | Splitting, `wait`, `exec`, `vstr`, `echo`, `cmdlist`, and the 16,384 / 1,024 / 1,024 limits | T1.2 |
+| `cvars.txt`, `cvar-limit.txt` | Every flag rule, every variable command, info strings, and the 1,024-variable limit | T1.4 |
+| `keys.txt` | The 256 key names, binding commands, `+button` press and release | T1.6 |
+| `edit-field.txt` | Editing, scrolling, paste, the 32-line history, completion | T1.6 |
+| `host-clock.txt` | `Com_Frame` pacing and `Com_ModifyMsec`: 231 frame steps, `com_maxfps` 85 among them | T1.1 |
+| `startup.txt` | `+set` and `+command` parsing, safe mode, the text of `q3config.cfg` | T1.8 |
+
+What `command-tokens.tsv` shows about `Cmd_TokenizeString` (`cmd.c`), all of which the
 Swift tokenizer has to reproduce:
 
 - `char` is signed, so outside quotes every byte of 0x80 or more counts as whitespace: `café au lait`
@@ -41,6 +69,6 @@ Swift tokenizer has to reproduce:
 
 ## Requirements
 
-`cmake`, the Xcode command-line tools, and an installed SDL2 (`brew install sdl2`). The SDL2 binary
+For the ioquake3 half: `cmake`, the Xcode command-line tools, and an installed SDL2 (`brew install sdl2`). The SDL2 binary
 bundled with ioquake3 is not used: it is a downloaded, unsigned library that macOS refuses to load.
 The retail data is read through links and never modified.

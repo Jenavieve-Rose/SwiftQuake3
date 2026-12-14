@@ -1,0 +1,144 @@
+> command	probe
+> command	other
+> add	probe one; probe two\x0aprobe three\x0dprobe four
+> run
+probe	2	probe	one
+probe	2	probe	two
+probe	2	probe	three
+probe	2	probe	four
+> add	probe "a;b" c;probe d"e;f"g
+> run
+probe	3	probe	a;b	c
+probe	4	probe	d	e;f	g
+> add	probe // comment; probe still runs\x0aprobe /* a; b */ c\x0a
+> run
+probe	1	probe
+probe	3	probe	still	runs
+probe	1	probe
+forward	 b */ c
+> add	probe unterminated "quote; probe x\x0aprobe next line
+> run
+probe	3	probe	unterminated	quote; probe x
+probe	3	probe	next	line
+> add	PROBE upper\x0aunknown thing "with quotes"\x0a;;\x0a  \x0a
+> run
+probe	2	PROBE	upper
+forward	unknown thing "with quotes"
+> add	probe 1;wait;probe 2;wait 2;probe 3
+> run
+probe	2	probe	1
+> buffer
+buffer	22 0
+> run
+probe	2	probe	2
+> buffer
+buffer	7 1
+> run
+> buffer
+buffer	7 0
+> run
+probe	2	probe	3
+> buffer
+buffer	0 0
+> add	wait 0;probe no delay;wait x;probe no delay either
+> run
+probe	3	probe	no	delay
+probe	4	probe	no	delay	either
+> add	probe last
+> insert	probe first
+> buffer
+buffer	22 0
+> run
+probe	2	probe	first
+probe	2	probe	last
+> add	probe queued
+> now	probe immediate; with semicolon
+probe	4	probe	immediate;	with	semicolon
+> now	
+probe	2	probe	queued
+> add	echo hello   "big world"  again;echo
+> run
+print	hello big world again \x0a\x0a
+> add	set chain "probe from vstr; probe second"\x0avstr chain\x0aprobe after
+> run
+probe	3	probe	from	vstr
+probe	2	probe	second
+probe	2	probe	after
+> add	vstr; vstr missing; vstr a b
+> run
+print	vstr <variablename> : execute a variable command\x0avstr <variablename> : execute a variable command\x0a
+> file	demo.cfg	probe in file\x0aecho "from file"\x0a
+> file	noext.txt	probe text file
+> add	exec demo;probe after exec
+> run
+print	execing demo\x0a
+probe	3	probe	in	file
+print	from file \x0a
+probe	3	probe	after	exec
+> add	exec demo.cfg;exec noext.txt;exec nothere;exec;exec a b;exec dir.d/demo
+> run
+print	execing demo.cfg\x0a
+probe	3	probe	in	file
+print	from file \x0aexecing noext.txt\x0a
+probe	3	probe	text	file
+print	couldn't exec nothere\x0aexec <filename> : execute a script file\x0aexec <filename> : execute a script file\x0acouldn't exec dir.d/demo\x0a
+> command	probe
+print	Cmd_AddCommand: probe already defined\x0a
+> placeholder	probe
+> placeholder	completeonly
+> placeholder	completeonly
+> add	completeonly goes on;cmdlist
+> run
+forward	completeonly goes on
+print	cmdlist\x0acompleteonly\x0aexec\x0aprobe\x0aecho\x0avstr\x0aset\x0await\x0aother\x0abindlist\x0aunbindall\x0aunbind\x0abind\x0acvar_restart\x0acvarlist\x0areset\x0aseta\x0asetu\x0asets\x0atoggle\x0a20 commands\x0a
+> add	cmdlist c*;cmdlist *o*e;cmdlist nothing
+> run
+print	cmdlist\x0acompleteonly\x0acvar_restart\x0acvarlist\x0a4 commands\x0acompleteonly\x0aprobe\x0aother\x0atoggle\x0a4 commands\x0a0 commands\x0a
+> remove	PROBE
+> remove	probe
+> remove	probe
+> add	probe gone
+> run
+forward	probe gone
+> add	other caf\xe9 "caf\xe9"
+> run
+probe	3	other	caf	caf\xe9
+> addrepeated	1030	x
+> run
+forward	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+forward	xxxxxx
+> addrepeated	1023	y
+> run
+forward	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+> addrepeated	1022	z
+> run
+forward	zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+> addrepeated	16383	;
+> buffer
+buffer	16383 0
+> add	x
+print	Cbuf_AddText: overflow\x0a
+> buffer
+buffer	16383 0
+> run
+> addrepeated	16384	;
+print	Cbuf_AddText: overflow\x0a
+> buffer
+buffer	0 0
+> insertrepeated	16383	;
+> buffer
+buffer	16384 0
+> insert	
+print	Cbuf_InsertText overflowed\x0a
+> buffer
+buffer	16384 0
+> run
+> insertrepeated	16384	;
+print	Cbuf_InsertText overflowed\x0a
+> buffer
+buffer	0 0
+> command	many
+> nowrepeated	1023	many 
+probe	1023	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many
+> nowrepeated	1025	many 
+probe	1024	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many	many

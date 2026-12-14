@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build the reference, run its capture commands and check every pinned fixture byte for byte.
+"""Build the references, run their captures and check every pinned fixture byte for byte.
 
-    reproduce.py            build, capture into Reference/captures, compare with Reference/Fixtures
+    reproduce.py            build, capture into Reference/captures, compare with the pinned fixtures
     reproduce.py --pin      also write the captures over the fixtures (review the diff before committing)
-    reproduce.py --no-build reuse the binaries already in Reference/build
+    reproduce.py --no-build reuse the ioquake3 binaries already in Reference/build
+    reproduce.py --id-only  only the captures from id's own C files, which need no retail data or cmake
+
+There are two references: id's own C files under a small capture program (idcapture.py), and ioquake3
+(build.py) for what needs a whole engine. A fixture lives in the test target that reads it.
 
 The reference runs in a private folder holding links to the nine id archives only, so loose files
 and other archives in the owner's data folder cannot change a trace (risk R8). The retail data is
@@ -18,9 +22,19 @@ import sys
 import tempfile
 
 import build
+import idcapture
 
 HERE = Path(__file__).resolve().parent
-FIXTURES = HERE / 'Fixtures'
+ENGINE_TESTS = HERE.parent / 'Engine/Tests'
+# Where each fixture is pinned: beside the tests that read it, or in Fixtures when only this script does.
+FIXTURE_FOLDERS = {
+    HERE / 'Fixtures': ['reference-identity.tsv'],
+    ENGINE_TESTS / 'Quake3FoundationTests/Fixtures': ['math.txt', 'script-tokens.txt', 'text.txt'],
+    ENGINE_TESTS / 'Quake3CommandsTests/Fixtures': [
+        'command-buffer.txt', 'command-tokens.tsv', 'cvar-limit.txt', 'cvars.txt', 'edit-field.txt', 'keys.txt'],
+    ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
+}
+FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
 CAPTURES = HERE / 'captures'
 ID_ARCHIVES = [f'pak{number}.pk3' for number in range(9)]
 DATA_FOLDER_NAMES = ['Game3', 'Game Files']
@@ -83,29 +97,49 @@ def capture(server, base_game):
         return {name: (work / name).read_bytes() for name in ('reference-identity.tsv', 'command-tokens.tsv')}
 
 
-def main(arguments):
+def capture_id():
+    """Builds id's C files with the capture program and returns {fixture name: captured bytes}."""
+    program = idcapture.build()
+    with tempfile.TemporaryDirectory(prefix='sq3-id-') as work:
+        return idcapture.capture(program, Path(work))
+
+
+def capture_ioquake3(use_built_binaries):
+    """Builds ioquake3, runs its capture commands and returns {fixture name: captured bytes}."""
     base_game = retail_base_game()
     if base_game is None:
         sys.exit('No retail data: set SWIFTQUAKE3_DATA to a baseq3 folder holding pak0.pk3 … pak8.pk3, '
                  'or keep it in Game3/baseq3 above the project. The reference cannot start without it.')
     binaries = ({name: HERE / 'build/cmake/Release' / name for name in ('ioq3ded', 'ioquake3')}
-                if '--no-build' in arguments else build.build())
+                if use_built_binaries else build.build())
     for binary in binaries.values():
         print(subprocess.run([binary, '--version'], check=True, capture_output=True, text=True).stdout.strip())
+    return capture(binaries['ioq3ded'], base_game)
 
-    mismatched = []
-    for name, captured in capture(binaries['ioq3ded'], base_game).items():
-        (CAPTURES / name).write_bytes(captured)
-        if '--pin' in arguments:
-            (FIXTURES / name).write_bytes(captured)
-        pinned = (FIXTURES / name).read_bytes() if (FIXTURES / name).is_file() else None
-        matches = captured == pinned
-        print(f'  {"ok      " if matches else "MISMATCH"} {name} ({len(captured.splitlines())} rows)')
-        if not matches:
-            mismatched.append(name)
+
+def matches_fixture(name, captured, pin):
+    """Saves a capture, pins it when asked, and returns whether it equals the pinned fixture."""
+    CAPTURES.mkdir(exist_ok=True)
+    (CAPTURES / name).write_bytes(captured)
+    fixture = FIXTURES[name]
+    if pin:
+        fixture.parent.mkdir(parents=True, exist_ok=True)
+        fixture.write_bytes(captured)
+    matches = fixture.is_file() and fixture.read_bytes() == captured
+    print(f'  {"ok      " if matches else "MISMATCH"} {name} ({len(captured.splitlines())} rows)')
+    return matches
+
+
+def main(arguments):
+    captures = capture_id()
+    if '--id-only' not in arguments:
+        captures |= capture_ioquake3('--no-build' in arguments)
+        if unmade := FIXTURES.keys() - captures.keys():
+            sys.exit(f'No capture makes {", ".join(sorted(unmade))}.')
+    mismatched = [name for name, captured in captures.items() if not matches_fixture(name, captured, '--pin' in arguments)]
     if mismatched:
-        sys.exit(f'{len(mismatched)} capture(s) differ from Reference/Fixtures; compare with Reference/captures.')
-    print('reproduce.py: the reference reproduces every pinned fixture.')
+        sys.exit(f'{len(mismatched)} capture(s) differ from the pinned fixtures; compare with Reference/captures.')
+    print('reproduce.py: every capture reproduces its pinned fixture.')
 
 
 if __name__ == '__main__':

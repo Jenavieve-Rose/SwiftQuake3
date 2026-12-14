@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Where the reference differs from Quake III Arena 1.32b
 
-The runnable reference is ioquake3 (`ioq3-main`), not id's 1.32b. The id source in
+The whole-engine reference is ioquake3 (`ioq3-main`), not id's 1.32b. The id source in
 `Quake-III-Arena/code` defines correct behaviour (design doc D-6, risk R11); this file lists every
-difference found so far that a parity test could trip over, and what the test does about it.
+difference found so far that a parity test could trip over, and what the test does about it. It also lists
+where the port itself departs from id's code on purpose.
 
 Add a row in the phase that finds a difference. A capture may only be pinned for behaviour where
 the two trees agree, or where the row below says how the difference is neutralised.
@@ -13,14 +14,66 @@ the two trees agree, or where the row below says how the difference is neutralis
 | Area | id 1.32b | ioquake3 reference | Consequence for parity tests | Found |
 | --- | --- | --- | --- | --- |
 | Network protocol | `PROTOCOL_VERSION 68` (`qcommon.h`) | `PROTOCOL_VERSION 71`, with `PROTOCOL_LEGACY_VERSION 68`; the `protocol` cvar reads 68 (`reference-identity.tsv`) | Captures so far use the legacy protocol 68 path. Protocol 71 is in scope (design doc D-15, owner's call of 9 Dec 2026): ioquake3 is its only reference, and its captures arrive with chunks 6.8 and 15.8 | 0.6 |
-| Command buffer size | `MAX_CMD_BUFFER 16384` (`cmd.c`) | `MAX_CMD_BUFFER 128*1024` | The 16,384-byte overflow case of T1.2 is tested against the id source by hand-written expectation, not against a capture | 0.6 |
-| Cvar table size | `MAX_CVARS 1024` (`cvar.c`) | `MAX_CVARS 2048` | The 1,024-cvar limit of T1.4 is tested against the id source, not against a capture | 0.6 |
+| Command buffer size | `MAX_CMD_BUFFER 16384` (`cmd.c`) | `MAX_CMD_BUFFER 128*1024` | T1.2 uses the id capture (`command-buffer.txt`) | 0.6 |
+| Cvar table size | `MAX_CVARS 1024` (`cvar.c`) | `MAX_CVARS 2048` | T1.4 uses the id capture (`cvar-limit.txt`) | 0.6 |
 | Command tokenizer | `Cmd_TokenizeString` (`cmd.c`) | The same function body with an `ignoreQuotes` switch, off for `Cmd_TokenizeString`; ioquake3 adds `Cmd_TokenizeStringIgnoreQuotes` and `Cmd_Args_Sanitize` | None: `command-tokens.tsv` is valid for 1.32b. The two additions are not ported | 0.6 |
 | Random seed | `srand(Com_Milliseconds())` when a server spawns (`sv_init.c`) | `Com_InitRand` seeds from system randomness at start-up (`common.c`), and `Com_RandomBytes` also asks the system | The harness injects the seed (`SQ3_SEED`) and turns system randomness off, so runs repeat. Where the seed is consumed differs: check before pinning any trace that depends on `rand()` | 0.6 |
 | Config file of a dedicated server | `q3config.cfg` (`common.c`) | `q3config_server.cfg` (`Q3CONFIG_CFG` in `qcommon.h`) | Captures run with an empty home folder, so no config is read. The port writes `q3config.cfg` | 0.6 |
 | Search path | Base path and home path | Adds the folder of the binary and further optional paths (`reference.log` lists them) | Captures set `fs_basepath` and `fs_homepath` to a private folder that links the nine id archives only | 0.6 |
 
+### Phase 1 code
+
+The differences below are why Phase 1's traces come from id's own files. All its tests use the id capture,
+except `command-tokens.tsv`, where the two agree. Anything that runs these paths in an ioquake3 capture of a
+later phase has to allow for them.
+
+| Area | id 1.32b | ioquake3 |
+| --- | --- | --- |
+| Command buffer (`cmd.c`) | A `;` or line break inside a comment ends the line; a negative `wait` blocks for good | Comments are kept whole; a negative `wait` is ignored |
+| `exec`, `echo` | `exec` prints the name as typed; `echo` ends with a space | `exec` prints the name with its extension; no space; adds `execq` |
+| Setting a cvar (`cvar.c`) | Latch is checked before cheat protection; setting the current value leaves a latched value | Cheat protection first; setting the current value clears the latched one |
+| Registering a cvar | `cvar_modifiedFlags` is unchanged for a new cvar; the player's value survives `CVAR_ROM`; an empty default keeps the player's mark | Always marks the flags; `CVAR_ROM` forces the default; an empty default takes over |
+| `set`, `seta`, `setu`, `sets` | Only `set` takes several words; the others add their flag without marking it modified | All take several words, print the cvar when given none, and mark the flag |
+| `toggle`, `cvar_restart`, limit | Two states, from the whole part of the value; removed cvars keep their slot; `MAX_CVARS` | A list of values, from the number itself; slots are used again; another message |
+| Script parser (`q_shared.c`) | Lines in `/* */` and in quotes aren't counted; a token may have 1,023 bytes, and a longer one becomes empty | Both are counted; a longer token is cut |
+| Paths | `COM_StripExtension` cuts at the first dot; a leading dot isn't an extension | Cuts at the last dot of the file name; a leading dot is one |
+| Colour codes | Any character but `^` after a `^` | Only letters and digits |
+| Info strings | Keys are removed in their exact case; exactly the limit is accepted; a big string drops empty values; `Info_Validate` allows control characters | Any case; refused; kept; refused. Other messages |
+| Completion (`common.c`) | A match that is shorter than the shared text doesn't cut it | Fixed |
+| Frame time (`common.c`) | A dedicated server always warns of a hitch | Only while a map runs |
+| `VectorNormalize` (`q_math.c`) | Divides by the length | Multiplies by `1 / sqrt`, which rounds differently |
+
+## Where the port departs from id on purpose
+
+Each is a fault or undefined behaviour in id's code, and each has a test or a comment where it is made.
+
+| Area | id 1.32b | The port |
+| --- | --- | --- |
+| Config line of 1,024 bytes or more (`cvar.c`) | Cut short, which joins it to the next line | Left out, with a warning |
+| Info string of exactly 1,024 or 8,192 bytes (`q_shared.c`) | Accepted, and overruns its buffer by one byte | Refused as too long |
+| Key-up commands (`cl_keys.c`) | Print the address of the C library's `time` function | Print the event's time |
+| ctrl-E on a short line (`cl_keys.c`) | The scroll position goes below zero | Stops at zero |
+| ctrl-V inside pasted text (`cl_keys.c`) | Pastes again, without end | Dropped |
+| `cvar_restart` (`cvar.c`) | Breaks the hash chain of a removed cvar, so others with the same hash are lost | Only the removed cvar is gone |
+| `set` with empty words (`cvar.c`) | Measures one byte past the empty word | Counts it as empty |
+| Number text (`cvar.c`) | `atof` and `atoi` of the platform: some read `0x10`, `inf` and `nan`, and overflow differently | Decimal only, and whole numbers stop at the 32-bit limits |
+| Float to integer out of range | Undefined in C; the x86 builds gave the lowest integer | The x86 result |
+| `AngleSubtract` (`q_math.c`) | Loops for ever on a huge or infinite angle | Stops |
+| `Com_Filter` with an unclosed `[` (`common.c`) | Reads past the pattern | The pattern ends there |
+| `Cvar_Set2` (`cvar.c`) | Prints every call when `developer` is set | Silent |
+
 ## Harness-only changes
+
+### The id capture program
+
+| Change to the copies | Why |
+| --- | --- |
+| `long` becomes `int` in `md4.c` and `q_math.c` | It had 32 bits on every machine id shipped for, and has 64 on arm64 |
+| `CL_AddKeyUpCommands` receives the event's time | Otherwise the trace holds an address that changes with every run |
+| `anykeydown` is a signed `int` | id clamps it at zero, which needs a sign; clang makes a `qboolean` unsigned |
+| Built as little-endian Linux without assembly, with signed `char` | The nearest of id's own platforms. `M_PI` is a `double` there, as in id's Mac build |
+
+### ioquake3
 
 These are ours, made by `patches/` and the build options, and are not differences between the two engines.
 

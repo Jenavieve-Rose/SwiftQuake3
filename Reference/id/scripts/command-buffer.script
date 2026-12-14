@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's command buffer: modes, separators, quotes, wait, exec, vstr, echo, the registry's order and limits.
+command	probe
+command	other
+add	probe one; probe two\x0aprobe three\x0dprobe four
+run
+add	probe "a;b" c;probe d"e;f"g
+run
+add	probe // comment; probe still runs\x0aprobe /* a; b */ c\x0a
+run
+add	probe unterminated "quote; probe x\x0aprobe next line
+run
+add	PROBE upper\x0aunknown thing "with quotes"\x0a;;\x0a  \x0a
+run
+add	probe 1;wait;probe 2;wait 2;probe 3
+run
+buffer
+run
+buffer
+run
+buffer
+run
+buffer
+add	wait 0;probe no delay;wait x;probe no delay either
+run
+add	probe last
+insert	probe first
+buffer
+run
+add	probe queued
+now	probe immediate; with semicolon
+now	
+add	echo hello   "big world"  again;echo
+run
+add	set chain "probe from vstr; probe second"\x0avstr chain\x0aprobe after
+run
+add	vstr; vstr missing; vstr a b
+run
+file	demo.cfg	probe in file\x0aecho "from file"\x0a
+file	noext.txt	probe text file
+add	exec demo;probe after exec
+run
+add	exec demo.cfg;exec noext.txt;exec nothere;exec;exec a b;exec dir.d/demo
+run
+command	probe
+placeholder	probe
+placeholder	completeonly
+placeholder	completeonly
+add	completeonly goes on;cmdlist
+run
+add	cmdlist c*;cmdlist *o*e;cmdlist nothing
+run
+remove	PROBE
+remove	probe
+remove	probe
+add	probe gone
+run
+add	other caf\xe9 "caf\xe9"
+run
+# A line is cut at 1,023 bytes; the byte after the cut is lost and the rest is another command.
+addrepeated	1030	x
+run
+addrepeated	1023	y
+run
+addrepeated	1022	z
+run
+# 16,384 bytes: text is refused when it would fill the buffer, an insertion when it would overflow it.
+addrepeated	16383	;
+buffer
+add	x
+buffer
+run
+addrepeated	16384	;
+buffer
+insertrepeated	16383	;
+buffer
+insert	
+buffer
+run
+insertrepeated	16384	;
+buffer
+# 1,024 tokens.
+command	many
+nowrepeated	1023	many 
+nowrepeated	1025	many 

@@ -87,6 +87,8 @@ schemes:
         - SwiftQuake3Tests
         - package: SwiftQuake3Engine/Quake3TestSupportTests
         - package: SwiftQuake3Engine/Quake3FoundationTests
+        - package: SwiftQuake3Engine/Quake3CommandsTests
         - package: SwiftQuake3Engine/Quake3FileSystemTests
+        - package: SwiftQuake3Engine/Quake3HostTests
     archive:
       config: Release

@@ -1,0 +1,392 @@
+> command	+attack
+> command	-attack
+> command	+zoom
+> command	-zoom
+> command	say
+> command	weapon
+> keynames
+keyname	0x00
+keyname	0x01
+keyname	0x02
+keyname	0x03
+keyname	0x04
+keyname	0x05
+keyname	0x06
+keyname	0x07
+keyname	0x08
+keyname	TAB
+keyname	0x0a
+keyname	0x0b
+keyname	0x0c
+keyname	ENTER
+keyname	0x0e
+keyname	0x0f
+keyname	0x10
+keyname	0x11
+keyname	0x12
+keyname	0x13
+keyname	0x14
+keyname	0x15
+keyname	0x16
+keyname	0x17
+keyname	0x18
+keyname	0x19
+keyname	0x1a
+keyname	ESCAPE
+keyname	0x1c
+keyname	0x1d
+keyname	0x1e
+keyname	0x1f
+keyname	SPACE
+keyname	!
+keyname	0x22
+keyname	#
+keyname	$
+keyname	%
+keyname	&
+keyname	'
+keyname	(
+keyname	)
+keyname	*
+keyname	+
+keyname	,
+keyname	-
+keyname	.
+keyname	/
+keyname	0
+keyname	1
+keyname	2
+keyname	3
+keyname	4
+keyname	5
+keyname	6
+keyname	7
+keyname	8
+keyname	9
+keyname	:
+keyname	SEMICOLON
+keyname	<
+keyname	=
+keyname	>
+keyname	?
+keyname	@
+keyname	A
+keyname	B
+keyname	C
+keyname	D
+keyname	E
+keyname	F
+keyname	G
+keyname	H
+keyname	I
+keyname	J
+keyname	K
+keyname	L
+keyname	M
+keyname	N
+keyname	O
+keyname	P
+keyname	Q
+keyname	R
+keyname	S
+keyname	T
+keyname	U
+keyname	V
+keyname	W
+keyname	X
+keyname	Y
+keyname	Z
+keyname	[
+keyname	\\
+keyname	]
+keyname	^
+keyname	_
+keyname	`
+keyname	a
+keyname	b
+keyname	c
+keyname	d
+keyname	e
+keyname	f
+keyname	g
+keyname	h
+keyname	i
+keyname	j
+keyname	k
+keyname	l
+keyname	m
+keyname	n
+keyname	o
+keyname	p
+keyname	q
+keyname	r
+keyname	s
+keyname	t
+keyname	u
+keyname	v
+keyname	w
+keyname	x
+keyname	y
+keyname	z
+keyname	{
+keyname	|
+keyname	}
+keyname	~
+keyname	BACKSPACE
+keyname	COMMAND
+keyname	CAPSLOCK
+keyname	0x82
+keyname	PAUSE
+keyname	UPARROW
+keyname	DOWNARROW
+keyname	LEFTARROW
+keyname	RIGHTARROW
+keyname	ALT
+keyname	CTRL
+keyname	SHIFT
+keyname	INS
+keyname	DEL
+keyname	PGDN
+keyname	PGUP
+keyname	HOME
+keyname	END
+keyname	F1
+keyname	F2
+keyname	F3
+keyname	F4
+keyname	F5
+keyname	F6
+keyname	F7
+keyname	F8
+keyname	F9
+keyname	F10
+keyname	F11
+keyname	F12
+keyname	0x9d
+keyname	0x9e
+keyname	0x9f
+keyname	KP_HOME
+keyname	KP_UPARROW
+keyname	KP_PGUP
+keyname	KP_LEFTARROW
+keyname	KP_5
+keyname	KP_RIGHTARROW
+keyname	KP_END
+keyname	KP_DOWNARROW
+keyname	KP_PGDN
+keyname	KP_ENTER
+keyname	KP_INS
+keyname	KP_DEL
+keyname	KP_SLASH
+keyname	KP_MINUS
+keyname	KP_PLUS
+keyname	KP_NUMLOCK
+keyname	KP_STAR
+keyname	KP_EQUALS
+keyname	MOUSE1
+keyname	MOUSE2
+keyname	MOUSE3
+keyname	MOUSE4
+keyname	MOUSE5
+keyname	MWHEELDOWN
+keyname	MWHEELUP
+keyname	JOY1
+keyname	JOY2
+keyname	JOY3
+keyname	JOY4
+keyname	JOY5
+keyname	JOY6
+keyname	JOY7
+keyname	JOY8
+keyname	JOY9
+keyname	JOY10
+keyname	JOY11
+keyname	JOY12
+keyname	JOY13
+keyname	JOY14
+keyname	JOY15
+keyname	JOY16
+keyname	JOY17
+keyname	JOY18
+keyname	JOY19
+keyname	JOY20
+keyname	JOY21
+keyname	JOY22
+keyname	JOY23
+keyname	JOY24
+keyname	JOY25
+keyname	JOY26
+keyname	JOY27
+keyname	JOY28
+keyname	JOY29
+keyname	JOY30
+keyname	JOY31
+keyname	JOY32
+keyname	AUX1
+keyname	AUX2
+keyname	AUX3
+keyname	AUX4
+keyname	AUX5
+keyname	AUX6
+keyname	AUX7
+keyname	AUX8
+keyname	AUX9
+keyname	AUX10
+keyname	AUX11
+keyname	AUX12
+keyname	AUX13
+keyname	AUX14
+keyname	AUX15
+keyname	AUX16
+keyname	0xe9
+keyname	0xea
+keyname	0xeb
+keyname	0xec
+keyname	0xed
+keyname	0xee
+keyname	0xef
+keyname	0xf0
+keyname	0xf1
+keyname	0xf2
+keyname	0xf3
+keyname	0xf4
+keyname	0xf5
+keyname	0xf6
+keyname	0xf7
+keyname	0xf8
+keyname	0xf9
+keyname	0xfa
+keyname	0xfb
+keyname	0xfc
+keyname	0xfd
+keyname	0xfe
+keyname	0xff
+> keynumber	a
+keynumber	97
+> keynumber	A
+keynumber	65
+> keynumber	SPACE
+keynumber	32
+> keynumber	space
+keynumber	32
+> keynumber	Semicolon
+keynumber	59
+> keynumber	0x41
+keynumber	65
+> keynumber	0xfe
+keynumber	254
+> keynumber	0xFE
+keynumber	0
+> keynumber	0x4
+keynumber	-1
+> keynumber	F13
+keynumber	-1
+> keynumber	nokey
+keynumber	-1
+> keynumber	
+keynumber	-1
+> add	bind;bind nokey x;bind a;unbind;unbind nokey;bind x say hello world;bind x
+> run
+print	bind <key> [command] : attach a command to a key\x0a"nokey" isn't a valid key\x0a"a" is not bound\x0aunbind <key> : remove commands from a key\x0a"nokey" isn't a valid key\x0a"x" = "say hello world"\x0a
+> modified
+modified	1
+> add	bind MOUSE1 +attack;bind z "+zoom;say zooming;weapon 2";bind q "weapon 1;  weapon 3"
+> run
+> add	bind c "weapon 4; +attack ;+zoom;";bind SPACE "";bind ; x;bind SEMICOLON "weapon 5";bind 0xf8 weapon 6
+> run
+print	bind <key> [command] : attach a command to a key\x0a
+forward	 x
+> keyfor	+ATTACK
+keyfor	178
+> keyfor	nothing
+keyfor	-1
+> key	178	1	1000
+keystate	1 1
+> run
+probe	3	+attack	178	1000
+> key	178	1	1010
+keystate	2 1
+> run
+probe	3	+attack	178	1010
+> key	178	0	1020
+keystate	0 0
+> run
+probe	3	-attack	178	1020
+> key	122	1	2000
+keystate	1 1
+> run
+probe	3	+zoom	122	2000
+probe	2	say	zooming
+probe	2	weapon	2
+> key	122	0	2005
+keystate	0 0
+> run
+probe	3	-zoom	122	2005
+probe	2	say	zooming
+probe	2	weapon	2
+> key	113	1	3000
+keystate	1 1
+> run
+probe	2	weapon	1
+probe	2	weapon	3
+> key	113	0	3001
+keystate	0 0
+> run
+> key	99	1	4000
+keystate	1 1
+> run
+probe	2	weapon	4
+probe	1	+attack
+probe	1	+zoom
+> key	99	0	4001
+keystate	0 0
+> run
+probe	3	-attack	99	4001
+probe	3	-zoom	99	4001
+> key	32	1	5000
+keystate	1 1
+> run
+> key	32	0	5000
+keystate	0 0
+> run
+> key	103	1	6000
+keystate	1 1
+> key	103	0	6000
+keystate	0 0
+> key	210	1	6000
+print	JOY26 is unbound, use controls menu to set.\x0a
+keystate	1 1
+> key	210	0	6000
+keystate	0 0
+> key	210	0	6000
+keystate	0 0
+> key	178	1	7000
+keystate	1 1
+> key	122	1	7001
+keystate	1 2
+> key	99	1	7002
+keystate	1 3
+> run
+probe	3	+attack	178	7000
+probe	3	+zoom	122	7001
+probe	2	say	zooming
+probe	2	weapon	2
+probe	2	weapon	4
+probe	1	+attack
+probe	1	+zoom
+> releaseall
+> run
+probe	3	-attack	99	0
+probe	3	-zoom	99	0
+probe	3	-zoom	122	0
+probe	2	say	zooming
+probe	2	weapon	2
+probe	3	-attack	178	0
+> key	120	0	7003
+keystate	0 0
+> add	bindlist
+> run
+print	SEMICOLON "weapon 5"\x0ac "weapon 4; +attack ;+zoom;"\x0aq "weapon 1;  weapon 3"\x0ax "say hello world"\x0az "+zoom;say zooming;weapon 2"\x0aMOUSE1 "+attack"\x0a0xf8 "weapon 6"\x0a
+> add	unbind x;bind x;unbind g;bind g;unbindall;bindlist;bind g
+> run
+print	"x" = ""\x0a"g" = ""\x0a"g" = ""\x0a

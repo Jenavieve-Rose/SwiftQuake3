@@ -83,7 +83,12 @@ let engineModules: [EngineModule] = [
 /// The names of the engine modules that have a test target, `Tests/<Module>Tests`.
 ///
 /// A phase adds its module here with its first test (audit A0.2).
-let testedModules = ["Quake3Foundation", "Quake3FileSystem"]
+let testedModules = ["Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Host"]
+
+/// The names of the tested modules whose test folder has a `Fixtures` folder.
+///
+/// Tests read fixtures from the source tree, so the folder is kept out of the target instead of copied into it.
+let modulesWithFixtures = ["Quake3Foundation", "Quake3Commands", "Quake3Host"]
 
 /// The engine package: a library for each engine module, the `q3tool` executable and the test targets.
 let package = Package(
@@ -108,7 +113,7 @@ let package = Package(
         ),
         .target(
             name: "Quake3TestSupport",
-            dependencies: ["Quake3FileSystem", "Quake3Foundation"],
+            dependencies: ["Quake3FileSystem", "Quake3Commands", "Quake3Foundation"],
             path: "Tests/Quake3TestSupport",
             swiftSettings: strictSwiftSettings
         ),
@@ -122,6 +127,7 @@ let package = Package(
             .testTarget(
                 name: "\(name)Tests",
                 dependencies: [.byName(name: name), "Quake3TestSupport"],
+                exclude: modulesWithFixtures.contains(name) ? ["Fixtures"] : [],
                 swiftSettings: strictSwiftSettings
             )
         },

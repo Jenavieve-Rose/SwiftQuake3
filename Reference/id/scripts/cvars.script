@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's cvars: the flag matrix, creation, reset, latching, cheats, modification counts, info strings.
+# Flags: 1 archive, 2 userinfo, 4 serverinfo, 8 systeminfo, 16 init, 32 latch, 64 rom, 128 user created,
+# 256 temp, 512 cheat, 1024 no restart.
+var	sv_cheats
+modified
+get	plain	1	0
+var	plain
+modified
+add	plain;plain 2;plain;plain 2;plain 3 4
+run
+var	PLAIN
+modified
+get	plain	9	1
+var	plain
+get	archived	0.5	1
+add	archived 12abc
+run
+var	archived
+modified
+get	rom	5	64
+add	rom 6;set rom 7;reset rom;toggle rom
+run
+var	rom
+modified
+force	rom	8
+var	rom
+get	init	a	16
+add	init b
+run
+var	init
+get	latch	1	33
+add	latch 2
+run
+var	latch
+add	latch 2;latch
+run
+var	latch
+add	latch 3
+run
+var	latch
+add	latch 1
+run
+var	latch
+get	latch	1	0
+var	latch
+add	latch 4
+run
+force	latch	5
+var	latch
+add	latch 6;reset latch
+run
+var	latch
+get	cheat	0	512
+add	cheat 1
+run
+var	cheat
+force	sv_cheats	0
+add	cheat 0;cheat 2;reset cheat
+run
+var	cheat
+resetcheats
+var	cheat
+get	both	x	544
+add	both y
+run
+var	both
+resetcheats
+var	both
+get	everything	1	624
+add	everything 2
+run
+# Variables the player creates.
+add	set mine one two three;seta kept 1;setu info 2;sets serv 3
+run
+var	mine
+var	kept
+var	info
+var	serv
+modified
+get	mine	fromcode	4
+var	mine
+modified
+get	kept		0
+var	kept
+add	set;set x;seta a;seta a b c;setu u v w;sets s;toggle;toggle a b;reset;reset nothere
+run
+add	toggle switch;toggle switch
+run
+var	switch
+add	set half 0.5;toggle half
+run
+var	half
+add	set empty "" x;set none ""
+run
+var	empty
+var	none
+get	none	default	0
+var	none
+get	noreset		0
+get	noreset	now	0
+var	noreset
+# Bad names.
+get	bad;name	1	0
+var	BADNAME
+add	set "bad\\name" 2
+run
+var	BADNAME
+force	bad"quote	3
+var	badname
+# Numbers.
+number	number	3
+var	number
+number	number	0.1
+var	number
+number	number	-2.75
+var	number
+user	number	  -17.25e1x
+var	number
+user	number	.5
+var	number
+user	number	-
+var	number
+user	number	+7
+var	number
+user	number	1e
+var	number
+user	number	123456789
+var	number
+# Info strings and lists.
+get	name	Player	3
+get	rate	3000	2
+get	semi	a;b	2
+get	hostname	noname	4
+info	2
+info	4
+biginfo	8
+biginfo	4
+add	cvarlist;cvarlist n*
+run
+modified
+# Restarting keeps rom, init and no-restart cvars, and throws out the player's own.
+get	keep	1	1024
+add	keep 2;name Other;cvar_restart
+run
+modified
+var	keep
+var	name
+var	kept
+var	mine
+var	rom
+add	cvarlist
+run
+add	set kept again
+run
+var	kept
+get	colour	^1red	0
+add	colour
+run

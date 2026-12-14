@@ -1,0 +1,489 @@
+> width	10
+field		0	0	0
+> type	hello world
+field	hello world	11	2	0
+> edit	LEFTARROW
+field	hello world	10	2	0
+> edit	LEFTARROW
+field	hello world	9	2	0
+> type	XY
+field	hello worXYld	11	4	0
+> edit	DEL
+field	hello worXYd	11	4	0
+> edit	HOME
+field	hello worXYd	0	4	0
+> edit	DEL
+field	ello worXYd	0	4	0
+> edit	RIGHTARROW
+field	ello worXYd	1	4	0
+> type	\x08
+field	llo worXYd	0	3	0
+> type	\x08
+field	llo worXYd	0	3	0
+> edit	END
+field	llo worXYd	10	3	0
+> edit	DEL
+field	llo worXYd	10	3	0
+> edit	RIGHTARROW
+field	llo worXYd	10	3	0
+> type	\x05
+field	llo worXYd	10	0	0
+> type	\x01
+field	llo worXYd	0	0	0
+> edit	INS
+field	llo worXYd	0	0	1
+> type	over
+field	overworXYd	4	0	1
+> edit	END
+field	overworXYd	10	0	1
+> type	write
+field	overworXYdwrite	15	5	1
+> edit	INS
+field	overworXYdwrite	15	5	0
+> hold	CTRL	1
+> edit	a
+field	overworXYdwrite	0	5	0
+> edit	E
+field	overworXYdwrite	15	5	0
+> hold	CTRL	0
+> edit	a
+field	overworXYdwrite	15	5	0
+> type	\x09\x1f\x7f\xe9
+field	overworXYdwrite\x7f\xe9	17	7	0
+> clipboard	pasted\x01text
+field	overworXYdwrite\x7f\xe9	17	7	0
+> type	\x16
+field	textoverworXYdwrite\x7f\xe9pasted	4	0	0
+> hold	SHIFT	1
+> edit	INS
+field	texttextpastedoverworXYdwrite\x7f\xe9pasted	4	0	0
+> edit	KP_INS
+field	texttextpastedtextpastedoverworXYdwrite\x7f\xe9pasted	4	0	0
+> hold	SHIFT	0
+> edit	KP_INS
+field	texttextpastedtextpastedoverworXYdwrite\x7f\xe9pasted	4	0	0
+> type	\x03
+field		0	0	0
+> type	0123456789012345678901234567890
+field	0123456789012345678901234567890	31	22	0
+> edit	LEFTARROW
+field	0123456789012345678901234567890	30	22	0
+> edit	HOME
+field	0123456789012345678901234567890	0	22	0
+> edit	LEFTARROW
+field	0123456789012345678901234567890	0	21	0
+> edit	RIGHTARROW
+field	0123456789012345678901234567890	1	21	0
+> clear
+field		0	0	0
+> type	/first
+field	/first	6	0	0
+> recall	UPARROW
+field		0	0	0
+> recall	DOWNARROW
+field		0	0	0
+> clear
+field		0	0	0
+> type	/first
+field	/first	6	0	0
+> enter
+field		0	0	0
+> type	/second
+field	/second	7	0	0
+> enter
+field		0	0	0
+> type	/half
+field	/half	5	0	0
+> recall	UPARROW
+field	/second	7	0	0
+> recall	UPARROW
+field	/first	6	0	0
+> recall	UPARROW
+field	/first	6	0	0
+> recall	DOWNARROW
+field	/second	7	0	0
+> recall	DOWNARROW
+field		0	0	0
+> recall	DOWNARROW
+field		0	0	0
+> recall	KP_UPARROW
+field	/second	7	0	0
+> recall	KP_DOWNARROW
+field		0	0	0
+> hold	CTRL	1
+> recall	p
+field	/second	7	0	0
+> recall	N
+field		0	0	0
+> hold	CTRL	0
+> clear
+field		0	0	0
+> width	78
+field		0	0	0
+> type	/line 1
+field	/line 1	7	0	0
+> enter
+field		0	0	0
+> type	/line 2
+field	/line 2	7	0	0
+> enter
+field		0	0	0
+> type	/line 3
+field	/line 3	7	0	0
+> enter
+field		0	0	0
+> type	/line 4
+field	/line 4	7	0	0
+> enter
+field		0	0	0
+> type	/line 5
+field	/line 5	7	0	0
+> enter
+field		0	0	0
+> type	/line 6
+field	/line 6	7	0	0
+> enter
+field		0	0	0
+> type	/line 7
+field	/line 7	7	0	0
+> enter
+field		0	0	0
+> type	/line 8
+field	/line 8	7	0	0
+> enter
+field		0	0	0
+> type	/line 9
+field	/line 9	7	0	0
+> enter
+field		0	0	0
+> type	/line 10
+field	/line 10	8	0	0
+> enter
+field		0	0	0
+> type	/line 11
+field	/line 11	8	0	0
+> enter
+field		0	0	0
+> type	/line 12
+field	/line 12	8	0	0
+> enter
+field		0	0	0
+> type	/line 13
+field	/line 13	8	0	0
+> enter
+field		0	0	0
+> type	/line 14
+field	/line 14	8	0	0
+> enter
+field		0	0	0
+> type	/line 15
+field	/line 15	8	0	0
+> enter
+field		0	0	0
+> type	/line 16
+field	/line 16	8	0	0
+> enter
+field		0	0	0
+> type	/line 17
+field	/line 17	8	0	0
+> enter
+field		0	0	0
+> type	/line 18
+field	/line 18	8	0	0
+> enter
+field		0	0	0
+> type	/line 19
+field	/line 19	8	0	0
+> enter
+field		0	0	0
+> type	/line 20
+field	/line 20	8	0	0
+> enter
+field		0	0	0
+> type	/line 21
+field	/line 21	8	0	0
+> enter
+field		0	0	0
+> type	/line 22
+field	/line 22	8	0	0
+> enter
+field		0	0	0
+> type	/line 23
+field	/line 23	8	0	0
+> enter
+field		0	0	0
+> type	/line 24
+field	/line 24	8	0	0
+> enter
+field		0	0	0
+> type	/line 25
+field	/line 25	8	0	0
+> enter
+field		0	0	0
+> type	/line 26
+field	/line 26	8	0	0
+> enter
+field		0	0	0
+> type	/line 27
+field	/line 27	8	0	0
+> enter
+field		0	0	0
+> type	/line 28
+field	/line 28	8	0	0
+> enter
+field		0	0	0
+> type	/line 29
+field	/line 29	8	0	0
+> enter
+field		0	0	0
+> type	/line 30
+field	/line 30	8	0	0
+> enter
+field		0	0	0
+> type	/line 31
+field	/line 31	8	0	0
+> enter
+field		0	0	0
+> type	/line 32
+field	/line 32	8	0	0
+> enter
+field		0	0	0
+> type	/line 33
+field	/line 33	8	0	0
+> enter
+field		0	0	0
+> type	/line 34
+field	/line 34	8	0	0
+> enter
+field		0	0	0
+> type	/line 35
+field	/line 35	8	0	0
+> enter
+field		0	0	0
+> recall	UPARROW
+field	/line 35	8	0	0
+> recall	UPARROW
+field	/line 34	8	0	0
+> recall	UPARROW
+field	/line 33	8	0	0
+> recall	UPARROW
+field	/line 32	8	0	0
+> recall	UPARROW
+field	/line 31	8	0	0
+> recall	UPARROW
+field	/line 30	8	0	0
+> recall	UPARROW
+field	/line 29	8	0	0
+> recall	UPARROW
+field	/line 28	8	0	0
+> recall	UPARROW
+field	/line 27	8	0	0
+> recall	UPARROW
+field	/line 26	8	0	0
+> recall	UPARROW
+field	/line 25	8	0	0
+> recall	UPARROW
+field	/line 24	8	0	0
+> recall	UPARROW
+field	/line 23	8	0	0
+> recall	UPARROW
+field	/line 22	8	0	0
+> recall	UPARROW
+field	/line 21	8	0	0
+> recall	UPARROW
+field	/line 20	8	0	0
+> recall	UPARROW
+field	/line 19	8	0	0
+> recall	UPARROW
+field	/line 18	8	0	0
+> recall	UPARROW
+field	/line 17	8	0	0
+> recall	UPARROW
+field	/line 16	8	0	0
+> recall	UPARROW
+field	/line 15	8	0	0
+> recall	UPARROW
+field	/line 14	8	0	0
+> recall	UPARROW
+field	/line 13	8	0	0
+> recall	UPARROW
+field	/line 12	8	0	0
+> recall	UPARROW
+field	/line 11	8	0	0
+> recall	UPARROW
+field	/line 10	8	0	0
+> recall	UPARROW
+field	/line 9	7	0	0
+> recall	UPARROW
+field	/line 8	7	0	0
+> recall	UPARROW
+field	/line 7	7	0	0
+> recall	UPARROW
+field	/line 6	7	0	0
+> recall	UPARROW
+field	/line 5	7	0	0
+> recall	UPARROW
+field	/line 4	7	0	0
+> recall	UPARROW
+field	/line 4	7	0	0
+> recall	UPARROW
+field	/line 4	7	0	0
+> recall	DOWNARROW
+field	/line 5	7	0	0
+> recall	DOWNARROW
+field	/line 6	7	0	0
+> recall	DOWNARROW
+field	/line 7	7	0	0
+> recall	DOWNARROW
+field	/line 8	7	0	0
+> recall	DOWNARROW
+field	/line 9	7	0	0
+> recall	DOWNARROW
+field	/line 10	8	0	0
+> recall	DOWNARROW
+field	/line 11	8	0	0
+> recall	DOWNARROW
+field	/line 12	8	0	0
+> recall	DOWNARROW
+field	/line 13	8	0	0
+> recall	DOWNARROW
+field	/line 14	8	0	0
+> recall	DOWNARROW
+field	/line 15	8	0	0
+> recall	DOWNARROW
+field	/line 16	8	0	0
+> recall	DOWNARROW
+field	/line 17	8	0	0
+> recall	DOWNARROW
+field	/line 18	8	0	0
+> recall	DOWNARROW
+field	/line 19	8	0	0
+> recall	DOWNARROW
+field	/line 20	8	0	0
+> recall	DOWNARROW
+field	/line 21	8	0	0
+> recall	DOWNARROW
+field	/line 22	8	0	0
+> recall	DOWNARROW
+field	/line 23	8	0	0
+> recall	DOWNARROW
+field	/line 24	8	0	0
+> recall	DOWNARROW
+field	/line 25	8	0	0
+> recall	DOWNARROW
+field	/line 26	8	0	0
+> recall	DOWNARROW
+field	/line 27	8	0	0
+> recall	DOWNARROW
+field	/line 28	8	0	0
+> recall	DOWNARROW
+field	/line 29	8	0	0
+> recall	DOWNARROW
+field	/line 30	8	0	0
+> recall	DOWNARROW
+field	/line 31	8	0	0
+> recall	DOWNARROW
+field	/line 32	8	0	0
+> recall	DOWNARROW
+field	/line 33	8	0	0
+> recall	DOWNARROW
+field	/line 34	8	0	0
+> recall	DOWNARROW
+field	/line 35	8	0	0
+> recall	DOWNARROW
+field	/line 4	7	0	0
+> recall	DOWNARROW
+field	/line 4	7	0	0
+> recall	DOWNARROW
+field	/line 4	7	0	0
+> clear
+field		0	0	0
+> type	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+field	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm	255	178	0
+> edit	LEFTARROW
+field	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm	254	178	0
+> edit	LEFTARROW
+field	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm	253	178	0
+> edit	INS
+field	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm	253	178	1
+> type	abcdef
+field	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmab	255	180	1
+> edit	INS
+field	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmab	255	180	0
+> clear
+field		0	0	0
+> command	sq_jump
+> command	sq_jumpHigh
+> command	sq_run
+> get	sq_speed	1	0
+> get	lonely	1	0
+> type	sq_
+field	sq_	3	0	0
+> complete
+print	]\\sq_\x0a    sq_run\x0a    sq_jumpHigh\x0a    sq_jump\x0a    sq_speed\x0a
+field	\\sq_	4	0	0
+> clear
+field		0	0	0
+> type	\\sq_j
+field	\\sq_j	5	0	0
+> complete
+print	]\\sq_jumpHigh\x0a    sq_jumpHigh\x0a
+field	\\sq_jumpHigh	12	0	0
+> clear
+field		0	0	0
+> type	/SQ_S
+field	/SQ_S	5	0	0
+> complete
+field	\\sq_speed 	10	0	0
+> type	5
+field	\\sq_speed 5	11	0	0
+> clear
+field		0	0	0
+> type	lon
+field	lon	3	0	0
+> complete
+field	\\lonely 	8	0	0
+> clear
+field		0	0	0
+> type	lon 5 "six seven" 8
+field	lon 5 "six seven" 8	19	0	0
+> complete
+field	\\lonely 5 "six seven" 8	23	0	0
+> clear
+field		0	0	0
+> type	sq_j rest of "the line"
+field	sq_j rest of "the line"	23	0	0
+> complete
+print	]\\sq_jumpHigh rest of "the line"\x0a    sq_jumpHigh\x0a
+field	\\sq_jumpHigh rest of "the line"	12	0	0
+> clear
+field		0	0	0
+> type	nomatch
+field	nomatch	7	0	0
+> complete
+field	nomatch	7	0	0
+> clear
+field		0	0	0
+> complete
+field		0	0	0
+> type	"lon" 4
+field	"lon" 4	7	0	0
+> complete
+field	\\lonely" 4	10	0	0
+> clear
+field		0	0	0
+> get	order_ab	1	0
+> get	order_abc	1	0
+> type	order
+field	order	5	0	0
+> complete
+print	]\\order_abc\x0a    order_abc\x0a
+field	\\order_abc	10	0	0
+> clear
+field		0	0	0
+> command	order_abcd
+> type	order_
+field	order_	6	0	0
+> complete
+print	]\\order_abcd\x0a    order_abcd\x0a
+field	\\order_abcd	11	0	0

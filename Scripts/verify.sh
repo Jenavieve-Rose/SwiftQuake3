@@ -3,7 +3,7 @@
 #
 # The phase gate's one command (design doc 7.3): lint, check the Xcode project is current, check
 # imports against the Apple-only allow-list, check that no target skips tests, build Debug and Release for arm64, then run every
-# package test and the app tests. Any failure stops the script with a non-zero exit status.
+# package test, again under Thread Sanitizer, and the app tests. Any failure stops the script with a non-zero exit status.
 #
 # Retail-data tests run when SWIFTQUAKE3_DATA, or a Game3/baseq3 or "Game Files/baseq3" folder above
 # the project, holds pak0.pk3 … pak8.pk3; otherwise they are skipped, which the summary reports.
@@ -14,9 +14,21 @@ cd "$root"
 build_root="$root/build/verify"
 derived_data="$build_root/DerivedData"
 destination='platform=macOS,arch=arm64'
+# Always from nothing: an incremental build doesn't repeat the warnings of files it doesn't compile again.
+rm -rf "$build_root"
 mkdir -p "$build_root"
 
 step() { print -P "\n%B==> $1%b" }
+
+# Runs a build and fails if it prints a warning. Some Swift diagnostics stay warnings even when the
+# package treats all of them as errors.
+build() {
+    "$@" 2>&1 | tee "$build_root/build.log"
+    if grep -q 'warning: ' "$build_root/build.log"; then
+        print "The build has warnings." >&2
+        exit 1
+    fi
+}
 
 step "Lint (swift-format --strict)"
 swift format lint --strict --recursive Engine/Package.swift Engine/Sources Engine/Tests App AppTests
@@ -41,7 +53,7 @@ fi
 
 for configuration in debug release; do
     step "Engine package build ($configuration, arm64)"
-    swift build --package-path Engine --configuration "$configuration" --arch arm64 \
+    build swift build --package-path Engine --configuration "$configuration" --arch arm64 \
         --scratch-path "$build_root/swiftpm-$configuration"
 done
 
@@ -54,13 +66,17 @@ print "$tool_banner"
 
 for configuration in Debug Release; do
     step "App build ($configuration, arm64)"
-    xcodebuild -quiet -project SwiftQuake3.xcodeproj -scheme SwiftQuake3 -configuration "$configuration" \
+    build xcodebuild -quiet -project SwiftQuake3.xcodeproj -scheme SwiftQuake3 -configuration "$configuration" \
         -destination "$destination" -derivedDataPath "$derived_data" build
 done
 
 step "Engine package tests"
 package_log="$build_root/package-tests.log"
 swift test --package-path Engine --scratch-path "$build_root/swiftpm-debug" 2>&1 | tee "$package_log"
+
+step "Engine package tests under Thread Sanitizer"
+# Design doc 5.5 and D-11: every phase gate runs the suite once with data-race detection.
+swift test --package-path Engine --scratch-path "$build_root/swiftpm-thread-sanitizer" --sanitize=thread
 
 step "App and package tests through the SwiftQuake3 scheme"
 rm -rf "$build_root/app-tests.xcresult"

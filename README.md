@@ -4,7 +4,7 @@
 A ground-up Swift 6.4 port of id Software's *Quake III Arena* 1.32b engine for Apple Silicon Macs, using
 only Apple frameworks: Metal 4 for graphics, PHASE for audio, Network.framework for multiplayer.
 
-**Status:** Phase 0 (project foundation). Nothing is playable yet.
+**Status:** Phase 1 (core runtime: console, commands, variables, keys, clock). Nothing is playable yet.
 
 The plan, the engineering standards and the phase-by-phase checklist live in the design document:
 <https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC> (snapshot: [`Docs/DesignDoc.html`](Docs/DesignDoc.html)).
@@ -14,10 +14,10 @@ The plan, the engineering standards and the phase-by-phase checklist live in the
 Requirements: macOS 27, Xcode 27 (Swift 6.4), [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
-Scripts/verify.sh                      # lint, import check, Debug + Release builds, every test
+Scripts/verify.sh                      # lint, import check, Debug + Release builds, every test, Thread Sanitizer
 swift test --package-path Engine       # engine tests only
 xcodegen generate                      # regenerate SwiftQuake3.xcodeproj from project.yml
-Scripts/parity.sh                      # build the ioquake3 comparison reference and check its pinned traces
+Scripts/parity.sh                      # build the comparison references (id's C files, ioquake3) and check their traces
 ```
 
 `Scripts/parity.sh` also needs `cmake` and an installed SDL2; see [`Reference/README.md`](Reference/README.md).

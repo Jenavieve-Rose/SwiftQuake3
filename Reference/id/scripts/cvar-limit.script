@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's cvar table holds 1,024 variables, and a slot is never used again.
+force	com_errorMessage	none
+fill	1020
+get	one	1	128
+add	cvarlist one
+run
+get	two	2	0
+var	two
+var	com_errorMessage
+add	cvar_restart
+run
+get	three	3	0
+var	three
+get	fill7	0	1
+var	fill7

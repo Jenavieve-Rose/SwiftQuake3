@@ -1,0 +1,232 @@
+> var	sv_cheats
+variable	sv_cheats	1	1	-	72	1	1	3f800000	1
+> modified
+modified	0
+> get	plain	1	0
+> var	plain
+variable	plain	1	1	-	0	1	1	3f800000	1
+> modified
+modified	0
+> add	plain;plain 2;plain;plain 2;plain 3 4
+> run
+print	"plain" is:"1^7" default:"1^7"\x0a"plain" is:"2^7" default:"1^7"\x0a
+> var	PLAIN
+variable	plain	3	1	-	0	1	3	40400000	3
+> modified
+modified	0
+> get	plain	9	1
+> var	plain
+variable	plain	3	1	-	1	1	3	40400000	3
+> get	archived	0.5	1
+> add	archived 12abc
+> run
+> var	archived
+variable	archived	12abc	0.5	-	1	1	2	41400000	12
+> modified
+modified	1
+> get	rom	5	64
+> add	rom 6;set rom 7;reset rom;toggle rom
+> run
+print	rom is read only.\x0arom is read only.\x0arom is read only.\x0a
+> var	rom
+variable	rom	5	5	-	64	1	1	40a00000	5
+> modified
+modified	64
+> force	rom	8
+> var	rom
+variable	rom	8	5	-	64	1	2	41000000	8
+> get	init	a	16
+> add	init b
+> run
+print	init is write protected.\x0a
+> var	init
+variable	init	a	a	-	16	1	1	00000000	0
+> get	latch	1	33
+> add	latch 2
+> run
+print	latch will be changed upon restarting.\x0a
+> var	latch
+variable	latch	1	1	2	33	1	2	3f800000	1
+> add	latch 2;latch
+> run
+print	"latch" is:"1^7" default:"1^7"\x0alatched: "2"\x0a
+> var	latch
+variable	latch	1	1	2	33	1	2	3f800000	1
+> add	latch 3
+> run
+print	latch will be changed upon restarting.\x0a
+> var	latch
+variable	latch	1	1	3	33	1	3	3f800000	1
+> add	latch 1
+> run
+> var	latch
+variable	latch	1	1	3	33	1	3	3f800000	1
+> get	latch	1	0
+> var	latch
+variable	latch	3	1	-	33	1	4	40400000	3
+> add	latch 4
+> run
+print	latch will be changed upon restarting.\x0a
+> force	latch	5
+> var	latch
+variable	latch	5	1	-	33	1	6	40a00000	5
+> add	latch 6;reset latch
+> run
+print	latch will be changed upon restarting.\x0alatch will be changed upon restarting.\x0a
+> var	latch
+variable	latch	5	1	1	33	1	8	40a00000	5
+> get	cheat	0	512
+> add	cheat 1
+> run
+> var	cheat
+variable	cheat	1	0	-	512	1	2	3f800000	1
+> force	sv_cheats	0
+> add	cheat 0;cheat 2;reset cheat
+> run
+print	cheat is cheat protected.\x0acheat is cheat protected.\x0acheat is cheat protected.\x0a
+> var	cheat
+variable	cheat	1	0	-	512	1	2	3f800000	1
+> resetcheats
+> var	cheat
+variable	cheat	0	0	-	512	1	3	00000000	0
+> get	both	x	544
+> add	both y
+> run
+print	both will be changed upon restarting.\x0a
+> var	both
+variable	both	x	x	y	544	1	2	00000000	0
+> resetcheats
+> var	both
+variable	both	x	x	-	544	1	2	00000000	0
+> get	everything	1	624
+> add	everything 2
+> run
+print	everything is read only.\x0a
+> add	set mine one two three;seta kept 1;setu info 2;sets serv 3
+> run
+> var	mine
+variable	mine	one two three	one two three	-	128	1	1	00000000	0
+> var	kept
+variable	kept	1	1	-	129	1	1	3f800000	1
+> var	info
+variable	info	2	2	-	130	1	1	40000000	2
+> var	serv
+variable	serv	3	3	-	132	1	1	40400000	3
+> modified
+modified	633
+> get	mine	fromcode	4
+> var	mine
+variable	mine	one two three	fromcode	-	4	1	1	00000000	0
+> modified
+modified	4
+> get	kept		0
+> var	kept
+variable	kept	1	1	-	129	1	1	3f800000	1
+> add	set;set x;seta a;seta a b c;setu u v w;sets s;toggle;toggle a b;reset;reset nothere
+> run
+print	usage: set <variable> <value>\x0ausage: set <variable> <value>\x0ausage: seta <variable> <value>\x0ausage: seta <variable> <value>\x0ausage: setu <variable> <value>\x0ausage: sets <variable> <value>\x0ausage: toggle <variable>\x0ausage: toggle <variable>\x0ausage: reset <variable>\x0a
+> add	toggle switch;toggle switch
+> run
+> var	switch
+variable	switch	0	1	-	128	1	2	00000000	0
+> add	set half 0.5;toggle half
+> run
+> var	half
+variable	half	1	0.5	-	128	1	2	3f800000	1
+> add	set empty "" x;set none ""
+> run
+> var	empty
+variable	empty	 x	 x	-	128	1	1	00000000	0
+> var	none
+variable	none			-	128	1	1	00000000	0
+> get	none	default	0
+> var	none
+variable	none		default	-	0	1	1	00000000	0
+> get	noreset		0
+> get	noreset	now	0
+> var	noreset
+variable	noreset		now	-	0	1	1	00000000	0
+> get	bad;name	1	0
+print	invalid cvar name string: bad;name\x0a
+> var	BADNAME
+variable	BADNAME	1	1	-	0	1	1	3f800000	1
+> add	set "bad\\name" 2
+> run
+print	invalid cvar name string: bad\\name\x0a
+> var	BADNAME
+variable	BADNAME	2	1	-	0	1	2	40000000	2
+> force	bad"quote	3
+print	invalid cvar name string: bad"quote\x0a
+> var	badname
+variable	BADNAME	3	1	-	0	1	3	40400000	3
+> number	number	3
+> var	number
+variable	number	3	3	-	0	1	1	40400000	3
+> number	number	0.1
+> var	number
+variable	number	0.100000	3	-	0	1	2	3dcccccd	0
+> number	number	-2.75
+> var	number
+variable	number	-2.750000	3	-	0	1	3	c0300000	-2
+> user	number	  -17.25e1x
+> var	number
+variable	number	  -17.25e1x	3	-	0	1	4	c32c8000	-17
+> user	number	.5
+> var	number
+variable	number	.5	3	-	0	1	5	3f000000	0
+> user	number	-
+> var	number
+variable	number	-	3	-	0	1	6	00000000	0
+> user	number	+7
+> var	number
+variable	number	+7	3	-	0	1	7	40e00000	7
+> user	number	1e
+> var	number
+variable	number	1e	3	-	0	1	8	3f800000	1
+> user	number	123456789
+> var	number
+variable	number	123456789	3	-	0	1	9	4ceb79a3	123456789
+> get	name	Player	3
+> get	rate	3000	2
+> get	semi	a;b	2
+> get	hostname	noname	4
+> info	2
+print	Can't use keys or values with a semicolon\x0a
+info	\\info\\2\\name\\Player\\rate\\3000
+> info	4
+info	\\mine\\one two three\\serv\\3\\hostname\\noname
+> biginfo	8
+biginfo	\\sv_cheats\\0
+> biginfo	4
+biginfo	\\hostname\\noname\\serv\\3\\mine\\one two three
+> add	cvarlist;cvarlist n*
+> run
+print	S       hostname "noname"\x0a U      semi "a;b"\x0a U      rate "3000"\x0a U  A   name "Player"\x0a        number "123456789"\x0a        BADNAME "3"\x0a        noreset ""\x0a        none ""\x0a        empty " x"\x0a        half "1"\x0a        switch "0"\x0aS       serv "3"\x0a U      info "2"\x0a    A   kept "1"\x0aS       mine "one two three"\x0a  RI LC everything "1"\x0a     LC both "x"\x0a      C cheat "0"\x0a    AL  latch "5"\x0a   I    init "a"\x0a  R     rom "8"\x0a    A   archived "12abc"\x0a    A   plain "3"\x0a    AL  com_zoneMegs "16"\x0a  R     sv_cheats "0"\x0a\x0a25 total cvars\x0a25 cvar indexes\x0a U  A   name "Player"\x0a        number "123456789"\x0a        noreset ""\x0a        none ""\x0a\x0a25 total cvars\x0a25 cvar indexes\x0a
+> modified
+modified	128
+> get	keep	1	1024
+> add	keep 2;name Other;cvar_restart
+> run
+> modified
+modified	1063
+> var	keep
+variable	keep	2	1	-	1024	1	2	40000000	2
+> var	name
+variable	name	Player	Player	-	3	1	3	00000000	0
+> var	kept
+variable	missing
+> var	mine
+variable	mine	fromcode	fromcode	-	4	1	2	00000000	0
+> var	rom
+variable	rom	8	5	-	64	1	2	41000000	8
+> add	cvarlist
+> run
+print	        keep "2"\x0aS       hostname "noname"\x0a U      semi "a;b"\x0a U      rate "3000"\x0a U  A   name "Player"\x0a        number "3"\x0a        BADNAME "1"\x0a        noreset "now"\x0a        none "default"\x0aS       mine "fromcode"\x0a  RI LC everything "1"\x0a     LC both "x"\x0a      C cheat "0"\x0a    AL  latch "1"\x0a   I    init "a"\x0a  R     rom "8"\x0a    A   archived "0.5"\x0a    A   plain "1"\x0a    AL  com_zoneMegs "16"\x0a  R     sv_cheats "0"\x0a\x0a20 total cvars\x0a26 cvar indexes\x0a
+> add	set kept again
+> run
+> var	kept
+variable	kept	again	again	-	128	1	1	00000000	0
+> get	colour	^1red	0
+> add	colour
+> run
+print	"colour" is:"^1red^7" default:"^1red^7"\x0a

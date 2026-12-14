@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's key names and bindings, and the commands that pressing and releasing a key adds.
+command	+attack
+command	-attack
+command	+zoom
+command	-zoom
+command	say
+command	weapon
+keynames
+keynumber	a
+keynumber	A
+keynumber	SPACE
+keynumber	space
+keynumber	Semicolon
+keynumber	0x41
+keynumber	0xfe
+keynumber	0xFE
+keynumber	0x4
+keynumber	F13
+keynumber	nokey
+keynumber	
+add	bind;bind nokey x;bind a;unbind;unbind nokey;bind x say hello world;bind x
+run
+modified
+add	bind MOUSE1 +attack;bind z "+zoom;say zooming;weapon 2";bind q "weapon 1;  weapon 3"
+run
+add	bind c "weapon 4; +attack ;+zoom;";bind SPACE "";bind ; x;bind SEMICOLON "weapon 5";bind 0xf8 weapon 6
+run
+keyfor	+ATTACK
+keyfor	nothing
+key	178	1	1000
+run
+key	178	1	1010
+run
+key	178	0	1020
+run
+key	122	1	2000
+run
+key	122	0	2005
+run
+key	113	1	3000
+run
+key	113	0	3001
+run
+key	99	1	4000
+run
+key	99	0	4001
+run
+key	32	1	5000
+run
+key	32	0	5000
+run
+key	103	1	6000
+key	103	0	6000
+key	210	1	6000
+key	210	0	6000
+key	210	0	6000
+# Every held key is released in key order, at time 0.
+key	178	1	7000
+key	122	1	7001
+key	99	1	7002
+run
+releaseall
+run
+key	120	0	7003
+add	bindlist
+run
+add	unbind x;bind x;unbind g;bind g;unbindall;bindlist;bind g
+run

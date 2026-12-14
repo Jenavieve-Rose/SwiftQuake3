@@ -1,0 +1,252 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's edit field, 32-line history and tab completion.
+width	10
+type	hello world
+edit	LEFTARROW
+edit	LEFTARROW
+type	XY
+edit	DEL
+edit	HOME
+edit	DEL
+edit	RIGHTARROW
+type	\x08
+type	\x08
+edit	END
+edit	DEL
+edit	RIGHTARROW
+type	\x05
+type	\x01
+edit	INS
+type	over
+edit	END
+type	write
+edit	INS
+hold	CTRL	1
+edit	a
+edit	E
+hold	CTRL	0
+edit	a
+type	\x09\x1f\x7f\xe9
+clipboard	pasted\x01text
+type	\x16
+hold	SHIFT	1
+edit	INS
+edit	KP_INS
+hold	SHIFT	0
+edit	KP_INS
+type	\x03
+type	0123456789012345678901234567890
+edit	LEFTARROW
+edit	HOME
+edit	LEFTARROW
+edit	RIGHTARROW
+clear
+type	/first
+recall	UPARROW
+recall	DOWNARROW
+clear
+type	/first
+enter
+type	/second
+enter
+type	/half
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	KP_UPARROW
+recall	KP_DOWNARROW
+hold	CTRL	1
+recall	p
+recall	N
+hold	CTRL	0
+clear
+width	78
+type	/line 1
+enter
+type	/line 2
+enter
+type	/line 3
+enter
+type	/line 4
+enter
+type	/line 5
+enter
+type	/line 6
+enter
+type	/line 7
+enter
+type	/line 8
+enter
+type	/line 9
+enter
+type	/line 10
+enter
+type	/line 11
+enter
+type	/line 12
+enter
+type	/line 13
+enter
+type	/line 14
+enter
+type	/line 15
+enter
+type	/line 16
+enter
+type	/line 17
+enter
+type	/line 18
+enter
+type	/line 19
+enter
+type	/line 20
+enter
+type	/line 21
+enter
+type	/line 22
+enter
+type	/line 23
+enter
+type	/line 24
+enter
+type	/line 25
+enter
+type	/line 26
+enter
+type	/line 27
+enter
+type	/line 28
+enter
+type	/line 29
+enter
+type	/line 30
+enter
+type	/line 31
+enter
+type	/line 32
+enter
+type	/line 33
+enter
+type	/line 34
+enter
+type	/line 35
+enter
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	UPARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+recall	DOWNARROW
+clear
+type	mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+edit	LEFTARROW
+edit	LEFTARROW
+edit	INS
+type	abcdef
+edit	INS
+clear
+# Completion: commands first, then cvars, newest first.
+command	sq_jump
+command	sq_jumpHigh
+command	sq_run
+get	sq_speed	1	0
+get	lonely	1	0
+type	sq_
+complete
+clear
+type	\\sq_j
+complete
+clear
+type	/SQ_S
+complete
+type	5
+clear
+type	lon
+complete
+clear
+type	lon 5 "six seven" 8
+complete
+clear
+type	sq_j rest of "the line"
+complete
+clear
+type	nomatch
+complete
+clear
+complete
+type	"lon" 4
+complete
+clear
+get	order_ab	1	0
+get	order_abc	1	0
+type	order
+complete
+clear
+command	order_abcd
+type	order_
+complete

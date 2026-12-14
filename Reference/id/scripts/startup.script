@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's startup line and config file.
+command	map
+startup	+set test blah +map test
+startupvar
+var	test
+startupcommands
+run
+startup	set alpha 1+map a + map b
+startupvar	beta
+var	alpha
+startupvar	alpha
+var	alpha
+startupcommands
+run
+startup	+set name "a+b" +SET upper 1 +seta kept 2
+startupvar
+var	name
+var	upper
+safemode
+startupcommands
+run
+startup	+SAFE +map x\x0amap y\x0dmap z
+safemode
+safemode
+startupcommands
+run
+startup	+cvar_restart
+safemode
+startup	
+safemode
+startupcommands
+startup	+set only 1
+startupcommands
+startup	+1+2+3+4+5+6+7+8+9+10+11+12+13+14+15+16+17+18+19+20+21+22+23+24+25+26+27+28+29+30+31+32+33
+startupcommands
+run
+get	com_maxfps	85	1
+get	latched	1	33
+get	cl_cdkey	secret	1
+get	nosave	1	0
+get	spaced	two words	1
+add	latched 2;com_maxfps 125;bind a +left;bind SEMICOLON "say a;say b";bind F1 ""
+run
+config

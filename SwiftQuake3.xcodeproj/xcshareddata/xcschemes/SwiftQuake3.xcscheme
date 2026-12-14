@@ -78,9 +78,31 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "Quake3CommandsTests"
+               BuildableName = "Quake3CommandsTests"
+               BlueprintName = "Quake3CommandsTests"
+               ReferencedContainer = "container:Engine">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "Quake3FileSystemTests"
                BuildableName = "Quake3FileSystemTests"
                BlueprintName = "Quake3FileSystemTests"
+               ReferencedContainer = "container:Engine">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "Quake3HostTests"
+               BuildableName = "Quake3HostTests"
+               BlueprintName = "Quake3HostTests"
                ReferencedContainer = "container:Engine">
             </BuildableReference>
          </TestableReference>

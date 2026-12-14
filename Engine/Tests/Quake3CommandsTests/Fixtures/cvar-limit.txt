@@ -1,0 +1,21 @@
+> force	com_errorMessage	none
+> fill	1020
+> get	one	1	128
+> add	cvarlist one
+> run
+print	        one "1"\x0a\x0a1024 total cvars\x0a1024 cvar indexes\x0a
+> get	two	2	0
+fatal	MAX_CVARS
+> var	two
+variable	missing
+> var	com_errorMessage
+variable	com_errorMessage	MAX_CVARS	none	-	0	1	2	00000000	0
+> add	cvar_restart
+> run
+> get	three	3	0
+fatal	MAX_CVARS
+> var	three
+variable	missing
+> get	fill7	0	1
+> var	fill7
+variable	fill7	0	0	-	1	1	1	00000000	0
