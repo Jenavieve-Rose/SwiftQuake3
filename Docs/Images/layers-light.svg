@@ -50,7 +50,7 @@
 <text x="727.7" y="348.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">traces</text>
 <rect x="28.0" y="372.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
 <text x="44.0" y="405.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Data</text>
-<rect x="126.0" y="379.0" width="354.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<rect x="126.0" y="379.0" width="354.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
 <text x="303.0" y="397.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Assets</text>
 <text x="303.0" y="413.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">maps, models, art</text>
 <rect x="490.0" y="379.0" width="354.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>

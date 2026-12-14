@@ -129,6 +129,26 @@ public struct ReferenceTrace: Sendable {
         line.split(separator: "\t", omittingEmptySubsequences: false).map(unescaped)
     }
 
+    /// Returns a trace's line for some fields, with their escapes.
+    ///
+    /// ```swift
+    /// ReferenceTrace.line(of: ["print", "Hi\n"])  // "print\tHi\\x0a"
+    /// ```
+    ///
+    /// - Parameter fields: The fields, one game byte to a character.
+    /// - Returns: The line, without a line break.
+    public static func line(of fields: [String]) -> String {
+        fields.map { field in
+            field.gameBytes.map { byte in
+                switch byte {
+                case UInt8(ascii: "\\"): "\\\\"
+                case 0x20...0x7E: String(UnicodeScalar(byte))
+                default: "\\x" + String(UInt32(byte).eightHexadecimalDigits.suffix(2))
+                }
+            }.joined()
+        }.joined(separator: "\t")
+    }
+
     /// Returns `field` with `\\` and `\xNN` replaced by the bytes they stand for.
     ///
     /// - Parameter field: The escaped text.

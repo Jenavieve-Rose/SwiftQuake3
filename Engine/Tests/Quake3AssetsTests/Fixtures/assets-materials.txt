@@ -1,0 +1,804 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/i/one.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/two.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/three.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/four.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/five.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/six.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/seven.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/eight.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/nine.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/jpeg.jpg	=\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xdb\x00C\x00\x08\x06\x06\x07\x06\x05\x08\x07\x07\x07\x09\x09\x08\x0a\x0c\x14\x0d\x0c\x0b\x0b\x0c\x19\x12\x13\x0f\x14\x1d\x1a\x1f\x1e\x1d\x1a\x1c\x1c $.' ",#\x1c\x1c(7),01444\x1f'9=82<.342\xff\xdb\x00C\x01\x09\x09\x09\x0c\x0b\x0c\x18\x0d\x0d\x182!\x1c!22222222222222222222222222222222222222222222222222\xff\xc0\x00\x11\x08\x00\x02\x00\x03\x03\x01"\x00\x02\x11\x01\x03\x11\x01\xff\xc4\x00\x1f\x00\x00\x01\x05\x01\x01\x01\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\xff\xc4\x00\xb5\x10\x00\x02\x01\x03\x03\x02\x04\x03\x05\x05\x04\x04\x00\x00\x01}\x01\x02\x03\x00\x04\x11\x05\x12!1A\x06\x13Qa\x07"q\x142\x81\x91\xa1\x08#B\xb1\xc1\x15R\xd1\xf0$3br\x82\x09\x0a\x16\x17\x18\x19\x1a%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz\x83\x84\x85\x86\x87\x88\x89\x8a\x92\x93\x94\x95\x96\x97\x98\x99\x9a\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xb2\xb3\xb4\xb5\xb6\xb7\xb8\xb9\xba\xc2\xc3\xc4\xc5\xc6\xc7\xc8\xc9\xca\xd2\xd3\xd4\xd5\xd6\xd7\xd8\xd9\xda\xe1\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xea\xf1\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9\xfa\xff\xc4\x00\x1f\x01\x00\x03\x01\x01\x01\x01\x01\x01\x01\x01\x01\x00\x00\x00\x00\x00\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\xff\xc4\x00\xb5\x11\x00\x02\x01\x02\x04\x04\x03\x04\x07\x05\x04\x04\x00\x01\x02w\x00\x01\x02\x03\x11\x04\x05!1\x06\x12AQ\x07aq\x13"2\x81\x08\x14B\x91\xa1\xb1\xc1\x09#3R\xf0\x15br\xd1\x0a\x16$4\xe1%\xf1\x17\x18\x19\x1a&'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz\x82\x83\x84\x85\x86\x87\x88\x89\x8a\x92\x93\x94\x95\x96\x97\x98\x99\x9a\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xb2\xb3\xb4\xb5\xb6\xb7\xb8\xb9\xba\xc2\xc3\xc4\xc5\xc6\xc7\xc8\xc9\xca\xd2\xd3\xd4\xd5\xd6\xd7\xd8\xd9\xda\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xea\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9\xfa\xff\xda\x00\x0c\x03\x01\x00\x02\x11\x03\x11\x00?\x00\xf1\x00\x00\xe0\x0cQE\x15Gj\xd8\xff\xd9
+> loose	data/baseq3/env/far_rt.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/far_bk.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/far_lf.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/far_ft.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/far_up.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/far_dn.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/near_rt.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/near_up.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/scripts/a_general.shader	=// The first file: directives outside the stages.\x0atest/plain\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/general // a comment after the name\x0a{\x0a\x09qer_editorimage i/none.tga\x0a\x09qer_trans 0.5\x0a\x09q3map_lightimage i/none.tga\x0a\x09q3map_surfacelight 400\x0a\x09tesssize 64\x0a\x09clampTime 2.5\x0a\x09surfaceparm nolightmap\x0a\x09surfaceparm TRANS\x0a\x09surfaceparm nonsolid\x0a\x09surfaceparm nonsense\x0a\x09surfaceparm\x0a\x09nopicmip\x0a\x09polygonOffset\x0a\x09entityMergable\x0a\x09portal\x0a\x09light 1\x0a\x09cull none\x0a\x09sort 7.5\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/flags\x0a{\x0a\x09surfaceparm water\x0a\x09surfaceparm slime\x0a\x09surfaceparm lava\x0a\x09surfaceparm playerclip\x0a\x09surfaceparm monsterclip\x0a\x09surfaceparm nodrop\x0a\x09surfaceparm origin\x0a\x09surfaceparm detail\x0a\x09surfaceparm structural\x0a\x09surfaceparm areaportal\x0a\x09surfaceparm clusterportal\x0a\x09surfaceparm donotenter\x0a\x09surfaceparm fog\x0a\x09surfaceparm sky\x0a\x09surfaceparm lightfilter\x0a\x09surfaceparm alphashadow\x0a\x09surfaceparm hint\x0a\x09surfaceparm slick\x0a\x09surfaceparm noimpact\x0a\x09surfaceparm nomarks\x0a\x09surfaceparm ladder\x0a\x09surfaceparm nodamage\x0a\x09surfaceparm metalsteps\x0a\x09surfaceparm flesh\x0a\x09surfaceparm nosteps\x0a\x09surfaceparm nodraw\x0a\x09surfaceparm pointlight\x0a\x09surfaceparm nodlight\x0a\x09surfaceparm dust\x0a}\x0atest/mipmaps\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a\x09nopicmip\x0a\x09{\x0a\x09\x09clampmap i/two.tga\x0a\x09}\x0a\x09nomipmaps\x0a\x09{\x0a\x09\x09map i/three.tga\x0a\x09}\x0a}\x0atest/sortportal { sort portal { map $whiteimage } }\x0atest/sortsky { sort sky\x0a { map $whiteimage\x0a } }\x0atest/sorts1\x0a{\x0a\x09sort opaque\x0a\x09sort decal\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sorts2\x0a{\x0a\x09sort seeThrough\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sorts3\x0a{\x0a\x09sort banner\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sorts4\x0a{\x0a\x09sort underwater\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sorts5\x0a{\x0a\x09sort additive\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sorts6\x0a{\x0a\x09sort nearest\x0a\x09cull back\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sorts7\x0a{\x0a\x09sort\x0a\x09sort opaque\x0a\x09sort\x0a\x09cull disable\x0a\x09cull sideways\x0a\x09cull\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a}\x0atest/sky\x0a{\x0a\x09skyparms env/far 300 env/near\x0a\x09q3map_sun 1 0.5 0.25 100 45 60\x0a}\x0atest/skyclouds\x0a{\x0a\x09skyparms - 0 -\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/skymissing\x0a{\x0a\x09skyparms env/nothing 512 -\x0a}\x0atest/skyshort\x0a{\x0a\x09skyparms env/far\x0a\x09skyparms - 100\x0a\x09skyparms\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/skylate\x0a{\x0a\x09skyparms env/far\x0a\x09skyparms - 100 -\x0a}\x0atest/skylong\x0a{\x0a\x09skyparms env/a_name_so_long_that_the_path_of_its_sides_does_not_fit_in_a_buffer 10 -\x0a}\x0atest/sunshort\x0a{\x0a\x09q3map_sun 1 1\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/fog\x0a{\x0a\x09surfaceparm fog\x0a\x09fogparms ( .5 .25 1 ) 300 and more words\x0a}\x0atest/fognodepth\x0a{\x0a\x09surfaceparm fog\x0a\x09fogparms ( .5 .25 1 )\x0a}\x0atest/fogbad\x0a{\x0a\x09surfaceparm fog\x0a\x09fogparms .5 .25 1 300\x0a}\x0atest/fogbad2\x0a{\x0a\x09surfaceparm fog\x0a\x09fogparms ( .5 .25\x0a}\x0atest/fogbad3\x0a{\x0a\x09surfaceparm fog\x0a\x09fogparms ( .5 .25 1 300 )\x0a}\x0atest/nostages\x0a{\x0a\x09surfaceparm nodraw\x0a}\x0atest/unknown\x0a{\x0a\x09surfaceparm nodraw\x0a\x09wibble 3\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/nobrace wibble\x0atest/deforms\x0a{\x0a\x09deformVertexes wave 100 sin 1 2 .5 .25\x0a\x09deformVertexes normal .5 2\x0a\x09deformVertexes bulge 3 10 1\x0a\x09deformVertexes autosprite\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/deforms2\x0a{\x0a\x09deformVertexes move 1 2 3 square 1 2 3 4\x0a\x09deformVertexes projectionShadow\x0a\x09deformVertexes autoSprite2\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/deforms3\x0a{\x0a\x09deformVertexes text3\x0a\x09deformVertexes text9\x0a\x09deformVertexes text\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/deforms4\x0a{\x0a\x09deformVertexes\x0a\x09deformVertexes wave 0 triangle 1 2\x0a\x09deformVertexes wave .3\x0a\x09deformVertexes wave\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/deforms5\x0a{\x0a\x09deformVertexes bulge 1 2\x0a\x09deformVertexes normal 1\x0a\x09deformVertexes move 1 2\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/deforms6\x0a{\x0a\x09deformVertexes wiggle 1 2\x0a\x09deformVertexes autosprite\x0a\x09deformVertexes wave 7 wobble 1 2 3 4\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/twice\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0a
+> loose	data/baseq3/scripts/b_stages.shader	=test/twice\x0a{\x0a\x09{\x0a\x09\x09map i/two.tga\x0a\x09}\x0a}\x0atest/lightmapped\x0a{\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map $LightMap\x0a\x09\x09map i/two.tga\x0a\x09\x09tcGen lightmap\x0a\x09}\x0a}\x0atest/images\x0a{\x0a\x09{\x0a\x09\x09animMap 10 i/one.tga i/two.tga i/three.tga i/four.tga i/five.tga i/six.tga i/seven.tga i/eight.tga i/nine.tga\x0a\x09}\x0a\x09{\x0a\x09\x09animMap 2 i/one.tga i/two.tga\x0a\x09\x09map i/three.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map i/three.tga\x0a\x09\x09animMap .5 i/one.tga\x0a\x09\x09animMap 4 i/two.tga\x0a\x09}\x0a\x09{\x0a\x09\x09animMap 5\x0a\x09}\x0a\x09{\x0a\x09\x09videoMap test.roq\x0a\x09}\x0a\x09{\x0a\x09\x09clampmap i/jpeg.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map *white\x0a\x09}\x0a}\x0atest/imagemissing\x0a{\x0a\x09{\x0a\x09\x09map i/none.tga\x0a\x09}\x0a}\x0atest/clampmissing\x0a{\x0a\x09{\x0a\x09\x09clampmap i/none.tga\x0a\x09}\x0a}\x0atest/animmissing\x0a{\x0a\x09{\x0a\x09\x09animMap 1 i/one.tga i/none.tga\x0a\x09}\x0a}\x0atest/mapempty\x0a{\x0a\x09{\x0a\x09\x09map\x0a\x09}\x0a}\x0atest/clampempty\x0a{\x0a\x09{\x0a\x09\x09clampmap\x0a\x09}\x0a}\x0atest/animempty\x0a{\x0a\x09{\x0a\x09\x09animMap\x0a\x09}\x0a}\x0atest/videoempty\x0a{\x0a\x09{\x0a\x09\x09videoMap\x0a\x09}\x0a}\x0atest/alphafuncs\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaFunc GT0\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaFunc LT128\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaFunc GE128\x0a\x09\x09depthFunc equal\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaFunc GE128\x0a\x09\x09alphaFunc GE200\x0a\x09\x09depthFunc equal\x0a\x09\x09depthFunc lequal\x0a\x09\x09depthFunc always\x0a\x09\x09detail\x0a\x09}\x0a}\x0atest/alphafuncempty\x0a{\x0a\x09{\x0a\x09\x09alphaFunc\x0a\x09}\x0a}\x0atest/depthfuncempty\x0a{\x0a\x09{\x0a\x09\x09depthfunc\x0a\x09}\x0a}\x0atest/blends\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc filter\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc blend\x0a\x09\x09depthWrite\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09depthWrite\x0a\x09\x09blendfunc GL_ONE GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_SRC_COLOR GL_DST_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_ZERO GL_ONE\x0a\x09}\x0a}\x0atest/blends2\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_ONE_MINUS_DST_COLOR GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_ONE_MINUS_SRC_ALPHA GL_SRC_ALPHA\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_DST_ALPHA GL_ONE_MINUS_DST_ALPHA\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_ONE_MINUS_DST_ALPHA GL_DST_ALPHA\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc GL_SRC_ALPHA_SATURATE GL_ONE_MINUS_SRC_ALPHA\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09blendfunc blend\x0a\x09\x09blendfunc GL_ONE\x0a\x09}\x0a}\x0atest/colours\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen identityLighting\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen entity\x0a\x09\x09alphaGen entity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen oneMinusEntity\x0a\x09\x09alphaGen oneMinusEntity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaGen const .2\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen exactVertex\x0a\x09\x09alphaGen vertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen oneMinusVertex\x0a\x09\x09alphaGen oneMinusVertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen lightingDiffuse\x0a\x09\x09alphaGen entity\x0a\x09}\x0a}\x0atest/colours2\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen wave sin .5 .25 0 1\x0a\x09\x09alphaGen wave triangle 1 2 3 4\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen const ( .1 .7 1 )\x0a\x09\x09alphaGen const .7\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen const ( 1.5 2 0 )\x0a\x09\x09alphaGen const 3\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen wave noise 1 2 3 4\x0a\x09\x09rgbGen wave sawtooth 5\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen wave inversesawtooth 1\x0a\x09\x09rgbGen identity\x0a\x09\x09alphaGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09rgbGen\x0a\x09\x09alphaGen\x0a\x09\x09rgbGen strange\x0a\x09\x09alphaGen strange\x0a\x09\x09rgbGen wave\x0a\x09\x09alphaGen const\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaGen lightingSpecular\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaGen portal\x0a\x09}\x0a}\x0atest/portalrange\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09alphaGen portal 512\x0a\x09\x09rgbGen identity\x0a\x09\x09alphaGen entity\x0a\x09}\x0a}\x0atest/coordinates\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcGen environment\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09texgen base\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcGen texture\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcGen vector ( 1 2 3 ) ( 4 5 6 )\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcGen vector ( 1 2 ) ( 3 4 5 )\x0a\x09\x09tcGen lightmap\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcGen\x0a\x09\x09tcGen nonsense\x0a\x09}\x0a}\x0atest/coordinatesshort\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcGen vector ( 1 2 3\x0a\x09}\x0a\x09{\x0a\x09\x09map i/two.tga\x0a\x09}\x0a}\x0atest/modifiers\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcMod turb 0 .1 .2 .3\x0a\x09\x09tcMod scale 2 .5\x0a\x09\x09tcMod scroll -1 1e1\x0a\x09\x09tcMod stretch sin 1 .1 0 1\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcMod transform 1 2 3 4 5 6\x0a\x09\x09tcMod rotate -30\x0a\x09\x09tcMod entityTranslate\x0a\x09\x09tcMod "scale 3" 4\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcMod turb\x0a\x09\x09tcMod turb 1\x0a\x09\x09tcMod turb 1 2 3\x0a\x09\x09tcMod scale 1\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcMod scroll\x0a\x09\x09tcMod stretch\x0a\x09\x09tcMod stretch sin 1\x0a\x09\x09tcMod transform 1 2 3\x0a\x09}\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcMod rotate\x0a\x09\x09tcMod nonsense 1\x0a\x09\x09tcMod\x0a\x09\x09tcMod stretch strange 1 2 3 4\x0a\x09}\x0a}\x0atest/fivemodifiers\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09tcMod rotate 1\x0a\x09\x09tcMod rotate 2\x0a\x09\x09tcMod rotate 3\x0a\x09\x09tcMod rotate 4\x0a\x09\x09tcMod rotate 5\x0a\x09}\x0a}\x0atest/stageunknown\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09\x09wibble\x0a\x09}\x0a}\x0a
+> loose	data/baseq3/scripts/c_text.shader	=test/twice\x0a{\x0a\x09{\x0a\x09\x09map i/three.tga\x0a\x09}\x0a}\x0a// Comments disappear and join what was round them.\x0atest/com//ment\x0aments\x0a{\x0a\x09{\x0a\x09\x09map i/one/**/.tga // not\x0a\x09\x09/* many\x0a\x09\x09   lines */ rgbGen identity\x0a\x09\x09blendfunc/**/ add\x0a\x09}\x0a}\x0atest/dotted.name\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a}\x0atest/quoted\x0a{\x0a\x09{\x0a\x09\x09map "i/one.tga"\x0a\x09\x09rgbGen "identity"\x0a\x09}\x0a}\x0a"test/quoted name"\x0a{\x0a\x09{\x0a\x09\x09map ""\x0a\x09}\x0a}\x0atest/glued\x0a{{map i/one.tga\x0a}}\x0atest/joined\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga}\x0a\x09}\x0a}\x0atest/open\x0a{\x0a\x09{\x0a\x09\x09map i/one.tga\x0a\x09}\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> scripts
+> materials
+name	test/twice
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/two.tga:110
+name	test/com
+print	WARNING: expecting '{', found 'ments' instead in shader 'test/com'\x0a
+material	unusable
+name	{
+print	WARNING: unknown general shader parameter 'map' in '{'\x0a
+material	unusable
+name	}
+print	WARNING: expecting '{', found 'test/dotted.name' instead in shader '}'\x0a
+material	unusable
+name	{{map
+print	WARNING: expecting '{', found 'i/one.tga' instead in shader '{{map'\x0a
+material	unusable
+name	}}
+print	WARNING: expecting '{', found 'test/joined' instead in shader '}}'\x0a
+material	unusable
+name	test/lightmapped
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 01
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	*lightmap
+stage	00000013 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 01
+rgb	1
+alpha	0
+tcgen	2
+images	1 00000000
+image	i/two.tga:110
+name	test/images
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	8 41200000
+image	i/one.tga:110
+image	i/two.tga:110
+image	i/three.tga:110
+image	i/four.tga:110
+image	i/five.tga:110
+image	i/six.tga:110
+image	i/seven.tga:110
+image	i/eight.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	2 40000000
+image	i/three.tga:110
+image	i/two.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	2 40800000
+image	i/one.tga:110
+image	i/two.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	0 40a00000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+film	test.roq
+images	1 00000000
+image	*film
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/jpeg.tga:111
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/imagemissing
+print	WARNING: R_FindImageFile could not find 'i/none.tga' in shader 'test/imagemissing'\x0a
+material	unusable
+name	test/clampmissing
+print	WARNING: R_FindImageFile could not find 'i/none.tga' in shader 'test/clampmissing'\x0a
+material	unusable
+name	test/animmissing
+print	WARNING: R_FindImageFile could not find 'i/none.tga' in shader 'test/animmissing'\x0a
+material	unusable
+name	test/mapempty
+print	WARNING: missing parameter for 'map' keyword in shader 'test/mapempty'\x0a
+material	unusable
+name	test/clampempty
+print	WARNING: missing parameter for 'clampmap' keyword in shader 'test/clampempty'\x0a
+material	unusable
+name	test/animempty
+print	WARNING: missing parameter for 'animMmap' keyword in shader 'test/animempty'\x0a
+material	unusable
+name	test/videoempty
+print	WARNING: missing parameter for 'videoMmap' keyword in shader 'test/videoempty'\x0a
+material	unusable
+name	test/alphafuncs
+print	WARNING: invalid alphaFunc name 'GE200' in shader 'test/alphafuncs'\x0aWARNING: unknown depthfunc 'always' in shader 'test/alphafuncs'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	10000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	20000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	40020100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 10
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/alphafuncempty
+print	WARNING: missing parameter for 'alphaFunc' keyword in shader 'test/alphafuncempty'\x0a
+material	unusable
+name	test/depthfuncempty
+print	WARNING: missing parameter for 'depthfunc' keyword in shader 'test/depthfuncempty'\x0a
+material	unusable
+name	test/blends
+print	WARNING: missing parm for blendFunc in shader 'test/blends'\x0aWARNING: missing parm for blendFunc in shader 'test/blends'\x0aWARNING: unknown blend mode 'GL_SRC_COLOR' in shader 'test/blends', substituting GL_ONE\x0aWARNING: unknown blend mode 'GL_DST_COLOR' in shader 'test/blends', substituting GL_ONE\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000022 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000013 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000165 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000102 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000022 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000021 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/blends2
+print	WARNING: missing parm for blendFunc in shader 'test/blends2'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000034 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000045 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000056 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000087 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000078 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000069 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000062 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/colours
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	3
+alpha	2
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	4
+alpha	3
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	6
+alpha	4
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	6
+alpha	const 51
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	5
+alpha	4
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	7
+alpha	5
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	9
+alpha	1
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/colours2
+print	WARNING: missing waveform parm in shader 'test/colours2'\x0aWARNING: missing waveform parm in shader 'test/colours2'\x0aWARNING: missing parameters for rgbGen in shader 'test/colours2'\x0aWARNING: missing parameters for alphaGen in shader 'test/colours2'\x0aWARNING: unknown rgbGen parameter 'strange' in shader 'test/colours2'\x0aWARNING: unknown alphaGen parameter 'strange' in shader 'test/colours2'\x0aWARNING: missing waveform parm in shader 'test/colours2'\x0aWARNING: missing range parameter for alphaGen portal in shader 'test/colours2', defaulting to 256\x0a
+material	usable
+general	00000000 0 00000000 00000000 43800000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	wave 1 3f000000 3e800000 00000000 3f800000
+alpha	wave 3 3f800000 40000000 40400000 40800000
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	const 25 178 255
+alpha	const 178
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	const 126 254 0
+alpha	const 253
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	wave 4 40a00000 40000000 40400000 40800000
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	2
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	wave 0 00000000 00000000 00000000 00000000
+alpha	const 0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	6
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	8
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/portalrange
+material	usable
+general	00000000 0 00000000 00000000 44000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	2
+alpha	1
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/coordinates
+print	WARNING: missing parenthesis in shader 'test/coordinates'\x0aWARNING: missing parenthesis in shader 'test/coordinates'\x0aWARNING: unknown parameter '4' in shader 'test/coordinates'\x0a
+material	unusable
+name	test/coordinatesshort
+print	WARNING: missing parenthesis in shader 'test/coordinatesshort'\x0aWARNING: missing parenthesis in shader 'test/coordinatesshort'\x0aWARNING: unknown parameter '{' in shader 'test/coordinatesshort'\x0a
+material	unusable
+name	test/modifiers
+print	WARNING: missing tcMod turb parms in shader 'test/modifiers'\x0aWARNING: missing tcMod turb in shader 'test/modifiers'\x0aWARNING: missing tcMod turb in shader 'test/modifiers'\x0aWARNING: missing scale parms in shader 'test/modifiers'\x0aWARNING: missing scale scroll parms in shader 'test/modifiers'\x0aWARNING: missing stretch parms in shader 'test/modifiers'\x0aWARNING: missing stretch parms in shader 'test/modifiers'\x0aWARNING: missing transform parms in shader 'test/modifiers'\x0aWARNING: missing tcMod rotate parms in shader 'test/modifiers'\x0aWARNING: unknown tcMod 'nonsense' in shader 'test/modifiers'\x0aWARNING: unknown tcMod '' in shader 'test/modifiers'\x0aWARNING: invalid genfunc name 'strange' in shader 'test/modifiers'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+tcmod	turb 0 00000000 3dcccccd 3e4ccccd 3e99999a
+tcmod	scale 40000000 3f000000
+tcmod	scroll bf800000 41200000
+tcmod	stretch 1 3f800000 3dcccccd 00000000 3f800000
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+tcmod	transform 3f800000 40000000 40400000 40800000 40a00000 40c00000
+tcmod	rotate c1f00000
+tcmod	7
+tcmod	scale 40400000 40800000
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+tcmod	0
+tcmod	0
+tcmod	0
+tcmod	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+tcmod	0
+tcmod	0
+tcmod	0
+tcmod	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+tcmod	0
+tcmod	0
+tcmod	0
+tcmod	stretch 1 3f800000 40000000 40400000 40800000
+images	1 00000000
+image	i/one.tga:110
+name	test/fivemodifiers
+error	ERROR: too many tcMod stages in shader 'test/fivemodifiers'\x0a
+name	test/stageunknown
+print	WARNING: unknown parameter 'wibble' in shader 'test/stageunknown'\x0a
+material	unusable
+name	test/plain
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/general
+material	usable
+general	40f00000 2 00004400 20000000 00000000 40200000 11
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:100
+name	test/flags
+material	usable
+general	00000000 0 0007b9ff 99338078 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+name	test/mipmaps
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/two.tga:101
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/three.tga:000
+name	test/sortportal
+material	usable
+general	3f800000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sortsky
+material	usable
+general	40000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts1
+material	usable
+general	40800000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts2
+material	usable
+general	40a00000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts3
+material	usable
+general	40c00000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts4
+material	usable
+general	41000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts5
+material	usable
+general	41200000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts6
+material	usable
+general	41800000 1 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sorts7
+print	WARNING: missing sort parameter in shader 'test/sorts7'\x0aWARNING: missing sort parameter in shader 'test/sorts7'\x0aWARNING: invalid cull parm 'sideways' in shader 'test/sorts7'\x0aWARNING: missing cull parms in shader 'test/sorts7'\x0a
+material	usable
+general	40400000 2 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	*white
+name	test/sky
+material	usable
+sun	42ae9306 422e9306 41ae9306 3eb504f2 3eb504f3 3f5db3d8
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+sky	43960000
+box	env/far_rt.tga:111 env/near_rt.tga:110
+box	env/far_bk.tga:111 *default
+box	env/far_lf.tga:111 *default
+box	env/far_ft.tga:111 *default
+box	env/far_up.tga:111 env/near_up.tga:110
+box	env/far_dn.tga:111 *default
+name	test/skyclouds
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+sky	44000000
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/skymissing
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+sky	44000000
+box	*default none
+box	*default none
+box	*default none
+box	*default none
+box	*default none
+box	*default none
+name	test/skyshort
+print	WARNING: 'skyParms' missing parameter in shader 'test/skyshort'\x0aWARNING: 'skyParms' missing parameter in shader 'test/skyshort'\x0aWARNING: 'skyParms' missing parameter in shader 'test/skyshort'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/skylate
+print	WARNING: 'skyParms' missing parameter in shader 'test/skylate'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+sky	42c80000
+box	env/far_rt.tga:111 none
+box	env/far_bk.tga:111 none
+box	env/far_lf.tga:111 none
+box	env/far_ft.tga:111 none
+box	env/far_up.tga:111 none
+box	env/far_dn.tga:111 none
+name	test/skylong
+print	Com_sprintf: overflow of 77 in 64\x0aCom_sprintf: overflow of 77 in 64\x0aCom_sprintf: overflow of 77 in 64\x0aCom_sprintf: overflow of 77 in 64\x0aCom_sprintf: overflow of 77 in 64\x0aCom_sprintf: overflow of 77 in 64\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+sky	41200000
+box	*default none
+box	*default none
+box	*default none
+box	*default none
+box	*default none
+box	*default none
+name	test/sunshort
+print	WARNING: unknown general shader parameter 'i/one.tga' in 'test/sunshort'\x0a
+material	unusable
+sun	00000000 00000000 00000000 3f800000 00000000 00000000
+name	test/fog
+material	usable
+general	00000000 0 00000000 00000040 00000000 00000000 00
+fog	3f000000 3e800000 3f800000 43960000
+name	test/fognodepth
+print	WARNING: missing parm for 'fogParms' keyword in shader 'test/fognodepth'\x0a
+material	usable
+general	00000000 0 00000000 00000040 00000000 00000000 00
+fog	3f000000 3e800000 3f800000 00000000
+name	test/fogbad
+print	WARNING: missing parenthesis in shader 'test/fogbad'\x0a
+material	unusable
+name	test/fogbad2
+print	WARNING: missing vector element in shader 'test/fogbad2'\x0a
+material	unusable
+name	test/fogbad3
+print	WARNING: missing parenthesis in shader 'test/fogbad3'\x0a
+material	unusable
+name	test/nostages
+material	unusable
+name	test/unknown
+print	WARNING: unknown general shader parameter 'wibble' in 'test/unknown'\x0a
+material	unusable
+name	test/nobrace
+print	WARNING: expecting '{', found 'wibble' instead in shader 'test/nobrace'\x0a
+material	unusable
+name	test/deforms
+print	WARNING: MAX_SHADER_DEFORMS in 'test/deforms'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+deform	wave 3c23d70a 1 3f800000 40000000 3f000000 3e800000
+deform	normals 3f000000 40000000
+deform	bulge 40400000 41200000 3f800000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/deforms2
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+deform	move 3f800000 40000000 40400000 2 3f800000 40000000 40400000 40800000
+deform	5
+deform	7
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/deforms3
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+deform	11
+deform	8
+deform	8
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/deforms4
+print	WARNING: missing deform parm in shader 'test/deforms4'\x0aWARNING: illegal div value of 0 in deformVertexes command for shader 'test/deforms4'\x0aWARNING: missing waveform parm in shader 'test/deforms4'\x0aWARNING: missing waveform parm in shader 'test/deforms4'\x0aWARNING: missing deformVertexes parm in shader 'test/deforms4'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+deform	wave 42c80000 3 3f800000 40000000 00000000 00000000
+deform	wave 40555555 0 00000000 00000000 00000000 00000000
+deform	0
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/deforms5
+print	WARNING: missing deformVertexes bulge parm in shader 'test/deforms5'\x0aWARNING: missing deformVertexes parm in shader 'test/deforms5'\x0aWARNING: missing deformVertexes parm in shader 'test/deforms5'\x0a
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+deform	0
+deform	0
+deform	0
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+name	test/deforms6
+print	WARNING: unknown deformVertexes subtype 'wiggle' found in shader 'test/deforms6'\x0aWARNING: unknown general shader parameter '1' in 'test/deforms6'\x0a
+material	unusable
+> material	TEST/Plain
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+> material	test/plain.tga
+material	usable
+general	00000000 0 00000000 00000000 00000000 00000000 00
+fog	00000000 00000000 00000000 00000000
+stage	00000100 00
+rgb	1
+alpha	0
+tcgen	0
+images	1 00000000
+image	i/one.tga:110
+> material	test/none
+material	none
+> material	test/dotted
+material	none

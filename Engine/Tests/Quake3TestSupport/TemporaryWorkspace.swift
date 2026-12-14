@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 public import Foundation
-import Quake3FileSystem
+public import Quake3FileSystem
 
 /// A throwaway directory tree for one test.
 ///
@@ -86,6 +86,26 @@ public final class TemporaryWorkspace: Sendable {
         builder.add("default.cfg", "unbindall\n")
         for name in archives { try builder.data.write(to: baseGame.appending(path: name)) }
         return baseGame
+    }
+
+    /// Links id's nine archives into the workspace, and returns the folders of a game that has only them.
+    ///
+    /// The player's folder may hold other archives and loose files, which would change what a test finds.
+    ///
+    /// ```swift
+    /// let files = try GameFileSystem(folders: try workspace.linkRetailArchives())
+    /// ```
+    ///
+    /// - Returns: The folders.
+    /// - Throws: The file system's error when a link can't be made, and `CocoaError` without retail data.
+    public func linkRetailArchives() throws -> GameFolders {
+        let baseGame = try makeDirectory("data/\(BaseGame.directoryName)")
+        for name in BaseGame.idArchiveNames {
+            guard let archive = RetailData.archive(named: name) else { throw CocoaError(.fileNoSuchFile) }
+            try FileManager.default.createSymbolicLink(
+                at: baseGame.appending(path: name), withDestinationURL: archive)
+        }
+        return GameFolders(data: root.appending(path: "data"), saved: root.appending(path: "home"))
     }
 
     /// Returns the path, size and change date of everything below a folder, to prove that nothing changed.

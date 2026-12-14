@@ -18,3 +18,6 @@ folder (and the missionpack folder, if you have Team Arena) and never changes th
 
 Quake III Arena is a registered trademark of id Software LLC. SwiftQuake3 is not affiliated with or endorsed
 by id Software, Bethesda or ZeniMax.
+
+This software is based in part on the work of the Independent JPEG Group: the JPEG decoder is a port of the
+parts of the group's library, release 6, that Quake III Arena uses.

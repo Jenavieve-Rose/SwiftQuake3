@@ -35,6 +35,8 @@ FIXTURE_FOLDERS = {
         'command-buffer.txt', 'command-tokens.tsv', 'cvar-limit.txt', 'cvars.txt', 'edit-field.txt', 'keys.txt'],
     ENGINE_TESTS / 'Quake3FileSystemTests/Fixtures': [
         'deflate.tsv', 'files-handles.txt', 'files-pure.txt', 'files-search.txt'],
+    ENGINE_TESTS / 'Quake3AssetsTests/Fixtures': [
+        'assets-images.txt', 'assets-materials.txt', 'assets-models.txt', 'retail-assets.tsv'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
@@ -107,6 +109,20 @@ def capture_id():
         return idcapture.capture(program, Path(work))
 
 
+def capture_retail():
+    """Runs the owner's assets through id's decoders and returns {fixture name: captured bytes}."""
+    base_game = retail_base_game()
+    if base_game is None:
+        sys.exit('No retail data: set SWIFTQUAKE3_DATA, or leave the retail captures out with --id-only.')
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        trace, summary = idcapture.capture_retail(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    # The whole trace names the game's files, so it stays in the ignored folder, for finding a difference.
+    CAPTURES.mkdir(exist_ok=True)
+    (CAPTURES / 'retail-assets.txt').write_bytes(trace)
+    return {'retail-assets.tsv': summary}
+
+
 def capture_ioquake3(use_built_binaries):
     """Builds ioquake3, runs its capture commands and returns {fixture name: captured bytes}."""
     base_game = retail_base_game()
@@ -136,7 +152,7 @@ def matches_fixture(name, captured, pin):
 def main(arguments):
     captures = capture_id() | {'deflate.tsv': deflate.capture()}
     if '--id-only' not in arguments:
-        captures |= capture_ioquake3('--no-build' in arguments)
+        captures |= capture_retail() | capture_ioquake3('--no-build' in arguments)
         if unmade := FIXTURES.keys() - captures.keys():
             sys.exit(f'No capture makes {", ".join(sorted(unmade))}.')
     mismatched = [name for name, captured in captures.items() if not matches_fixture(name, captured, '--pin' in arguments)]

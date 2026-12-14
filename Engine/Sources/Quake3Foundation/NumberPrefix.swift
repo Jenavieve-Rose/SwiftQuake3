@@ -9,14 +9,19 @@ extension String {
     /// The floating-point number at the front of the text, or 0 when there is none.
     ///
     /// - Complexity: O(*n*), where *n* is the length of the number and the whitespace before it.
-    public var floatPrefix: Float {
+    public var floatPrefix: Float { Float(doublePrefix) }
+
+    /// The number of ``floatPrefix`` before it is rounded to 32 bits, for code that calculates with it first.
+    ///
+    /// - Complexity: O(*n*), where *n* is the length of the number and the whitespace before it.
+    public var doublePrefix: Double {
         var scanner = PrefixScanner(bytes: gameBytes)
         scanner.takeSign()
         var digitCount = scanner.takeDigits()
         if scanner.take(UInt8(ascii: ".")) { digitCount += scanner.takeDigits() }
         guard digitCount > 0 else { return 0 }
         scanner.takeExponent()
-        return Float(Double(scanner.text) ?? 0)
+        return Double(scanner.text) ?? 0
     }
 
     /// The integer at the front of the text clamped to 32 bits, or 0 when there is none.

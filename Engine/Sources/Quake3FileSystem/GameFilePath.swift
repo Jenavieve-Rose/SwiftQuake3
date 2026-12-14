@@ -102,7 +102,9 @@ extension URL {
 
     /// A Boolean value that indicates whether there is a file at the location that isn't a folder, links followed.
     var isFile: Bool {
-        (try? resolvingSymlinksInPath().resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == false
+        // Most searches end in a miss, and following the links of a path costs a question for each folder in it.
+        guard FileManager.default.fileExists(atPath: path(percentEncoded: false)) else { return false }
+        return (try? resolvingSymlinksInPath().resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == false
     }
 
     /// The names of the folders that lead to the location, in lower case, with every link followed.

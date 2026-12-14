@@ -151,6 +151,11 @@ void QDECL FS_Printf( fileHandle_t file, const char *format, ... ) {
 }
 #endif
 
+#ifndef SQ3_ASSETS
+/* Only the third capture program has id's decoders. */
+int RunAssetStep( int count, char **field ) { return 0; }
+#endif
+
 static void RunStep( char *line ) {
 	char *field[MAX_FIELDS], *cursor = line;
 	int count = 0, index;
@@ -176,7 +181,8 @@ static void RunStep( char *line ) {
 		fileCount++;
 	} else if ( !setjmp( abortframe ) ) {
 		if ( !RunConsoleStep( count, field ) && !RunKeyStep( count, field )
-			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field ) ) {
+			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field )
+			&& !RunAssetStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}
@@ -196,6 +202,10 @@ static void RunScript( const char *path ) {
 	Com_InitSmallZoneMemory();
 	Cvar_Init();
 	Cbuf_Init();
+#ifdef SQ3_ASSETS
+	/* Room for the music, which the game reads a piece at a time and the captures read whole. */
+	Cvar_Get( "com_zoneMegs", "64", CVAR_LATCH | CVAR_ARCHIVE );
+#endif
 	Com_InitZoneMemory();
 	Cmd_Init();
 	CL_InitKeyCommands();

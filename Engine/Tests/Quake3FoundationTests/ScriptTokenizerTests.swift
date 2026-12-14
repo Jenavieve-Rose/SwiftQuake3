@@ -45,6 +45,22 @@ struct ScriptTokenizerTests {
         #expect(error == .drop("MatchToken: x != )"))
     }
 
+    @Test("A moved tokenizer reads on from its new place and leaves the other alone")
+    func moves() {
+        var tokenizer = ScriptTokenizer("one two\nthree")
+        #expect(tokenizer.next() == "one")
+        var moved = tokenizer.moved(to: 8)
+        #expect(moved.next() == "three")
+        #expect(moved.next() == nil)
+        #expect(tokenizer.next() == "two")
+        for place in [13, 99] {
+            var atEnd = tokenizer.moved(to: place)
+            #expect(atEnd.next() == nil)
+        }
+        var atStart = tokenizer.moved(to: -1)
+        #expect(atStart.next() == "one")
+    }
+
     @Test("A zero byte ends the text, as it ends id's")
     func stopsAtZeroByte() {
         var tokenizer = ScriptTokenizer(bytes: [0x61, 0, 0x62])

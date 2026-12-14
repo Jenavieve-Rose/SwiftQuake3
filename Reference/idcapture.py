@@ -6,8 +6,9 @@ ioquake3 differs from 1.32b in places Phase 1 must match (Reference/DIFFERENCES.
 decides (design doc D-6). These files compile for arm64 with the few edits listed in EDITS, so for them
 the oracle is id's code itself. id's tree is read, never written to.
 
-Two programs are built. `idcapture` has no file system, and `idcapture-files` adds id's files.c and
-unzip.c; it runs each `files-*.script` in a private folder filled from the script's `pak` and `loose` steps.
+Three programs are built. `idcapture` has no file system. `idcapture-files` adds id's files.c and unzip.c; it
+runs each `files-*.script` in a private folder filled from the script's `pak` and `loose` steps.
+`idcapture-assets` adds id's decoders and the JPEG library that came with them, for each `assets-*.script`.
 
 Nothing built here is linked into, or copied into, the port.
 """
@@ -19,12 +20,20 @@ import shutil
 import subprocess
 import sys
 import zipfile
+import zlib
 
 HERE = Path(__file__).resolve().parent
 ID_FILES = ['qcommon/cmd.c', 'qcommon/cvar.c', 'qcommon/common.c', 'qcommon/md4.c',
             'game/q_math.c', 'game/q_shared.c', 'client/cl_keys.c']
 FILE_SYSTEM_FILES = ['qcommon/files.c', 'qcommon/unzip.c', 'unix/unix_shared.c']
-HEADER_FOLDERS = ['qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix']
+# The capture program's own files include these, because what they need of them is static.
+INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_model.c', 'renderer/tr_surface.c',
+                  'renderer/tr_font.c', 'client/snd_mem.c']
+# The decoding half of the Independent JPEG Group's library, as id changed it.
+JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
+    'jcomapi', 'jdapimin', 'jdapistd', 'jdatasrc', 'jdcoefct', 'jdcolor', 'jddctmgr', 'jdhuff', 'jdinput', 'jdmainct',
+    'jdmarker', 'jdmaster', 'jdpostct', 'jdsample', 'jerror', 'jidctflt', 'jmemmgr', 'jmemnobs', 'jutils')]
+HEADER_FOLDERS = ['qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix', 'jpeg-6']
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
 EDITS = {
@@ -75,7 +84,7 @@ def stage_source(source, staged):
         (staged / folder).mkdir(parents=True)
         for header in (source / folder).glob('*.h'):
             shutil.copy2(header, staged / folder / header.name)
-    for name in ID_FILES + FILE_SYSTEM_FILES + [name for name in EDITS if name.endswith('.h')]:
+    for name in ID_FILES + FILE_SYSTEM_FILES + INCLUDED_FILES + JPEG_FILES + [name for name in EDITS if name.endswith('.h')]:
         text = (source / name).read_bytes()
         for old, new in EDITS.get(name, []):
             if text.count(old.encode()) != 1:
@@ -115,15 +124,18 @@ def link(program, sources, destination, staged, *flags):
 
 
 def build(destination=HERE / 'build/id'):
-    """Builds both capture programs and returns the path of the first; the second has `-files` added."""
+    """Builds the capture programs and returns the path of the first; the others have `-files` and `-assets` added."""
     staged = destination / 'source'
     stage_source(id_source(), staged)
     engine = [staged / name for name in ID_FILES]
-    verbs = sorted((HERE / 'id').glob('*.c'))
+    files = engine + [staged / name for name in FILE_SYSTEM_FILES]
+    decoders = sorted((HERE / 'id').glob('assets*.c'))
+    verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders]
     program = destination / 'idcapture'
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
-    link(destination / 'idcapture-files', engine + [staged / name for name in FILE_SYSTEM_FILES] + verbs,
-         destination, staged, '-DSQ3_FILE_SYSTEM')
+    link(destination / 'idcapture-files', files + verbs, destination, staged, '-DSQ3_FILE_SYSTEM')
+    link(destination / 'idcapture-assets', files + verbs + decoders + [staged / name for name in JPEG_FILES],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_ASSETS')
     return program
 
 
@@ -167,8 +179,8 @@ def capture(program, work):
     runs += [(f'{script.stem}.txt', ['script', script]) for script in sorted((HERE / 'id/scripts').glob('*.script'))]
     for name, arguments in runs:
         output, folder, used = work / name, work, program
-        if name.startswith('files-'):
-            folder, used = work / Path(name).stem, program.with_name('idcapture-files')
+        if name.startswith(('files-', 'assets-')):
+            folder, used = work / Path(name).stem, program.with_name(f'idcapture-{name.split("-")[0]}')
             folder.mkdir()
             fill_folder(arguments[1], folder)
         result = subprocess.run([used, *arguments, output], capture_output=True, text=True, timeout=60,
@@ -177,6 +189,59 @@ def capture(program, work):
             sys.exit(f'idcapture failed on {name}: {result.stderr.strip()} (status {result.returncode})')
         captured[name] = output.read_bytes()
     return captured
+
+
+RETAIL_VERBS = {'.tga': 'image', '.jpg': 'image', '.md3': 'model', '.skin': 'skin', '.wav': 'sound'}
+
+
+def digest_row(kind, blocks):
+    """A row with how many blocks of a kind there are, their size in bytes and the CRC-32 of all of them."""
+    text = b''.join(blocks)
+    return f'{kind}\t{len(blocks)}\t{len(text)}\t{zlib.crc32(text):08x}'.encode()
+
+
+def without_messages(rows):
+    """The rows of a step as one block, without what id printed, which is counted apart."""
+    return b''.join(row + b'\n' for row in rows if not row.startswith((b'print\t', b'error\t')))
+
+
+def capture_retail(program, archives, work):
+    """Runs every asset of the owner's archives through id's decoders.
+
+    Returns the whole trace, which holds names from the game's files and is never pinned, and the summary that
+    is: for each kind of asset how many there are and a digest of what id made of them.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    names = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            names |= {entry.filename.lower() for entry in contents.infolist() if entry.file_size}
+    steps = [f'{RETAIL_VERBS[suffix]}\t{name}' for name in sorted(names)
+             if (suffix := os.path.splitext(name)[1]) in RETAIL_VERBS]
+    script, output = work / 'retail.script', work / 'retail-assets.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount', *steps, 'scripts',
+                                 'materials']) + '\n')
+    subprocess.run([program.with_name('idcapture-assets'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's code stopped on a retail file: {failed[0].decode()}")
+    loading, materials = trace.split(b'\n> materials\n')
+    kinds = {}
+    for step in loading.split(b'\n> ')[3:-1]:
+        rows = step.splitlines()
+        kinds.setdefault(rows[0].split(b'\t')[0].decode(), []).append(without_messages(rows))
+    # By name, because id's order is that of its one long text of all the scripts.
+    definitions = {}
+    for block in materials.removeprefix(b'name\t').split(b'\nname\t'):
+        name, *rows = block.splitlines()
+        definitions[name.lower()] = rows
+    ordered = [definitions[name] for name in sorted(definitions)]
+    kinds['material'] = [name + b'\n' + without_messages(definitions[name]) for name in sorted(definitions)]
+    kinds['warning'] = [row + b'\n' for rows in ordered for row in rows if row.startswith(b'print\t')]
+    return trace, b'\n'.join(digest_row(kind, blocks) for kind, blocks in sorted(kinds.items())) + b'\n'
 
 
 if __name__ == '__main__':

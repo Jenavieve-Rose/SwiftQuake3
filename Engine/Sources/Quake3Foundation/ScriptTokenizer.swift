@@ -42,6 +42,20 @@ public struct ScriptTokenizer: Sendable {
         self.init(bytes: text.gameBytes)
     }
 
+    /// Returns a tokenizer that reads on from another place of the same script.
+    ///
+    /// ```swift
+    /// var definition = tokenizer.moved(to: start)
+    /// ```
+    ///
+    /// - Parameter offset: The position of the next byte to read. One past the end means the end.
+    /// - Returns: The tokenizer, which shares the script and goes on counting lines from this one's count.
+    public func moved(to offset: Int) -> ScriptTokenizer {
+        var tokenizer = self
+        tokenizer.offset = min(max(offset, 0), bytes.count)
+        return tokenizer
+    }
+
     /// A Boolean value that indicates whether a search for a word has met the end of the script.
     public var isAtEnd: Bool { offset == nil }
 

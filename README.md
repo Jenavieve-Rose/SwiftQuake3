@@ -10,7 +10,13 @@
 </p>
 
 <p align="center">
-  <b>macOS 27</b> · <b>Apple Silicon</b> · <b>Swift 6.4</b> · <b>Metal 4</b> · <b>PHASE</b> · <b>GPL-2.0-or-later</b>
+  <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.4-F05138?logo=swift&amp;logoColor=white" alt="Swift 6.4"></a>
+  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-27%2B-000000?logo=apple&amp;logoColor=white" alt="macOS 27+"></a>
+  <a href="#getting-started"><img src="https://img.shields.io/badge/arm64-Apple%20Silicon%20only-5e5ce6" alt="Apple Silicon only"></a>
+  <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
+  <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
+  <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-4%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 4 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -36,31 +42,33 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 3 of 18 | 107 | 14,163 | 0 |
+| 4 of 18 | 154 | 15,432 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
 ## Current state
 
 > [!IMPORTANT]
-> **Nothing is playable yet.** The foundation, the console and the file system are done. There is no picture
-> and no sound so far.
+> **Nothing is playable yet.** The foundation, the console, the file system and the reading of game data are
+> done. There is no picture and no sound so far.
 
 **Working today**
 
 - The console: commands, variables, key bindings, scripts and `q3config.cfg`, with id's limits and messages.
 - The frame clock, and the exact maths the physics will need.
 - The file system: PK3 archives, id's search order, mods, the checks pure servers make, and saved files.
+- The game's data: maps, models, images, material scripts, sounds, skins and fonts are decoded, on several cores
+  at once. Except for maps, every one in the retail archives comes out as id's own code decodes it.
 
 **Not yet**
 
-- Maps, models and sounds can be read as files, but not decoded. That is Phase 3, which is next.
+- Collision: walking on a map's floors and bumping into its walls. That is Phase 4, which is next.
 - Drawing, sound, the game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0, 1 and 2 are closed, and the other fifteen are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 3 are closed, and the other fourteen are still to do.">
 </picture>
 
 <details>
@@ -71,7 +79,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 0 | Project foundation | 15 of 15 | Closed |
 | 1 | Core runtime | 20 of 20 | Closed |
 | 2 | File system and PK3 | 18 of 18 | Closed |
-| 3 | Game data | 0 of 21 | To do |
+| 3 | Game data | 21 of 21 | Closed |
 | 4 | Collision | 0 of 16 | To do |
 | 5 | QVM | 0 of 23 | To do |
 | 6 | Network messages | 0 of 20 | To do |
@@ -91,7 +99,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 
 The [design document](https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC) holds the full plan and every checkbox.
 There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit record for each closed phase:
-[0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md).
+[0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md), [3](Docs/audit-phase3.md).
 
 ## The app today
 
@@ -323,7 +331,7 @@ loves, how well it aims. Crash, the first opponent, walks when the others run.[^
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/layers-dark.svg">
-  <img src="Docs/Images/layers-light.svg" alt="Diagram of six layers of modules. Foundation, Commands, FileSystem and Host have working code, as does the app. The other nine modules and q3tool are planned.">
+  <img src="Docs/Images/layers-light.svg" alt="Diagram of six layers of modules. Foundation, Commands, FileSystem, Assets and Host have working code, as does the app. The other eight modules and q3tool are planned.">
 </picture>
 
 ### Finding a file
@@ -392,12 +400,12 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="14,163 lines of reference captures. 11,174 are maths. The others cover commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="15,432 lines of reference captures. 11,174 are maths. The others cover game data, commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
-- **Faults on purpose.** The Phase 2 audit planted twelve mistakes in the code, one at a time. The tests caught all
-  of them.
+- **Faults on purpose.** The Phase 3 audit planted seventeen mistakes in the code, one at a time. Two were harmless,
+  and the tests now catch the other fifteen.
 - **Differences are written down.** Where the port leaves id's behaviour on purpose, such as a buffer overrun or a
   path that climbs out of its folder, [DIFFERENCES.md](Reference/DIFFERENCES.md) says so.
 

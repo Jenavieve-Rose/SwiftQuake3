@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 # The phase gate's one command (design doc 7.3): lint, check the Xcode project is current, check
-# imports against the Apple-only allow-list, check that no target skips tests, build Debug and Release for arm64, then run every
-# package test, again under Thread Sanitizer, and the app tests. Any failure stops the script with a non-zero exit status.
+# imports against the Apple-only allow-list, check that no target skips tests, build Debug and Release for
+# arm64, then run every package test, again under Thread Sanitizer, the retail asset tests optimised, and the
+# app tests. Any failure stops the script with a non-zero exit status.
 #
 # Retail-data tests run when SWIFTQUAKE3_DATA, or a Game3/baseq3 or "Game Files/baseq3" folder above
 # the project, holds pak0.pk3 … pak8.pk3; otherwise they are skipped, which the summary reports.
@@ -78,6 +79,12 @@ step "Engine package tests under Thread Sanitizer"
 # Design doc 5.5 and D-11: every phase gate runs the suite once with data-race detection.
 swift test --package-path Engine --scratch-path "$build_root/swiftpm-thread-sanitizer" --sanitize=thread
 
+step "Every retail asset, optimised"
+# Without optimisation com_parallel 0 takes minutes, so the debug runs compare only a sample (T3.8).
+retail_log="$build_root/retail-tests.log"
+swift test --package-path Engine --configuration release --arch arm64 --scratch-path "$build_root/swiftpm-release-tests" \
+    -Xswiftc -enable-testing --filter RetailAssetTests 2>&1 | tee "$retail_log"
+
 step "App and package tests through the SwiftQuake3 scheme"
 rm -rf "$build_root/app-tests.xcresult"
 xcodebuild -quiet -project SwiftQuake3.xcodeproj -scheme SwiftQuake3 -destination "$destination" \
@@ -85,5 +92,6 @@ xcodebuild -quiet -project SwiftQuake3.xcodeproj -scheme SwiftQuake3 -destinatio
 
 step "Summary"
 grep -E 'Test run with' "$package_log" || true
+grep -E '^Retail load' "$retail_log" || true
 print "Skipped package tests: $(grep -c ' skipped' "$package_log" || true)"
 print "verify.sh: all steps passed."

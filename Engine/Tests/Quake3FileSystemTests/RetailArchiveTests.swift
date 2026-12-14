@@ -19,20 +19,6 @@ struct RetailArchiveTests {
     /// - Throws: The file system's error when the folder can't be made.
     init() throws { workspace = try TemporaryWorkspace() }
 
-    /// Returns the folders of a game with only id's nine archives, as links to the player's own.
-    ///
-    /// - Returns: The folders.
-    /// - Throws: The file system's error when a link can't be made.
-    private func linkedFolders() throws -> GameFolders {
-        let baseGame = try workspace.makeDirectory("data/\(BaseGame.directoryName)")
-        for name in BaseGame.idArchiveNames {
-            try FileManager.default.createSymbolicLink(
-                at: baseGame.appending(path: name), withDestinationURL: try #require(RetailData.archive(named: name)))
-        }
-        return GameFolders(
-            data: workspace.root.appending(path: "data"), saved: workspace.root.appending(path: "home"))
-    }
-
     @Test("All nine have id's checksums and the known number of files")
     func haveKnownContents() throws {
         let archives = try BaseGame.idArchiveNames.map { name in
@@ -46,7 +32,7 @@ struct RetailArchiveTests {
     func mount() throws {
         let playerFolder = try #require(RetailData.directory)
         let before = try TemporaryWorkspace.snapshot(of: playerFolder)
-        let files = try GameFileSystem(folders: try linkedFolders())
+        let files = try GameFileSystem(folders: try workspace.linkRetailArchives())
 
         let checksums = BaseGame.idArchiveChecksums.reversed().map { "\(Int32(bitPattern: $0)) " }.joined()
         #expect(files.archiveChecksums == checksums)

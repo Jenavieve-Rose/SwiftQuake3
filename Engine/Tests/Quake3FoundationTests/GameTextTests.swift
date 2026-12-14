@@ -100,4 +100,11 @@ struct GameTextTests {
         #expect(GamePath.compare("\u{E9}", "a") == .orderedAscending)
         #expect(GamePath.withSlashes("a\\b:c/d") == "a/b/c/d")
     }
+
+    @Test("A number keeps its 64 bits when asked to")
+    func readsDoubles() {
+        #expect("0.1 rest".doublePrefix == 0.1)
+        #expect("0.1".floatPrefix == Float(0.1))
+        #expect("none".doublePrefix == 0)
+    }
 }

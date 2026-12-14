@@ -88,6 +88,21 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Demo build's limits (`fs_restrict`, `files.c`) | Plays with the demo's `pak0.pk3` only, and checks `productid.txt` | Not ported: the port needs the full game |
 | `fs_copyfiles`, `fs_debug` (`files.c`) | Copy from a CD; trace every open | Not ported |
 | Fake checksum (`files.c`) | Meant to spoil a tampered client's proof; its `random()` makes it zero almost always | Not ported |
+| Map with a node twice in its tree (`tr_bsp.c`, `cm_load.c`) | Loops or overruns the stack | Refused |
+| Bad numbers in a map or model (`tr_bsp.c`, `cm_load.c`, `tr_model.c`) | Mostly used unchecked | Refused, with the file, section and offset |
+| A surface's fog in a map without fogs (`tr_bsp.c`) | Looks past the end of its list of fogs | No fog |
+| TGA with a colour map, of 16 bits or of another type (`tr_image.c`) | Stops the game | The image is missing, with a warning |
+| JPEG (`tr_image.c`, `jpeg-6`) | For greyscale the alphas are written past the end of the picture; damaged data gives a partly wrong picture or stops the game; progressive files stop the game | Greyscale and progressive files work, the latter through ImageIO; a damaged file is refused |
+| PCX and BMP images, MD4 models (`tr_image.c`, `tr_model.c`) | Read | Not ported: the game has none |
+| Sounds (`snd_mem.c`) | More than two channels or 16 bits are misread; a chunk longer than the file is read past its end | Refused |
+| Lower levels of a model (`tr_model.c`) | A damaged one stops the loading, and the full model isn't read; one of another type makes the model fail | Left out with a warning. Without the full model there is no model |
+| Frames of a model's surface (`tr_model.c`) | A count that differs from the model's is only a warning | Refused |
+| More than 8 stages in a material (`tr_shader.c`) | Writes past its arrays | The material is unusable, with a warning |
+| More than 4 `tcMod` in a stage (`tr_shader.c`) | Stops the game | The material is unusable, with a warning |
+| `rgbGen const` with numbers missing (`tr_shader.c`) | Whatever was on the stack | 0 |
+| `tcMod` with numbers missing (`tr_shader.c`) | Keeps what the last material left in that place | Does nothing |
+| A path that is too long in a script (`tr_shader.c`) | Cut, with a message | Cut without one |
+| Skin with an unclosed quote (`tr_image.c`) | Reads past the file | The quote ends with the file |
 
 ## Harness-only changes
 
