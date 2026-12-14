@@ -38,6 +38,8 @@ FIXTURE_FOLDERS = {
     ENGINE_TESTS / 'Quake3AssetsTests/Fixtures': [
         'assets-images.txt', 'assets-materials.txt', 'assets-models.txt', 'retail-assets.tsv'],
     ENGINE_TESTS / 'Quake3CollisionTests/Fixtures': ['collision.txt', 'retail-collision.tsv'],
+    ENGINE_TESTS / 'Quake3VMTests/Fixtures': [
+        'virtual-machine.txt', 'operations.qvm', 'sequences.qvm', 'faults.qvm', 'retail-virtual-machine.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
@@ -111,7 +113,7 @@ def capture_id():
 
 
 def capture_retail():
-    """Runs the owner's assets and maps through id's code and returns {fixture name: captured bytes}."""
+    """Runs the owner's assets, maps and game modules through id's code and returns {fixture name: captured bytes}."""
     base_game = retail_base_game()
     if base_game is None:
         sys.exit('No retail data: set SWIFTQUAKE3_DATA, or leave the retail captures out with --id-only.')
@@ -121,11 +123,15 @@ def capture_retail():
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         collisions, collision_summary = idcapture.capture_retail_collision(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        machine = idcapture.capture_retail_virtual_machine(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     # The whole traces come from the game's files, so they stay in the ignored folder, for finding a difference.
     CAPTURES.mkdir(exist_ok=True)
     (CAPTURES / 'retail-assets.txt').write_bytes(trace)
     (CAPTURES / 'retail-collision.txt').write_bytes(collisions)
-    return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary}
+    return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary,
+            'retail-virtual-machine.txt': machine}
 
 
 def capture_ioquake3(use_built_binaries):

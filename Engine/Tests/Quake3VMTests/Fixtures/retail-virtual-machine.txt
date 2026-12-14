@@ -1,0 +1,165 @@
+> vmretail	ui	0
+> image
+image	1048576	17daafb1
+> vmcall	0	0	0
+result	4	0	00000000
+> image
+image	1048576	1aade3db
+> vmcall	1	0	0
+result	0	77	14390b59
+> image
+image	1048576	2c5a083d
+> vmcall	7	1	0
+result	0	108	a604fb57
+> image
+image	1048576	b56adf25
+> vmcall	5	1000	0
+result	0	109	053a538f
+> image
+image	1048576	1f72c05f
+> vmcall	3	133	1
+result	0	109	053a538f
+> image
+image	1048576	26ac5d54
+> vmcall	4	40	30
+result	0	109	053a538f
+> image
+image	1048576	8f2f35bb
+> vmcall	5	1100	0
+result	0	110	cc26d0a9
+> image
+image	1048576	1320bb72
+> vmcall	2	0	0
+result	0	110	cc26d0a9
+> image
+image	1048576	2a1bac24
+> vmretail	qagame	1
+> image
+image	2097152	73a20fd0
+> vmcall	0	1000	5
+error
+> image
+image	2097152	f3d877c0
+> vmcall	8	1100	0
+result	0	116	30714968
+> image
+image	2097152	ddc3cb24
+> vmcall	8	1200	0
+result	0	163	1c035448
+> image
+image	2097152	e1cf630e
+> vmcall	8	1300	0
+result	0	210	6563fcb4
+> image
+image	2097152	edb96b04
+> vmcall	8	1400	0
+result	0	257	58e85d42
+> image
+image	2097152	cf8f30f0
+> vmcall	8	1500	0
+result	0	304	b99debf5
+> image
+image	2097152	a6500d22
+> vmcall	8	1600	0
+result	0	351	e2a55698
+> image
+image	2097152	398c63f9
+> vmcall	8	1700	0
+result	0	398	50591ddd
+> image
+image	2097152	c684c235
+> vmcall	8	1800	0
+result	0	445	24098eee
+> image
+image	2097152	102f90e1
+> vmcall	8	1900	0
+result	0	492	61889176
+> image
+image	2097152	d81d3b20
+> vmcall	8	2000	0
+result	0	539	dd0eb70d
+> image
+image	2097152	6467ba07
+> vmcall	8	2100	0
+result	0	586	81a351d3
+> image
+image	2097152	100f711e
+> vmcall	8	2200	0
+result	0	633	3b73db0e
+> image
+image	2097152	4a09052b
+> vmcall	8	2300	0
+result	0	680	342bfa77
+> image
+image	2097152	a1c5f3de
+> vmcall	8	2400	0
+result	0	727	6be2beb3
+> image
+image	2097152	26725ad0
+> vmcall	8	2500	0
+result	0	774	6f29f1a5
+> image
+image	2097152	e8776f24
+> vmcall	8	2600	0
+result	0	821	c657fdd2
+> image
+image	2097152	c9cde7bf
+> vmcall	8	2700	0
+result	0	868	d44ef87b
+> image
+image	2097152	d5ef13ab
+> vmcall	8	2800	0
+result	0	915	3f48d002
+> image
+image	2097152	eb8659ab
+> vmcall	8	2900	0
+result	0	962	8a856609
+> image
+image	2097152	f60f7f3b
+> vmcall	9	0	0
+result	0	963	1ecb457b
+> image
+image	2097152	10232f8c
+> vmcall	10	3000	0
+result	0	976	d77da384
+> image
+image	2097152	473ef61a
+> vmcall	1	0	0
+result	0	979	f2bbca16
+> image
+image	2097152	43122443
+> vmretail	cgame	1
+> image
+image	4194304	f3016721
+> vmcall	0	0	0
+error
+> image
+image	4194304	bc6f448e
+> vmcall	3	1000	0
+result	0	16152	aeb8805a
+> image
+image	4194304	8bc8d7c8
+> vmcall	4	0	0
+result	0	16152	aeb8805a
+> image
+image	4194304	f4e0967c
+> vmcall	2	0	0
+result	0	16153	6877c070
+> image
+image	4194304	976bb9c7
+> vmcall	5	0	0
+result	-1	16153	6877c070
+> image
+image	4194304	d5ea94f2
+> vmcall	6	133	1
+result	0	16153	6877c070
+> image
+image	4194304	f82ef8b7
+> vmcall	7	10	10
+result	0	16153	6877c070
+> image
+image	4194304	57601a53
+> vmcall	1	0	0
+result	0	16153	6877c070
+> image
+image	4194304	4262cb20

@@ -112,6 +112,19 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `CM_ClusterPVS` with a cluster that the map doesn't have (`cm_test.c`) | The caller reads past the row | Never seen |
 | Area portal that is refused (`cm_test.c`) | Stops the game with the count already changed | The connections stay as they were |
 | `CM_AreasConnected` with an area that is too large (`cm_test.c`) | Stops the game | Not connected |
+| Bytecode with an unknown instruction, a branch out of the program, or a frame that isn't whole words (`vm.c`) | Loaded; what happens then depends on the build | Refused, with the place in the file |
+| Memory that a program asks for (`vm.c`) | As much as the header says | 64 MB at most |
+| Words read across the end of a program's memory (`vm_interpreted.c`) | Reads the engine's memory | Zeros |
+| Bad jumps, and an operand stack that is too full or empty (`vm_interpreted.c`) | Checked only in debug builds | Always end the call with an error |
+| Integer divided by zero (`vm_interpreted.c`) | Stops the engine | Ends the call with an error |
+| `BCOM` (`vm_interpreted.c`) | The interpreter keeps the result of `~` in the wrong place; `vm_x86.c` has it right | As `vm_x86.c`. The retail modules never use it |
+| `CVFI` of a number that no `int` holds (`vm_interpreted.c`) | Undefined in C; x86 gives `0x80000000` | `0x80000000` |
+| Program stack after an error in a module (`vm.c`) | Stays where it was | Goes back to where the call found it |
+| A module and the engine that call each other without end (`vm.c`) | Uses up the engine's stack | Ends with an error after 8 calls |
+| Addresses in system calls (`sv_game.c`, `cl_cgame.c`, `cl_ui.c`) | Only the start is masked, so a size can reach past the memory | The whole range must be inside, or the call ends with an error |
+| Answer of the `strncpy` system call | An address of the engine, cut to 32 bits | The address in the module's memory |
+| `vm_game`, `vm_cgame` and `vm_ui` at 2 (`vm.c`) | Makes x86 code while loading | Runs Swift that was made from the same file before the engine was built (D-16) |
+| Messages while a module is loaded, and `vminfo` (`vm.c`) | Tell how much of the hunk is used, and say `compiled on load` | There is no hunk, and it says `translated` |
 
 ## Harness-only changes
 
@@ -129,6 +142,8 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `CM_EdgePlaneNum` gives no plane for a cell without one | id reads in front of its list, and what is there depends on the build |
 | The collision files use the program's own `Hunk_Alloc`, and are built with `NDEBUG` | id's hunk keeps addresses in an `int`. Its release builds had no assertions, and one fails for a capsule that grazes a sphere |
 | Traces print a plane without a normal as plain zeros | The signs of the zeros mean nothing, and the port has no plane there |
+| `vm_interpreted.c` starts with a zeroed operand stack | What a `PUSH` uncovers is otherwise left from other code |
+| `vm_interpreted.c` has `BCOM` as `vm_x86.c` does, and `CVFI` as x86 does | See above; arm64 gives other numbers for `CVFI` |
 | Folders are read in name order | Otherwise listings depend on the disk |
 | Built as little-endian Linux without assembly, with signed `char` | The nearest of id's own platforms. `M_PI` is a `double` there, as in id's Mac build |
 
@@ -148,7 +163,6 @@ These are ours, made by `patches/` and the build options, and are not difference
 
 ## To check when its phase arrives
 
-- Which bytecode path the reference takes on arm64 (interpreter or a compiler) and whether that changes any float result (Phase 5).
 - File-system behaviour ioquake3 changed for security: QVM and config loading rules, `fs_homepath` layout, pure-server checks (Phase 15; Phase 2 used only id's code).
 - Message and snapshot limits ioquake3 raised or bounds it added (Phases 6 to 8).
 - `renderergl1` changes since 1.32b that alter draw order or shader parsing (Phases 9 to 11).

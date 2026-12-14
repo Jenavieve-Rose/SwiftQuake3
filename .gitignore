@@ -24,6 +24,11 @@ Game Files/
 !Engine/Tests/**/Fixtures/**
 !AppTests/**/Fixtures/**
 
+# Translated bytecode is made from game files and never committed (design doc, audit A5.4)
+Engine/Generated/*/*
+!Engine/Generated/TranslatedVM/TranslatedModules.swift
+!Engine/Generated/TranslatedTestPrograms/TranslatedTestPrograms.swift
+
 # Parity captures and the comparison build
 Reference/build/
 Reference/captures/

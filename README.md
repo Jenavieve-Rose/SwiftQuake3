@@ -16,7 +16,7 @@
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
   <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
   <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-5%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 5 of 18 phases closed"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-6%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 6 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -42,15 +42,15 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 5 of 18 | 183 | 20,952 | 0 |
+| 6 of 18 | 244 | 31,316 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
 ## Current state
 
 > [!IMPORTANT]
-> **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data and collision
-> are done. There is no picture and no sound so far.
+> **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data, collision and the
+> machine that runs the game's bytecode are done. There is no picture and no sound so far.
 
 **Working today**
 
@@ -61,16 +61,19 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   at once. Except for maps, every one in the retail archives comes out as id's own code decodes it.
 - Collision: what a point, a box or a capsule hits on its way through a map, curved surfaces and turned doors
   included, and which parts of a map can be seen from where. On all 36 retail maps the results are id's, to the last bit.
+- The game's bytecode, which holds the rules, the HUD and the menus. It runs in a sandbox, with the same results and
+  the same memory as in id's interpreter. It can also be [translated to Swift](#game-code-the-same-bytes-twice) before
+  you build, which makes it two to five times as fast.
 
 **Not yet**
 
-- Running the game's bytecode, which holds the rules, the HUD and the menus. That is Phase 5, which is next.
+- Network messages, which are Phase 6 and next. The bytecode runs, but there is no server or client yet for it to talk to.
 - Drawing, sound, the game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 4 are closed, and the other thirteen are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 5 are closed, and the other twelve are still to do.">
 </picture>
 
 <details>
@@ -83,7 +86,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 2 | File system and PK3 | 18 of 18 | Closed |
 | 3 | Game data | 21 of 21 | Closed |
 | 4 | Collision | 16 of 16 | Closed |
-| 5 | QVM | 0 of 23 | To do |
+| 5 | QVM | 23 of 23 | Closed |
 | 6 | Network messages | 0 of 20 | To do |
 | 7 | Server | 0 of 21 | To do |
 | 8 | Client and demos | 0 of 18 | To do |
@@ -102,7 +105,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 The [design document](https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC) holds the full plan and every checkbox.
 There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit record for each closed phase:
 [0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md), [3](Docs/audit-phase3.md),
-[4](Docs/audit-phase4.md).
+[4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md).
 
 ## The app today
 
@@ -143,6 +146,8 @@ swift test --package-path Engine
 | `swift test --package-path Engine` | Runs the engine's tests |
 | `Scripts/verify.sh` | Runs everything a phase has to pass: lint, import rules, Debug and Release builds, all tests, and the tests again under Thread Sanitizer |
 | `Scripts/parity.sh` | Rebuilds the reference programs and checks every pinned capture. Also needs `cmake` and SDL2; see [Reference](Reference/README.md) |
+| `Scripts/translate-qvms.sh` | Turns the bytecode in your copy of the game into Swift for the next build. An optimised build then takes some minutes longer |
+| `Scripts/translate-test-programs.sh` | Does the same for the made-up programs that a test compares |
 | `Scripts/readme-figures.py` | Redraws the charts on this page |
 | `xcodegen generate` | Rebuilds the Xcode project from `project.yml` |
 
@@ -334,7 +339,7 @@ loves, how well it aims. Crash, the first opponent, walks when the others run.[^
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/layers-dark.svg">
-  <img src="Docs/Images/layers-light.svg" alt="Diagram of six layers of modules. Foundation, Commands, FileSystem, Assets, Collision and Host have working code, as does the app. The other seven modules and q3tool are planned.">
+  <img src="Docs/Images/layers-light.svg" alt="Diagram of six layers of modules. Foundation, Commands, FileSystem, Assets, Collision, VM and Host have working code, as do the app and q3tool. The other six modules are planned.">
 </picture>
 
 ### Finding a file
@@ -359,6 +364,18 @@ let map = try files.contents(of: "maps/q3dm1.bsp")  // its bytes, or nil
 
 Archived files are checked against their CRC-32, and a damaged archive gives an error that names the file, the
 section and the offset. Nothing can be written outside the folder for saved files.
+
+### Game code: the same bytes twice
+
+The game modules run as the bytecode in your `pak8.pk3`, in one of two ways. Both give the same results.
+
+- **The interpreter** reads one instruction after another. A module only ever sees its own block of memory, and
+  a bad jump or a division by zero ends in an error message, not a crash.
+- **The translator** turns the bytecode into Swift before the engine is built. Nothing is generated while you play.
+  The Swift uses the same memory and the same checks, and runs only if the file is, byte for byte, the one it was made
+  from. A mod that brings its own modules is interpreted until you translate those.
+
+The translated files come from id's copyrighted game, so they stay on your computer: git ignores them.
 
 ### What the game is made of
 
@@ -403,12 +420,12 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="20,952 lines of reference captures. 11,174 are maths. The others cover collision, game data, commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="31,316 lines of reference captures. 11,174 are maths. The others cover the virtual machine, collision, game data, commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
-- **Faults on purpose.** The Phase 4 audit planted thirty-nine mistakes in the code, one at a time. Three were
-  harmless, and the tests now catch the other thirty-six.
+- **Faults on purpose.** The Phase 5 audit planted forty mistakes in the code, one at a time. One was in code that did
+  nothing and is gone. The other thirty-nine are now caught.
 - **Differences are written down.** Where the port leaves id's behaviour on purpose, such as a buffer overrun or a
   path that climbs out of its folder, [DIFFERENCES.md](Reference/DIFFERENCES.md) says so.
 

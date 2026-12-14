@@ -161,6 +161,11 @@ int RunAssetStep( int count, char **field ) { return 0; }
 int RunCollisionStep( int count, char **field ) { return 0; }
 #endif
 
+#ifndef SQ3_VIRTUAL_MACHINE
+/* Only the fifth capture program has id's virtual machine. */
+int RunVirtualMachineStep( int count, char **field ) { return 0; }
+#endif
+
 static void RunStep( char *line ) {
 	char *field[MAX_FIELDS], *cursor = line;
 	int count = 0, index;
@@ -187,7 +192,8 @@ static void RunStep( char *line ) {
 	} else if ( !setjmp( abortframe ) ) {
 		if ( !RunConsoleStep( count, field ) && !RunKeyStep( count, field )
 			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field )
-			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field ) ) {
+			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field )
+			&& !RunVirtualMachineStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}

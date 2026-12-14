@@ -44,7 +44,7 @@ let engineModules: [EngineModule] = [
     EngineModule(name: "Quake3Assets", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
     // Runtime
     EngineModule(name: "Quake3Collision", dependencies: ["Quake3Assets", "Quake3Foundation"]),
-    EngineModule(name: "Quake3VM", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
+    EngineModule(name: "Quake3VM", dependencies: ["Quake3FileSystem", "Quake3Commands", "Quake3Foundation"]),
     EngineModule(name: "Quake3Networking", dependencies: ["Quake3Foundation"]),
     // Game
     EngineModule(name: "Quake3BotLibrary", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
@@ -80,11 +80,17 @@ let engineModules: [EngineModule] = [
     ),
 ]
 
+/// The names of the targets that hold bytecode translated to Swift, in `Generated/<name>` (design decision D-16).
+///
+/// Each has one committed file. A script in `Scripts` writes the rest from `.qvm` files before the engine is built.
+let translationTargets = ["TranslatedVM", "TranslatedTestPrograms"]
+
 /// The names of the engine modules that have a test target, `Tests/<Module>Tests`.
 ///
 /// A phase adds its module here with its first test (audit A0.2).
 let testedModules = [
-    "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3Host",
+    "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3VM",
+    "Quake3Host",
 ]
 
 /// The names of the tested modules whose test folder has a `Fixtures` folder.
@@ -107,28 +113,33 @@ let package = Package(
             dependencies: module.dependencies.map { .byName(name: $0) },
             swiftSettings: strictSwiftSettings
         )
-    } + [
-        .executableTarget(
-            name: "q3tool",
-            dependencies: ["Quake3Host", "Quake3FileSystem", "Quake3Foundation"],
-            swiftSettings: strictSwiftSettings
-        ),
-        .target(
-            name: "Quake3TestSupport",
-            dependencies: ["Quake3FileSystem", "Quake3Commands", "Quake3Foundation"],
-            path: "Tests/Quake3TestSupport",
-            swiftSettings: strictSwiftSettings
-        ),
-        .testTarget(
-            name: "Quake3TestSupportTests",
-            dependencies: ["Quake3TestSupport", "Quake3FileSystem"],
-            swiftSettings: strictSwiftSettings
-        ),
-    ]
+    }
+        + translationTargets.map { name in
+            .target(
+                name: name, dependencies: ["Quake3VM"], path: "Generated/\(name)", swiftSettings: strictSwiftSettings)
+        } + [
+            .executableTarget(
+                name: "q3tool",
+                dependencies: ["Quake3VM", "TranslatedVM", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation"],
+                swiftSettings: strictSwiftSettings
+            ),
+            .target(
+                name: "Quake3TestSupport",
+                dependencies: ["Quake3FileSystem", "Quake3Commands", "Quake3Foundation"],
+                path: "Tests/Quake3TestSupport",
+                swiftSettings: strictSwiftSettings
+            ),
+            .testTarget(
+                name: "Quake3TestSupportTests",
+                dependencies: ["Quake3TestSupport", "Quake3FileSystem"],
+                swiftSettings: strictSwiftSettings
+            ),
+        ]
         + testedModules.map { name in
             .testTarget(
                 name: "\(name)Tests",
-                dependencies: [.byName(name: name), "Quake3TestSupport"],
+                dependencies: [.byName(name: name), "Quake3TestSupport"]
+                    + (name == "Quake3VM" ? translationTargets.map { .byName(name: $0) } : []),
                 exclude: modulesWithFixtures.contains(name) ? ["Fixtures"] : [],
                 swiftSettings: strictSwiftSettings
             )

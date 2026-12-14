@@ -5,7 +5,7 @@
 # Fails when any Swift file imports a module that is neither on the allow-list below nor one of this
 # project's own modules.
 #
-#   Scripts/check-imports.sh              check the package manifest, Engine sources and tests, App and AppTests
+#   Scripts/check-imports.sh              check the package manifest, Engine sources, translated code and tests, App and AppTests
 #   Scripts/check-imports.sh --self-test  prove the check catches a planted non-Apple import (test T0.5)
 set -euo pipefail
 
@@ -16,7 +16,7 @@ apple_modules=(
     SwiftUI AppKit UniformTypeIdentifiers
     Metal MetalKit QuartzCore CoreGraphics ImageIO simd
     PHASE AVFAudio
-    Network GameController Compression OSLog os
+    Network GameController Compression CryptoKit OSLog os
 )
 
 # Every module name imported by the Swift files under the given directories, one per line.
@@ -28,7 +28,7 @@ imported_modules() {
 
 # Prints each disallowed import and returns non-zero if there is one.
 check() {
-    local own_modules=("${(@f)$(ls "$root/Engine/Sources")}" Quake3TestSupport SwiftQuake3)
+    local own_modules=("${(@f)$(ls "$root/Engine/Sources")}" TranslatedVM TranslatedTestPrograms Quake3TestSupport SwiftQuake3)
     local allowed=($apple_modules $own_modules)
     local failed=0
     for module in $(imported_modules "$@"); do
@@ -55,5 +55,5 @@ if [[ ${1:-} == --self-test ]]; then
     exit 0
 fi
 
-check "$root/Engine/Package.swift" "$root/Engine/Sources" "$root/Engine/Tests" "$root/App" "$root/AppTests"
+check "$root/Engine/Package.swift" "$root/Engine/Sources" "$root/Engine/Generated" "$root/Engine/Tests" "$root/App" "$root/AppTests"
 print "check-imports.sh: every import is an Apple framework or a SwiftQuake3 module."
