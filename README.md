@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<h1 align="center">SwiftQuake3</h1>
+
+<p align="center"><i>Quake III Arena's engine, rebuilt in Swift for Apple Silicon</i></p>
+
 <p align="center">
-  <img src="Docs/Images/hero.jpg" alt="SwiftQuake3: a gothic hall over lava with a glowing blue portal at its far end">
+  <a href="https://store.steampowered.com/app/2200/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2200/0000000283.1920x1080.jpg" alt="Quake III Arena: a rocket launcher held above an open courtyard, with gargoyles on its pillars"></a>
+  <br>
+  <sub>The original <i>Quake III Arena</i>. Screenshot: id Software / Bethesda Softworks, from <a href="https://store.steampowered.com/app/2200/">Steam</a>.</sub>
 </p>
 
 <p align="center">
@@ -11,12 +17,12 @@
   <a href="#what-is-swiftquake3">What it is</a> ·
   <a href="#current-state">Current state</a> ·
   <a href="#getting-started">Getting started</a> ·
-  <a href="#how-it-works">How it works</a> ·
+  <a href="#the-history-of-quake-iii-arena">History</a> ·
+  <a href="#how-the-original-engine-worked">The original engine</a> ·
+  <a href="#how-the-port-works">The port</a> ·
   <a href="#how-it-is-checked">How it is checked</a> ·
   <a href="#faq">FAQ</a>
 </p>
-
-# SwiftQuake3
 
 ## What is SwiftQuake3?
 
@@ -87,7 +93,7 @@ The [design document](https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC) holds t
 There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit record for each closed phase:
 [0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md).
 
-## Screenshots
+## The app today
 
 This is the whole app for now: a window that finds your copy of the game and says whether it is complete.
 
@@ -95,8 +101,8 @@ This is the whole app for now: a window that finds your copy of the game and say
 | :---: | :---: |
 | <picture>   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/launch-choose-dark.png">   <img src="Docs/Images/launch-choose-light.png" alt="The launch window asking for the folder of your own copy of Quake III Arena"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/launch-ready-dark.png">   <img src="Docs/Images/launch-ready-light.png" alt="The launch window after the game data was found"> </picture> |
 
-The hall at the top and bottom of this page is an illustration made for it, not a screenshot. Pictures of the
-game will come with the renderer, in Phases 9 to 11.
+Every other game picture on this page shows the original games, not this port. Its own will come with the renderer, in
+Phases 9 to 11.
 
 ## Getting started
 
@@ -132,7 +138,186 @@ swift test --package-path Engine
 Some tests read the real game. They look for `baseq3` in a `Game3` or `Game Files` folder above this one, or
 where `SWIFTQUAKE3_DATA` points, and are skipped when it isn't there.
 
-## How it works
+## The history of Quake III Arena
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/timeline-dark.svg">
+  <img src="Docs/Images/timeline-light.svg" alt="Timeline. March 1998: a new renderer for 3D cards only. June 1998: multiplayer only. November 1998: mods in C on a virtual machine. January 1999: shown at Macworld. April 1999: Q3Test. May 1999: second processor support. August 1999: compiled bytecode. December 1999: release. December 2000: Team Arena. August 2005: source released.">
+</picture>
+
+### A smaller plan that grew
+
+In March 1998 John Carmack set out a cautious plan: put a completely new renderer under *Quake II*'s game and network
+code, and leave the rest for a later project. The renderer would need a 3D card. There would be no software fallback,
+at a time when many players had no such card.[^plan98]
+
+By June the plan had changed. The game was now called *Quake Arena*, and the story campaign was gone. Carmack argued
+that earlier games had been two designs pulling against each other, and that dropping one would let id do the other
+properly. One player would climb a ladder of computer opponents.[^plan98]
+
+<p align="center">
+  <a href="https://www.gog.com/en/game/quake_iii_arena"><img src="https://images.gog-statics.com/a0de326d4b89142f7c4e466e9322fa4a7bb9666e5d1082d71af5f81156b64774_product_card_v2_mobile_slider_639.jpg" width="49%" alt="Plasma fire hits Crash in a room of metal panels"></a>
+  <a href="https://www.gog.com/en/game/quake_iii_arena"><img src="https://images.gog-statics.com/0f8e7e061eb9db0d9327d81f1cd7621708c777728b2fee1eb02c400f2cb5a314_product_card_v2_mobile_slider_639.jpg" width="49%" alt="A rocket explodes in a red stone courtyard"></a>
+  <a href="https://store.steampowered.com/app/2200/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2200/0000000284.600x338.jpg" width="49%" alt="A skeletal fighter beside a floating power-up under a red sky"></a>
+  <a href="https://store.steampowered.com/app/2200/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2200/0000000287.600x338.jpg" width="49%" alt="A muscular fighter holding a plasma gun"></a>
+</p>
+
+<sub>*Quake III Arena*. Screenshots: id Software / Bethesda Softworks, from [GOG](https://www.gog.com/en/game/quake_iii_arena) (top) and [Steam](https://store.steampowered.com/app/2200/) (bottom).</sub>
+
+### The team
+
+The studio was small. Carmack, Robert Duffy and Jim Dosé are credited as programmers; Graeme Devine, Tim Willits and
+Jennell Jaquays as designers; Adrian Carmack, Kevin Cloud and Kenneth Scott as artists. Sonic Mayhem and Front Line
+Assembly made the music.[^wiki]
+
+<a href="https://commons.wikimedia.org/wiki/File:John_Carmack_-_QuakeCon_2008_-_07.jpg"><img align="right" hspace="12" width="230" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/John_Carmack_-_QuakeCon_2008_-_07.jpg/960px-John_Carmack_-_QuakeCon_2008_-_07.jpg" alt="John Carmack on stage with a microphone"></a>
+
+The bots nearly sank it. They had been handed to one programmer and left unchecked, and by March 1999 they didn't work.[^ai]
+The answer came from the mod scene. Devine and Christian Antkow tried the bots that fans had made, and one set was
+good enough to pass for people. Its author, a Dutch student named Jan Paul van Waveren, was brought in to write
+Quake III's.[^shack]
+
+Balance was settled by argument. Devine recalls that everyone joined in, and that the shotgun alone was fought over for
+its rate of fire, its spread and its damage.[^shack] Players argued too: in June 1999 Carmack tried to take out strafe
+jumping, which he saw as a bug, and the mail poured in.[^plan99] It is still in the game.
+
+### Testing in public
+
+Carmack showed the game at Macworld in January 1999 and promised Windows, Mac and Linux versions together. Q3Test
+followed on 24 April, on the Mac first. That was deliberate: a smaller crowd would find the obvious bugs before the big
+one arrived.[^plan99] It also brought the first attacks on servers, with broken packets sent to crash them.[^shack]
+
+The game shipped on 2 December 1999. *Team Arena* followed a year later, and versions for the Dreamcast, PlayStation 2
+and Xbox 360 after that.[^wiki] Carmack's verdict as it went out: "I am very happy with how Q3 turned out."[^plan99]
+
+<sub>Photo, right: John Carmack at QuakeCon 2008, by [QuakeCon](https://commons.wikimedia.org/wiki/File:John_Carmack_-_QuakeCon_2008_-_07.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).</sub>
+
+### The games built on it
+
+The engine was licensed widely, and became known as id Tech 3. On 19 August 2005 id released its source under the
+GPL,[^wiki] and a second family of free games grew from that.
+
+| Star Trek: Voyager – Elite Force (2000) | Return to Castle Wolfenstein (2001) | Medal of Honor: Allied Assault (2002) |
+| :---: | :---: | :---: |
+| <a href="https://www.gog.com/en/game/star_trek_voyager_elite_force"><img src="https://images.gog-statics.com/0b3875763607e05bf5466a4ea69ebf67ee0ba26143dd3e5ad7ec9e161d9806c8_product_card_v2_mobile_slider_639.jpg" width="270" alt="Star Trek: Voyager – Elite Force, an away team in an alien cavern"></a> | <a href="https://store.steampowered.com/app/9010/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/9010/0000002411.600x338.jpg" width="270" alt="Return to Castle Wolfenstein, a soldier in front of a tank"></a> | <a href="https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest"><img src="https://images.gog-statics.com/ac0e17047d27f0c46e5f0bdae664678f70b6cf54d6a8271c83e64091e44d7c27_product_card_v2_mobile_slider_639.jpg" width="270" alt="Medal of Honor: Allied Assault, soldiers leaving a landing craft"></a> |
+| **Jedi Knight II: Jedi Outcast (2002)** | **Soldier of Fortune II (2002)** | **Star Trek: Elite Force II (2003)** |
+| <a href="https://store.steampowered.com/app/6030/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6030/ss_e8c2e29b61620b6fefa566fdde68e03bad51c9ff.600x338.jpg" width="270" alt="Jedi Outcast, a lightsaber fight with stormtroopers"></a> | <a href="https://www.gog.com/en/game/soldier_of_fortune_ii_double_helix_gold_edition"><img src="https://images.gog-statics.com/e6e4eb2f11368de8b4759ff99b12bc76b97e4fc5262286a567d3b8188bf18a7e_product_card_v2_mobile_slider_639.jpg" width="270" alt="Soldier of Fortune II, a helicopter on a mountain pad"></a> | <a href="https://www.gog.com/en/game/star_trek_elite_force_ii"><img src="https://images.gog-statics.com/167ec050fa385866f970d662bc57e67d1d5f185b9d71de930215057acadb3e8a_product_card_v2_mobile_slider_639.jpg" width="270" alt="Elite Force II, Starfleet Academy in daylight"></a> |
+| **Jedi Knight: Jedi Academy (2003)** | **Call of Duty (2003)** | **Quake Live** |
+| <a href="https://store.steampowered.com/app/6020/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6020/ss_c8dbb6346a948e122ac7de4b87a7299108974a00.600x338.jpg" width="270" alt="Jedi Academy, a green lightsaber under a yellow sky"></a> | <a href="https://store.steampowered.com/app/2620/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2620/0000000686.600x338.jpg" width="270" alt="Call of Duty, soldiers beside a half-track at night"></a> | <a href="https://store.steampowered.com/app/282440/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282440/ss_56b18b44130767b03bce7daba26c5290a56ea2ef.600x338.jpg" width="270" alt="Quake Live, a railgun beam across a courtyard"></a> |
+
+| OpenArena (free) | Tremulous (free) |
+| :---: | :---: |
+| <a href="https://commons.wikimedia.org/wiki/File:OpenArena_0.8.8_rocket.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/OpenArena_0.8.8_rocket.jpg/960px-OpenArena_0.8.8_rocket.jpg" width="400" alt="OpenArena, a rocket launcher in a dark industrial arena"></a> | <a href="https://commons.wikimedia.org/wiki/File:Tremulous_-_human_base_goons.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tremulous_-_human_base_goons.jpg/960px-Tremulous_-_human_base_goons.jpg" width="400" alt="Tremulous, aliens attacking a human base"></a> |
+
+<sub>Each picture links to its source, and they are all listed under [picture credits](#picture-credits).</sub>
+
+Others include *American McGee's Alice*, *Heavy Metal: F.A.K.K. 2* and *Wolfenstein: Enemy Territory*. Some studios
+rewrote large parts of the engine, so they don't all behave like Quake III.
+
+## How the original engine worked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/classic-dark.svg">
+  <img src="Docs/Images/classic-light.svg" alt="Diagram. Radiant draws the level, q3map works out its BSP tree, visibility and lightmaps, and bspc its bot areas. In play, the server runs game.qvm and the bots; the client runs cgame.qvm and ui.qvm.">
+</picture>
+
+### A server and a client, always
+
+Even a game against bots is a network game: a server and a client run inside one program. The server owns the world
+and moves it forward 20 times a second. The client draws as fast as it can, and predicts its own player's movement with
+the same code the server uses, so that moving feels instant.
+
+### Network: send what changed
+
+Quake III uses UDP and never waits for a lost packet, because by then the news is old. The server remembers the last 32
+snapshots it sent each player. Each new one holds only the differences from the newest snapshot that player confirmed,
+squeezed with Huffman coding.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/snapshots-dark.svg">
+  <img src="Docs/Images/snapshots-light.svg" alt="Diagram of four snapshots. The first holds everything. The second, holding the changes since the first, is lost. The third again holds the changes since the first, so it covers the loss. The fourth holds the changes since the third.">
+</picture>
+
+One rule covers every case. If a player has confirmed nothing, they are sent everything. If a packet is lost, the next one
+already includes what it held. Devine, who wrote compression for it, calls the networking the game's big success.[^shack]
+
+### Renderer: curves and shaders
+
+| Curved architecture | A teleporter's shader |
+| :---: | :---: |
+| <a href="https://store.steampowered.com/app/2200/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2200/0000000285.600x338.jpg" width="400" alt="Two fighters in a hall with a vaulted, curved corridor"></a> | <a href="https://www.gog.com/en/game/quake_iii_arena"><img src="https://images.gog-statics.com/d3e982fee1a8fbfeff7bb435cd8da97bb4eff56114e02da3478f095d137c5df8_product_card_v2_mobile_slider_639.jpg" width="400" alt="A glowing blue teleporter in an angled metal frame"></a> |
+
+<sub>*Quake III Arena*. Screenshots: id Software / Bethesda Softworks, from [Steam](https://store.steampowered.com/app/2200/) (left) and [GOG](https://www.gog.com/en/game/quake_iii_arena) (right).</sub>
+
+- **Curved surfaces.** Earlier Quakes were built from flat faces. Quake III adds patches: grids of control points that the
+  engine turns into triangles while loading, with fewer of them for curves far away.
+- **Shaders, before shader hardware.** An artist describes a surface in a text file, as up to eight layers. Each can
+  scroll, turn, pulse or glow. Flames, slime and teleporters all come from this, on cards that could only
+  blend textures.
+- **Work done in advance.** The level compiler works out which rooms can see each other, and bakes the light into
+  textures. While playing, the engine skips what can't be seen and draws the rest.
+- **Characters in three parts.** Head, torso and legs are separate models, joined at tags. A player can run one way and aim
+  another.
+- **A second processor.** With `r_smp 1` one thread decides what to draw while another draws the frame before. Carmack's
+  first try, in 1998, ended up slower in places. Moving it inside the renderer made it about 35% faster on average, on
+  his own machine.[^plan98] [^plan99]
+
+### Game code: C in a sandbox
+
+Quake's mods ran in a slow language of id's own. Quake II's were native libraries: fast, but tied to one
+system and free to do anything to your computer. Carmack wanted portable *and* safe. He planned on Java, then chose
+plain C, compiled by a modified LCC into bytecode for a made-up processor with 60 instructions.[^plan98] That bytecode
+can only touch its own block of memory.
+
+The first version made test runs 20% slower. So Carmack had the engine translate the bytecode to machine code
+as it loads, an idea he had doubted only weeks before. He wrote it in a few days, then hunted one crash by
+comparing huge logs of the compiled and interpreted versions.[^plan99]
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/bytecode-dark.svg">
+  <img src="Docs/Images/bytecode-light.svg" alt="Bar chart of frames per second. Q3demo1: native 52.9, compiled 50.2, interpreted 43.9. Q3demo2: native 50.1, compiled 46.5, interpreted 38.7.">
+</picture>
+
+<details>
+<summary>The same figures as a table</summary>
+
+| Frames per second | Native DLL | Compiled bytecode | Interpreted bytecode |
+| --- | ---: | ---: | ---: |
+| Q3demo1 | 52.9 | 50.2 | 43.9 |
+| Q3demo2 | 50.1 | 46.5 | 38.7 |
+
+</details>
+
+That decision is why this port can exist as it does. The rules inside `pak8.pk3` are the same bytes on every
+computer, so SwiftQuake3 will be able to run id's own.
+
+### Bots: a map of areas
+
+<a href="https://www.gog.com/en/game/quake_iii_arena"><img align="right" hspace="12" width="300" src="https://images.gog-statics.com/eddcb0c30c602aa71168d0a73f427a6b7cd75a8c2db5a7210953c94877b5a50f_product_card_v2_mobile_slider_639.jpg" alt="The bot Phobos under fire in a gothic hall"></a>
+
+A bot doesn't look at walls. A tool called `bspc` first divides each level into areas, and works out how to get from one
+to the next: by walking, jumping, swimming, or firing a rocket at your own feet. This is the area awareness system, and
+its results are the `.aas` files in the game's archives.
+
+On top of that, each character has its own preferences, held as fuzzy logic: how much it wants armour, which weapon it
+loves, how well it aims. Crash, the first opponent, walks when the others run.[^shack]
+
+<sub>Screenshot, right: *Quake III Arena*, id Software / Bethesda Softworks, from [GOG](https://www.gog.com/en/game/quake_iii_arena).</sub>
+
+<br clear="right">
+
+### What the port will keep
+
+| id's way | The plan for SwiftQuake3 |
+| --- | --- |
+| Client and server in one program | Kept, each with its own thread |
+| Snapshots and differences | Kept bit for bit, so it can play with the original |
+| Shader scripts and curves | Kept, drawn with Metal 4 |
+| Bytecode, interpreted or compiled on loading | Interpreted, or translated to Swift ahead of time |
+| Areas and fuzzy logic for bots | Kept |
+| Two renderer threads, if you ask | Four owners, always |
+
+## How the port works
 
 ### The engine in layers
 
@@ -276,8 +461,32 @@ id Software, Bethesda or ZeniMax.
 - **id Software**, for *Quake III Arena* and for releasing its source.
 - **The [ioquake3](https://ioquake3.org) project**, for keeping the game alive. It is used here for comparison only:
   none of its code is part of the port.
-- **[OpenFAKK2](https://github.com/JesseLye/OpenFAKK2)**, whose README this page is modelled on.
 
-<p align="center">
-  <img src="Docs/Images/arena.jpg" alt="Another view of the illustrated hall, with a jump pad on the walkway and lava below">
-</p>
+### Picture credits
+
+The game pictures are the property of their owners. They are shown from the pages below, aren't covered by this
+project's licence, and no copies are kept in this repository.
+
+| Picture | Owner or author | Source |
+| --- | --- | --- |
+| Quake III Arena | id Software / Bethesda Softworks | [Steam](https://store.steampowered.com/app/2200/), [GOG](https://www.gog.com/en/game/quake_iii_arena) |
+| Quake Live | id Software / Bethesda Softworks | [Steam](https://store.steampowered.com/app/282440/) |
+| Return to Castle Wolfenstein | Gray Matter Studios / Bethesda Softworks | [Steam](https://store.steampowered.com/app/9010/) |
+| Star Trek: Voyager – Elite Force | Raven Software / Activision | [GOG](https://www.gog.com/en/game/star_trek_voyager_elite_force) |
+| Star Trek: Elite Force II | Ritual Entertainment / Activision | [GOG](https://www.gog.com/en/game/star_trek_elite_force_ii) |
+| Soldier of Fortune II | Raven Software / Activision | [GOG](https://www.gog.com/en/game/soldier_of_fortune_ii_double_helix_gold_edition) |
+| Medal of Honor: Allied Assault | Electronic Arts | [GOG](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) |
+| Jedi Outcast and Jedi Academy | Raven Software / Lucasfilm | [Steam](https://store.steampowered.com/app/6030/), [Steam](https://store.steampowered.com/app/6020/) |
+| Call of Duty | Infinity Ward / Activision | [Steam](https://store.steampowered.com/app/2620/) |
+| OpenArena | OpenArena developers, GPL | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OpenArena_0.8.8_rocket.jpg) |
+| Tremulous | Screenshot by Miko3k, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tremulous_-_human_base_goons.jpg) |
+| John Carmack, 2008 | QuakeCon, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Carmack_-_QuakeCon_2008_-_07.jpg) |
+
+The charts and diagrams are drawn by [`readme-figures.py`](Scripts/readme-figures.py), from the project's own figures and
+the sources below.
+
+[^plan98]: John Carmack, [.plan files, 1998](https://fabiensanglard.net/fd_proxy/doom3/pdfs/johnc-plan_1998.pdf).
+[^plan99]: John Carmack, [.plan files, 1999](https://fabiensanglard.net/fd_proxy/doom3/pdfs/johnc-plan_1999.pdf).
+[^shack]: David L. Craddock, [Rocket Jump: Quake and the Golden Age of First-Person Shooters](https://www.shacknews.com/article/101156/rocket-jump-quake-and-the-golden-age-of-first-person-shooters?page=15), Shacknews.
+[^ai]: David Kushner, *Masters of Doom*, as cited in Fabien Sanglard's [Quake 3 source code review](https://fabiensanglard.net/quake3/a.i.php), which is also the best tour of the engine.
+[^wiki]: Wikipedia, [Quake III Arena](https://en.wikipedia.org/wiki/Quake_III_Arena) and [id Tech 3](https://en.wikipedia.org/wiki/Id_Tech_3).
