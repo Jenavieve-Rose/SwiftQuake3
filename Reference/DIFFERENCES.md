@@ -103,6 +103,15 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `tcMod` with numbers missing (`tr_shader.c`) | Keeps what the last material left in that place | Does nothing |
 | A path that is too long in a script (`tr_shader.c`) | Cut, with a message | Cut without one |
 | Skin with an unclosed quote (`tr_image.c`) | Reads past the file | The quote ends with the file |
+| Temporary capsule model (`cm_load.c`) | `CM_ClipHandleToModel` refuses the handle that `CM_TempBoxModel` gave for it, so the game stops | Can be traced against, and for point contents counts as its box |
+| A curve that needs more than 129 columns or rows (`cm_patch.c`) | Writes past its grid | The map is refused |
+| A curve's cell without a plane (`cm_patch.c`) | Looks for an edge's plane in front of its list, nearly always at zeros | The edge has no plane |
+| A facet with more than 26 borders (`cm_patch.c`) | Prints an error and writes past its list | All are kept |
+| Tree of a map (`cm_trace.c`, `cm_test.c`) | Followed by recursion, so a deep one uses up the stack | Followed with a list in the workspace, in the same order |
+| Trace that hits nothing with a plane, against a turned model (`cm_trace.c`) | The zeros of the plane's normal are turned too, and some become −0 | There is no plane |
+| `CM_ClusterPVS` with a cluster that the map doesn't have (`cm_test.c`) | The caller reads past the row | Never seen |
+| Area portal that is refused (`cm_test.c`) | Stops the game with the count already changed | The connections stay as they were |
+| `CM_AreasConnected` with an area that is too large (`cm_test.c`) | Stops the game | Not connected |
 
 ## Harness-only changes
 
@@ -115,6 +124,11 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `anykeydown` is a signed `int` | id clamps it at zero, which needs a sign; clang makes a `qboolean` unsigned |
 | `paksort` gets the size of a pointer, not 4 | Pointers have 64 bits on arm64 |
 | `FS_SetRestrictions` returns at once | It wants the retail `productid.txt`, and the scripts make their own archives |
+| `long` becomes `int` in `cm_trace.c` | As for `q_math.c`: its `SquareRootFloat` reads a float's bits |
+| `CM_ClipHandleToModel` takes the temporary capsule's handle | id refuses its own handle, so no trace against a capsule could be captured |
+| `CM_EdgePlaneNum` gives no plane for a cell without one | id reads in front of its list, and what is there depends on the build |
+| The collision files use the program's own `Hunk_Alloc`, and are built with `NDEBUG` | id's hunk keeps addresses in an `int`. Its release builds had no assertions, and one fails for a capsule that grazes a sphere |
+| Traces print a plane without a normal as plain zeros | The signs of the zeros mean nothing, and the port has no plane there |
 | Folders are read in name order | Otherwise listings depend on the disk |
 | Built as little-endian Linux without assembly, with signed `char` | The nearest of id's own platforms. `M_PI` is a `double` there, as in id's Mac build |
 

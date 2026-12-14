@@ -12,7 +12,7 @@ only**: nothing built here is linked into or shipped with the port.
   ([DIFFERENCES.md](DIFFERENCES.md)).
 
 Run both with `Scripts/parity.sh`. `python3 Reference/reproduce.py --id-only` runs what needs no retail data, cmake or
-SDL2: every capture from id's files except `retail-assets.tsv`.
+SDL2: every capture from id's files except `retail-assets.tsv` and `retail-collision.tsv`.
 
 | File | Purpose |
 | --- | --- |
@@ -22,9 +22,10 @@ SDL2: every capture from id's files except `retail-assets.tsv`.
 | `patches/02-capture-hooks.patch` | The five call sites of the hooks: seed, system randomness, clock, command registration, source list |
 | `capture/sq3_capture.c`, `.h` | The injected seed (`SQ3_SEED`), the injected clock (`SQ3_CLOCK_STEP_MSEC`: every read advances it by that many milliseconds) and the `sq3_*` capture commands |
 | `idcapture.py` | Copies id's files and headers into `Reference/build/id`, makes the `EDITS` in the copies, builds them with the capture program and runs every script. id's tree is never written to. A call to an engine function that isn't linked stops the capture |
-| `id/*.c`, `capture.h` | The capture program: one file of script verbs per subject (`console.c`, `keys.c`, `text.c`, `host.c`, `files.c`), the maths capture (`math.c`), and what stands in for the rest of the engine (`main.c`). `assets*.c` run id's decoders: they include id's renderer and sound files, to reach their static functions |
+| `id/*.c`, `capture.h` | The capture program: one file of script verbs per subject (`console.c`, `keys.c`, `text.c`, `host.c`, `files.c`), the maths capture (`math.c`), and what stands in for the rest of the engine (`main.c`). `assets*.c` run id's decoders: they include id's renderer and sound files, to reach their static functions. `collision.c` drives id's `cm_*.c` |
 | `id/GL/` | Two headers that let id's renderer headers compile on macOS. Nothing calls OpenGL |
 | `id/scripts/*.script` | The capture scripts, one step to a line: a verb and tab-separated fields. The `files-*` and `assets-*` ones run in a folder of their own with a program that links id's real `files.c` and `unzip.c`, and for the assets id's decoders and its `jpeg-6`; their `pak` and `loose` lines say which archives and files to make there |
+| `collision.py` | Makes the map and the script of the collision capture: rooms, slanted solids, curves of every shape, moving parts, portals, and thousands of seeded traces. For the retail maps it makes a script for each |
 | `deflate.py` | Compresses generated data with zlib in every way DEFLATE allows, from 1 byte to 8 MB |
 | `reproduce.py` | Builds, runs the ioquake3 captures in a private folder that links only `pak0.pk3` … `pak8.pk3`, and compares every capture with its pinned fixture byte for byte. Stops if ioquake3 reports an archive that fails id's checksum |
 | `inputs/` | Capture inputs |
@@ -64,6 +65,11 @@ A script trace repeats each step after `> `, then lists what the step did: `prin
 | `assets-images.txt` | Every TGA and JPEG variant with a checksum of its pixels, the `.tga` to `.jpg` rule, skins | T3.3, T3.6 |
 | `assets-models.txt` | Levels of detail, surfaces, unpacked vertices, tags, sounds, a font | T3.4, T3.6 |
 | `assets-materials.txt` | Every directive of a material script, right and wrong: what `ParseShader` makes of it and what it prints | T3.5 |
+| `collision.txt` | A made-up map: its curves' planes and facets, visibility, area portals, leafs, contents, and traces of points, boxes and capsules against the world, moving parts, boxes and capsules, turned ones among them | T4.1, T4.2, T4.4, T4.5 |
+
+`retail-collision.tsv` covers the 36 retail maps (T4.3, T4.6). It has a row for each step: its size and its CRC-32, with
+the maps' checksums as they are. q3dm1, q3dm6 and q3dm17 have 10,000 traces of a box and 10,000 of a capsule each.
+The whole trace, 128 MB, stays in `captures/retail-collision.txt`.
 
 `retail-assets.tsv` covers every asset of the nine archives (T3.7). It has a row for each kind: how many there are,
 the size of their part of the trace and its CRC-32. The trace itself has names from the game's files, so it stays

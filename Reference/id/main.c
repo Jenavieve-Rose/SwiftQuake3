@@ -156,6 +156,11 @@ void QDECL FS_Printf( fileHandle_t file, const char *format, ... ) {
 int RunAssetStep( int count, char **field ) { return 0; }
 #endif
 
+#ifndef SQ3_COLLISION
+/* Only the fourth capture program has id's collision code. */
+int RunCollisionStep( int count, char **field ) { return 0; }
+#endif
+
 static void RunStep( char *line ) {
 	char *field[MAX_FIELDS], *cursor = line;
 	int count = 0, index;
@@ -182,7 +187,7 @@ static void RunStep( char *line ) {
 	} else if ( !setjmp( abortframe ) ) {
 		if ( !RunConsoleStep( count, field ) && !RunKeyStep( count, field )
 			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field )
-			&& !RunAssetStep( count, field ) ) {
+			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}
@@ -202,8 +207,8 @@ static void RunScript( const char *path ) {
 	Com_InitSmallZoneMemory();
 	Cvar_Init();
 	Cbuf_Init();
-#ifdef SQ3_ASSETS
-	/* Room for the music, which the game reads a piece at a time and the captures read whole. */
+#if defined( SQ3_ASSETS ) || defined( SQ3_COLLISION )
+	/* Room for the music, which the game reads a piece at a time and the captures read whole, and for maps. */
 	Cvar_Get( "com_zoneMegs", "64", CVAR_LATCH | CVAR_ARCHIVE );
 #endif
 	Com_InitZoneMemory();

@@ -45,7 +45,7 @@ public enum MD4 {
         var state: [UInt32] = [0x6745_2301, 0xEFCD_AB89, 0x98BA_DCFE, 0x1032_5476]
         let wholeBlocks = message.count / 64 * 64
         for start in stride(from: 0, to: wholeBlocks, by: 64) {
-            absorb(message[start..<(start + 64)], into: &state)
+            absorb(message, at: start, into: &state)
         }
         // The rest, a one bit, zeros, then the message's length in bits as 64 bits.
         var tail = Array(message[wholeBlocks...]) + [0x80]
@@ -53,55 +53,39 @@ public enum MD4 {
         let bitCount = UInt64(message.count) * 8
         tail += (0..<8).map { UInt8(truncatingIfNeeded: bitCount >> (8 * $0)) }
         for start in stride(from: 0, to: tail.count, by: 64) {
-            absorb(tail[start..<(start + 64)], into: &state)
+            absorb(tail, at: start, into: &state)
         }
         return state
     }
 
-    /// One of the algorithm's three rounds of sixteen steps.
-    private struct Round {
-        /// The order in which the steps take the block's words.
-        let order: [Int]
-
-        /// The four rotations the steps cycle through.
-        let shifts: [UInt32]
-
-        /// The constant added in every step.
-        let constant: UInt32
-
-        /// The function that mixes three words of state.
-        let mix: @Sendable (UInt32, UInt32, UInt32) -> UInt32
-    }
-
-    /// The three rounds, in order.
-    private static let rounds = [
-        Round(order: Array(0..<16), shifts: [3, 7, 11, 19], constant: 0) { ($0 & $1) | (~$0 & $2) },
-        Round(
-            order: [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15], shifts: [3, 5, 9, 13],
-            constant: 0x5A82_7999
-        ) { ($0 & $1) | ($0 & $2) | ($1 & $2) },
-        Round(
-            order: [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15], shifts: [3, 9, 11, 15],
-            constant: 0x6ED9_EBA1
-        ) { $0 ^ $1 ^ $2 },
-    ]
+    /// The order in which the third round takes the block's words.
+    private static let thirdOrder: InlineArray<16, Int> = [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15]
 
     /// Mixes one block into the state (`MD4Transform`).
     ///
+    /// A map has tens of thousands of blocks, so nothing here allocates.
+    ///
     /// - Parameters:
-    ///   - block: The block's 64 bytes.
+    ///   - bytes: The bytes that have the block.
+    ///   - start: Where the block's 64 bytes start.
     ///   - state: The four words of state to update.
-    private static func absorb(_ block: ArraySlice<UInt8>, into state: inout [UInt32]) {
-        let words = (0..<16).map { index in
-            (0..<4).reduce(UInt32(0)) { $0 | UInt32(block[block.startIndex + index * 4 + $1]) << (8 * $1) }
+    private static func absorb(_ bytes: [UInt8], at start: Int, into state: inout [UInt32]) {
+        let words = InlineArray<16, UInt32> { index in
+            let place = start + index * 4
+            let low = UInt32(bytes[place]) | UInt32(bytes[place + 1]) << 8
+            return low | UInt32(bytes[place + 2]) << 16 | UInt32(bytes[place + 3]) << 24
         }
+        let shifts: InlineArray<12, UInt32> = [3, 7, 11, 19, 3, 5, 9, 13, 3, 9, 11, 15]
         var (a, b, c, d) = (state[0], state[1], state[2], state[3])
-        for round in rounds {
-            for (step, word) in round.order.enumerated() {
-                let sum = a &+ round.mix(b, c, d) &+ words[word] &+ round.constant
-                let shift = round.shifts[step % 4]
-                (a, b, c, d) = (d, (sum << shift) | (sum >> (32 - shift)), b, c)
+        for step in 0..<48 {
+            let sum: UInt32
+            switch step >> 4 {
+            case 0: sum = a &+ ((b & c) | (~b & d)) &+ words[step]
+            case 1: sum = a &+ ((b & c) | (b & d) | (c & d)) &+ words[(step & 3) << 2 | (step >> 2) & 3] &+ 0x5A82_7999
+            default: sum = a &+ (b ^ c ^ d) &+ words[thirdOrder[step & 15]] &+ 0x6ED9_EBA1
             }
+            let shift = shifts[(step >> 4) << 2 | step & 3]
+            (a, b, c, d) = (d, (sum << shift) | (sum >> (32 - shift)), b, c)
         }
         state[0] &+= a
         state[1] &+= b

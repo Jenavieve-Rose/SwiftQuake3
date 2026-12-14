@@ -1,0 +1,350 @@
+loadmap	maps/pro-q3dm13.bsp	map	7d11f295	4	2004	2	3980	94
+models	1	224	b395a682
+patches	1	188125	e138ae5d
+visibility	1	4030050	df0a71c3
+points	1	1000	1	28624	b247269a
+leafs	2	1000	128	1	16728	eaa4c58a
+traces	3	500	box	world	1	40451	991ebfc0
+traces	3	500	capsule	world	1	40451	9fc52aa3
+loadmap	maps/pro-q3dm6.bsp	map	c61b258e	4	2605	4	5112	358
+models	1	224	54bf98c7
+patches	1	307475	1f22630e
+visibility	1	6804266	aa334c61
+points	1	1000	1	29434	a34d0b08
+leafs	2	1000	128	1	18898	54fe68ba
+traces	3	500	box	world	1	40412	79ee6361
+traces	3	500	capsule	world	1	40436	eea4f9e6
+loadmap	maps/pro-q3tourney2.bsp	map	e58b1ebd	13	2220	2	4776	243
+models	1	728	c48de9c6
+patches	1	200006	4a33ff7c
+visibility	1	4943946	d6c53ca4
+points	1	1000	1	28733	fae6ba51
+leafs	2	1000	128	1	15515	4d8e9bb4
+traces	3	500	box	world	1	40156	381b555e
+traces	3	500	capsule	world	1	40149	aaec0eea
+loadmap	maps/pro-q3tourney4.bsp	map	c143ed0e	19	988	3	2000	16
+models	1	1064	c5336140
+patches	1	4086	e9a0503b
+visibility	1	983066	852bc757
+points	1	1000	1	28607	28c6ab94
+leafs	2	1000	128	1	18096	4df3f00c
+traces	3	500	box	world	1	40445	24ac3ece
+traces	3	500	capsule	world	1	40444	ee18271c
+loadmap	maps/q3ctf1.bsp	map	d39ff5c4	7	1541	3	3388	226
+models	1	392	d62f3310
+patches	1	233579	5c35f538
+visibility	1	2385474	f5ceaf04
+points	1	1000	1	28678	2f8411ef
+leafs	2	1000	128	1	17950	4604309e
+traces	3	500	box	world	1	40403	7064df61
+traces	3	500	capsule	world	1	40406	176d09ec
+loadmap	maps/q3ctf2.bsp	map	a5534cd1	51	2775	5	5826	536
+models	1	2856	19c032c7
+patches	1	553984	10cb92b7
+visibility	1	7720056	f52d186d
+points	1	1000	1	29598	7b4b04ce
+leafs	2	1000	128	1	15962	9a2b8641
+traces	3	500	box	world	1	40300	40e89bc7
+traces	3	500	capsule	world	1	40295	f21c983e
+loadmap	maps/q3ctf3.bsp	map	f5be9501	5	3206	2	7024	506
+models	1	280	57c96a3b
+patches	1	564560	8f0ece12
+visibility	1	10300884	1e0faef7
+points	1	1000	1	29500	a2725edf
+leafs	2	1000	128	1	17441	0a50fbfd
+traces	3	500	box	world	1	40365	d3603aed
+traces	3	500	capsule	world	1	40352	a165796a
+loadmap	maps/q3ctf4.bsp	map	c0a13591	29	776	1	1281	26
+models	1	1624	31470953
+patches	1	85942	c4a16be8
+visibility	1	607614	4bdafeb6
+points	1	1000	1	27722	7c628b11
+leafs	2	1000	128	1	15323	a486597f
+traces	3	500	box	world	1	40278	b3fe88de
+traces	3	500	capsule	world	1	40271	fdd879fe
+loadmap	maps/q3dm0.bsp	map	10c6336a	14	1672	5	3330	46
+models	1	784	2e1c6a19
+patches	1	56399	2b62c0a7
+visibility	1	2807294	e2775930
+points	1	1000	1	28606	389ef1a8
+leafs	2	1000	128	1	16310	518b6a8e
+traces	3	500	box	world	1	40085	86991401
+traces	3	500	capsule	world	1	40079	7fb34661
+loadmap	maps/q3dm1.bsp	map	73e12e27	1	942	2	2109	113
+models	1	56	d3402ca4
+patches	1	268002	bee7c01c
+visibility	1	893964	28953eb3
+points	1	1000	1	24793	6a46e5b8
+leafs	2	1000	128	1	17089	f02cacda
+traces	10	1000	box	world	1	81013	09008041
+traces	11	1000	box	world	1	81180	e0bfe37a
+traces	12	1000	box	world	1	81021	7cecdaf4
+traces	13	1000	box	world	1	81099	a09632c2
+traces	14	1000	box	world	1	81074	755e52c7
+traces	15	1000	box	world	1	80952	5d91ca0c
+traces	16	1000	box	world	1	81121	551e6b18
+traces	17	1000	box	world	1	81111	d4f2cce8
+traces	18	1000	box	world	1	81091	040d8265
+traces	19	1000	box	world	1	81086	65e3c88b
+traces	10	1000	capsule	world	1	81008	66895fcb
+traces	11	1000	capsule	world	1	81159	7b2bda4b
+traces	12	1000	capsule	world	1	81008	07209dde
+traces	13	1000	capsule	world	1	81096	75d19575
+traces	14	1000	capsule	world	1	81095	fff29203
+traces	15	1000	capsule	world	1	80966	b27827d6
+traces	16	1000	capsule	world	1	81090	4d07d9f7
+traces	17	1000	capsule	world	1	81113	ef207bce
+traces	18	1000	capsule	world	1	81073	f1464f69
+traces	19	1000	capsule	world	1	81105	4a0f4a25
+loadmap	maps/q3dm10.bsp	map	e3a25790	3	1382	1	2931	220
+models	1	168	32be990e
+patches	1	133692	678ecdbc
+visibility	1	1919604	5fe74924
+points	1	1000	1	29254	95a303ae
+leafs	2	1000	128	1	18558	8033bb28
+traces	3	500	box	world	1	40436	b90b04aa
+traces	3	500	capsule	world	1	40464	2810911e
+loadmap	maps/q3dm11.bsp	map	54c134cb	33	3210	3	7110	102
+models	1	1848	8c2eeee4
+patches	1	119975	9024e74b
+visibility	1	10326576	7c593d6f
+points	1	1000	1	29640	9d490807
+leafs	2	1000	128	1	15682	969957aa
+traces	3	500	box	world	1	40255	cc5b853a
+traces	3	500	capsule	world	1	40256	965e86a7
+loadmap	maps/q3dm12.bsp	map	73826cc9	64	2463	11	5651	254
+models	1	3584	8e5c8dad
+patches	1	180513	cb76af6e
+visibility	1	6083616	5832a118
+points	1	1000	1	29433	964c539c
+leafs	2	1000	128	1	16060	2f68daea
+traces	3	500	box	world	1	40371	4fbbfd4f
+traces	3	500	capsule	world	1	40368	b5b6a13e
+loadmap	maps/q3dm13.bsp	map	1a1f4838	4	1697	3	3372	81
+models	1	224	7de8e438
+patches	1	176558	421ad8d3
+visibility	1	2891694	8d216212
+points	1	1000	1	28686	39697945
+leafs	2	1000	128	1	17081	ad120e58
+traces	3	500	box	world	1	40559	13351e7f
+traces	3	500	capsule	world	1	40569	4a13d0d4
+loadmap	maps/q3dm14.bsp	map	2b2b030d	17	2484	2	5356	315
+models	1	952	21938080
+patches	1	246582	9ceae7d4
+visibility	1	6187650	5d7b8d87
+points	1	1000	1	29158	5b173b80
+leafs	2	1000	128	1	17806	2f1f6fd4
+traces	3	500	box	world	1	40436	f310d4c2
+traces	3	500	capsule	world	1	40444	cd3d1d57
+loadmap	maps/q3dm15.bsp	map	69c0fa30	21	2232	1	4949	312
+models	1	1176	3e730f6a
+patches	1	243783	ad2882b5
+visibility	1	4997454	7e29a1d6
+points	1	1000	1	29486	e7e4600f
+leafs	2	1000	128	1	17471	7dfdc6e7
+traces	3	500	box	world	1	40544	631fd292
+traces	3	500	capsule	world	1	40535	86db1dcf
+loadmap	maps/q3dm16.bsp	map	455f6578	12	1097	1	2076	101
+models	1	672	7ee4235b
+patches	1	86610	4e47bfdf
+visibility	1	1211094	a917627e
+points	1	1000	1	28372	d7c94b9b
+leafs	2	1000	128	1	15117	d01bb93d
+traces	3	500	box	world	1	40396	b87107e1
+traces	3	500	capsule	world	1	40408	79c581ca
+loadmap	maps/q3dm17.bsp	map	83f07bfc	20	424	1	756	32
+models	1	1120	587a6248
+patches	1	69316	c23ac9f0
+visibility	1	182750	b53d30a8
+points	1	1000	1	26740	68bf6af7
+leafs	2	1000	128	1	13498	543c060a
+traces	10	1000	box	world	1	80612	aee29899
+traces	11	1000	box	world	1	80540	4c0eb8e4
+traces	12	1000	box	world	1	80514	bddff785
+traces	13	1000	box	world	1	80497	ab8b3f38
+traces	14	1000	box	world	1	80528	aad4e8f6
+traces	15	1000	box	world	1	80463	3c705e3b
+traces	16	1000	box	world	1	80527	e20693c3
+traces	17	1000	box	world	1	80483	b73439d7
+traces	18	1000	box	world	1	80516	bfb9b47e
+traces	19	1000	box	world	1	80530	0358112b
+traces	10	1000	capsule	world	1	80612	2ac189cd
+traces	11	1000	capsule	world	1	80542	351fac31
+traces	12	1000	capsule	world	1	80514	7056bd09
+traces	13	1000	capsule	world	1	80497	fd2023ba
+traces	14	1000	capsule	world	1	80530	035226b2
+traces	15	1000	capsule	world	1	80463	f97db840
+traces	16	1000	capsule	world	1	80531	d0b6daf7
+traces	17	1000	capsule	world	1	80483	76042576
+traces	18	1000	capsule	world	1	80514	52561941
+traces	19	1000	capsule	world	1	80530	b7ccce35
+traces	20	1000	box	submodel	1	160106	78039917
+traces	21	1000	box	submodel	1	160099	6ef9bcfb
+traces	20	1000	capsule	submodel	1	160105	c06ff078
+traces	21	1000	capsule	submodel	1	160097	7875ba52
+loadmap	maps/q3dm18.bsp	map	1c2e6ea5	19	1890	1	3362	222
+models	1	1064	d2b419f9
+patches	1	248235	9e43b539
+visibility	1	3585336	5b32ff76
+points	1	1000	1	28686	c926450c
+leafs	2	1000	128	1	14515	8bc927f1
+traces	3	500	box	world	1	40324	6884ff16
+traces	3	500	capsule	world	1	40321	f0c279c4
+loadmap	maps/q3dm19.bsp	map	8a5eb00f	18	206	1	434	0
+models	1	1008	b86507f3
+patches	1	0	00000000
+visibility	1	43884	46699972
+points	1	1000	1	28609	ac5395ba
+leafs	2	1000	128	1	13182	5c4dc75f
+traces	3	500	box	world	1	40273	5502e573
+traces	3	500	capsule	world	1	40277	788f9760
+loadmap	maps/q3dm2.bsp	map	7794ee14	3	1147	4	2484	236
+models	1	168	4da70d96
+patches	1	205088	5eb2c3dc
+visibility	1	1323644	c535151f
+points	1	1000	1	28091	65e56050
+leafs	2	1000	128	1	17928	97eaf8d1
+traces	3	500	box	world	1	40454	dc3791a0
+traces	3	500	capsule	world	1	40461	f0e3c2e6
+loadmap	maps/q3dm3.bsp	map	df40e3cd	1	521	2	1172	109
+models	1	56	267d5e73
+patches	1	111716	ffac3aaf
+visibility	1	275094	c4fc54fa
+points	1	1000	1	23995	84dbe2ff
+leafs	2	1000	128	1	15997	9a888e30
+traces	3	500	box	world	1	40472	4156d409
+traces	3	500	capsule	world	1	40464	7e3cd905
+loadmap	maps/q3dm4.bsp	map	4fe9a7fb	10	1678	3	3340	375
+models	1	560	707aefc1
+patches	1	348417	39259e50
+visibility	1	2827436	8d9fddb6
+points	1	1000	1	28107	fb6a6c6b
+leafs	2	1000	128	1	14869	db81a24a
+traces	3	500	box	world	1	40308	91f5ebcc
+traces	3	500	capsule	world	1	40350	eef950a6
+loadmap	maps/q3dm5.bsp	map	70e37172	4	1055	1	2245	226
+models	1	224	ba7e50ef
+patches	1	180868	6a84d302
+visibility	1	1120416	8be8a080
+points	1	1000	1	28726	40c54cb9
+leafs	2	1000	128	1	19054	c27be2e1
+traces	3	500	box	world	1	40504	93d5487c
+traces	3	500	capsule	world	1	40499	a2b27470
+loadmap	maps/q3dm6.bsp	map	bcf6d70c	4	2612	4	5108	358
+models	1	224	54bf98c7
+patches	1	307475	1f22630e
+visibility	1	6840834	91f04f32
+points	1	1000	1	29434	35720c4f
+leafs	2	1000	128	1	18854	53536e89
+traces	10	1000	box	world	1	81084	620affc5
+traces	11	1000	box	world	1	80814	8d6ab794
+traces	12	1000	box	world	1	80820	edfe20b4
+traces	13	1000	box	world	1	80871	c599e1be
+traces	14	1000	box	world	1	80954	a6fb7514
+traces	15	1000	box	world	1	80932	8b00818b
+traces	16	1000	box	world	1	80923	f196df1d
+traces	17	1000	box	world	1	81033	526db0e9
+traces	18	1000	box	world	1	80954	d00ac7f4
+traces	19	1000	box	world	1	80909	b1fe2a25
+traces	10	1000	capsule	world	1	81099	07a8f951
+traces	11	1000	capsule	world	1	80840	4529e1cc
+traces	12	1000	capsule	world	1	80839	1195d400
+traces	13	1000	capsule	world	1	80896	68ac3f4d
+traces	14	1000	capsule	world	1	80987	7023b1c6
+traces	15	1000	capsule	world	1	80937	b3e538ba
+traces	16	1000	capsule	world	1	80917	995f242b
+traces	17	1000	capsule	world	1	81047	beee42ea
+traces	18	1000	capsule	world	1	80982	2235c02d
+traces	19	1000	capsule	world	1	80935	83de1fc6
+traces	20	1000	box	submodel	1	160102	45b19390
+traces	21	1000	box	submodel	1	160090	86b1c1b6
+traces	20	1000	capsule	submodel	1	160076	6d383839
+traces	21	1000	capsule	submodel	1	160074	1a8260eb
+loadmap	maps/q3dm7.bsp	map	40842d71	8	2333	3	4840	189
+models	1	448	29a81095
+patches	1	210317	c9131aac
+visibility	1	5459226	acdf5556
+points	1	1000	1	29295	86de149c
+leafs	2	1000	128	1	17104	65055644
+traces	3	500	box	world	1	40526	a0d30219
+traces	3	500	capsule	world	1	40521	b84c9049
+loadmap	maps/q3dm8.bsp	map	13beded5	29	1117	4	2382	357
+models	1	1624	45ef51f2
+patches	1	293150	8df1c3ad
+visibility	1	1255514	5d5ac72d
+points	1	1000	1	28863	a987853a
+leafs	2	1000	128	1	14579	c31e5081
+traces	3	500	box	world	1	40173	68764474
+traces	3	500	capsule	world	1	40154	3f2175aa
+loadmap	maps/q3dm9.bsp	map	9c64ee6a	27	2197	5	4400	402
+models	1	1512	416595af
+patches	1	292098	efa99f31
+visibility	1	4842194	b51a7ba5
+points	1	1000	1	30685	dc54d311
+leafs	2	1000	128	1	16316	96fd81d5
+traces	3	500	box	world	1	40175	92771e57
+traces	3	500	capsule	world	1	40173	62eefcc8
+loadmap	maps/q3tourney1.bsp	map	5657288a	4	731	2	1587	343
+models	1	224	555d99b5
+patches	1	318501	c5fe80f9
+visibility	1	539484	b6697d4d
+points	1	1000	1	28183	7de25a8c
+leafs	2	1000	128	1	16751	4c1060e0
+traces	3	500	box	world	1	40308	88f3536b
+traces	3	500	capsule	world	1	40332	44bcec7a
+loadmap	maps/q3tourney2.bsp	map	9dea9981	11	1994	1	4180	206
+models	1	616	eec83054
+patches	1	162504	4f21cfe0
+visibility	1	3990000	d723bd02
+points	1	1000	1	28923	8b671908
+leafs	2	1000	128	1	15877	e8d2b62c
+traces	3	500	box	world	1	40260	912b2f4f
+traces	3	500	capsule	world	1	40264	83addcc8
+loadmap	maps/q3tourney3.bsp	map	eff2d3cb	15	985	2	2019	119
+models	1	840	8a290c5e
+patches	1	86516	3997625b
+visibility	1	977126	32b3d487
+points	1	1000	1	29373	e7c57f02
+leafs	2	1000	128	1	16532	8d448720
+traces	3	500	box	world	1	40494	63bbe526
+traces	3	500	capsule	world	1	40496	8b1ad064
+loadmap	maps/q3tourney4.bsp	map	91c6b773	17	845	3	1705	16
+models	1	952	a75818e3
+patches	1	4086	e9a0503b
+visibility	1	719946	55ad54af
+points	1	1000	1	28888	a9d81edf
+leafs	2	1000	128	1	19741	844e91bd
+traces	3	500	box	world	1	40413	6d29c991
+traces	3	500	capsule	world	1	40397	3a829cab
+loadmap	maps/q3tourney5.bsp	map	c363a87c	2	329	1	708	59
+models	1	112	69ee7b1a
+patches	1	39149	50fddb34
+visibility	1	110550	dde3e9fc
+points	1	1000	1	31474	b4d474c9
+leafs	2	1000	128	1	13852	4ba8668f
+traces	3	500	box	world	1	40649	99f4248b
+traces	3	500	capsule	world	1	40654	f4103093
+loadmap	maps/q3tourney6.bsp	map	2de10130	22	916	1	1459	4
+models	1	1232	cbdb8ca7
+patches	1	7637	de425ed7
+visibility	1	845474	5bcf6838
+points	1	1000	1	28044	79d468fe
+leafs	2	1000	128	1	15182	a0f5b456
+traces	3	500	box	world	1	40260	33757df2
+traces	3	500	capsule	world	1	40254	b96cc798
+loadmap	maps/q3tourney6_ctf.bsp	map	e45d877b	22	940	1	1498	4
+models	1	1232	34004a75
+patches	1	7637	de425ed7
+visibility	1	890186	11658bc6
+points	1	1000	1	28558	52a6e5a3
+leafs	2	1000	128	1	14606	a7315e6f
+traces	3	500	box	world	1	40233	2d6a4982
+traces	3	500	capsule	world	1	40232	3931265f
+loadmap	maps/test_bigbox.bsp	map	e5686f3b	1	1	1	8	0
+models	1	56	275d6caa
+patches	1	0	00000000
+visibility	1	14	537f3c5e
+points	1	1000	1	20124	9ab21e57
+leafs	2	1000	128	1	11014	43201b6d
+traces	3	500	box	world	1	40000	d56143fc
+traces	3	500	capsule	world	1	40000	d4b252ce

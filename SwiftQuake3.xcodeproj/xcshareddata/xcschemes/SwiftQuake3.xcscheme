@@ -111,6 +111,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "Quake3CollisionTests"
+               BuildableName = "Quake3CollisionTests"
+               BlueprintName = "Quake3CollisionTests"
+               ReferencedContainer = "container:Engine">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "Quake3HostTests"
                BuildableName = "Quake3HostTests"
                BlueprintName = "Quake3HostTests"

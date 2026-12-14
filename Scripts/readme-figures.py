@@ -39,6 +39,7 @@ def capture_rows():
                 'Commands and variables': ['command-buffer.txt', 'command-tokens.tsv', 'cvars.txt', 'cvar-limit.txt'],
                 'Text and scripts': ['text.txt', 'script-tokens.txt'],
                 'Game data': ['assets-images.txt', 'assets-models.txt', 'assets-materials.txt', 'retail-assets.tsv'],
+                'Collision': ['collision.txt', 'retail-collision.tsv'],
                 'Build identity': ['reference-identity.tsv']}
     files = {file.name: file for file in [*ROOT.glob('Engine/Tests/*/Fixtures/*'), *ROOT.glob('Reference/Fixtures/*')]
              if file.suffix in ('.txt', '.tsv')}
@@ -105,14 +106,14 @@ def parity(theme):
     rows = sorted(capture_rows().items(), key=lambda row: -row[1])
     total = sum(value for _, value in rows)
     others = [row for row in rows if row[0] != 'Maths']
-    f = Figure('Lines of reference captures the port is checked against', 408, theme)
+    f = Figure('Lines of reference captures the port is checked against', 444, theme)
     f.heading(f'{total:,} lines of reference captures to match',
               "Nearly all come from id's own C code. The tests and the parity script check every line.")
     f.text(28, 146, f'{dict(rows)["Maths"]:,}', 46, weight=700)
     f.text(28, 174, 'are maths: 1,000 seeded inputs', 14, 'soft')
     f.text(28, 194, 'for each function, compared', 14, 'soft')
     f.text(28, 214, 'bit for bit.', 14, 'soft')
-    f.line([(268, 100), (268, 374)])
+    f.line([(268, 100), (268, 410)])
     f.text(462, 112, 'All other lines, by subject', 13, 'soft', 600)
     bars(f, others, 462, 126, 320, lambda _: 'warm', lambda value: f'{value:,}', 36)
     return f
@@ -123,7 +124,7 @@ def layers(theme):
              ('Backends', [('MetalRenderer', 'Metal 4', 0), ('Audio', 'PHASE', 0)]),
              ('Game', [('Host', 'clock, events', 1), ('Client', 'view, demos', 0), ('Server', 'world, clients', 0),
                        ('BotLibrary', 'navigation', 0)]),
-             ('Runtime', [('VM', 'QVM bytecode', 0), ('Networking', 'UDP, deltas', 0), ('Collision', 'traces', 0)]),
+             ('Runtime', [('VM', 'QVM bytecode', 0), ('Networking', 'UDP, deltas', 0), ('Collision', 'traces', 1)]),
              ('Data', [('Assets', 'maps, models, art', 1), ('FileSystem', 'PK3, saved files', 1)]),
              ('Core', [('Commands', 'console, keys', 1), ('Foundation', 'maths, text', 1)])]
     f = Figure('The thirteen engine modules and two programs, in layers', 520, theme)

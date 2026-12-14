@@ -6,9 +6,10 @@ ioquake3 differs from 1.32b in places Phase 1 must match (Reference/DIFFERENCES.
 decides (design doc D-6). These files compile for arm64 with the few edits listed in EDITS, so for them
 the oracle is id's code itself. id's tree is read, never written to.
 
-Three programs are built. `idcapture` has no file system. `idcapture-files` adds id's files.c and unzip.c; it
+Four programs are built. `idcapture` has no file system. `idcapture-files` adds id's files.c and unzip.c; it
 runs each `files-*.script` in a private folder filled from the script's `pak` and `loose` steps.
 `idcapture-assets` adds id's decoders and the JPEG library that came with them, for each `assets-*.script`.
+`idcapture-collision` adds id's collision code, for the script that collision.py makes.
 
 Nothing built here is linked into, or copied into, the port.
 """
@@ -22,6 +23,8 @@ import sys
 import zipfile
 import zlib
 
+import collision
+
 HERE = Path(__file__).resolve().parent
 ID_FILES = ['qcommon/cmd.c', 'qcommon/cvar.c', 'qcommon/common.c', 'qcommon/md4.c',
             'game/q_math.c', 'game/q_shared.c', 'client/cl_keys.c']
@@ -33,6 +36,7 @@ INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_mo
 JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
     'jcomapi', 'jdapimin', 'jdapistd', 'jdatasrc', 'jdcoefct', 'jdcolor', 'jddctmgr', 'jdhuff', 'jdinput', 'jdmainct',
     'jdmarker', 'jdmaster', 'jdpostct', 'jdsample', 'jerror', 'jidctflt', 'jmemmgr', 'jmemnobs', 'jutils')]
+COLLISION_FILES = [f'qcommon/cm_{name}.c' for name in ('load', 'patch', 'polylib', 'test', 'trace')]
 HEADER_FOLDERS = ['qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix', 'jpeg-6']
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
@@ -58,6 +62,15 @@ EDITS = {
         # The capture's own clock (host.c) is linked instead.
         ('int Sys_Milliseconds (void)', 'int Sq3_UnixMilliseconds (void)'),
     ],
+    'qcommon/cm_trace.c': [('\tlong i;', '\tint i;'), ('* ( long * ) &y', '* ( int * ) &y')],
+    # id refuses its own handle for a temporary capsule, so nothing could ever be traced against one.
+    'qcommon/cm_load.c': [('if ( handle == BOX_MODEL_HANDLE ) {',
+                           'if ( handle == BOX_MODEL_HANDLE || handle == CAPSULE_MODEL_HANDLE ) {')],
+    # Where both triangles of a cell are flat, id reads the plane in front of its list: nearly always zeros, which
+    # give no plane. The copy says so.
+    'qcommon/cm_patch.c': [('\tswitch ( k ) {\n\tcase 0:\t// top border',
+                            '\tif ( CM_GridPlane( gridPlanes, i, j, 0 ) == -1 ) {\n\t\treturn -1;\n\t}\n'
+                            '\tswitch ( k ) {\n\tcase 0:\t// top border')],
     # A count kept in a qboolean: signed, so clamped at zero, in the Windows build; unsigned for clang.
     'client/keys.h': [('extern\tqboolean\tanykeydown;', 'extern\tint\t\t\tanykeydown;')],
 }
@@ -67,6 +80,10 @@ COMPILE = ['xcrun', 'clang', '-arch', 'arm64', '-std=gnu89', '-w', '-O2', '-ffp-
 
 # Folder listings go through files.c of the capture program, which sorts them.
 SORTED_LISTINGS = ['-Dopendir=Sq3_OpenFolder', '-Dreaddir=Sq3_ReadFolder', '-Dclosedir=Sq3_CloseFolder']
+
+# id's hunk keeps addresses in an int, so the collision files allocate from the capture program's own. Its release
+# builds had no assertions, and one of them fails for a capsule that grazes a sphere.
+COLLISION_FLAGS = ['-DHunk_Alloc=Sq3_HunkAlloc', '-DNDEBUG']
 
 
 def id_source():
@@ -84,7 +101,8 @@ def stage_source(source, staged):
         (staged / folder).mkdir(parents=True)
         for header in (source / folder).glob('*.h'):
             shutil.copy2(header, staged / folder / header.name)
-    for name in ID_FILES + FILE_SYSTEM_FILES + INCLUDED_FILES + JPEG_FILES + [name for name in EDITS if name.endswith('.h')]:
+    for name in ID_FILES + FILE_SYSTEM_FILES + INCLUDED_FILES + JPEG_FILES + COLLISION_FILES \
+            + [name for name in EDITS if name.endswith('.h')]:
         text = (source / name).read_bytes()
         for old, new in EDITS.get(name, []):
             if text.count(old.encode()) != 1:
@@ -115,7 +133,8 @@ def link(program, sources, destination, staged, *flags):
     objects = []
     for file in sources:
         output = destination / f'{program.name}-{file.stem}-{file.parent.name}.o'
-        extra = SORTED_LISTINGS if file.name == 'unix_shared.c' else []
+        extra = (SORTED_LISTINGS if file.name == 'unix_shared.c' else
+                 COLLISION_FLAGS if file.name.startswith('cm_') else [])
         subprocess.run([*COMPILE, *flags, *extra, '-I', staged, '-I', HERE / 'id', '-c', file, '-o', output], check=True)
         objects.append(output)
     stubs = destination / f'{program.name}-stubs.c'
@@ -124,18 +143,21 @@ def link(program, sources, destination, staged, *flags):
 
 
 def build(destination=HERE / 'build/id'):
-    """Builds the capture programs and returns the path of the first; the others have `-files` and `-assets` added."""
+    """Builds the capture programs and returns the path of the first; the others add `-files`, `-assets` or `-collision`."""
     staged = destination / 'source'
     stage_source(id_source(), staged)
     engine = [staged / name for name in ID_FILES]
     files = engine + [staged / name for name in FILE_SYSTEM_FILES]
     decoders = sorted((HERE / 'id').glob('assets*.c'))
-    verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders]
+    verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders and file.name != 'collision.c']
     program = destination / 'idcapture'
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
     link(destination / 'idcapture-files', files + verbs, destination, staged, '-DSQ3_FILE_SYSTEM')
     link(destination / 'idcapture-assets', files + verbs + decoders + [staged / name for name in JPEG_FILES],
          destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_ASSETS')
+    link(destination / 'idcapture-collision',
+         files + verbs + [HERE / 'id/collision.c'] + [staged / name for name in COLLISION_FILES],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_COLLISION')
     return program
 
 
@@ -175,12 +197,14 @@ def fill_folder(script, folder):
 def capture(program, work):
     """Runs every capture and returns {fixture name: captured bytes}."""
     captured = {}
+    made = work / 'collision.script'
+    made.write_text(collision.script())
     runs = [('math.txt', ['math'])]
-    runs += [(f'{script.stem}.txt', ['script', script]) for script in sorted((HERE / 'id/scripts').glob('*.script'))]
+    runs += [(f'{script.stem}.txt', ['script', script]) for script in sorted((HERE / 'id/scripts').glob('*.script')) + [made]]
     for name, arguments in runs:
         output, folder, used = work / name, work, program
-        if name.startswith(('files-', 'assets-')):
-            folder, used = work / Path(name).stem, program.with_name(f'idcapture-{name.split("-")[0]}')
+        if name.startswith(('files-', 'assets-', 'collision')):
+            folder, used = work / Path(name).stem, program.with_name(f'idcapture-{re.split("[-.]", name)[0]}')
             folder.mkdir()
             fill_folder(arguments[1], folder)
         result = subprocess.run([used, *arguments, output], capture_output=True, text=True, timeout=60,
@@ -242,6 +266,37 @@ def capture_retail(program, archives, work):
     kinds['material'] = [name + b'\n' + without_messages(definitions[name]) for name in sorted(definitions)]
     kinds['warning'] = [row + b'\n' for rows in ordered for row in rows if row.startswith(b'print\t')]
     return trace, b'\n'.join(digest_row(kind, blocks) for kind, blocks in sorted(kinds.items())) + b'\n'
+
+
+def capture_retail_collision(program, archives, work):
+    """Runs id's collision code over the owner's maps.
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of what it wrote. A step that
+    loads a map keeps its one row, which has the checksum that clients and servers compare.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    names = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            names |= {entry.filename.lower() for entry in contents.infolist() if entry.filename.lower().endswith('.bsp')}
+    script, output = work / 'retail.script', work / 'retail-collision.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *collision.retail_steps(sorted(names))]) + '\n')
+    subprocess.run([program.with_name('idcapture-collision'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's code stopped on a retail map: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        if step.startswith(b'loadmap'):
+            summary.append(b'\t'.join([step, *(row for row in rows if row.startswith(b'map\t'))]))
+        else:
+            summary.append(digest_row(step.decode(), [without_messages(rows)]))
+    return trace, b'\n'.join(summary) + b'\n'
 
 
 if __name__ == '__main__':

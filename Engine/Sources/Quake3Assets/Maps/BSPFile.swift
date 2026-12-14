@@ -18,6 +18,10 @@ public struct BSPFile: Equatable, Sendable {
     /// The number of models a map can have, the world included (`MAX_SUBMODELS`, `cm_local.h`).
     static let maximumModelCount = 256
 
+    /// The checksum of the whole file, by which a server and its clients check that they have the same map
+    /// (`CM_LoadMap`, `cm_load.c`).
+    public let checksum: UInt32
+
     /// What the map's author placed in it, the world first.
     public let entities: [MapEntity]
 
@@ -79,7 +83,8 @@ public struct BSPFile: Equatable, Sendable {
         let directory = try BSPDirectory(contents: contents, file: file)
         try self.init(
             tree: try TreePart(of: directory), solids: try SolidPart(of: directory),
-            drawing: try DrawingPart(of: directory), light: try LightPart(of: directory), directory: directory)
+            drawing: try DrawingPart(of: directory), light: try LightPart(of: directory),
+            checksum: BlockChecksum.checksum(of: contents), directory: directory)
     }
 
     /// Puts together the parts of a map and checks what needs more than one of them.
@@ -89,11 +94,14 @@ public struct BSPFile: Equatable, Sendable {
     ///   - solids: What things collide with.
     ///   - drawing: What is drawn.
     ///   - light: The entities and the light.
+    ///   - checksum: The checksum of the whole file.
     ///   - directory: The file's directory, for error messages.
     /// - Throws: `MalformedDataError` when a triangle, a fog or the tree is bad.
     private init(
-        tree: TreePart, solids: SolidPart, drawing: DrawingPart, light: LightPart, directory: BSPDirectory
+        tree: TreePart, solids: SolidPart, drawing: DrawingPart, light: LightPart, checksum: UInt32,
+        directory: BSPDirectory
     ) throws(MalformedDataError) {
+        self.checksum = checksum
         entities = light.entities
         materials = solids.materials
         planes = solids.planes
@@ -143,10 +151,11 @@ public struct BSPFile: Equatable, Sendable {
         async let solids = Result { () throws(MalformedDataError) in try SolidPart(of: directory) }
         async let drawing = Result { () throws(MalformedDataError) in try DrawingPart(of: directory) }
         async let light = Result { () throws(MalformedDataError) in try LightPart(of: directory) }
+        async let checksum = BlockChecksum.checksum(of: contents)
         let parts = await (tree, solids, drawing, light)
         return try BSPFile(
             tree: try parts.0.get(), solids: try parts.1.get(), drawing: try parts.2.get(),
-            light: try parts.3.get(), directory: directory)
+            light: try parts.3.get(), checksum: await checksum, directory: directory)
     }
 }
 

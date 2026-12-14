@@ -143,10 +143,17 @@ struct DamagedMapTests {
     }
 
     @Test("No cut or changed byte can crash the decoder")
-    func everyByte() {
-        let contents = BSPBuilder().contents
-        let lightmaps = BSPBuilder().offset(ofLump: 14)
-        for position in contents.indices where position < lightmaps || position >= lightmaps + 98_304 {
+    func everyByte() throws {
+        // Without its light map the file is small, and nearly all that is left is numbers that matter.
+        var builder = BSPBuilder()
+        builder.lumps[BSPLump.lightmaps.rawValue].removeAll()
+        let surfaceCount = builder.lumps[BSPLump.surfaces.rawValue].count / 104
+        for surface in 0..<surfaceCount {
+            builder.patch(-1, inLump: BSPLump.surfaces.rawValue, at: surface * 104 + 28)
+        }
+        let contents = builder.contents
+        _ = try BSPFile(contents: contents, file: "maps/small.bsp")
+        for position in contents.indices {
             for value in [0x00, 0x7F, 0xFF] as [UInt8] {
                 var damaged = contents
                 damaged[position] = value
