@@ -108,9 +108,13 @@ void SV_Shutdown( char *message ) {}
 void CL_Shutdown( void ) {}
 void CL_Disconnect( qboolean showMainMenu ) {}
 void CL_FlushMemory( void ) {}
-void FS_PureServerSetLoadedPaks( const char *sums, const char *names ) {}
 void CL_ConsolePrint( char *text ) {}
 void SCR_UpdateScreen( void ) {}
+
+#ifndef SQ3_FILE_SYSTEM
+/* The first capture program has no file system: these stand in for files.c. */
+void FS_PureServerSetLoadedPaks( const char *sums, const char *names ) {}
+int RunFileStep( int count, char **field ) { return 0; }
 
 /* "exec" reads files that a script defined with the "file" verb. */
 int FS_ReadFile( const char *path, void **buffer ) {
@@ -145,6 +149,7 @@ void QDECL FS_Printf( fileHandle_t file, const char *format, ... ) {
 	va_end( arguments );
 	WriteRow( "write", line );
 }
+#endif
 
 static void RunStep( char *line ) {
 	char *field[MAX_FIELDS], *cursor = line;
@@ -171,7 +176,7 @@ static void RunStep( char *line ) {
 		fileCount++;
 	} else if ( !setjmp( abortframe ) ) {
 		if ( !RunConsoleStep( count, field ) && !RunKeyStep( count, field )
-			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) ) {
+			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}

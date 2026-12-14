@@ -3,22 +3,28 @@
 """Build id's own 1.32b C files for arm64 with a capture program, and replay the capture scripts.
 
 ioquake3 differs from 1.32b in places Phase 1 must match (Reference/DIFFERENCES.md), and the id source
-decides (design doc D-6). These seven files compile for arm64 with the few edits listed in EDITS, so
-for them the oracle is id's code itself. id's tree is read, never written to.
+decides (design doc D-6). These files compile for arm64 with the few edits listed in EDITS, so for them
+the oracle is id's code itself. id's tree is read, never written to.
+
+Two programs are built. `idcapture` has no file system, and `idcapture-files` adds id's files.c and
+unzip.c; it runs each `files-*.script` in a private folder filled from the script's `pak` and `loose` steps.
 
 Nothing built here is linked into, or copied into, the port.
 """
 import ctypes
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 ID_FILES = ['qcommon/cmd.c', 'qcommon/cvar.c', 'qcommon/common.c', 'qcommon/md4.c',
             'game/q_math.c', 'game/q_shared.c', 'client/cl_keys.c']
-HEADER_FOLDERS = ['qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib']
+FILE_SYSTEM_FILES = ['qcommon/files.c', 'qcommon/unzip.c', 'unix/unix_shared.c']
+HEADER_FOLDERS = ['qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix']
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
 EDITS = {
@@ -32,12 +38,26 @@ EDITS = {
         ('CL_AddKeyUpCommands( key, kb );', 'CL_AddKeyUpCommands( key, kb, time );'),
         ('qboolean\tanykeydown;', 'int\t\t\tanykeydown;'),
     ],
+    'qcommon/files.c': [
+        # The size of a pointer, which was 4 bytes.
+        ('qsort( sorted, numfiles, 4, paksort );', 'qsort( sorted, numfiles, sizeof( sorted[0] ), paksort );'),
+        # Without id's product file the game runs as the demo, which the port doesn't have.
+        ('static void FS_SetRestrictions( void ) {\n\tsearchpath_t\t*path;',
+         'static void FS_SetRestrictions( void ) {\n\tsearchpath_t\t*path;\n\treturn;'),
+    ],
+    'unix/unix_shared.c': [
+        # The capture's own clock (host.c) is linked instead.
+        ('int Sys_Milliseconds (void)', 'int Sq3_UnixMilliseconds (void)'),
+    ],
     # A count kept in a qboolean: signed, so clamped at zero, in the Windows build; unsigned for clang.
     'client/keys.h': [('extern\tqboolean\tanykeydown;', 'extern\tint\t\t\tanykeydown;')],
 }
 # id's C targets little-endian Linux without assembly; char is signed, as on every machine id shipped for.
 COMPILE = ['xcrun', 'clang', '-arch', 'arm64', '-std=gnu89', '-w', '-O2', '-ffp-contract=off', '-fsigned-char',
            '-fno-strict-aliasing', '-DC_ONLY', '-D__linux__']
+
+# Folder listings go through files.c of the capture program, which sorts them.
+SORTED_LISTINGS = ['-Dopendir=Sq3_OpenFolder', '-Dreaddir=Sq3_ReadFolder', '-Dclosedir=Sq3_CloseFolder']
 
 
 def id_source():
@@ -55,7 +75,7 @@ def stage_source(source, staged):
         (staged / folder).mkdir(parents=True)
         for header in (source / folder).glob('*.h'):
             shutil.copy2(header, staged / folder / header.name)
-    for name in ID_FILES + [name for name in EDITS if name.endswith('.h')]:
+    for name in ID_FILES + FILE_SYSTEM_FILES + [name for name in EDITS if name.endswith('.h')]:
         text = (source / name).read_bytes()
         for old, new in EDITS.get(name, []):
             if text.count(old.encode()) != 1:
@@ -81,20 +101,63 @@ def write_stubs(objects, path):
     path.write_text('\n'.join(lines) + '\n')
 
 
+def link(program, sources, destination, staged, *flags):
+    """Compiles and links one capture program, with stubs for what its files call but don't have."""
+    objects = []
+    for file in sources:
+        output = destination / f'{program.name}-{file.stem}-{file.parent.name}.o'
+        extra = SORTED_LISTINGS if file.name == 'unix_shared.c' else []
+        subprocess.run([*COMPILE, *flags, *extra, '-I', staged, '-I', HERE / 'id', '-c', file, '-o', output], check=True)
+        objects.append(output)
+    stubs = destination / f'{program.name}-stubs.c'
+    write_stubs(objects, stubs)
+    subprocess.run([*COMPILE, *objects, stubs, '-o', program], check=True)
+
+
 def build(destination=HERE / 'build/id'):
-    """Builds the capture program and returns its path."""
+    """Builds both capture programs and returns the path of the first; the second has `-files` added."""
     staged = destination / 'source'
     stage_source(id_source(), staged)
-    objects = []
-    for file in [staged / name for name in ID_FILES] + sorted((HERE / 'id').glob('*.c')):
-        output = destination / f'{file.stem}-{file.parent.name}.o'
-        subprocess.run([*COMPILE, '-I', staged, '-I', HERE / 'id', '-c', file, '-o', output], check=True)
-        objects.append(output)
-    stubs = destination / 'stubs.c'
-    write_stubs(objects, stubs)
+    engine = [staged / name for name in ID_FILES]
+    verbs = sorted((HERE / 'id').glob('*.c'))
     program = destination / 'idcapture'
-    subprocess.run([*COMPILE, *objects, stubs, '-o', program], check=True)
+    link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
+    link(destination / 'idcapture-files', engine + [staged / name for name in FILE_SYSTEM_FILES] + verbs,
+         destination, staged, '-DSQ3_FILE_SYSTEM')
     return program
+
+
+def unescape(field):
+    """The bytes a script's field stands for: a doubled backslash is one, and \\xNN any byte."""
+    return re.sub(rb'\\(x([0-9a-fA-F]{2})|.)', lambda match: bytes.fromhex(match[2].decode()) if match[2] else match[1],
+                  field.encode('latin-1'))
+
+
+def contents(field):
+    """The bytes a content field describes: `=text`, or `*count text` for the text repeated."""
+    if field.startswith('*'):
+        count, text = field[1:].split(' ', 1)
+        return unescape(text) * int(count)
+    return unescape(field[1:])
+
+
+def fill_folder(script, folder):
+    """Makes the archives (`pak`, path, then names and contents) and files (`loose`, path, content) of a script."""
+    for line in script.read_text().splitlines():
+        verb, *fields = line.split('\t')
+        if verb not in ('pak', 'loose'):
+            continue
+        path = folder / fields[0]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if verb == 'loose':
+            path.write_bytes(contents(fields[1]))
+            continue
+        with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for name, content in zip(fields[1::2], fields[2::2]):
+                # zipfile turns a backslash into a slash only on Windows; a fixed date keeps runs alike.
+                entry = zipfile.ZipInfo(unescape(name).decode('ascii'), (1999, 12, 2, 0, 0, 0))
+                entry.compress_type = zipfile.ZIP_DEFLATED
+                archive.writestr(entry, contents(content))
 
 
 def capture(program, work):
@@ -103,8 +166,13 @@ def capture(program, work):
     runs = [('math.txt', ['math'])]
     runs += [(f'{script.stem}.txt', ['script', script]) for script in sorted((HERE / 'id/scripts').glob('*.script'))]
     for name, arguments in runs:
-        output = work / name
-        result = subprocess.run([program, *arguments, output], capture_output=True, text=True, timeout=60)
+        output, folder, used = work / name, work, program
+        if name.startswith('files-'):
+            folder, used = work / Path(name).stem, program.with_name('idcapture-files')
+            folder.mkdir()
+            fill_folder(arguments[1], folder)
+        result = subprocess.run([used, *arguments, output], capture_output=True, text=True, timeout=60,
+                                cwd=folder, env={**os.environ, 'HOME': str(work)})
         if result.returncode != 0:
             sys.exit(f'idcapture failed on {name}: {result.stderr.strip()} (status {result.returncode})')
         captured[name] = output.read_bytes()

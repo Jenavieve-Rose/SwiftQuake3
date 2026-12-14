@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+import Foundation
 import Quake3Foundation
 import Testing
 
@@ -90,5 +91,13 @@ struct GameTextTests {
         #expect(info.text == "\\b\\2")
         try info.setValue(String(value.dropLast()), forKey: "a")
         #expect(info.text.utf8.count == 1023)
+    }
+
+    @Test("Paths are ordered without case, and the kinds of separator are alike")
+    func comparesPaths() {
+        #expect(GamePath.compare("PAK2.pk3", "pak10.pk3") == .orderedDescending)
+        #expect(GamePath.compare("Maps\\a:b", "maps/A/B") == .orderedSame)
+        #expect(GamePath.compare("\u{E9}", "a") == .orderedAscending)
+        #expect(GamePath.withSlashes("a\\b:c/d") == "a/b/c/d")
     }
 }

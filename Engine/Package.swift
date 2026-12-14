@@ -88,7 +88,7 @@ let testedModules = ["Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "
 /// The names of the tested modules whose test folder has a `Fixtures` folder.
 ///
 /// Tests read fixtures from the source tree, so the folder is kept out of the target instead of copied into it.
-let modulesWithFixtures = ["Quake3Foundation", "Quake3Commands", "Quake3Host"]
+let modulesWithFixtures = ["Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Host"]
 
 /// The engine package: a library for each engine module, the `q3tool` executable and the test targets.
 let package = Package(

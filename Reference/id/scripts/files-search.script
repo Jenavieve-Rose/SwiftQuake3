@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The search order, listings, commands and saved files of files.c.
+# pak <path> then names and contents; loose <path> <content>. A content is =text or *count text.
+pak	data/baseq3/pak0.pk3	default.cfg	=unbindall\x0a	who.txt	=base pak0	only0.txt	=only in pak0	maps/Arena1.bsp	=map one	maps/arena2.bsp	=map two	maps/arena1.aas	=areas	maps/deep/er/far.bsp	=deep	scripts/base.shader	=shader	empty.txt	=	folder/	=	textures/x.y/wall.tga	=wall
+pak	data/baseq3/pak1.pk3	who.txt	=base pak1	maps/arena3.bsp	=map three	maps/ARENA2.bsp	=map two again
+pak	data/baseq3/PAK2.PK3	who.txt	=base pak2	upper.txt	=upper
+pak	data/baseq3/a_custom.pk3	who.txt	=custom a	custom.txt	=a	twice.txt	=first	TWICE.txt	=second
+pak	data/baseq3/pak10.pk3	who.txt	=base pak10	ten.txt	=ten	back\\slash.txt	=backslash
+loose	data/baseq3/who.txt	=base loose
+loose	data/baseq3/loose.txt	=loose base
+loose	data/baseq3/maps/loose.bsp	=loose map
+loose	data/baseq3/maps/arena1.bsp	=loose arena
+loose	data/baseq3/broken.pk3	=this is no archive
+loose	data/baseq3/notes.pk3/inside.txt	=a folder named like an archive
+loose	data/outside.txt	=outside the game
+pak	cd/baseq3/pak0.pk3	cd.txt	=cd pak	who.txt	=cd pak0
+loose	cd/baseq3/loose.txt	=loose cd
+loose	cd/baseq3/cdloose.txt	=cd loose
+loose	home/baseq3/loose.txt	=loose home
+loose	home/baseq3/mine.cfg	=set mine 1\x0a
+pak	home/baseq3/mine.pk3	mine.txt	=mine
+pak	data/mod/pak0.pk3	who.txt	=mod pak0	mod.txt	=mod	maps/modmap.bsp	=mod map
+loose	data/mod/description.txt	=A mod with a title that is longer than forty-eight bytes
+loose	home/mod/modloose.txt	=mod loose home
+pak	data/parent/pak0.pk3	who.txt	=parent	parent.txt	=parent
+loose	data/nopak/readme.txt	=no archive here
+pak	home/HomeMod/a.pk3	h.txt	=h
+loose	cd/cdmod/description.txt	=On the disc
+pak	cd/cdmod/z.pk3	z.txt	=z
+force	fs_basepath	data
+force	fs_homepath	home
+force	fs_cdpath	cd
+mount
+# Order: home, data, disc; archives by name, then loose files.
+read	who.txt
+read	loose.txt
+read	cdloose.txt
+read	cd.txt
+read	mine.txt
+read	only0.txt
+read	upper.txt
+read	ten.txt
+read	custom.txt
+read	twice.txt
+read	maps/arena1.bsp
+read	maps/arena2.bsp
+read	MAPS\\ARENA3.BSP
+read	/who.txt
+read	\\who.txt
+read	//who.txt
+read	empty.txt
+read	folder/
+read	back/slash.txt
+read	back\\slash.txt
+read	maps:arena3.bsp
+read	nothing.txt
+read	../outside.txt
+read	maps/../who.txt
+read	a::b
+read	textures/x.y/wall.tga
+read	maps/loose.bsp
+read	mod.txt
+exists	who.txt
+exists	WHO.TXT
+exists	maps/loose.bsp
+exists	nothing.txt
+exists	loose.txt
+exists	empty.txt
+inpak	who.txt
+inpak	loose.txt
+inpak	maps/loose.bsp
+inpak	/cd.txt
+inpak	..
+inpak	Maps/Arena1.bsp
+# Listings.
+list	maps	.bsp
+list	maps/	.bsp
+list	maps	bsp
+list	maps	
+list	MAPS	.BSP
+list	map	.bsp
+list		.txt
+list		.cfg
+list		/
+list	scripts	.shader
+list	maps/deep	.bsp
+list	maps/deep/er	.bsp
+list	nothing	.bsp
+list	textures	.tga
+list		.pk3
+mods
+# Console commands.
+now	path
+now	dir
+now	dir maps
+now	dir maps .bsp
+now	dir maps .bsp extra
+now	fdir
+now	fdir *.bsp
+now	fdir maps/*arena1*
+now	fdir who
+now	touchfile
+now	touchFile
+now	touchFile who.txt
+now	touchFile nothing.txt
+now	exec mine
+now	exec default
+# Saved files go to the home folder of the current game.
+save	saved.txt	first
+read	saved.txt
+written	saved.txt
+written	who.txt
+save	demos/new/one.txt	made folders
+read	demos/new/one.txt
+save	../escaped.txt	no
+save	a::b	no
+read	saved.txt
+# A mod, and a mod on another mod.
+force	fs_game	mod
+remount	0
+buffer
+run
+read	who.txt
+read	mod.txt
+read	modloose.txt
+read	loose.txt
+read	only0.txt
+save	modsaved.txt	in the mod
+read	modsaved.txt
+list	maps	.bsp
+mods
+remount	0
+force	fs_basegame	parent
+remount	5
+now	path
+read	who.txt
+read	parent.txt
+force	fs_game	
+remount	5
+read	who.txt
+read	parent.txt
+read	mod.txt
+save	parentsaved.txt	in the parent
+now	path
+force	fs_basegame	
+force	fs_game	BASEQ3
+remount	0
+now	path
+read	modsaved.txt

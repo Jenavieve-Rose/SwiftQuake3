@@ -1,0 +1,318 @@
+> pak	data/baseq3/pak0.pk3	default.cfg	=unbindall\x0a	who.txt	=base pak0	only0.txt	=only in pak0	maps/Arena1.bsp	=map one	maps/arena2.bsp	=map two	maps/arena1.aas	=areas	maps/deep/er/far.bsp	=deep	scripts/base.shader	=shader	empty.txt	=	folder/	=	textures/x.y/wall.tga	=wall
+> pak	data/baseq3/pak1.pk3	who.txt	=base pak1	maps/arena3.bsp	=map three	maps/ARENA2.bsp	=map two again
+> pak	data/baseq3/PAK2.PK3	who.txt	=base pak2	upper.txt	=upper
+> pak	data/baseq3/a_custom.pk3	who.txt	=custom a	custom.txt	=a	twice.txt	=first	TWICE.txt	=second
+> pak	data/baseq3/pak10.pk3	who.txt	=base pak10	ten.txt	=ten	back\\slash.txt	=backslash
+> loose	data/baseq3/who.txt	=base loose
+> loose	data/baseq3/loose.txt	=loose base
+> loose	data/baseq3/maps/loose.bsp	=loose map
+> loose	data/baseq3/maps/arena1.bsp	=loose arena
+> loose	data/baseq3/broken.pk3	=this is no archive
+> loose	data/baseq3/notes.pk3/inside.txt	=a folder named like an archive
+> loose	data/outside.txt	=outside the game
+> pak	cd/baseq3/pak0.pk3	cd.txt	=cd pak	who.txt	=cd pak0
+> loose	cd/baseq3/loose.txt	=loose cd
+> loose	cd/baseq3/cdloose.txt	=cd loose
+> loose	home/baseq3/loose.txt	=loose home
+> loose	home/baseq3/mine.cfg	=set mine 1\x0a
+> pak	home/baseq3/mine.pk3	mine.txt	=mine
+> pak	data/mod/pak0.pk3	who.txt	=mod pak0	mod.txt	=mod	maps/modmap.bsp	=mod map
+> loose	data/mod/description.txt	=A mod with a title that is longer than forty-eight bytes
+> loose	home/mod/modloose.txt	=mod loose home
+> pak	data/parent/pak0.pk3	who.txt	=parent	parent.txt	=parent
+> loose	data/nopak/readme.txt	=no archive here
+> pak	home/HomeMod/a.pk3	h.txt	=h
+> loose	cd/cdmod/description.txt	=On the disc
+> pak	cd/cdmod/z.pk3	z.txt	=z
+> force	fs_basepath	data
+> force	fs_homepath	home
+> force	fs_cdpath	cd
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a----------------------\x0a26 files in pk3 files\x0a
+> read	who.txt
+contents	9 dfc239d2 base pak2
+> read	loose.txt
+contents	10 36d84bdc loose home
+> read	cdloose.txt
+contents	8 ab33b6ac cd loose
+> read	cd.txt
+contents	6 b135a0d9 cd pak
+> read	mine.txt
+contents	4 af557683 mine
+> read	only0.txt
+contents	12 f4641125 only in pak0
+> read	upper.txt
+contents	5 858df730 upper
+> read	ten.txt
+contents	3 6c531485 ten
+> read	custom.txt
+contents	1 2aec8e5f a
+> read	twice.txt
+contents	6 e2f8dc94 second
+> read	maps/arena1.bsp
+contents	7 15c58d9a map one
+> read	maps/arena2.bsp
+contents	13 a53872b6 map two again
+> read	MAPS\\ARENA3.BSP
+contents	9 7d078fbf map three
+> read	/who.txt
+contents	9 dfc239d2 base pak2
+> read	\\who.txt
+contents	9 dfc239d2 base pak2
+> read	//who.txt
+contents	10 0e6081de base loose
+> read	empty.txt
+contents	0 c6f640b7 
+> read	folder/
+contents	0 c6f640b7 
+> read	back/slash.txt
+contents	9 55bbdae9 backslash
+> read	back\\slash.txt
+contents	9 55bbdae9 backslash
+> read	maps:arena3.bsp
+missing	-1
+> read	nothing.txt
+missing	-1
+> read	../outside.txt
+missing	-1
+> read	maps/../who.txt
+missing	-1
+> read	a::b
+missing	-1
+> read	textures/x.y/wall.tga
+contents	4 548ce472 wall
+> read	maps/loose.bsp
+contents	9 7b04a232 loose map
+> read	mod.txt
+missing	-1
+> exists	who.txt
+exists	yes
+> exists	WHO.TXT
+exists	yes
+> exists	maps/loose.bsp
+exists	yes
+> exists	nothing.txt
+exists	no
+> exists	loose.txt
+exists	yes
+> exists	empty.txt
+exists	yes
+> inpak	who.txt
+inpak	1516357434
+> inpak	loose.txt
+inpak	-1
+> inpak	maps/loose.bsp
+inpak	-1
+> inpak	/cd.txt
+inpak	-215562531
+> inpak	..
+inpak	-1
+> inpak	Maps/Arena1.bsp
+inpak	-1421705557
+> list	maps	.bsp
+name	arena3.bsp
+name	arena2.bsp
+name	arena1.bsp
+name	loose.bsp
+count	4
+> list	maps/	.bsp
+name	arena3.bsp
+name	arena2.bsp
+name	arena1.bsp
+name	deep/er/far.bsp
+name	loose.bsp
+count	5
+> list	maps	bsp
+name	arena3.bsp
+name	arena2.bsp
+name	arena1.bsp
+name	loose.bsp
+count	4
+> list	maps	
+name	arena3.bsp
+name	arena2.bsp
+name	arena1.bsp
+name	arena1.aas
+name	loose.bsp
+count	5
+> list	MAPS	.BSP
+name	arena3.bsp
+name	arena2.bsp
+name	arena1.bsp
+name	loose.bsp
+count	4
+> list	map	.bsp
+name	/arena3.bsp
+name	/arena2.bsp
+name	/arena1.bsp
+count	3
+> list		.txt
+name	mine.txt
+name	loose.txt
+name	who.txt
+name	upper.txt
+name	ten.txt
+name	back\\slash.txt
+name	only0.txt
+name	empty.txt
+name	custom.txt
+name	twice.txt
+name	cd.txt
+name	cdloose.txt
+count	12
+> list		.cfg
+name	mine.cfg
+name	default.cfg
+count	2
+> list		/
+name	folder/
+name	maps
+name	notes.pk3
+count	3
+> list	scripts	.shader
+name	base.shader
+count	1
+> list	maps/deep	.bsp
+name	er/far.bsp
+count	1
+> list	maps/deep/er	.bsp
+name	far.bsp
+count	1
+> list	nothing	.bsp
+count	0
+> list	textures	.tga
+name	x.y/wall.tga
+count	1
+> list		.pk3
+name	mine.pk3
+name	PAK2.PK3
+name	a_custom.pk3
+name	broken.pk3
+name	pak0.pk3
+name	pak1.pk3
+name	pak10.pk3
+count	7
+> mods
+folder	HomeMod
+title	HomeMod
+folder	mod
+title	A mod with a title that is longer than forty-eig
+folder	parent
+title	parent
+folder	cdmod
+title	cdmod
+> now	path
+print	Current search path:\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a
+> now	dir
+print	usage: dir <directory> [extension]\x0a
+> now	dir maps
+print	Directory of maps \x0a---------------\x0aarena3.bsp\x0aarena2.bsp\x0aarena1.bsp\x0aarena1.aas\x0aloose.bsp\x0a
+> now	dir maps .bsp
+print	Directory of maps .bsp\x0a---------------\x0aarena3.bsp\x0aarena2.bsp\x0aarena1.bsp\x0aloose.bsp\x0a
+> now	dir maps .bsp extra
+print	usage: dir <directory> [extension]\x0a
+> now	fdir
+print	usage: fdir <filter>\x0aexample: fdir *q3dm*.bsp\x0a
+> now	fdir *.bsp
+print	---------------\x0amaps/arena1.bsp\x0amaps/arena2.bsp\x0amaps/arena3.bsp\x0amaps/deep/er/far.bsp\x0amaps/loose.bsp\x0a5 files listed\x0a
+> now	fdir maps/*arena1*
+print	---------------\x0amaps/arena1.aas\x0amaps/arena1.bsp\x0amaps/arena2.bsp\x0amaps/arena3.bsp\x0amaps/deep/er/far.bsp\x0amaps/loose.bsp\x0a6 files listed\x0a
+> now	fdir who
+print	---------------\x0awho.txt\x0a1 files listed\x0a
+> now	touchfile
+print	Usage: touchFile <file>\x0a
+> now	touchFile
+print	Usage: touchFile <file>\x0a
+> now	touchFile who.txt
+> now	touchFile nothing.txt
+> now	exec mine
+print	execing mine\x0a
+> now	exec default
+print	execing default\x0a
+> save	saved.txt	first
+> read	saved.txt
+contents	5 1cbc07bc first
+> written	saved.txt
+exists	yes
+> written	who.txt
+exists	no
+> save	demos/new/one.txt	made folders
+> read	demos/new/one.txt
+contents	12 f65acbbe made folders
+> save	../escaped.txt	no
+print	WARNING: refusing to create relative path "home/baseq3/../escaped.txt"\x0aFailed to open ../escaped.txt\x0a
+> save	a::b	no
+print	WARNING: refusing to create relative path "home/baseq3/a::b"\x0aFailed to open a::b\x0a
+> read	saved.txt
+contents	5 1cbc07bc first
+> force	fs_game	mod
+> remount	0
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/mod\x0adata/mod/pak0.pk3 (3 files)\x0adata/mod\x0acd/mod\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a----------------------\x0a55 files in pk3 files\x0a
+restarted	yes
+> buffer
+buffer	41 0
+> run
+print	couldn't exec q3config.cfg\x0a
+> read	who.txt
+contents	8 a1e17afc mod pak0
+> read	mod.txt
+contents	3 fa6094b7 mod
+> read	modloose.txt
+contents	14 00c54e6c mod loose home
+> read	loose.txt
+contents	10 36d84bdc loose home
+> read	only0.txt
+contents	12 f4641125 only in pak0
+> save	modsaved.txt	in the mod
+> read	modsaved.txt
+contents	10 bee84af9 in the mod
+> list	maps	.bsp
+name	modmap.bsp
+name	arena3.bsp
+name	arena2.bsp
+name	arena1.bsp
+name	loose.bsp
+count	5
+> mods
+folder	HomeMod
+title	HomeMod
+folder	mod
+title	A mod with a title that is longer than forty-eig
+folder	parent
+title	parent
+folder	cdmod
+title	cdmod
+> remount	0
+restarted	no
+> force	fs_basegame	parent
+> remount	5
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/mod\x0adata/mod/pak0.pk3 (3 files)\x0adata/mod\x0acd/mod\x0ahome/parent\x0adata/parent/pak0.pk3 (2 files)\x0adata/parent\x0acd/parent\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a----------------------\x0a86 files in pk3 files\x0a
+restarted	yes
+> now	path
+print	Current search path:\x0ahome/mod\x0adata/mod/pak0.pk3 (3 files)\x0adata/mod\x0acd/mod\x0ahome/parent\x0adata/parent/pak0.pk3 (2 files)\x0adata/parent\x0acd/parent\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a
+> read	who.txt
+contents	8 a1e17afc mod pak0
+> read	parent.txt
+contents	6 6a12c806 parent
+> force	fs_game	
+> remount	5
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/parent\x0adata/parent/pak0.pk3 (2 files)\x0adata/parent\x0acd/parent\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a----------------------\x0a114 files in pk3 files\x0a
+restarted	yes
+> read	who.txt
+contents	6 6a12c806 parent
+> read	parent.txt
+contents	6 6a12c806 parent
+> read	mod.txt
+missing	-1
+> save	parentsaved.txt	in the parent
+> now	path
+print	Current search path:\x0ahome/parent\x0adata/parent/pak0.pk3 (2 files)\x0adata/parent\x0acd/parent\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a
+> force	fs_basegame	
+> force	fs_game	BASEQ3
+> remount	0
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a----------------------\x0a140 files in pk3 files\x0a
+restarted	yes
+> now	path
+print	Current search path:\x0ahome/baseq3/mine.pk3 (1 files)\x0ahome/baseq3\x0adata/baseq3/PAK2.PK3 (2 files)\x0adata/baseq3/pak10.pk3 (3 files)\x0adata/baseq3/pak1.pk3 (3 files)\x0adata/baseq3/pak0.pk3 (11 files)\x0adata/baseq3/a_custom.pk3 (4 files)\x0adata/baseq3\x0acd/baseq3/pak0.pk3 (2 files)\x0acd/baseq3\x0a\x0a
+> read	modsaved.txt
+missing	-1

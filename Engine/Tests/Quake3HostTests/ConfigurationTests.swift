@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Foundation
 import Quake3Commands
+import Quake3FileSystem
 import Quake3Foundation
 import Quake3Host
 import Quake3TestSupport
@@ -9,6 +10,14 @@ import Testing
 /// T1.8: the saved configuration reloads to the same state.
 @Suite("Configuration")
 struct ConfigurationTests {
+    /// The folder that holds the test's game and its saved files.
+    private let workspace: TemporaryWorkspace
+
+    /// Creates the test's folder.
+    ///
+    /// - Throws: The file system's error when the folder can't be made.
+    init() throws { workspace = try TemporaryWorkspace() }
+
     /// Runs lines in a console.
     ///
     /// - Parameters:
@@ -20,15 +29,15 @@ struct ConfigurationTests {
         try console.executeCommandBuffer()
     }
 
-    /// Runs a body with an empty folder, and removes the folder afterwards.
+    /// Returns the files of a small game that has nothing saved yet.
     ///
-    /// - Parameter body: The work to do.
-    /// - Throws: What the body or the file system throws.
-    private func withFolder(_ body: (URL) throws -> Void) throws {
-        let folder = FileManager.default.temporaryDirectory.appending(path: "sq3-\(UUID().uuidString)")
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: folder) }
-        try body(folder)
+    /// - Returns: The files. What they save goes to `home`.
+    /// - Throws: What the file system throws.
+    private func makeFiles() throws -> GameFileSystem {
+        try workspace.makeBaseGame(inFolder: "data", archives: ["pak0.pk3"])
+        return try GameFileSystem(
+            folders: GameFolders(
+                data: workspace.root.appending(path: "data"), saved: workspace.root.appending(path: "home")))
     }
 
     /// Returns the variables a configuration saves, by name.
@@ -42,47 +51,45 @@ struct ConfigurationTests {
 
     @Test("A saved file reloads to the same bindings and values")
     func roundTrip() throws {
-        try withFolder { folder in
-            var first = ConsoleReplay()
-            try run("seta name \"^1Caf\u{E9} // player\"\nseta empty \"\"\nset unsaved 1", in: &first)
-            try run("bind MOUSE1 +attack\nbind z \"+zoom;say a; say b\"\nbind SEMICOLON \"say ;\"", in: &first)
-            try run("bind 0xf8 weapnext\nbind x nothing\nunbind x\ncom_zoneMegs 32", in: &first)
-            first.saveConfiguration(in: folder)
+        let files = try makeFiles()
+        var first = ConsoleReplay()
+        try run("seta name \"^1Caf\u{E9} // player\"\nseta empty \"\"\nset unsaved 1", in: &first)
+        try run("bind MOUSE1 +attack\nbind z \"+zoom;say a; say b\"\nbind SEMICOLON \"say ;\"", in: &first)
+        try run("bind 0xf8 weapnext\nbind x nothing\nunbind x\ncom_zoneMegs 32", in: &first)
+        first.saveConfiguration(in: files)
 
-            var second = ConsoleReplay()
-            try run("bind q quit", in: &second)
-            let data = try Data(contentsOf: folder.appending(path: Configuration.fileName))
-            second.addScript(String(gameBytes: data), at: "q3config.cfg")
-            try run("exec q3config.cfg", in: &second)
-            #expect(second.bindings.all.map(\.key) == first.bindings.all.map(\.key))
-            #expect(second.bindings.all.map(\.command) == first.bindings.all.map(\.command))
-            #expect(savedValues(of: second) == savedValues(of: first))
-            #expect(second.variables["unsaved"] == nil)
-        }
+        var second = ConsoleReplay()
+        try run("bind q quit", in: &second)
+        let script = try #require(try files.contents(of: Configuration.fileName))
+        second.addScript(String(gameBytes: script), at: "q3config.cfg")
+        try run("exec q3config.cfg", in: &second)
+        #expect(second.bindings.all.map(\.key) == first.bindings.all.map(\.key))
+        #expect(second.bindings.all.map(\.command) == first.bindings.all.map(\.command))
+        #expect(savedValues(of: second) == savedValues(of: first))
+        #expect(second.variables["unsaved"] == nil)
     }
 
     @Test("Nothing is written until an archived variable or a binding changes")
     func savesOnlyChanges() throws {
-        try withFolder { folder in
-            let file = folder.appending(path: Configuration.fileName)
-            var console = ConsoleReplay()
-            console.variables.modifiedFlags = .userInfo
-            let beforeChange = console.saveConfiguration(in: folder)
-            #expect(!beforeChange && !FileManager.default.fileExists(atPath: file.path))
-            console.bind(.space, to: "+moveup")
-            let saves = [console.saveConfiguration(in: folder), console.saveConfiguration(in: folder)]
-            #expect(saves == [true, false])
-            #expect(console.variables.modifiedFlags == .userInfo)
-            let files = try FileManager.default.contentsOfDirectory(atPath: folder.path)
-            #expect(files == [Configuration.fileName])
-        }
+        let files = try makeFiles()
+        var console = ConsoleReplay()
+        console.variables.modifiedFlags = .userInfo
+        let beforeChange = console.saveConfiguration(in: files)
+        #expect(!beforeChange && !files.savedFileExists(at: Configuration.fileName))
+        console.bind(.space, to: "+moveup")
+        let saves = [console.saveConfiguration(in: files), console.saveConfiguration(in: files)]
+        #expect(saves == [true, false])
+        #expect(files.savedFileExists(at: Configuration.fileName))
+        #expect(console.variables.modifiedFlags == .userInfo)
     }
 
     @Test("A folder that can't be written to gives id's message")
     func reportsFailure() throws {
+        let files = try makeFiles()
+        try workspace.write(Data("a file where the folder should be".utf8), to: "home")
         var console = ConsoleReplay()
         console.bind(.space, to: "+moveup")
-        let isSaved = console.saveConfiguration(in: URL(filePath: "/nonexistent/folder"))
+        let isSaved = console.saveConfiguration(in: files)
         #expect(!isSaved)
         let rows = console.takeRows()
         #expect(rows == [["print", "Couldn't write q3config.cfg.\n"]])

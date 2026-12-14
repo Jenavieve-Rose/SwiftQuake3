@@ -126,4 +126,12 @@ struct BinaryReaderTests {
 
         #expect(writer.bytes == Array(builder.data))
     }
+
+    @Test("A part loaded by itself reports places in the whole file")
+    func countsFromTheStartOfTheFile() throws {
+        var reader = BinaryReader([1, 0, 2, 0, 3], file: "pak0.pk3", section: "directory", startingAt: 1000)
+        #expect(try reader.read(UInt16.self) == 1 && reader.offset == 1002 && reader.remaining == 3)
+        #expect(throws: MalformedDataError.self) { try reader.read(UInt32.self) }
+        #expect(reader.malformed("bad").offset == 1002)
+    }
 }

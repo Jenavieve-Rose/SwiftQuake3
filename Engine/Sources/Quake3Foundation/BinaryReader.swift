@@ -11,12 +11,21 @@
 /// let identifier = try reader.readText(width: 4)
 /// let version = try reader.read(Int32.self)
 /// ```
+///
+/// A decoder that loads only part of a large file says where the part starts with `startingAt`, so that
+/// ``offset`` and the errors still count from the start of the file.
 public struct BinaryReader: Sendable {
-    /// The whole file, shared by every section's reader.
+    /// The loaded bytes, normally the whole file, shared by every section's reader.
     private let bytes: [UInt8]
 
-    /// The part of the file this reader may read.
+    /// The part of ``bytes`` this reader may read.
     private let range: Range<Int>
+
+    /// The distance in bytes from the start of the file to the first loaded byte.
+    private let origin: Int
+
+    /// The index in ``bytes`` of the next value.
+    private var position: Int
 
     /// The file's name for error messages.
     public let file: String
@@ -25,35 +34,38 @@ public struct BinaryReader: Sendable {
     public let section: String
 
     /// The distance in bytes from the start of the file to the next value.
-    public private(set) var offset: Int
+    public var offset: Int { origin + position }
 
-    /// Creates a reader over a whole file.
+    /// Creates a reader over a whole file, or over a part that was loaded by itself.
     ///
     /// - Parameters:
-    ///   - bytes: The file's contents.
+    ///   - bytes: The file's contents, or the loaded part.
     ///   - file: The file's path in the game's search path, for error messages.
     ///   - section: A name for the data within the file, for error messages. Empty means the whole file.
-    public init(_ bytes: [UInt8], file: String, section: String = "") {
-        self.init(bytes, range: bytes.indices, file: file, section: section)
+    ///   - origin: The distance in bytes from the start of the file to the first of `bytes`.
+    public init(_ bytes: [UInt8], file: String, section: String = "", startingAt origin: Int = 0) {
+        self.init(bytes, range: bytes.indices, origin: origin, file: file, section: section)
     }
 
     /// Creates a reader over part of a file.
     ///
     /// - Parameters:
-    ///   - bytes: The whole file's contents.
+    ///   - bytes: The loaded bytes.
     ///   - range: The readable part, inside `bytes`.
+    ///   - origin: The distance in bytes from the start of the file to the first of `bytes`.
     ///   - file: The file's name.
     ///   - section: The part's name.
-    private init(_ bytes: [UInt8], range: Range<Int>, file: String, section: String) {
+    private init(_ bytes: [UInt8], range: Range<Int>, origin: Int, file: String, section: String) {
         self.bytes = bytes
         self.range = range
         self.file = file
         self.section = section
-        offset = range.lowerBound
+        self.origin = origin
+        position = range.lowerBound
     }
 
     /// The number of bytes left to read.
-    public var remaining: Int { range.upperBound - offset }
+    public var remaining: Int { range.upperBound - position }
 
     /// A Boolean value that indicates whether everything has been read.
     public var isAtEnd: Bool { remaining == 0 }
@@ -72,9 +84,9 @@ public struct BinaryReader: Sendable {
         try require(width)
         var value: Value = 0
         for index in 0..<width {
-            value |= Value(truncatingIfNeeded: bytes[offset + index]) << (8 * index)
+            value |= Value(truncatingIfNeeded: bytes[position + index]) << (8 * index)
         }
-        offset += width
+        position += width
         return value
     }
 
@@ -114,8 +126,8 @@ public struct BinaryReader: Sendable {
     /// - Throws: ``MalformedDataError`` when `count` is negative or too few bytes are left.
     public mutating func readBytes(_ count: Int) throws(MalformedDataError) -> [UInt8] {
         try require(count)
-        defer { offset += count }
-        return Array(bytes[offset..<(offset + count)])
+        defer { position += count }
+        return Array(bytes[position..<(position + count)])
     }
 
     /// Reads text from a field of fixed width.
@@ -140,11 +152,11 @@ public struct BinaryReader: Sendable {
     /// - Returns: The text.
     /// - Throws: ``MalformedDataError`` when no zero byte is left.
     public mutating func readTerminatedText() throws(MalformedDataError) -> String {
-        guard let end = bytes[offset..<range.upperBound].firstIndex(of: 0) else {
+        guard let end = bytes[position..<range.upperBound].firstIndex(of: 0) else {
             throw malformed("text has no terminating zero")
         }
-        defer { offset = end + 1 }
-        return String(gameBytes: bytes[offset..<end])
+        defer { position = end + 1 }
+        return String(gameBytes: bytes[position..<end])
     }
 
     /// Moves past bytes without reading them.
@@ -157,7 +169,7 @@ public struct BinaryReader: Sendable {
     /// - Throws: ``MalformedDataError`` when `count` is negative or too few bytes are left.
     public mutating func skip(_ count: Int) throws(MalformedDataError) {
         try require(count)
-        offset += count
+        position += count
     }
 
     /// Returns a reader limited to part of this one's data.
@@ -179,11 +191,12 @@ public struct BinaryReader: Sendable {
     ) throws(MalformedDataError) -> BinaryReader {
         guard start >= 0, count >= 0, start <= range.count, count <= range.count - start else {
             throw MalformedDataError(
-                file: file, section: name, offset: range.lowerBound,
+                file: file, section: name, offset: origin + range.lowerBound,
                 reason: "\(count) bytes at \(start) lie outside its \(range.count) bytes")
         }
         let lowerBound = range.lowerBound + start
-        return BinaryReader(bytes, range: lowerBound..<(lowerBound + count), file: file, section: name)
+        return BinaryReader(
+            bytes, range: lowerBound..<(lowerBound + count), origin: origin, file: file, section: name)
     }
 
     /// Returns an error at the reader's position, for a decoder that finds a bad value.

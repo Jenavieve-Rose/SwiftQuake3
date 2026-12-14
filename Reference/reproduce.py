@@ -22,6 +22,7 @@ import sys
 import tempfile
 
 import build
+import deflate
 import idcapture
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +33,8 @@ FIXTURE_FOLDERS = {
     ENGINE_TESTS / 'Quake3FoundationTests/Fixtures': ['math.txt', 'script-tokens.txt', 'text.txt'],
     ENGINE_TESTS / 'Quake3CommandsTests/Fixtures': [
         'command-buffer.txt', 'command-tokens.tsv', 'cvar-limit.txt', 'cvars.txt', 'edit-field.txt', 'keys.txt'],
+    ENGINE_TESTS / 'Quake3FileSystemTests/Fixtures': [
+        'deflate.tsv', 'files-handles.txt', 'files-pure.txt', 'files-search.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
@@ -131,7 +134,7 @@ def matches_fixture(name, captured, pin):
 
 
 def main(arguments):
-    captures = capture_id()
+    captures = capture_id() | {'deflate.tsv': deflate.capture()}
     if '--id-only' not in arguments:
         captures |= capture_ioquake3('--no-build' in arguments)
         if unmade := FIXTURES.keys() - captures.keys():

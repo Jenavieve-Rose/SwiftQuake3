@@ -15,7 +15,8 @@ struct RetailDataTests {
         let baseGame = try workspace.makeBaseGame(inFolder: "Game3", archives: BaseGame.idArchiveNames)
         let start = try workspace.makeDirectory("SwiftQuake3/Engine/Tests")
 
-        let found = RetailData.locateDirectory(environment: [:], searchingUpwardFrom: start)
+        let found = RetailData.locateDirectory(
+            environment: [:], searchingUpwardFrom: start, expecting: try Self.checksum(in: baseGame))
 
         #expect(found?.standardizedFileURL == baseGame.standardizedFileURL)
     }
@@ -23,10 +24,13 @@ struct RetailDataTests {
     @Test("A base game with an id archive missing is not accepted")
     func rejectsIncompleteData() throws {
         let workspace = try TemporaryWorkspace()
-        try workspace.makeBaseGame(inFolder: "Game3", archives: Array(BaseGame.idArchiveNames.dropLast()))
+        let archives = Array(BaseGame.idArchiveNames.dropLast())
+        let baseGame = try workspace.makeBaseGame(inFolder: "Game3", archives: archives)
         let start = try workspace.makeDirectory("SwiftQuake3")
+        let checksum = try Self.checksum(in: baseGame)
 
-        #expect(RetailData.locateDirectory(environment: [:], searchingUpwardFrom: start) == nil)
+        #expect(
+            RetailData.locateDirectory(environment: [:], searchingUpwardFrom: start, expecting: checksum) == nil)
     }
 
     @Test("The environment override wins, and a bad override finds nothing")
@@ -35,82 +39,48 @@ struct RetailDataTests {
         try workspace.makeBaseGame(inFolder: "Game3", archives: BaseGame.idArchiveNames)
         let elsewhere = try workspace.makeBaseGame(inFolder: "Elsewhere", archives: BaseGame.idArchiveNames)
         let start = try workspace.makeDirectory("SwiftQuake3")
+        let checksum = try Self.checksum(in: elsewhere)
 
         let overridden = RetailData.locateDirectory(
             environment: [RetailData.environmentKey: elsewhere.path(percentEncoded: false)],
-            searchingUpwardFrom: start
+            searchingUpwardFrom: start,
+            expecting: checksum
         )
         let missing = RetailData.locateDirectory(
             environment: [RetailData.environmentKey: workspace.root.appending(path: "nowhere").path],
-            searchingUpwardFrom: start
+            searchingUpwardFrom: start,
+            expecting: checksum
         )
 
         #expect(overridden?.standardizedFileURL == elsewhere.standardizedFileURL)
         #expect(missing == nil)
     }
 
-    @Test(
-        "A pak0.pk3 that fails id's pak checksum is rejected",
-        .disabled("Needs Phase 2: the PK3 reader and the MD4 pak checksum (design doc ledger L-1)")
-    )
-    func rejectsAModifiedBaseArchive() {
-        Issue.record("Re-enable at the Phase 2 gate.")
-    }
-}
+    @Test("A pak0.pk3 that fails id's pak checksum is rejected")
+    func rejectsAModifiedBaseArchive() throws {
+        let workspace = try TemporaryWorkspace()
+        let baseGame = try workspace.makeBaseGame(inFolder: "Game3", archives: BaseGame.idArchiveNames)
+        let start = try workspace.makeDirectory("SwiftQuake3")
+        let genuine = try Self.checksum(in: baseGame)
+        var modified = ZipBuilder()
+        modified.add("default.cfg", "bind x quit\n")
 
-/// A throwaway directory tree for one test.
-///
-/// A test creates one and fills it through ``makeDirectory(_:)`` and ``makeBaseGame(inFolder:archives:)``,
-/// whose paths are relative to ``root``. It is a class so that the tree is removed when the last reference
-/// to it goes away.
-///
-/// ```swift
-/// let workspace = try TemporaryWorkspace()
-/// let baseGame = try workspace.makeBaseGame(inFolder: "Game3", archives: BaseGame.idArchiveNames)
-/// let start = try workspace.makeDirectory("SwiftQuake3")
-/// ```
-private final class TemporaryWorkspace {
-    /// The top of the tree, a uniquely named folder in the temporary directory.
-    let root: URL
-
-    /// Creates a workspace with an empty ``root``.
-    ///
-    /// - Throws: The file system's error when the folder cannot be created.
-    init() throws {
-        root = FileManager.default.temporaryDirectory.appending(path: "swiftquake3-\(UUID().uuidString)")
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-    }
-
-    /// Removes ``root`` and everything in it, ignoring any failure.
-    deinit {
-        try? FileManager.default.removeItem(at: root)
-    }
-
-    /// Creates a directory, with any missing parents, and returns its location.
-    ///
-    /// - Parameter relativePath: The directory's path below ``root``.
-    /// - Returns: The directory's URL.
-    /// - Throws: The file system's error when the directory cannot be created.
-    @discardableResult
-    func makeDirectory(_ relativePath: String) throws -> URL {
-        let directory = root.appending(path: relativePath, directoryHint: .isDirectory)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory
-    }
-
-    /// Creates a `baseq3` directory that holds empty archives, and returns its location.
-    ///
-    /// - Parameters:
-    ///   - folder: The path below ``root`` of the folder to put `baseq3` in.
-    ///   - archives: The file names to create, such as `pak0.pk3`.
-    /// - Returns: The `baseq3` directory's URL.
-    /// - Throws: The file system's error when a directory or file cannot be created.
-    @discardableResult
-    func makeBaseGame(inFolder folder: String, archives: [String]) throws -> URL {
-        let baseGame = try makeDirectory("\(folder)/\(BaseGame.directoryName)")
-        for name in archives {
-            try Data().write(to: baseGame.appending(path: name))
+        #expect(RetailData.locateDirectory(environment: [:], searchingUpwardFrom: start) == nil)
+        #expect(
+            RetailData.locateDirectory(environment: [:], searchingUpwardFrom: start, expecting: genuine) != nil)
+        for contents in [modified.data, Data(), Data("no archive".utf8)] {
+            try contents.write(to: baseGame.appending(path: "pak0.pk3"))
+            #expect(
+                RetailData.locateDirectory(environment: [:], searchingUpwardFrom: start, expecting: genuine) == nil)
         }
-        return baseGame
+    }
+
+    /// Returns the checksum of a base game's first archive.
+    ///
+    /// - Parameter baseGame: The `baseq3` folder.
+    /// - Returns: The checksum.
+    /// - Throws: `MalformedDataError` when the archive can't be read.
+    private static func checksum(in baseGame: URL) throws -> UInt32 {
+        try ZipArchive(at: baseGame.appending(path: "pak0.pk3"), name: "pak0.pk3").checksum
     }
 }

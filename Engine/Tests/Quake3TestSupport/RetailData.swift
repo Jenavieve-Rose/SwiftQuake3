@@ -50,7 +50,7 @@ public enum RetailData {
         directory?.appending(path: name)
     }
 
-    /// Returns the nearest `baseq3` directory that holds all nine id archives.
+    /// Returns the nearest `baseq3` directory that holds all nine id archives, the first of them unmodified.
     ///
     /// An override in `environment` wins, and nothing else is tried if it is bad. Otherwise `start` and then
     /// each folder above it, except the root, is checked for one of ``dataFolderNames``.
@@ -62,22 +62,24 @@ public enum RetailData {
     /// - Parameters:
     ///   - environment: The environment variables, of which only ``environmentKey`` is read.
     ///   - start: The folder where the search begins.
+    ///   - checksum: The checksum `pak0.pk3` must have, for tests of the search itself.
     ///   - fileManager: The file manager used to look for the archives.
     /// - Returns: The `baseq3` directory, or `nil` when the override is bad or no complete copy is found.
     public static func locateDirectory(
         environment: [String: String],
         searchingUpwardFrom start: URL,
+        expecting checksum: UInt32? = BaseGame.idArchiveChecksums.first,
         fileManager: FileManager = .default
     ) -> URL? {
         if let override = environment[environmentKey] {
             let directory = URL(filePath: override, directoryHint: .isDirectory)
-            return holdsBaseGame(directory, fileManager: fileManager) ? directory : nil
+            return holdsBaseGame(directory, expecting: checksum, fileManager: fileManager) ? directory : nil
         }
         var ancestor = start.standardizedFileURL
         while ancestor.pathComponents.count > 1 {
             for folderName in dataFolderNames {
                 let candidate = ancestor.appending(path: folderName).appending(path: BaseGame.directoryName)
-                if holdsBaseGame(candidate, fileManager: fileManager) {
+                if holdsBaseGame(candidate, expecting: checksum, fileManager: fileManager) {
                     return candidate
                 }
             }
@@ -86,13 +88,18 @@ public enum RetailData {
         return nil
     }
 
-    /// Returns `true` if `directory` holds all nine id archives; otherwise, `false`.
+    /// Returns `true` if a folder holds all nine id archives and the first is genuine; otherwise, `false`.
     ///
     /// - Parameters:
     ///   - directory: The folder to look in.
+    ///   - checksum: The checksum `pak0.pk3` must have.
     ///   - fileManager: The file manager used to look for the archives.
-    /// - Returns: `true` if no archive is missing by name; otherwise, `false`.
-    private static func holdsBaseGame(_ directory: URL, fileManager: FileManager) -> Bool {
-        BaseGame.missingIDArchives(in: directory, fileManager: fileManager).isEmpty
+    /// - Returns: `true` if no archive is missing by name and `pak0.pk3` has that checksum; otherwise, `false`.
+    private static func holdsBaseGame(
+        _ directory: URL, expecting checksum: UInt32?, fileManager: FileManager
+    ) -> Bool {
+        guard BaseGame.missingIDArchives(in: directory, fileManager: fileManager).isEmpty else { return false }
+        let first = try? ZipArchive(at: directory.appending(path: BaseGame.idArchiveNames[0]), name: "pak0.pk3")
+        return first != nil && first?.checksum == checksum
     }
 }

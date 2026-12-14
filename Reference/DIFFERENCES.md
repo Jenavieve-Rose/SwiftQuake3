@@ -43,6 +43,22 @@ later phase has to allow for them.
 | Frame time (`common.c`) | A dedicated server always warns of a hitch | Only while a map runs |
 | `VectorNormalize` (`q_math.c`) | Divides by the length | Multiplies by `1 / sqrt`, which rounds differently |
 
+### Phase 2 code
+
+Phase 2's traces also come from id's own `files.c` and `unzip.c`, whose behaviour the port follows. This list is
+the part of it that is easy to get wrong.
+
+| Area | id 1.32b |
+| --- | --- |
+| Search order | In one folder every PK3 comes before the loose files |
+| Path length | `files.c` takes paths of up to 255 bytes (`MAX_ZPATH`). The 64 of `MAX_QPATH` is its callers' limit |
+| Leading slash | One is dropped, so `/x` means `x` in the game's folders |
+| Listing | Archives give files up to two folders further down, and match a folder by the start of its path |
+| `fs_game` at a restart | The server's archive order is applied only when the files are opened again |
+| Seeking in an archive | The offset counts from the start whatever the origin, and the result is the new position |
+| Seeking in a loose file being read | Done twice (`streamed`), so an offset from the current position counts double. None of id's code seeks that way |
+| Names of needed archives | An archive that isn't needed still adds a space |
+
 ## Where the port departs from id on purpose
 
 Each is a fault or undefined behaviour in id's code, and each has a test or a comment where it is made.
@@ -61,6 +77,17 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `AngleSubtract` (`q_math.c`) | Loops for ever on a huge or infinite angle | Stops |
 | `Com_Filter` with an unclosed `[` (`common.c`) | Reads past the pattern | The pattern ends there |
 | `Cvar_Set2` (`cvar.c`) | Prints every call when `developer` is set | Silent |
+| Damaged archive (`files.c`, `unzip.c`) | Left out in silence; a file's CRC-32 is never checked | Left out with a warning; a wrong CRC-32 or size is an error |
+| ZIP64, encrypted and multi-part archives (`unzip.c`) | Misread | Refused |
+| Saved files (`files.c`) | Anywhere `fs_homepath` points, through links too | Never among the player's data, and never through a link |
+| `fs_game` (`files.c`) | Any text, so a server could name a path | The name of one folder |
+| Asking whether a file exists (`files.c`) | Doesn't refuse `..` | Refuses it like every other call |
+| `q3key` (`files.c`) | Refused only in lower case | Refused in any case |
+| Seeking past 65,535 in an archive (`files.c`) | Fatal error | Works |
+| `fdir` (`unix_shared.c`) | Lists `.` and `..`, and follows a link back to its own folder | Neither |
+| Demo build's limits (`fs_restrict`, `files.c`) | Plays with the demo's `pak0.pk3` only, and checks `productid.txt` | Not ported: the port needs the full game |
+| `fs_copyfiles`, `fs_debug` (`files.c`) | Copy from a CD; trace every open | Not ported |
+| Fake checksum (`files.c`) | Meant to spoil a tampered client's proof; its `random()` makes it zero almost always | Not ported |
 
 ## Harness-only changes
 
@@ -71,6 +98,9 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `long` becomes `int` in `md4.c` and `q_math.c` | It had 32 bits on every machine id shipped for, and has 64 on arm64 |
 | `CL_AddKeyUpCommands` receives the event's time | Otherwise the trace holds an address that changes with every run |
 | `anykeydown` is a signed `int` | id clamps it at zero, which needs a sign; clang makes a `qboolean` unsigned |
+| `paksort` gets the size of a pointer, not 4 | Pointers have 64 bits on arm64 |
+| `FS_SetRestrictions` returns at once | It wants the retail `productid.txt`, and the scripts make their own archives |
+| Folders are read in name order | Otherwise listings depend on the disk |
 | Built as little-endian Linux without assembly, with signed `char` | The nearest of id's own platforms. `M_PI` is a `double` there, as in id's Mac build |
 
 ### ioquake3
@@ -90,6 +120,6 @@ These are ours, made by `patches/` and the build options, and are not difference
 ## To check when its phase arrives
 
 - Which bytecode path the reference takes on arm64 (interpreter or a compiler) and whether that changes any float result (Phase 5).
-- File-system behaviour ioquake3 changed for security: QVM and config loading rules, `fs_homepath` layout, pure-server checks (Phases 2 and 15).
+- File-system behaviour ioquake3 changed for security: QVM and config loading rules, `fs_homepath` layout, pure-server checks (Phase 15; Phase 2 used only id's code).
 - Message and snapshot limits ioquake3 raised or bounds it added (Phases 6 to 8).
 - `renderergl1` changes since 1.32b that alter draw order or shader parsing (Phases 9 to 11).

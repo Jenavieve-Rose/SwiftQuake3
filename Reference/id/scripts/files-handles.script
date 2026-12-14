@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Reading, writing and seeking through file handles, as the bytecode modules do (files.c).
+pak	data/baseq3/pak0.pk3	default.cfg	=unbindall\x0a	ten.txt	=0123456789	long.txt	*20000 abcdefghij	empty.txt	=
+loose	data/baseq3/ten.cfg	=abcdefghij
+force	fs_basepath	data
+force	fs_homepath	home
+force	fs_cdpath	cd
+mount
+open	1	ten.txt	0
+tell	1
+readsome	1	3
+tell	1
+readsome	1	100
+readsome	1	1
+tell	1
+seek	1	0	2
+tell	1
+readsome	1	2
+seek	1	4	2
+readsome	1	2
+seek	1	1	0
+readsome	1	2
+seek	1	2	0
+readsome	1	1
+seek	1	20	2
+tell	1
+seek	1	0	2
+seek	1	5	1
+readsome	1	9
+close	1
+open	1	ten.cfg	0
+tell	1
+readsome	1	3
+tell	1
+readsome	1	100
+readsome	1	1
+tell	1
+seek	1	0	2
+tell	1
+readsome	1	2
+seek	1	4	2
+readsome	1	2
+seek	1	1	0
+readsome	1	2
+seek	1	2	0
+readsome	1	1
+seek	1	20	2
+tell	1
+seek	1	0	2
+seek	1	-2	1
+readsome	1	9
+close	1
+open	1	long.txt	0
+readsome	1	70000
+tell	1
+seek	1	65535	2
+readsome	1	6
+seek	1	0	2
+readsome	1	200000
+readsome	1	1
+close	1
+open	1	empty.txt	0
+readsome	1	4
+close	1
+open	1	nothing.txt	0
+open	1	../x	0
+# Two readers of one file keep their own places.
+open	1	ten.txt	0
+open	2	ten.txt	0
+readsome	1	4
+readsome	2	2
+readsome	1	2
+now	path
+close	1
+readsome	2	3
+close	2
+# Writing starts over, appending goes on.
+open	1	logs/new.log	1
+writesome	1	hello 
+writesome	1	world
+tell	1
+seek	1	0	2
+writesome	1	J
+seek	1	0	1
+writesome	1	!
+close	1
+read	logs/new.log
+open	1	logs/new.log	2
+writesome	1	 more
+close	1
+read	logs/new.log
+open	1	logs/new.log	3
+writesome	1	 synced
+read	logs/new.log
+close	1
+open	1	logs/new.log	1
+close	1
+read	logs/new.log
+open	1	../bad.log	1
+# A restart closes what is being read, not what is being written.
+open	1	ten.txt	0
+open	2	keep.log	3
+remount	3
+now	path
+writesome	2	still open
+read	keep.log
+close	2

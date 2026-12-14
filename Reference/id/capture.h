@@ -27,6 +27,7 @@ int RunConsoleStep( int count, char **field );
 int RunKeyStep( int count, char **field );
 int RunTextStep( int count, char **field );
 int RunHostStep( int count, char **field );
+int RunFileStep( int count, char **field );
 
 /* Registers every cvar Com_Frame reads, with Com_Init's defaults. */
 void RegisterHostVariables( void );

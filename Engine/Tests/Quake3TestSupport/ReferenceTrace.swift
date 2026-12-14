@@ -75,8 +75,19 @@ public struct ReferenceTrace: Sendable {
     ///   - testFile: The path of the test file. Leave it out.
     /// - Throws: The file system's error when the fixture can't be read.
     public init(named name: String, besideTestFile testFile: String = #filePath) throws {
+        self.init(lines: try Self.lines(ofFixture: name, besideTestFile: testFile))
+    }
+
+    /// Creates a trace from its lines, for steps that a test writes itself.
+    ///
+    /// ```swift
+    /// let trace = ReferenceTrace(lines: ["> mount"])
+    /// ```
+    ///
+    /// - Parameter lines: The lines without their line breaks.
+    public init(lines: [Substring]) {
         var steps: [Step] = []
-        for (index, line) in try Self.lines(ofFixture: name, besideTestFile: testFile).enumerated() {
+        for (index, line) in lines.enumerated() {
             if line.hasPrefix("> ") {
                 let fields = Self.fields(of: line.dropFirst(2))
                 steps.append(Step(line: index + 1, verb: fields[0], fields: Array(fields.dropFirst()), rows: []))

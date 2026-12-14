@@ -4,7 +4,7 @@
 A ground-up Swift 6.4 port of id Software's *Quake III Arena* 1.32b engine for Apple Silicon Macs, using
 only Apple frameworks: Metal 4 for graphics, PHASE for audio, Network.framework for multiplayer.
 
-**Status:** Phase 1 (core runtime: console, commands, variables, keys, clock). Nothing is playable yet.
+**Status:** Phase 2 (file system: PK3 archives, search path, saved files). Nothing is playable yet.
 
 The plan, the engineering standards and the phase-by-phase checklist live in the design document:
 <https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC> (snapshot: [`Docs/DesignDoc.html`](Docs/DesignDoc.html)).

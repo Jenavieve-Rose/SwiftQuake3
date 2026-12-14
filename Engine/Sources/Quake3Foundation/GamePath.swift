@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+public import Foundation
 
 /// Helpers for the game's `/`-separated paths.
 ///
@@ -31,5 +32,35 @@ public enum GamePath {
             if byte == UInt8(ascii: ".") { return path }
         }
         return path + defaultExtension
+    }
+
+    /// Returns the order of two paths with case and the kind of separator ignored (`FS_PathCmp`, `files.c`).
+    ///
+    /// `/`, `\\` and `:` are the same separator. Bytes of 0x80 or more sort before all others, because id's
+    /// `char` is signed.
+    ///
+    /// ```swift
+    /// GamePath.compare("Maps\\a.bsp", "maps/b.bsp")  // .orderedAscending
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - first: A path.
+    ///   - second: The path to compare it with.
+    /// - Returns: The position of `first` relative to `second`.
+    public static func compare(_ first: String, _ second: String) -> ComparisonResult {
+        withSlashes(first).compareIgnoringCase(withSlashes(second))
+    }
+
+    /// Returns a path with `\\` and `:` turned into `/` (`FS_ConvertPath`, `files.c`).
+    ///
+    /// ```swift
+    /// GamePath.withSlashes("maps\\q3dm1.bsp")  // "maps/q3dm1.bsp"
+    /// ```
+    ///
+    /// - Parameter path: The path.
+    /// - Returns: The path with one kind of separator.
+    public static func withSlashes(_ path: String) -> String {
+        let others = [UInt8(ascii: "\\"), UInt8(ascii: ":")]
+        return String(gameBytes: path.gameBytes.map { others.contains($0) ? UInt8(ascii: "/") : $0 })
     }
 }

@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Pure servers: checksums, the archives in use, and what a pure client may load (files.c).
+pak	data/baseq3/pak0.pk3	default.cfg	=unbindall\x0a	who.txt	=zero	vm/qagame.qvm	=game0	vm/cgame.qvm	=cgame0	vm/ui.qvm	=ui0	models/a.md3	=a	scripts/a.shader	=a	levelshots/one.jpg	=one	x.cfg	=x
+pak	data/baseq3/pak1.pk3	who.txt	=one	vm/qagame.qvm	=game1	vm/cgame.qvm	=cgame1	models/b.md3	=b	b.arena	=b	b.bot	=b	b.menu	=b	b.config	=b
+pak	data/baseq3/pak2.pk3	who.txt	=two	models/c.md3	=c
+pak	data/baseq3/empty.pk3	nothing.txt	=
+pak	data/baseq3/pak3.pk3
+pak	data/mod/m.pk3	mod.txt	=mod	vm/ui.qvm	=modui
+loose	data/baseq3/loose.txt	=loose
+loose	data/baseq3/loose.cfg	=loose cfg
+loose	data/baseq3/l.menu	=menu
+loose	data/baseq3/l.game	=game
+loose	data/baseq3/demos/l.dm_68	=demo
+loose	data/baseq3/demos/l.dm_67	=old demo
+loose	data/baseq3/l.dat	=dat
+force	fs_basepath	data
+force	fs_homepath	home
+force	fs_cdpath	cd
+mount
+pure
+# Which files mark an archive as used.
+read	who.txt
+read	x.cfg
+read	scripts/a.shader
+read	levelshots/one.jpg
+read	b.arena
+read	b.bot
+read	b.menu
+read	b.config
+read	nothing.txt
+pure
+read	models/a.md3
+pure
+read	vm/cgame.qvm
+pure
+read	vm/ui.qvm
+read	vm/qagame.qvm
+pure
+exists	models/c.md3
+pure
+now	touchFile models/c.md3
+pure
+unreference	1
+pure
+unreference	0
+pure
+# Another server key changes the pure checksums, and a restart forgets the marks.
+read	models/a.md3
+remount	12345
+pure
+remount	-77
+read	models/a.md3
+read	models/b.md3
+pure
+remount	-77
+# A pure server: only its archives, in its order, and few loose files.
+allow	1168779296 -2040793718
+read	who.txt
+read	models/c.md3
+read	loose.txt
+read	loose.cfg
+read	l.menu
+read	l.game
+read	demos/l.dm_68
+read	demos/l.dm_67
+read	l.dat
+read	mod.txt
+exists	loose.txt
+exists	models/c.md3
+inpak	models/c.md3
+inpak	models/a.md3
+list	models	.md3
+list		.cfg
+now	path
+now	fdir *.txt
+remount	9
+now	path
+read	who.txt
+pure
+allow	
+now	path
+read	who.txt
+read	loose.txt
+allow	99 1010298071x 7
+read	who.txt
+allow	
+force	fs_game	mod
+remount	9
+pure
+read	mod.txt
+pure
+# The archives id shipped.
+idpak	baseq3/pak0	baseq3
+idpak	baseq3/pak8	baseq3
+idpak	baseq3/pak9	baseq3
+idpak	BASEQ3\\PAK3	baseq3
+idpak	missionpack/pak1	missionpack
+idpak	missionpack/pak1	baseq3
+idpak	baseq3/pak0.pk3	baseq3

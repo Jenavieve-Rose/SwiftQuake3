@@ -1,0 +1,256 @@
+> pak	data/baseq3/pak0.pk3	default.cfg	=unbindall\x0a	who.txt	=zero	vm/qagame.qvm	=game0	vm/cgame.qvm	=cgame0	vm/ui.qvm	=ui0	models/a.md3	=a	scripts/a.shader	=a	levelshots/one.jpg	=one	x.cfg	=x
+> pak	data/baseq3/pak1.pk3	who.txt	=one	vm/qagame.qvm	=game1	vm/cgame.qvm	=cgame1	models/b.md3	=b	b.arena	=b	b.bot	=b	b.menu	=b	b.config	=b
+> pak	data/baseq3/pak2.pk3	who.txt	=two	models/c.md3	=c
+> pak	data/baseq3/empty.pk3	nothing.txt	=
+> pak	data/baseq3/pak3.pk3
+> pak	data/mod/m.pk3	mod.txt	=mod	vm/ui.qvm	=modui
+> loose	data/baseq3/loose.txt	=loose
+> loose	data/baseq3/loose.cfg	=loose cfg
+> loose	data/baseq3/l.menu	=menu
+> loose	data/baseq3/l.game	=game
+> loose	data/baseq3/demos/l.dm_68	=demo
+> loose	data/baseq3/demos/l.dm_67	=old demo
+> loose	data/baseq3/l.dat	=dat
+> force	fs_basepath	data
+> force	fs_homepath	home
+> force	fs_cdpath	cd
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a20 files in pk3 files\x0a
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	
+referencednames	
+referencedpure	@ 0 
+game	
+> read	who.txt
+contents	3 9989c334 two
+> read	x.cfg
+contents	1 831b3eb1 x
+> read	scripts/a.shader
+contents	1 2aec8e5f a
+> read	levelshots/one.jpg
+contents	3 9aae8c11 one
+> read	b.arena
+contents	1 a20e296b b
+> read	b.bot
+contents	1 a20e296b b
+> read	b.menu
+contents	1 a20e296b b
+> read	b.config
+contents	1 a20e296b b
+> read	nothing.txt
+contents	0 c6f640b7 
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	
+referencednames	
+referencedpure	@ 0 
+game	
+> read	models/a.md3
+contents	1 2aec8e5f a
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	1168779296 
+referencednames	baseq3/pak0 
+referencedpure	@ 380214888 380214889 
+game	
+> read	vm/cgame.qvm
+contents	6 55131e4b cgame1
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	-2040793718 1168779296 
+referencednames	baseq3/pak1 baseq3/pak0 
+referencedpure	-1388144558 @ -1388144558 380214888 -1142225352 
+game	
+> read	vm/ui.qvm
+contents	3 af60aa11 ui0
+> read	vm/qagame.qvm
+contents	5 7b66186d game1
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	-2040793718 1168779296 
+referencednames	baseq3/pak1 baseq3/pak0 
+referencedpure	-1388144558 380214888 @ -1388144558 380214888 -1142225352 
+game	-2040793718
+> exists	models/c.md3
+exists	yes
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	-2040793718 1168779296 
+referencednames	baseq3/pak1 baseq3/pak0 
+referencedpure	-1388144558 380214888 @ -1388144558 380214888 -1142225352 
+game	-2040793718
+> now	touchFile models/c.md3
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	1010298071 -2040793718 1168779296 
+referencednames	baseq3/pak2 baseq3/pak1 baseq3/pak0 
+referencedpure	-1388144558 380214888 @ 871103909 -1388144558 380214888 -2013201508 
+game	-2040793718
+> unreference	1
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	-2040793718 1168779296 
+referencednames	baseq3/pak1 baseq3/pak0 
+referencedpure	-1388144558 380214888 @ 0 
+game	-2040793718
+> unreference	0
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	871103909 -1388144558 380214888 1290185885 
+referenced	
+referencednames	
+referencedpure	@ 0 
+game	
+> read	models/a.md3
+contents	1 2aec8e5f a
+> remount	12345
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a40 files in pk3 files\x0a
+restarted	yes
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	967473829 -1295539564 -2031434710 -60433392 
+referenced	
+referencednames	
+referencedpure	@ 12345 
+game	
+> remount	-77
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a60 files in pk3 files\x0a
+restarted	yes
+> read	models/a.md3
+contents	1 2aec8e5f a
+> read	models/b.md3
+contents	1 a20e296b b
+> pure
+loaded	1010298071 -2040793718 1168779296 -956940105 
+loadednames	pak2 pak1 pak0 empty
+loadedpure	-727287465 618877610 -484551859 -901773216 
+referenced	-2040793718 1168779296 
+referencednames	baseq3/pak1 baseq3/pak0 
+referencedpure	@ 618877610 -484551859 939720278 
+game	
+> remount	-77
+restarted	no
+> allow	1168779296 -2040793718
+> read	who.txt
+contents	3 9aae8c11 one
+> read	models/c.md3
+missing	-1
+> read	loose.txt
+missing	-1
+> read	loose.cfg
+contents	9 9543ef3e loose cfg
+> read	l.menu
+contents	4 c7612ab2 menu
+> read	l.game
+contents	4 b22e6789 game
+> read	demos/l.dm_68
+contents	4 6f30bf6b demo
+> read	demos/l.dm_67
+missing	-1
+> read	l.dat
+contents	3 2eb5ff5e dat
+> read	mod.txt
+missing	-1
+> exists	loose.txt
+exists	yes
+> exists	models/c.md3
+exists	yes
+> inpak	models/c.md3
+inpak	-1
+> inpak	models/a.md3
+inpak	-484551859
+> list	models	.md3
+name	b.md3
+name	a.md3
+count	2
+> list		.cfg
+name	default.cfg
+name	x.cfg
+count	2
+> now	path
+print	Current search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0a    not on the pure list\x0adata/baseq3/pak1.pk3 (8 files)\x0a    on the pure list\x0adata/baseq3/pak0.pk3 (9 files)\x0a    on the pure list\x0adata/baseq3/empty.pk3 (1 files)\x0a    not on the pure list\x0adata/baseq3\x0acd/baseq3\x0a\x0a
+> now	fdir *.txt
+print	---------------\x0awho.txt\x0a1 files listed\x0a
+> remount	9
+print	----- FS_Startup -----\x0aCurrent search path:\x0adata/baseq3/pak0.pk3 (9 files)\x0a    on the pure list\x0adata/baseq3/pak1.pk3 (8 files)\x0a    on the pure list\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0a    not on the pure list\x0adata/baseq3/empty.pk3 (1 files)\x0a    not on the pure list\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a80 files in pk3 files\x0a
+restarted	yes
+> now	path
+print	Current search path:\x0adata/baseq3/pak0.pk3 (9 files)\x0a    on the pure list\x0adata/baseq3/pak1.pk3 (8 files)\x0a    on the pure list\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0a    not on the pure list\x0adata/baseq3/empty.pk3 (1 files)\x0a    not on the pure list\x0adata/baseq3\x0acd/baseq3\x0a\x0a
+> read	who.txt
+contents	4 3ef388c3 zero
+> pure
+loaded	1168779296 -2040793718 1010298071 -956940105 
+loadednames	pak0 pak1 pak2 empty
+loadedpure	-126551770 -1351010474 -1740017967 2062310874 
+referenced	
+referencednames	
+referencedpure	@ 9 
+game	
+> allow	
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a100 files in pk3 files\x0a
+> now	path
+print	Current search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a
+> read	who.txt
+contents	3 9989c334 two
+> read	loose.txt
+contents	5 7bf13d09 loose
+> allow	99 1010298071x 7
+> read	who.txt
+contents	3 9989c334 two
+> allow	
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a120 files in pk3 files\x0a
+> force	fs_game	mod
+> remount	9
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/mod\x0adata/mod/m.pk3 (2 files)\x0adata/mod\x0acd/mod\x0ahome/baseq3\x0adata/baseq3/pak2.pk3 (2 files)\x0adata/baseq3/pak1.pk3 (8 files)\x0adata/baseq3/pak0.pk3 (9 files)\x0adata/baseq3/empty.pk3 (1 files)\x0adata/baseq3\x0acd/baseq3\x0a\x0a----------------------\x0a142 files in pk3 files\x0a
+restarted	yes
+> pure
+loaded	1983499021 1010298071 -2040793718 1168779296 -956940105 
+loadednames	m pak2 pak1 pak0 empty
+loadedpure	-1827549484 -1740017967 -1351010474 -126551770 2062310874 
+referenced	1983499021 
+referencednames	mod/m    
+referencedpure	@ 9 
+game	
+> read	mod.txt
+contents	3 fa6094b7 mod
+> pure
+loaded	1983499021 1010298071 -2040793718 1168779296 -956940105 
+loadednames	m pak2 pak1 pak0 empty
+loadedpure	-1827549484 -1740017967 -1351010474 -126551770 2062310874 
+referenced	1983499021 
+referencednames	mod/m    
+referencedpure	@ 9 
+game	
+> idpak	baseq3/pak0	baseq3
+idpak	yes
+> idpak	baseq3/pak8	baseq3
+idpak	yes
+> idpak	baseq3/pak9	baseq3
+idpak	no
+> idpak	BASEQ3\\PAK3	baseq3
+idpak	yes
+> idpak	missionpack/pak1	missionpack
+idpak	yes
+> idpak	missionpack/pak1	baseq3
+idpak	no
+> idpak	baseq3/pak0.pk3	baseq3
+idpak	no
