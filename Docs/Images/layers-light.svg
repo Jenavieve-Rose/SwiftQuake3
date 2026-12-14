@@ -1,0 +1,67 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img"><title>The thirteen engine modules and two programs, in layers</title><defs><marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#625d57"/></marker><marker id="warm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9480f"/></marker><marker id="cool" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#007f9e"/></marker></defs>
+<rect x="0.5" y="0.5" width="879.0" height="519.0" rx="12" fill="#ffffff" stroke="#ddd8d1"/>
+<text x="28.0" y="42.0" font-size="19" font-weight="650" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Thirteen modules, and nothing depends upward</text>
+<text x="28.0" y="64.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">A module can only import what the package lists for it, so the compiler enforces the layers.</text>
+<rect x="28.0" y="82.0" width="12.0" height="12.0" rx="3" fill="#fdeee6" stroke="#d9480f"/>
+<text x="46.0" y="93.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Has working code</text>
+<rect x="172.0" y="82.0" width="12.0" height="12.0" rx="3" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="190.0" y="93.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Planned</text>
+<rect x="28.0" y="112.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
+<text x="44.0" y="145.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Apps</text>
+<rect x="126.0" y="119.0" width="354.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
+<text x="303.0" y="137.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">SwiftQuake3</text>
+<text x="303.0" y="153.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">the Mac app</text>
+<rect x="490.0" y="119.0" width="354.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="667.0" y="137.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">q3tool</text>
+<text x="667.0" y="153.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">command line</text>
+<rect x="28.0" y="177.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
+<text x="44.0" y="210.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Backends</text>
+<rect x="126.0" y="184.0" width="354.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="303.0" y="202.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">MetalRenderer</text>
+<text x="303.0" y="218.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Metal 4</text>
+<rect x="490.0" y="184.0" width="354.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="667.0" y="202.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Audio</text>
+<text x="667.0" y="218.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">PHASE</text>
+<rect x="28.0" y="242.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
+<text x="44.0" y="275.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Game</text>
+<rect x="126.0" y="249.0" width="172.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
+<text x="212.0" y="267.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Host</text>
+<text x="212.0" y="283.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">clock, events</text>
+<rect x="308.0" y="249.0" width="172.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="394.0" y="267.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Client</text>
+<text x="394.0" y="283.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">view, demos</text>
+<rect x="490.0" y="249.0" width="172.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="576.0" y="267.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Server</text>
+<text x="576.0" y="283.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">world, clients</text>
+<rect x="672.0" y="249.0" width="172.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="758.0" y="267.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">BotLibrary</text>
+<text x="758.0" y="283.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">navigation</text>
+<rect x="28.0" y="307.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
+<text x="44.0" y="340.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Runtime</text>
+<rect x="126.0" y="314.0" width="232.7" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="242.3" y="332.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">VM</text>
+<text x="242.3" y="348.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">QVM bytecode</text>
+<rect x="368.7" y="314.0" width="232.7" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="485.0" y="332.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Networking</text>
+<text x="485.0" y="348.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">UDP, deltas</text>
+<rect x="611.3" y="314.0" width="232.7" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="727.7" y="332.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Collision</text>
+<text x="727.7" y="348.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">traces</text>
+<rect x="28.0" y="372.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
+<text x="44.0" y="405.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Data</text>
+<rect x="126.0" y="379.0" width="354.0" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<text x="303.0" y="397.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Assets</text>
+<text x="303.0" y="413.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">maps, models, art</text>
+<rect x="490.0" y="379.0" width="354.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
+<text x="667.0" y="397.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">FileSystem</text>
+<text x="667.0" y="413.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">PK3, saved files</text>
+<rect x="28.0" y="437.0" width="824.0" height="56.0" rx="8" fill="#f6f4f1"/>
+<text x="44.0" y="470.0" font-size="14" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Core</text>
+<rect x="126.0" y="444.0" width="354.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
+<text x="303.0" y="462.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Commands</text>
+<text x="303.0" y="478.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">console, keys</text>
+<rect x="490.0" y="444.0" width="354.0" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
+<text x="667.0" y="462.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Foundation</text>
+<text x="667.0" y="478.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">maths, text</text>
+</svg>

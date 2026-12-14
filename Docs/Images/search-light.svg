@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img"><title>How the file system finds a file</title><defs><marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#625d57"/></marker><marker id="warm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9480f"/></marker><marker id="cool" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#007f9e"/></marker></defs>
+<rect x="0.5" y="0.5" width="879.0" height="409.0" rx="12" fill="#ffffff" stroke="#ddd8d1"/>
+<text x="28.0" y="42.0" font-size="19" font-weight="650" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">The first match wins</text>
+<text x="28.0" y="64.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">A mod is running and asks for who.txt. Places are searched from the top.</text>
+<rect x="28.0" y="200.0" width="170.0" height="60.0" rx="8" fill="#e3f3f6" stroke="#007f9e"/>
+<text x="113.0" y="226.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">who.txt</text>
+<text x="113.0" y="246.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">asked for</text>
+<path d="M198.0 230.0L236.0 230.0L236.0 109.0L268.0 109.0" fill="none" stroke="#007f9e" stroke-width="2" marker-end="url(#cool)"/>
+<rect x="274.0" y="88.0" width="578.0" height="35.0" rx="6" fill="#f6f4f1"/>
+<text x="290.0" y="110.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">home/mod</text>
+<text x="500.0" y="110.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">your saved files for the mod</text>
+<text x="836.0" y="110.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">not here</text>
+<rect x="274.0" y="131.0" width="578.0" height="35.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
+<text x="290.0" y="153.0" font-size="14" font-weight="600" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">data/mod/pak0.pk3</text>
+<text x="500.0" y="153.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">the mod</text>
+<text x="836.0" y="153.0" font-size="13" font-weight="600" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">found: this one is used</text>
+<rect x="274.0" y="174.0" width="578.0" height="35.0" rx="6" fill="#f6f4f1"/>
+<text x="290.0" y="196.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">data/mod</text>
+<text x="500.0" y="196.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"></text>
+<text x="836.0" y="196.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">not here</text>
+<rect x="274.0" y="217.0" width="578.0" height="35.0" rx="6" fill="#f6f4f1"/>
+<text x="290.0" y="239.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">home/baseq3</text>
+<text x="500.0" y="239.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">your saved files</text>
+<text x="836.0" y="239.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">not here</text>
+<rect x="274.0" y="260.0" width="578.0" height="35.0" rx="6" fill="#f6f4f1"/>
+<text x="290.0" y="282.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">data/baseq3/pak1.pk3</text>
+<text x="500.0" y="282.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">newer archives first</text>
+<text x="836.0" y="282.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">has one, never reached</text>
+<rect x="274.0" y="303.0" width="578.0" height="35.0" rx="6" fill="#f6f4f1"/>
+<text x="290.0" y="325.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">data/baseq3/pak0.pk3</text>
+<text x="500.0" y="325.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"></text>
+<text x="836.0" y="325.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">has one, never reached</text>
+<rect x="274.0" y="346.0" width="578.0" height="35.0" rx="6" fill="#f6f4f1"/>
+<text x="290.0" y="368.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">data/baseq3</text>
+<text x="500.0" y="368.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">loose files last</text>
+<text x="836.0" y="368.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">has one, never reached</text>
+</svg>

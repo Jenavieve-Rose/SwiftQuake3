@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" width="880" height="372" role="img"><title>Lines of reference captures the port is checked against</title><defs><marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#625d57"/></marker><marker id="warm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9480f"/></marker><marker id="cool" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#007f9e"/></marker></defs>
+<rect x="0.5" y="0.5" width="879.0" height="371.0" rx="12" fill="#ffffff" stroke="#ddd8d1"/>
+<text x="28.0" y="42.0" font-size="19" font-weight="650" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">14,163 lines of reference captures to match</text>
+<text x="28.0" y="64.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Nearly all come from id&#x27;s own C code. The tests and the parity script check every line.</text>
+<text x="28.0" y="146.0" font-size="46" font-weight="700" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">11,174</text>
+<text x="28.0" y="174.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">are maths: 1,000 seeded inputs</text>
+<text x="28.0" y="194.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">for each function, compared</text>
+<text x="28.0" y="214.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">bit for bit.</text>
+<path d="M268.0 100.0L268.0 338.0" fill="none" stroke="#ddd8d1" stroke-width="1"/>
+<text x="462.0" y="112.0" font-size="13" font-weight="600" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">All other lines, by subject</text>
+<text x="450.0" y="140.0" font-size="14" font-weight="400" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Keys and editing</text>
+<path d="M462 126h316.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-316.0z" fill="#d9480f"/>
+<text x="791.0" y="140.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">881</text>
+<text x="450.0" y="176.0" font-size="14" font-weight="400" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">File system</text>
+<path d="M462 162h284.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-284.0z" fill="#d9480f"/>
+<text x="759.0" y="176.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">793</text>
+<text x="450.0" y="212.0" font-size="14" font-weight="400" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Frame clock and startup</text>
+<path d="M462 198h213.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-213.9z" fill="#d9480f"/>
+<text x="688.9" y="212.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">600</text>
+<text x="450.0" y="248.0" font-size="14" font-weight="400" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Commands and variables</text>
+<path d="M462 234h152.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-152.2z" fill="#d9480f"/>
+<text x="627.2" y="248.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">430</text>
+<text x="450.0" y="284.0" font-size="14" font-weight="400" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Text and scripts</text>
+<path d="M462 270h96.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-96.2z" fill="#d9480f"/>
+<text x="571.2" y="284.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">276</text>
+<text x="450.0" y="320.0" font-size="14" font-weight="400" text-anchor="end" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Build identity</text>
+<path d="M462 306h0.0a3.2690124858115777 3.2690124858115777 0 0 1 3.2690124858115777 3.2690124858115777v11.461975028376845a3.2690124858115777 3.2690124858115777 0 0 1 -3.2690124858115777 3.2690124858115777h-0.0z" fill="#d9480f"/>
+<text x="474.3" y="320.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">9</text>
+</svg>

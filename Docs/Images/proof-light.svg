@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" width="880" height="318" role="img"><title>How the port is checked against id&#x27;s code</title><defs><marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#625d57"/></marker><marker id="warm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9480f"/></marker><marker id="cool" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#007f9e"/></marker></defs>
+<rect x="0.5" y="0.5" width="879.0" height="317.0" rx="12" fill="#ffffff" stroke="#ddd8d1"/>
+<text x="28.0" y="42.0" font-size="19" font-weight="650" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">The original code is the judge</text>
+<text x="28.0" y="64.0" font-size="14" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">The same script of steps runs through both, and every row has to agree.</text>
+<rect x="28.0" y="154.0" width="150.0" height="74.0" rx="8" fill="#f6f4f1" stroke="#ddd8d1"/>
+<text x="103.0" y="181.0" font-size="15" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Script</text>
+<text x="103.0" y="200.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">steps to carry out</text>
+<text x="103.0" y="216.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">and game files to make</text>
+<rect x="252.0" y="94.0" width="190.0" height="74.0" rx="8" fill="#e3f3f6" stroke="#007f9e"/>
+<text x="347.0" y="121.0" font-size="15" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">id&#x27;s C files</text>
+<text x="347.0" y="140.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">built for arm64,</text>
+<text x="347.0" y="156.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">with few, listed edits</text>
+<rect x="252.0" y="214.0" width="190.0" height="74.0" rx="8" fill="#fdeee6" stroke="#d9480f"/>
+<text x="347.0" y="241.0" font-size="15" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">SwiftQuake3</text>
+<text x="347.0" y="260.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">the same steps</text>
+<text x="347.0" y="276.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">in Swift</text>
+<rect x="516.0" y="94.0" width="140.0" height="74.0" rx="8" fill="#e3f3f6" stroke="#007f9e"/>
+<text x="586.0" y="121.0" font-size="15" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Pinned rows</text>
+<text x="586.0" y="140.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">kept in the</text>
+<text x="586.0" y="156.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">repository</text>
+<rect x="516.0" y="214.0" width="140.0" height="74.0" rx="8" fill="#fdeee6" stroke="#d9480f"/>
+<text x="586.0" y="241.0" font-size="15" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Rows</text>
+<text x="586.0" y="260.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">made by</text>
+<text x="586.0" y="276.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">each test run</text>
+<rect x="722.0" y="154.0" width="130.0" height="74.0" rx="8" fill="#f6f4f1" stroke="#ddd8d1"/>
+<text x="787.0" y="181.0" font-size="15" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Equal?</text>
+<text x="787.0" y="200.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">one difference</text>
+<text x="787.0" y="216.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">fails the gate</text>
+<path d="M178.0 180.0L214.0 180.0L214.0 131.0L246.0 131.0" fill="none" stroke="#007f9e" stroke-width="2" marker-end="url(#cool)"/>
+<path d="M178.0 202.0L214.0 202.0L214.0 251.0L246.0 251.0" fill="none" stroke="#d9480f" stroke-width="2" marker-end="url(#warm)"/>
+<path d="M442.0 131.0L510.0 131.0" fill="none" stroke="#007f9e" stroke-width="2" marker-end="url(#cool)"/>
+<path d="M442.0 251.0L510.0 251.0" fill="none" stroke="#d9480f" stroke-width="2" marker-end="url(#warm)"/>
+<path d="M656.0 131.0L690.0 131.0L690.0 180.0L716.0 180.0" fill="none" stroke="#007f9e" stroke-width="2" marker-end="url(#cool)"/>
+<path d="M656.0 251.0L690.0 251.0L690.0 202.0L716.0 202.0" fill="none" stroke="#d9480f" stroke-width="2" marker-end="url(#warm)"/>
+</svg>
