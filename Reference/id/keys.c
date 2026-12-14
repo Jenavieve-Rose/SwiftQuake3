@@ -5,8 +5,10 @@ SwiftQuake3 comparison harness: capture-script verbs for id's keys, edit field a
 */
 #include "capture.h"
 
+#ifndef SQ3_NETWORK
 clientStatic_t cls;
 clientConnection_t clc;
+#endif
 int g_console_field_width = 78;
 extern int Key_StringToKeynum( char *name );
 extern void Console_Key( int key );

@@ -1,11 +1,12 @@
 --- a/cmake/shared_sources.cmake
 +++ b/cmake/shared_sources.cmake
-@@ -29,6 +29,8 @@
+@@ -29,6 +29,9 @@
      ${SOURCE_DIR}/qcommon/vm_powerpc.c
      ${SOURCE_DIR}/qcommon/vm_sparc.c
      ${SOURCE_DIR}/qcommon/vm_x86.c
 +    # SwiftQuake3 reference: injected clock and seed, and the sq3_* capture commands.
 +    ${SOURCE_DIR}/qcommon/sq3_capture.c
++    ${SOURCE_DIR}/qcommon/sq3_network.c
  )
  
  disable_warnings(
@@ -70,3 +71,25 @@
  
  	gettimeofday(&tp, NULL);
  
+--- a/code/client/cl_main.c
++++ b/code/client/cl_main.c
+@@ -21,6 +21,7 @@
+ // cl_main.c  -- client main loop
+ 
+ #include "client.h"
++#include "../qcommon/sq3_capture.h"
+ #include <limits.h>
+ 
+ #include "../sys/sys_local.h"
+@@ -3192,6 +3193,11 @@
+ ============================
+ */
+ void CL_StartHunkUsers( qboolean rendererOnly ) {
++	// SwiftQuake3 reference: a capture run opens no window and plays no sound.
++	if(SQ3_SeedIsInjected()) {
++		return;
++	}
++
+ 	if (!com_cl_running) {
+ 		return;
+ 	}

@@ -6,11 +6,12 @@ ioquake3 differs from 1.32b in places Phase 1 must match (Reference/DIFFERENCES.
 decides (design doc D-6). These files compile for arm64 with the few edits listed in EDITS, so for them
 the oracle is id's code itself. id's tree is read, never written to.
 
-Five programs are built. `idcapture` has no file system. `idcapture-files` adds id's files.c and unzip.c; it
+Six programs are built. `idcapture` has no file system. `idcapture-files` adds id's files.c and unzip.c; it
 runs each `files-*.script` in a private folder filled from the script's `pak` and `loose` steps.
 `idcapture-assets` adds id's decoders and the JPEG library that came with them, for each `assets-*.script`.
 `idcapture-collision` adds id's collision code, for the script that collision.py makes, and
-`idcapture-virtual` its virtual machine, for the programs and the script that virtualmachine.py makes.
+`idcapture-virtual` its virtual machine, for the programs and the script that virtualmachine.py makes, and
+`idcapture-network` its messages, channel, client and server, for the script that network.py makes.
 
 Nothing built here is linked into, or copied into, the port.
 """
@@ -25,6 +26,7 @@ import zipfile
 import zlib
 
 import collision
+import network
 import virtualmachine
 
 HERE = Path(__file__).resolve().parent
@@ -40,7 +42,9 @@ JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
     'jdmarker', 'jdmaster', 'jdpostct', 'jdsample', 'jerror', 'jidctflt', 'jmemmgr', 'jmemnobs', 'jutils')]
 COLLISION_FILES = [f'qcommon/cm_{name}.c' for name in ('load', 'patch', 'polylib', 'test', 'trace')]
 VIRTUAL_MACHINE_FILES = ['qcommon/vm.c', 'qcommon/vm_interpreted.c']
-HEADER_FOLDERS = ['qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix', 'jpeg-6']
+NETWORK_FILES = ['qcommon/msg.c', 'qcommon/huffman.c', 'qcommon/net_chan.c', 'client/cl_net_chan.c', 'client/cl_main.c',
+                 'server/sv_net_chan.c', 'server/sv_main.c', 'server/sv_client.c']
+HEADER_FOLDERS = ['server', 'qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix', 'jpeg-6']
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
 EDITS = {
@@ -84,6 +88,14 @@ EDITS = {
         ('(int) *(float *)opStack;', 'Sq3_Truncate( *(float *)opStack );'),
         ('#define\tMAX_STACK\t256\n', 'int Sq3_Truncate( float value );\n#define\tMAX_STACK\t256\n'),
     ],
+    # The capture program's connection file needs the client's and the server's headers, which both include this one.
+    'game/bg_public.h': [('#define\tGAME_VERSION', '#pragma once\n#define\tGAME_VERSION')],
+    # The last byte of a compressed packet can be one id never wrote: whatever was on the stack. The copy says zero.
+    'qcommon/huffman.c': [
+        (f'byte\t\tseq[65536];\n\tbyte*\t\tbuffer;\n\thuff_t\t\thuff;\n\n\tsize = mbuf->cursize - offset;\n'
+         f'\tbuffer = mbuf->data{join} offset;',
+         f'byte\t\tseq[65536] = {{ 0 }};\n\tbyte*\t\tbuffer;\n\thuff_t\t\thuff;\n\n\tsize = mbuf->cursize - offset;\n'
+         f'\tbuffer = mbuf->data{join} offset;') for join in (' +', '+ +')],
     # A count kept in a qboolean: signed, so clamped at zero, in the Windows build; unsigned for clang.
     'client/keys.h': [('extern\tqboolean\tanykeydown;', 'extern\tint\t\t\tanykeydown;')],
 }
@@ -100,6 +112,10 @@ SORTED_LISTINGS = ['-Dopendir=Sq3_OpenFolder', '-Dreaddir=Sq3_ReadFolder', '-Dcl
 VIRTUAL_MACHINE_FLAGS = ['-DHunk_Alloc=Sq3_HunkAlloc']
 
 COLLISION_FLAGS = ['-DHunk_Alloc=Sq3_HunkAlloc', '-DNDEBUG']
+
+# What an error makes the client shut down isn't linked, so the capture program's own empty functions take their place.
+CLIENT_FLAGS = ['-DCL_Shutdown=Sq3_ClientShutdown', '-DCL_Disconnect=Sq3_ClientDisconnect',
+                '-DCL_FlushMemory=Sq3_ClientFlushMemory']
 
 
 def id_source():
@@ -118,7 +134,7 @@ def stage_source(source, staged):
         for header in (source / folder).glob('*.h'):
             shutil.copy2(header, staged / folder / header.name)
     for name in ID_FILES + FILE_SYSTEM_FILES + INCLUDED_FILES + JPEG_FILES + COLLISION_FILES \
-            + VIRTUAL_MACHINE_FILES             + [name for name in EDITS if name.endswith('.h')]:
+            + VIRTUAL_MACHINE_FILES + NETWORK_FILES + [name for name in EDITS if name.endswith('.h')]:
         text = (source / name).read_bytes()
         for old, new in EDITS.get(name, []):
             if text.count(old.encode()) != 1:
@@ -151,7 +167,8 @@ def link(program, sources, destination, staged, *flags):
         output = destination / f'{program.name}-{file.stem}-{file.parent.name}.o'
         extra = (SORTED_LISTINGS if file.name == 'unix_shared.c' else
                  COLLISION_FLAGS if file.name.startswith('cm_') else
-                 VIRTUAL_MACHINE_FLAGS if file.name.startswith('vm') else [])
+                 VIRTUAL_MACHINE_FLAGS if file.name.startswith('vm') else
+                 CLIENT_FLAGS if file.name == 'cl_main.c' else [])
         subprocess.run([*COMPILE, *flags, *extra, '-I', staged, '-I', HERE / 'id', '-c', file, '-o', output], check=True)
         objects.append(output)
     stubs = destination / f'{program.name}-stubs.c'
@@ -160,14 +177,15 @@ def link(program, sources, destination, staged, *flags):
 
 
 def build(destination=HERE / 'build/id'):
-    """Builds the capture programs and returns the path of the first; the others add `-files`, `-assets`, `-collision`
-    or `-virtual`."""
+    """Builds the capture programs and returns the path of the first; the others add `-files`, `-assets`, `-collision`,
+    `-virtual` or `-network`."""
     staged = destination / 'source'
     stage_source(id_source(), staged)
     engine = [staged / name for name in ID_FILES]
     files = engine + [staged / name for name in FILE_SYSTEM_FILES]
     decoders = sorted((HERE / 'id').glob('assets*.c'))
-    verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders and file.name not in ('collision.c', 'virtualmachine.c')]
+    own = ('collision.c', 'virtualmachine.c', 'network.c', 'network_connection.c')
+    verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders and file.name not in own]
     program = destination / 'idcapture'
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
     link(destination / 'idcapture-files', files + verbs, destination, staged, '-DSQ3_FILE_SYSTEM')
@@ -179,6 +197,10 @@ def build(destination=HERE / 'build/id'):
     link(destination / 'idcapture-virtual',
          files + verbs + [HERE / 'id/virtualmachine.c'] + [staged / name for name in VIRTUAL_MACHINE_FILES],
          destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_VIRTUAL_MACHINE')
+    link(destination / 'idcapture-network',
+         files + verbs + [HERE / 'id/network.c', HERE / 'id/network_connection.c']
+         + [staged / name for name in NETWORK_FILES],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_NETWORK')
     return program
 
 
@@ -219,14 +241,14 @@ def capture(program, work):
     """Runs every capture and returns {fixture name: captured bytes}."""
     captured = {}
     made = []
-    for name, module in (('collision', collision), ('virtual-machine', virtualmachine)):
+    for name, module in (('collision', collision), ('virtual-machine', virtualmachine), ('network', network)):
         made.append(work / f'{name}.script')
         made[-1].write_text(module.script())
     runs = [('math.txt', ['math'])]
     runs += [(f'{script.stem}.txt', ['script', script]) for script in sorted((HERE / 'id/scripts').glob('*.script')) + made]
     for name, arguments in runs:
         output, folder, used = work / name, work, program
-        if name.startswith(('files-', 'assets-', 'collision', 'virtual-')):
+        if name.startswith(('files-', 'assets-', 'collision', 'virtual-', 'network')):
             folder, used = work / Path(name).stem, program.with_name(f'idcapture-{re.split("[-.]", name)[0]}')
             folder.mkdir()
             fill_folder(arguments[1], folder)
@@ -347,6 +369,25 @@ def capture_retail_virtual_machine(program, archives, work):
         rows += [b'> ' + step, *(b'error' if b'ERROR: ' in row else row for row in made
                                  if not row.startswith(b'print\t') or b'ERROR: ' in row)]
     return b'\n'.join(rows) + b'\n'
+
+
+def capture_retail_network(program, archives, work):
+    """Reads the game state of a recording in the game's archives with id's code and returns the trace, which has
+    sizes and checksums only."""
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+    script, output = work / 'retail.script', work / 'retail-game-state.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *network.retail_steps()]) + '\n')
+    subprocess.run([program.with_name('idcapture-network'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    blocks = output.read_bytes().removeprefix(b'> ').split(b'\n> ')[3:]
+    trace = b'> ' + b'\n> '.join(blocks)
+    if failed := re.findall(rb'^(?:fatal|error|print)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's code stopped on the recording: {failed[0].decode()}")
+    return trace
 
 
 if __name__ == '__main__':

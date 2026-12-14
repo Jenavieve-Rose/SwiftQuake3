@@ -16,7 +16,7 @@
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
   <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
   <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-6%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 6 of 18 phases closed"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-7%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 7 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 6 of 18 | 244 | 31,316 | 0 |
+| 7 of 18 | 288 | 36,855 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
@@ -64,16 +64,18 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - The game's bytecode, which holds the rules, the HUD and the menus. It runs in a sandbox, with the same results and
   the same memory as in id's interpreter. It can also be [translated to Swift](#game-code-the-same-bytes-twice) before
   you build, which makes it two to five times as fast.
+- Network messages: every byte that a Quake III server and client send each other is written and read as id's code does
+  it, and so are the packets and IPv6 addresses of today's servers. Nothing is sent over a network yet.
 
 **Not yet**
 
-- Network messages, which are Phase 6 and next. The bytecode runs, but there is no server or client yet for it to talk to.
+- A server, which is Phase 7 and next, and a client. Without them the bytecode has nothing to talk to.
 - Drawing, sound, the game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 5 are closed, and the other twelve are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 6 are closed, and the other eleven are still to do.">
 </picture>
 
 <details>
@@ -87,8 +89,8 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 3 | Game data | 21 of 21 | Closed |
 | 4 | Collision | 16 of 16 | Closed |
 | 5 | QVM | 23 of 23 | Closed |
-| 6 | Network messages | 0 of 20 | To do |
-| 7 | Server | 0 of 21 | To do |
+| 6 | Network messages | 20 of 20 | Closed |
+| 7 | Server | 0 of 27 | To do |
 | 8 | Client and demos | 0 of 18 | To do |
 | 9 | Renderer I: Metal 4, materials, 2D | 0 of 17 | To do |
 | 10 | Renderer II: the world | 0 of 20 | To do |
@@ -105,7 +107,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 The [design document](https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC) holds the full plan and every checkbox.
 There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit record for each closed phase:
 [0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md), [3](Docs/audit-phase3.md),
-[4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md).
+[4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md), [6](Docs/audit-phase6.md).
 
 ## The app today
 
@@ -420,12 +422,12 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="31,316 lines of reference captures. 11,174 are maths. The others cover the virtual machine, collision, game data, commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="36,855 lines of reference captures. 11,174 are maths. The others cover the virtual machine, collision, network messages, game data, commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
-- **Faults on purpose.** The Phase 5 audit planted forty mistakes in the code, one at a time. One was in code that did
-  nothing and is gone. The other thirty-nine are now caught.
+- **Faults on purpose.** The last two audits planted eighty-eight mistakes in the code, one at a time. Two were in code that
+  did nothing and is gone, and one changes nothing that anyone can see. The other eighty-five are now caught.
 - **Differences are written down.** Where the port leaves id's behaviour on purpose, such as a buffer overrun or a
   path that climbs out of its folder, [DIFFERENCES.md](Reference/DIFFERENCES.md) says so.
 

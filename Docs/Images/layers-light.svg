@@ -42,7 +42,7 @@
 <rect x="126.0" y="314.0" width="232.7" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
 <text x="242.3" y="332.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">VM</text>
 <text x="242.3" y="348.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">QVM bytecode</text>
-<rect x="368.7" y="314.0" width="232.7" height="42.0" rx="6" fill="#ffffff" stroke="#625d57" stroke-dasharray="5 4"/>
+<rect x="368.7" y="314.0" width="232.7" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>
 <text x="485.0" y="332.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Networking</text>
 <text x="485.0" y="348.0" font-size="12" font-weight="400" text-anchor="middle" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">UDP, deltas</text>
 <rect x="611.3" y="314.0" width="232.7" height="42.0" rx="6" fill="#fdeee6" stroke="#d9480f"/>

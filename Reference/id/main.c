@@ -96,9 +96,11 @@ void Sys_Error( const char *format, ... ) {
 	longjmp( abortframe, 1 );
 }
 
+#ifndef SQ3_NETWORK
 void CL_ForwardCommandToServer( const char *text ) {
 	WriteRow( "forward", text );
 }
+#endif
 
 /* id's Linux builds take these two from assembly files. */
 void Com_Memcpy( void *destination, const void *source, const size_t count ) { memcpy( destination, source, count ); }
@@ -161,6 +163,11 @@ int RunAssetStep( int count, char **field ) { return 0; }
 int RunCollisionStep( int count, char **field ) { return 0; }
 #endif
 
+#ifndef SQ3_NETWORK
+/* Only the sixth capture program has id's messages, client and server. */
+int RunNetworkStep( int count, char **field ) { return 0; }
+#endif
+
 #ifndef SQ3_VIRTUAL_MACHINE
 /* Only the fifth capture program has id's virtual machine. */
 int RunVirtualMachineStep( int count, char **field ) { return 0; }
@@ -193,7 +200,7 @@ static void RunStep( char *line ) {
 		if ( !RunConsoleStep( count, field ) && !RunKeyStep( count, field )
 			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field )
 			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field )
-			&& !RunVirtualMachineStep( count, field ) ) {
+			&& !RunVirtualMachineStep( count, field ) && !RunNetworkStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}

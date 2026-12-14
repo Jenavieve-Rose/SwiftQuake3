@@ -207,4 +207,7 @@ static void SQ3_Tokens_f( void ) {
 void SQ3_RegisterCaptureCommands( void ) {
 	Cmd_AddCommand( "sq3_identity", SQ3_Identity_f );
 	Cmd_AddCommand( "sq3_tokens", SQ3_Tokens_f );
+#ifndef DEDICATED
+	SQ3_RegisterNetworkCommand();
+#endif
 }

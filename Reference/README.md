@@ -12,22 +12,24 @@ only**: nothing built here is linked into or shipped with the port.
   ([DIFFERENCES.md](DIFFERENCES.md)).
 
 Run both with `Scripts/parity.sh`. `python3 Reference/reproduce.py --id-only` runs what needs no retail data, cmake or
-SDL2: every capture from id's files except `retail-assets.tsv`, `retail-collision.tsv` and
-`retail-virtual-machine.txt`.
+SDL2: every capture from id's files except the four whose names start with `retail-`.
 
 | File | Purpose |
 | --- | --- |
 | `build.py` | Checks `ioq3-main` against the pinned digest, copies it, adds `capture/`, applies `patches/` and builds with CMake into `Reference/build` (ignored by git): `ioq3ded` and `ioquake3`, arm64 only, `-ffp-contract=off`, `renderergl1` linked in, no game libraries. Fails if either binary contains a fused multiply-add instruction |
 | `ioq3-source.sha256` | Digest of the exact `ioq3-main` files the fixtures were captured from. Re-pin with `build.py --pin-source` only together with re-capturing every fixture |
 | `patches/01-arm64-scalar-build.patch` | Build settings ioquake3 hard-codes: arm64 only, no link-time optimisation |
-| `patches/02-capture-hooks.patch` | The five call sites of the hooks: seed, system randomness, clock, command registration, source list |
+| `patches/02-capture-hooks.patch` | The six call sites of the hooks: seed, system randomness, clock, command registration, source list, and no window or sound in a capture run |
 | `capture/sq3_capture.c`, `.h` | The injected seed (`SQ3_SEED`), the injected clock (`SQ3_CLOCK_STEP_MSEC`: every read advances it by that many milliseconds) and the `sq3_*` capture commands |
+| `capture/sq3_network.c` | The `sq3_network` command of the client build: both ends of a protocol 71 connection over the loopback, and the text of addresses |
 | `idcapture.py` | Copies id's files and headers into `Reference/build/id`, makes the `EDITS` in the copies, builds them with the capture program and runs every script. id's tree is never written to. A call to an engine function that isn't linked stops the capture |
-| `id/*.c`, `capture.h` | The capture program: one file of script verbs per subject (`console.c`, `keys.c`, `text.c`, `host.c`, `files.c`), the maths capture (`math.c`), and what stands in for the rest of the engine (`main.c`). `assets*.c` run id's decoders: they include id's renderer and sound files, to reach their static functions. `collision.c` drives id's `cm_*.c`, and `virtualmachine.c` drives `vm.c` and `vm_interpreted.c` |
+| `id/*.c`, `capture.h` | The capture program: one file of script verbs per subject (`console.c`, `keys.c`, `text.c`, `host.c`, `files.c`), the maths capture (`math.c`), and what stands in for the rest of the engine (`main.c`). `assets*.c` run id's decoders: they include id's renderer and sound files, to reach their static functions. `collision.c` drives id's `cm_*.c`, and `virtualmachine.c` drives `vm.c` and `vm_interpreted.c`. `network.c` and `network_connection.c` drive `msg.c`, `huffman.c`, `net_chan.c` and the files of the client and server that connect them |
 | `id/GL/` | Two headers that let id's renderer headers compile on macOS. Nothing calls OpenGL |
 | `id/scripts/*.script` | The capture scripts, one step to a line: a verb and tab-separated fields. The `files-*` and `assets-*` ones run in a folder of their own with a program that links id's real `files.c` and `unzip.c`, and for the assets id's decoders and its `jpeg-6`; their `pak` and `loose` lines say which archives and files to make there |
 | `collision.py` | Makes the map and the script of the collision capture: rooms, slanted solids, curves of every shape, moving parts, portals, and thousands of seeded traces. For the retail maps it makes a script for each |
 | `virtualmachine.py` | Assembles the made-up programs of the virtual machine's tests: every instruction on 529 pairs of values, 10,000 random sequences, and 14 faults |
+| `network.py` | Makes the script of the network capture: numbers of every width, states and commands with seeded changes, channels that lose, repeat and reorder packets, and a client that joins a server |
+| `protocol71.py` | Makes the script that ioquake3 runs for `protocol-71.txt` |
 | `deflate.py` | Compresses generated data with zlib in every way DEFLATE allows, from 1 byte to 8 MB |
 | `reproduce.py` | Builds, runs the ioquake3 captures in a private folder that links only `pak0.pk3` … `pak8.pk3`, and compares every capture with its pinned fixture byte for byte. Stops if ioquake3 reports an archive that fails id's checksum |
 | `inputs/` | Capture inputs |
@@ -44,6 +46,7 @@ Tab-separated text. A backslash is written `\\` and every byte outside printable
 | --- | --- | --- | --- |
 | `reference-identity.tsv` | `sq3_identity` | Version, architecture, protocols, the first three values of the seeded generator, two clock intervals | The harness itself: proves the build settings and both injections |
 | `command-tokens.tsv` | `sq3_tokens` over `inputs/command-lines.txt` | Per input line: `Cmd_Argc()`, `Cmd_Args()`, then each `Cmd_Argv()` | T1.2 |
+| `protocol-71.txt` | `sq3_network` over `protocol71.py`'s script, on q3dm1 | Every packet of two connections with checksums, each with one bit changed too; a client joining, with right and wrong challenges; the server's replies; 28 addresses | T6.8 |
 
 ### From id's C files
 
@@ -71,6 +74,8 @@ A script trace repeats each step after `> `, then lists what the step did: `prin
 | `virtual-machine.txt` | id's interpreter on those programs: a checksum of every instruction's results, the result of every sequence, and checksums of the memory | T5.1, T5.2, T5.8 |
 | `operations.qvm`, `sequences.qvm`, `faults.qvm` | The programs themselves. They hold nothing of the game | T5.1, T5.2, T5.4, T5.8 |
 | `retail-virtual-machine.txt` | The retail modules with a host that answers zero: results, and checksums of their system calls and memory | T5.7, T5.9 |
+| `network.txt` | Numbers, text, compression, user commands, entities and players as id writes and reads them; the packets, scrambles and log lines of `net_chan.c` and both `*_net_chan.c`; every packet outside a connection | T6.1 to T6.6 |
+| `retail-game-state.txt` | The game state that `demos/four.dm_68` starts with: sizes and checksums of its strings and baselines | T6.7 |
 
 `retail-collision.tsv` covers the 36 retail maps (T4.3, T4.6). It has a row for each step: its size and its CRC-32, with
 the maps' checksums as they are. q3dm1, q3dm6 and q3dm17 have 10,000 traces of a box and 10,000 of a capsule each.

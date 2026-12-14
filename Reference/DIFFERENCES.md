@@ -13,7 +13,7 @@ the two trees agree, or where the row below says how the difference is neutralis
 
 | Area | id 1.32b | ioquake3 reference | Consequence for parity tests | Found |
 | --- | --- | --- | --- | --- |
-| Network protocol | `PROTOCOL_VERSION 68` (`qcommon.h`) | `PROTOCOL_VERSION 71`, with `PROTOCOL_LEGACY_VERSION 68`; the `protocol` cvar reads 68 (`reference-identity.tsv`) | Captures so far use the legacy protocol 68 path. Protocol 71 is in scope (design doc D-15, owner's call of 9 Dec 2026): ioquake3 is its only reference, and its captures arrive with chunks 6.8 and 15.8 | 0.6 |
+| Network protocol | `PROTOCOL_VERSION 68` (`qcommon.h`) | `PROTOCOL_VERSION 71`, with `PROTOCOL_LEGACY_VERSION 68`; the `protocol` cvar reads 68 (`reference-identity.tsv`) | Protocol 68 is checked against id's code, and protocol 71 (design doc D-15, owner's call of 9 Dec 2026) against ioquake3, its only reference: `protocol-71.txt` since Phase 6, and whole connections with chunk 15.8 | 0.6 |
 | Command buffer size | `MAX_CMD_BUFFER 16384` (`cmd.c`) | `MAX_CMD_BUFFER 128*1024` | T1.2 uses the id capture (`command-buffer.txt`) | 0.6 |
 | Cvar table size | `MAX_CVARS 1024` (`cvar.c`) | `MAX_CVARS 2048` | T1.4 uses the id capture (`cvar-limit.txt`) | 0.6 |
 | Command tokenizer | `Cmd_TokenizeString` (`cmd.c`) | The same function body with an `ignoreQuotes` switch, off for `Cmd_TokenizeString`; ioquake3 adds `Cmd_TokenizeStringIgnoreQuotes` and `Cmd_Args_Sanitize` | None: `command-tokens.tsv` is valid for 1.32b. The two additions are not ported | 0.6 |
@@ -58,6 +58,23 @@ the part of it that is easy to get wrong.
 | Seeking in an archive | The offset counts from the start whatever the origin, and the result is the new position |
 | Seeking in a loose file being read | Done twice (`streamed`), so an offset from the current position counts double. None of id's code seeks that way |
 | Names of needed archives | An archive that isn't needed still adds a space |
+
+### Phase 6 code
+
+Phase 6's traces of protocol 68 come from id's own `msg.c`, `huffman.c`, `net_chan.c` and the connection code of
+the client and server. Protocol 71 and IPv6 don't exist there, so `protocol-71.txt` comes from ioquake3 (D-13, D-15).
+
+| Area | id 1.32b, protocol 68 | ioquake3, protocol 71 |
+| --- | --- | --- |
+| Bytes after the header (`cl_net_chan.c`, `sv_net_chan.c`) | Scrambled with the challenge, the numbers and the last command | Plain |
+| Packet header (`net_chan.c`) | Number, then the client's port identifier, then the part | A checksum, `challenge ^ (number * challenge)`, before the part. A packet with a wrong one is dropped |
+| `getchallenge` | One word | Adds the client's challenge and the game's name; a server refuses another game |
+| `challengeResponse` | The challenge | Adds the client's challenge and the protocol. A reply with another client's challenge is ignored, and one without a protocol means 68 |
+| `connectResponse` | One word | Adds the challenge, which the client checks |
+| `infoResponse` | The server's facts | Adds `gamename`, `g_humanplayers` and `g_needpass`. `protocol` says 68 while the server takes both |
+| Text in messages (`msg.c`) | `%` is replaced when reading | When writing too |
+| Overflow of a message (`msg.c`) | Refuses the last four bytes; so does the port in both protocols, as readers can't tell | Counts the bits |
+| Address text (`net_chan.c`) | `NET_AdrToString` has the port | Two functions, with and without; IPv6 in square brackets when it has a port |
 
 ## Where the port departs from id on purpose
 
@@ -125,6 +142,16 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Answer of the `strncpy` system call | An address of the engine, cut to 32 bits | The address in the module's memory |
 | `vm_game`, `vm_cgame` and `vm_ui` at 2 (`vm.c`) | Makes x86 code while loading | Runs Swift that was made from the same file before the engine was built (D-16) |
 | Messages while a module is loaded, and `vminfo` (`vm.c`) | Tell how much of the hunk is used, and say `compiled on load` | There is no hunk, and it says `translated` |
+| Messages and packets that end too early (`msg.c`, `net_chan.c`) | Read past their end, then count as too short | An error at the place. Text ends with the message, as in id's code |
+| Number of fields in an entity's or player's change (`msg.c`) | Used unchecked, so it reads past the table | Refused when the table is shorter |
+| Compressed packet (`huffman.c`) | Goes on with zeros or whatever follows when the data ends; a spare last byte holds what was on the stack | Stops there, and at the size the caller allows; the spare byte is zero |
+| Key of the user commands (`cl_input.c`, `sv_client.c`) | The client hashes the last command as it was read, the server as it was sent. With a `%` or a byte above 127 in it, the server misreads the movement | Both hash it as it was read |
+| Message that waits for a long one (`sv_net_chan.c`) | Goes out only when the next long message ends, if `SV_Netchan_Transmit` itself sent the last part | Goes out right after that part |
+| `Netchan_TransmitNextFragment` with nothing to send (`net_chan.c`) | Sends an empty part | Does nothing |
+| A number with long codes at the very end of a message (`msg.c`) | The check is for four bytes, but the codes can take more, so it writes past the buffer | The message has overflowed |
+| A short message while a long one is going out (`net_chan.c`) | The long one's last state stays, so more parts of it seem due | The long one is given up. The callers send all of it first, as id's do |
+| Port identifier over 65,535 in `connect` (`sv_client.c`) | Never matches the 16 bits that the client's packets have | Cut to 16 bits, so it does |
+| Packet outside a connection that only the other end gets (`cl_main.c`, `sv_main.c`) | Falls through to a message in the log | Isn't read as one |
 
 ## Harness-only changes
 
@@ -144,6 +171,9 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Traces print a plane without a normal as plain zeros | The signs of the zeros mean nothing, and the port has no plane there |
 | `vm_interpreted.c` starts with a zeroed operand stack | What a `PUSH` uncovers is otherwise left from other code |
 | `vm_interpreted.c` has `BCOM` as `vm_x86.c` does, and `CVFI` as x86 does | See above; arm64 gives other numbers for `CVFI` |
+| `Huff_Compress` and `Huff_Decompress` start with a zeroed buffer | Their last byte can otherwise be what was on the stack |
+| The capture sets `net_qport` before each channel | id reads it once for a process, and the capture runs many clients |
+| `bg_public.h` can be included twice | The capture's file for connections needs the client's and the server's headers |
 | Folders are read in name order | Otherwise listings depend on the disk |
 | Built as little-endian Linux without assembly, with signed `char` | The nearest of id's own platforms. `M_PI` is a `double` there, as in id's Mac build |
 
@@ -160,9 +190,10 @@ These are ours, made by `patches/` and the build options, and are not difference
 | Client links the installed SDL2, not ioquake3's bundled binary | macOS refuses to load the bundled, unsigned library |
 | Version string `1.36_sq3-reference` | A patched build must not pass for stock ioquake3 |
 | Injected clock, injected seed, `sq3_*` commands | Repeatable captures |
+| With an injected seed the client starts neither renderer nor sound | `sq3_network` needs the client's code, not its window |
 
 ## To check when its phase arrives
 
 - File-system behaviour ioquake3 changed for security: QVM and config loading rules, `fs_homepath` layout, pure-server checks (Phase 15; Phase 2 used only id's code).
-- Message and snapshot limits ioquake3 raised or bounds it added (Phases 6 to 8).
+- Snapshot limits ioquake3 raised or bounds it added (Phases 7 and 8).
 - `renderergl1` changes since 1.32b that alter draw order or shader parsing (Phases 9 to 11).

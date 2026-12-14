@@ -6,27 +6,6 @@ import Testing
 /// Tests of programs with bytes changed at random, which a game's folder can hold (audit S7).
 @Suite("Damaged programs")
 struct DamagedProgramTests {
-    /// A generator that gives the same numbers in every run (SplitMix64).
-    private struct SeededGenerator: RandomNumberGenerator {
-        /// The generator's state.
-        private var state: UInt64
-
-        /// Creates a generator.
-        ///
-        /// - Parameter seed: The number that decides all others.
-        init(seed: UInt64) { state = seed }
-
-        /// Returns the next number.
-        ///
-        /// - Returns: A number with 64 random bits.
-        mutating func next() -> UInt64 {
-            state &+= 0x9E37_79B9_7F4A_7C15
-            var value = (state ^ (state >> 30)) &* 0xBF58_476D_1CE4_E5B9
-            value = (value ^ (value >> 27)) &* 0x94D0_49BB_1331_11EB
-            return value ^ (value >> 31)
-        }
-    }
-
     @Test("A damaged program is refused, or runs to an answer or a fault, and can always be translated")
     func randomDamage() throws {
         let whole = try MadePrograms.contents(of: "faults")

@@ -33,10 +33,13 @@ sysEvent_t Sys_GetEvent( void ) {
 }
 
 int Sys_Milliseconds( void ) { return 0; }
+#ifndef SQ3_NETWORK
+/* The sixth program has id's own. */
 qboolean NET_GetLoopPacket( netsrc_t socket, netadr_t *from, msg_t *message ) { return qfalse; }
 void MSG_Init( msg_t *buffer, byte *data, int length ) {}
 void SV_Frame( int msec ) { serverMsec = msec; }
 void CL_Frame( int msec ) {}
+#endif
 
 void RegisterHostVariables( void ) {
 	com_dedicated = Cvar_Get( "dedicated", "0", CVAR_LATCH );

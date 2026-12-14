@@ -24,6 +24,7 @@ import tempfile
 import build
 import deflate
 import idcapture
+import protocol71
 
 HERE = Path(__file__).resolve().parent
 ENGINE_TESTS = HERE.parent / 'Engine/Tests'
@@ -40,6 +41,8 @@ FIXTURE_FOLDERS = {
     ENGINE_TESTS / 'Quake3CollisionTests/Fixtures': ['collision.txt', 'retail-collision.tsv'],
     ENGINE_TESTS / 'Quake3VMTests/Fixtures': [
         'virtual-machine.txt', 'operations.qvm', 'sequences.qvm', 'faults.qvm', 'retail-virtual-machine.txt'],
+    ENGINE_TESTS / 'Quake3NetworkingTests/Fixtures': [
+        'network.txt', 'protocol-71.txt', 'retail-game-state.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
@@ -66,8 +69,8 @@ def retail_base_game():
     return None
 
 
-def run_reference(server, base_game, work, commands):
-    """Runs the dedicated server once, with the injected seed and clock, and returns its log.
+def run_reference(program, base_game, work, commands):
+    """Runs the reference once without a window, with the injected seed and clock, and returns its log.
 
     `commands` is a list of console commands, each a list of words, run in order before `quit`.
     """
@@ -77,10 +80,11 @@ def run_reference(server, base_game, work, commands):
     for archive in ID_ARCHIVES:
         (base_path / 'baseq3' / archive).symlink_to((base_game / archive).resolve())
 
-    arguments = ['+set', 'fs_basepath', base_path, '+set', 'fs_homepath', home_path, '+set', 'net_enabled', '0']
+    arguments = ['+set', 'fs_basepath', base_path, '+set', 'fs_homepath', home_path, '+set', 'net_enabled', '0',
+                 '+set', 'dedicated', '1']
     for command in commands:
         arguments += ['+' + command[0], *command[1:]]
-    result = subprocess.run([server, *arguments, '+quit'], stdin=subprocess.DEVNULL, capture_output=True,
+    result = subprocess.run([program, *arguments, '+quit'], stdin=subprocess.DEVNULL, capture_output=True,
                             text=True, errors='replace', env={**os.environ, **INJECTED_ENVIRONMENT}, timeout=120)
     log = result.stdout + result.stderr
     if result.returncode != 0:
@@ -105,6 +109,17 @@ def capture(server, base_game):
         return {name: (work / name).read_bytes() for name in ('reference-identity.tsv', 'command-tokens.tsv')}
 
 
+def capture_network(client, base_game):
+    """Runs the script of protocol 71 and returns {fixture name: captured bytes}. Only the client has both ends."""
+    with tempfile.TemporaryDirectory(prefix='sq3-reference-') as work:
+        work = Path(work)
+        (work / 'script.txt').write_text(protocol71.script())
+        log = run_reference(client, base_game, work, [
+            ['map', 'q3dm1'], ['sq3_network', work / 'script.txt', work / 'protocol-71.txt']])
+        (CAPTURES / 'network.log').write_text(log)
+        return {'protocol-71.txt': (work / 'protocol-71.txt').read_bytes()}
+
+
 def capture_id():
     """Builds id's C files with the capture program and returns {fixture name: captured bytes}."""
     program = idcapture.build()
@@ -126,12 +141,15 @@ def capture_retail():
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         machine = idcapture.capture_retail_virtual_machine(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        game_state = idcapture.capture_retail_network(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     # The whole traces come from the game's files, so they stay in the ignored folder, for finding a difference.
     CAPTURES.mkdir(exist_ok=True)
     (CAPTURES / 'retail-assets.txt').write_bytes(trace)
     (CAPTURES / 'retail-collision.txt').write_bytes(collisions)
     return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary,
-            'retail-virtual-machine.txt': machine}
+            'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state}
 
 
 def capture_ioquake3(use_built_binaries):
@@ -144,7 +162,7 @@ def capture_ioquake3(use_built_binaries):
                 if use_built_binaries else build.build())
     for binary in binaries.values():
         print(subprocess.run([binary, '--version'], check=True, capture_output=True, text=True).stdout.strip())
-    return capture(binaries['ioq3ded'], base_game)
+    return capture(binaries['ioq3ded'], base_game) | capture_network(binaries['ioquake3'], base_game)
 
 
 def matches_fixture(name, captured, pin):

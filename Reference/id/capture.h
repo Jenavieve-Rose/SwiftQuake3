@@ -31,6 +31,7 @@ int RunFileStep( int count, char **field );
 int RunAssetStep( int count, char **field );
 int RunCollisionStep( int count, char **field );
 int RunVirtualMachineStep( int count, char **field );
+int RunNetworkStep( int count, char **field );
 
 /* Registers every cvar Com_Frame reads, with Com_Init's defaults. */
 void RegisterHostVariables( void );

@@ -19,4 +19,7 @@ int SQ3_Milliseconds( int *milliseconds );
 /* Registers the sq3_* capture commands. */
 void SQ3_RegisterCaptureCommands( void );
 
+/* Registers sq3_network, which only the client has. */
+void SQ3_RegisterNetworkCommand( void );
+
 #endif
