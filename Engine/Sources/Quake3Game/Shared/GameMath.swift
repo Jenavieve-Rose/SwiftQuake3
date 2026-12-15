@@ -47,6 +47,19 @@ public enum GameMath {
     /// - Returns: The angle in radians, from -π to π, worked out in double and rounded to a float.
     public static func arcTangent(_ y: Float, _ x: Float) -> Float { Float(atan2(Double(y), Double(x))) }
 
+    /// Returns the angle whose cosine is `value`, as the engine's `acos` call gives it to a module.
+    ///
+    /// - Parameter value: The cosine, from -1 to 1.
+    /// - Returns: The angle in radians, from 0 to π, worked out in double and rounded to a float.
+    public static func arcCosine(_ value: Float) -> Float { Float(acos(Double(value))) }
+
+    /// Returns the tangent of `radians` as a module's `tan` works it out: the engine's sine over its cosine,
+    /// divided in single precision (`tan`, `bg_lib.c`).
+    ///
+    /// - Parameter radians: The angle in radians.
+    /// - Returns: The tangent.
+    public static func tangent(_ radians: Float) -> Float { sine(radians) / cosine(radians) }
+
     /// Returns the forward, right and up directions of a view (`AngleVectors`, `q_math.c`).
     ///
     /// Pitch turns down from level, yaw turns left from the x axis and roll leans right. Each product is taken in

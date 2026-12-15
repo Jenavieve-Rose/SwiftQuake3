@@ -39,6 +39,30 @@ extension GameFileSystem {
         }
     }
 
+    /// Opens a file for reading that a restart leaves open (`FS_FOpenFileRead` called by itself).
+    ///
+    /// `CL_PlayDemo_f` opens a demo this way, so the demo goes on playing when its game state restarts the files.
+    ///
+    /// ```swift
+    /// guard let demo = try files.openKeptAcrossRestarts("demos/four.dm_68") else { return }
+    /// ```
+    ///
+    /// - Parameter path: The file's path in the search path.
+    /// - Returns: The handle and the size in bytes, or `nil` when there is no such file.
+    /// - Throws: `EngineError.drop(_:)` when all handles are in use or the file is in a damaged archive.
+    public func openKeptAcrossRestarts(_ path: String) throws(EngineError) -> (handle: GameFileHandle, length: Int)? {
+        try state.withLock { state throws(EngineError) in
+            let numbers = (1..<Int32(Self.handleCapacity)).lazy.map { GameFileHandle(rawValue: $0) }
+            guard let handle = numbers.first(where: { state.openFiles[$0] == nil }) else {
+                throw .drop("FS_HandleForFile: none free")
+            }
+            guard var file = try state.openForReading(path) else { return nil }
+            file.isKeptOnRestart = true
+            state.openFiles[handle] = file
+            return (handle, file.length)
+        }
+    }
+
     /// Reads the next bytes of a file (`FS_Read`).
     ///
     /// - Parameters:

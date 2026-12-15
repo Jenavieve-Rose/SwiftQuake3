@@ -65,7 +65,7 @@ let engineModules: [EngineModule] = [
     EngineModule(
         name: "Quake3Client",
         dependencies: [
-            "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets", "Quake3FileSystem",
+            "Quake3Game", "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets", "Quake3FileSystem",
             "Quake3Commands", "Quake3Foundation",
         ]
     ),
@@ -79,11 +79,15 @@ let engineModules: [EngineModule] = [
     // Backends
     EngineModule(
         name: "Quake3MetalRenderer",
-        dependencies: ["Quake3Client", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation"]
+        dependencies: [
+            "Quake3Client", "Quake3Game", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation",
+        ]
     ),
     EngineModule(
         name: "Quake3Audio",
-        dependencies: ["Quake3Client", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation"]
+        dependencies: [
+            "Quake3Client", "Quake3Game", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation",
+        ]
     ),
 ]
 
@@ -97,7 +101,7 @@ let translationTargets = ["TranslatedVM", "TranslatedTestPrograms"]
 /// A phase adds its module here with its first test (audit A0.2).
 let testedModules = [
     "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3VM",
-    "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Host",
+    "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Client", "Quake3Host",
 ]
 
 /// The names of the tested modules whose test folder has a `Fixtures` folder.

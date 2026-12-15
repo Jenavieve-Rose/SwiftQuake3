@@ -171,6 +171,14 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | An address with fewer than four numbers (`G_FilterPacket`, `g_svcmds.c`) | The parts it doesn't read are whatever the stack held | 0, so `10.1:27960` is `10.1.0.0` |
 | `vote` with no word (`Cmd_Vote_f`, `g_cmds.c`) | Tests the word's second byte, past its end, which is whatever the stack held | 0, so the vote is no |
 | The flags' status at the start of capture the flag (`Team_InitGame` and `Team_SetFlagStatus`, `g_team.c`) | Setting the red flag's status while the blue one's is still -1 reads `ctfFlagStatusRemap[-1]`, the byte before the table | `?` for that byte. The next call, for the blue flag, replaces the string before any client is sent it |
+| A server message that ends too early (`cl_parse.c`) | Reads on past its end | Stops the level with id's message for reading past the end |
+| A download for another game's folder (`cl_parse.c`) | Written wherever the name points | Kept in memory and saved under the game's saved folder; one for another game's folder isn't saved |
+| Clearing the sound buffer when the files restart (`FS_ConditionalRestart`, `files.c`) | A side effect of reading the CD key, which the port has no use for | Done by the client itself, at the same moment |
+| Room left on the hunk, told to a module (`cl_cgame.c`, `cl_ui.c`) | What the hunk has left | A constant: what id's default 56 MB hunk has after a map is loaded |
+| A `tinfo` row past the overlay's 32, or for a client outside 0 to 63 (`CG_ParseTeamInfo`, `cg_servercmds.c`) | Written past the overlay's arrays | Skipped |
+| Freeing a local entity that isn't active (`CG_FreeLocalEntity`, `cg_localents.c`) | Stops the game | Nothing happens |
+| A command too old to keep, in the disconnection icon (`CG_DrawDisconnect`, `cg_draw.c`) | Reads an uninitialised command | Reads as empty, so nothing is drawn |
+| The direction of `EV_BULLET_HIT_FLESH` (`CG_EntityEvent`, `cg_event.c`) | An uninitialised vector, which `CG_Bullet` doesn't use for flesh | Zero |
 
 ## Harness-only changes
 

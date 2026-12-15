@@ -1,0 +1,508 @@
+> clientinit
+> clientcommand	bind w +forward; bind s +back; bind a +moveleft; bind d +moveright; bind SPACE +moveup; bind c +movedown; bind SHIFT +speed; bind CTRL +strafe; bind MOUSE1 +attack; bind MOUSE2 +button2; bind LEFTARROW +left; bind RIGHTARROW +right; bind PGUP +lookup; bind PGDN +lookdown
+> fakeconnect	4660	100	5	7000	20000
+> clientcmdvalue	5	1
+> clientsend	16	2
+frame	8	16	20016	100	20000	5	0	0
+usercmd	1	20016	0	0	0	0	5	0	0	0
+packet	20	40260deb
+frame	8	32	20032	100	20000	5	0	0
+usercmd	2	20032	0	0	0	0	5	0	0	0
+packet	22	74828163
+> clientkey	119	1	38
+> clientsend	16	3
+frame	8	48	20048	100	20000	5	0	0
+usercmd	3	20048	0	0	0	2048	5	79	0	0
+packet	26	fa7f72b5
+frame	8	64	20064	100	20000	5	0	0
+usercmd	4	20064	0	0	0	2048	5	127	0	0
+packet	27	22b3a2cd
+frame	8	80	20080	100	20000	5	0	0
+usercmd	5	20080	0	0	0	2048	5	127	0	0
+packet	26	a032b6c0
+> clientkey	97	1	83
+> clientkey	100	1	89
+> clientsend	16	2
+frame	8	96	20096	100	20000	5	0	0
+usercmd	6	20096	0	0	0	2048	5	127	-48	0
+packet	27	d5f8bd79
+frame	8	112	20112	100	20000	5	0	0
+usercmd	7	20112	0	0	0	2048	5	127	0	0
+packet	28	643102e1
+> clientkey	97	0	116
+> clientkey	100	0	117
+> clientkey	119	0	124
+> clientsend	16	1
+frame	8	128	20128	100	20000	5	0	0
+usercmd	8	20128	0	0	0	0	5	95	7	0
+packet	32	f4e9a660
+> clientcommand	set cl_run 0
+> clientkey	115	1	130
+> clientsend	16	2
+frame	8	144	20144	100	20000	5	0	0
+usercmd	9	20144	0	0	0	2064	5	-56	0	0
+packet	31	51cabe93
+frame	8	160	20160	100	20000	5	0	0
+usercmd	10	20160	0	0	0	2064	5	-64	0	0
+packet	28	f8542667
+> clientkey	138	1	161
+> clientsend	16	2
+frame	8	176	20176	100	20000	5	0	0
+usercmd	11	20176	0	0	0	2048	5	-127	0	0
+packet	29	5e7e99e4
+frame	8	192	20192	100	20000	5	0	0
+usercmd	12	20192	0	0	0	2048	5	-127	0	0
+packet	25	1f7f32cb
+> clientkey	138	0	193
+> clientkey	115	0	193
+> clientcommand	set cl_run 1
+> clientkey	137	1	193
+> clientkey	134	1	194
+> clientsend	16	2
+frame	8	208	20208	100	20000	5	0	0
+usercmd	13	20208	0	0	0	2048	5	-7	-111	0
+packet	29	c70a74d5
+frame	8	224	20224	100	20000	5	0	0
+usercmd	14	20224	0	0	0	2048	5	0	-127	0
+packet	31	1e263cff
+> clientkey	134	0	226
+> clientkey	137	0	227
+> clientkey	135	1	225
+> clientkey	138	1	232
+> clientkey	142	1	228
+> clientsend	16	3
+frame	8	240	20240	100	20000	5	0	0
+usercmd	15	20240	65078	65040	0	2064	5	0	0	0
+packet	34	377f13d5
+frame	8	256	20256	100	20000	5	0	0
+usercmd	16	20256	64466	64428	0	2064	5	0	0	0
+packet	35	3b7fc7f3
+frame	8	272	20272	100	20000	5	0	0
+usercmd	17	20272	63854	63816	0	2064	5	0	0	0
+packet	35	0fb4afa7
+> clientkey	135	0	273
+> clientkey	142	0	273
+> clientkey	138	0	273
+> clientkey	32	1	273
+> clientkey	178	1	274
+> clientkey	178	0	277
+> clientsend	16	1
+frame	8	288	20288	100	20000	5	0	0
+usercmd	18	20288	63829	63791	0	2049	5	0	0	119
+packet	38	d0a73169
+> clientkey	32	0	289
+> clientkey	99	1	289
+> clientkey	179	1	289
+> clientsend	16	2
+frame	8	304	20304	100	20000	5	0	0
+usercmd	19	20304	63829	63791	0	2052	5	0	0	-112
+packet	35	224de263
+frame	8	320	20320	100	20000	5	0	0
+usercmd	20	20320	63829	63791	0	2052	5	0	0	-127
+packet	33	3cd4dcc2
+> clientkey	99	0	321
+> clientkey	179	0	321
+> clientcommand	+moveup
+> clientsend	16	1
+frame	8	336	20336	100	20000	5	0	0
+usercmd	21	20336	63829	63791	0	0	5	0	0	119
+packet	34	c5ec4714
+> clientcommand	-moveup
+> clientmouse	7	-4	336
+> clientsend	16	1
+frame	8	352	20352	100	20000	5	0	0
+usercmd	22	20352	63749	63651	0	0	5	0	0	0
+packet	35	802d99a3
+> clientmouse	-30	12	352
+> clientmouse	3	1	352
+> clientsend	16	1
+frame	8	368	20368	100	20000	5	0	0
+usercmd	23	20368	64009	64191	0	0	5	0	0	0
+packet	32	867c829f
+> clientcommand	set m_filter 1; set cl_mouseAccel 0.5; set sensitivity 7
+> clientmouse	11	-9	368
+> clientsend	16	2
+frame	8	384	20384	100	20000	5	0	0
+usercmd	24	20384	64067	64424	0	0	5	0	0	0
+packet	33	80893da7
+frame	8	400	20400	100	20000	5	0	0
+usercmd	25	20400	63937	64265	0	0	5	0	0	0
+packet	33	943c3e3a
+> clientcmdvalue	5	0.25
+> clientmouse	40	40	400
+> clientsend	16	1
+frame	8	416	20416	100	20000	5	0	0
+usercmd	26	20416	64095	64107	0	0	5	0	0	0
+packet	33	df65559c
+> clientcommand	set cl_freelook 0
+> clientmouse	-6	20	416
+> clientsend	16	1
+frame	8	432	20432	100	20000	5	0	0
+usercmd	27	20432	64095	63969	0	0	5	-15	0	0
+packet	32	283190df
+> clientcommand	+mlook
+> clientmouse	-6	20	432
+> clientsend	16	1
+frame	8	448	20448	100	20000	5	0	0
+usercmd	28	20448	64248	64015	0	0	5	0	0	0
+packet	35	747a0675
+> clientcommand	-mlook
+> clientkey	137	1	449
+> clientmouse	25	-25	448
+> clientsend	16	1
+frame	8	464	20464	100	20000	5	0	0
+usercmd	29	20464	0	64015	0	2048	5	1	4	0
+packet	35	3804fd50
+> clientkey	137	0	465
+> clientcommand	set m_filter 0; set cl_mouseAccel 0; set sensitivity 5; set cl_freelook 1
+> clientcmdvalue	5	1
+> clientmouse	0	2000	464
+> clientsend	16	1
+frame	8	480	20480	100	20000	5	0	0
+usercmd	30	20480	16384	64015	0	0	5	0	0	0
+packet	37	c8335fb6
+> clientjoystick	0	60	480
+> clientjoystick	1	-90	480
+> clientjoystick	2	127	480
+> clientjoystick	3	0	480
+> clientsend	16	2
+frame	8	496	20496	100	20000	5	0	0
+usercmd	31	20496	16384	22945	0	0	5	-90	0	127
+packet	32	95f63f47
+frame	8	512	20512	100	20000	5	0	0
+usercmd	32	20512	16384	47412	0	0	5	-90	0	127
+packet	32	ecf32ece
+> clientcommand	+mlook
+> clientkey	137	1	513
+> clientsend	16	1
+frame	8	528	20528	100	20000	5	0	0
+usercmd	33	20528	0	47412	0	2048	5	0	60	127
+packet	36	f64fe728
+> clientkey	137	0	529
+> clientcommand	-mlook
+> clientjoystick	0	0	528
+> clientjoystick	1	0	528
+> clientjoystick	2	0	528
+> clientjoystick	3	0	528
+> clientkey	119	1	529
+> clientsend	400	1
+frame	8	928	20928	100	20000	5	0	0
+usercmd	34	20928	0	47412	0	2048	5	127	0	0
+packet	35	c1446b4d
+> clientsend	0	1
+frame	8	928	20928	100	20000	5	0	0
+usercmd	35	20928	0	0	0	2048	5	-128	-128	-128
+packet	33	7c505b2e
+> clientkey	119	0	928
+> clientsend	16	1
+frame	8	944	20944	100	20000	5	0	0
+usercmd	36	20944	0	0	0	0	5	0	0	0
+packet	32	a53b262a
+> fakeconnect	4660	100	5	7000	20000	remote
+> clientcmdvalue	5	1
+> clientsend	16	2
+packet	57	df5b0e2a
+frame	8	960	20016	100	20000	5	0	0
+usercmd	37	20016	0	0	0	0	5	0	0	0
+frame	8	976	20032	100	20000	5	0	0
+usercmd	38	20032	0	0	0	0	5	0	0	0
+> clientkey	119	1	982
+> clientsend	16	3
+frame	8	992	20048	100	20000	5	0	0
+usercmd	39	20048	0	0	0	2048	5	79	0	0
+packet	58	91675176
+frame	8	1008	20064	100	20000	5	0	0
+usercmd	40	20064	0	0	0	2048	5	127	0	0
+frame	8	1024	20080	100	20000	5	0	0
+usercmd	41	20080	0	0	0	2048	5	127	0	0
+> clientkey	97	1	1027
+> clientkey	100	1	1033
+> clientsend	16	2
+frame	8	1040	20096	100	20000	5	0	0
+usercmd	42	20096	0	0	0	2048	5	127	-48	0
+packet	36	533ae112
+frame	8	1056	20112	100	20000	5	0	0
+usercmd	43	20112	0	0	0	2048	5	127	0	0
+> clientkey	97	0	1060
+> clientkey	100	0	1061
+> clientkey	119	0	1068
+> clientsend	16	1
+frame	8	1072	20128	100	20000	5	0	0
+usercmd	44	20128	0	0	0	0	5	95	7	0
+> clientcommand	set cl_run 0
+> clientkey	115	1	1074
+> clientsend	16	2
+frame	8	1088	20144	100	20000	5	0	0
+usercmd	45	20144	0	0	0	2064	5	-56	0	0
+packet	47	c6ada4b5
+frame	8	1104	20160	100	20000	5	0	0
+usercmd	46	20160	0	0	0	2064	5	-64	0	0
+> clientkey	138	1	1105
+> clientsend	16	2
+frame	8	1120	20176	100	20000	5	0	0
+usercmd	47	20176	0	0	0	2048	5	-127	0	0
+frame	8	1136	20192	100	20000	5	0	0
+usercmd	48	20192	0	0	0	2048	5	-127	0	0
+> clientkey	138	0	1137
+> clientkey	115	0	1137
+> clientcommand	set cl_run 1
+> clientkey	137	1	1137
+> clientkey	134	1	1138
+> clientsend	16	2
+packet	44	73e401a7
+frame	8	1152	20208	100	20000	5	0	0
+usercmd	49	20208	0	0	0	2048	5	-7	-111	0
+frame	8	1168	20224	100	20000	5	0	0
+usercmd	50	20224	0	0	0	2048	5	0	-127	0
+> clientkey	134	0	1170
+> clientkey	137	0	1171
+> clientkey	135	1	1169
+> clientkey	138	1	1176
+> clientkey	142	1	1172
+> clientsend	16	3
+frame	8	1184	20240	100	20000	5	0	0
+usercmd	51	20240	0	0	0	2064	5	0	0	0
+packet	40	a0e89763
+frame	8	1200	20256	100	20000	5	0	0
+usercmd	52	20256	0	0	0	2064	5	0	0	0
+frame	8	1216	20272	100	20000	5	0	0
+usercmd	53	20272	0	0	0	2064	5	0	0	0
+> clientkey	135	0	1217
+> clientkey	142	0	1217
+> clientkey	138	0	1217
+> clientkey	32	1	1217
+> clientkey	178	1	1218
+> clientkey	178	0	1221
+> clientsend	16	1
+frame	8	1232	20288	100	20000	5	0	0
+usercmd	54	20288	0	0	0	2049	5	0	0	119
+> clientkey	32	0	1233
+> clientkey	99	1	1233
+> clientkey	179	1	1233
+> clientsend	16	2
+packet	43	50d94695
+frame	8	1248	20304	100	20000	5	0	0
+usercmd	55	20304	0	0	0	2052	5	0	0	-112
+frame	8	1264	20320	100	20000	5	0	0
+usercmd	56	20320	0	0	0	2052	5	0	0	-127
+> clientkey	99	0	1265
+> clientkey	179	0	1265
+> clientcommand	+moveup
+> clientsend	16	1
+frame	8	1280	20336	100	20000	5	0	0
+usercmd	57	20336	0	0	0	0	5	0	0	119
+> clientcommand	-moveup
+> clientmouse	7	-4	1280
+> clientsend	16	1
+packet	46	db7a434b
+frame	8	1296	20352	100	20000	5	0	0
+usercmd	58	20352	0	0	0	0	5	0	0	0
+> clientmouse	-30	12	1296
+> clientmouse	3	1	1296
+> clientsend	16	1
+frame	8	1312	20368	100	20000	5	0	0
+usercmd	59	20368	0	0	0	0	5	0	0	0
+> clientcommand	set m_filter 1; set cl_mouseAccel 0.5; set sensitivity 7
+> clientmouse	11	-9	1312
+> clientsend	16	2
+frame	8	1328	20384	100	20000	5	0	0
+usercmd	60	20384	0	0	0	0	5	0	0	0
+packet	36	c9ceed28
+frame	8	1344	20400	100	20000	5	0	0
+usercmd	61	20400	0	0	0	0	5	0	0	0
+> clientcmdvalue	5	0.25
+> clientmouse	40	40	1344
+> clientsend	16	1
+frame	8	1360	20416	100	20000	5	0	0
+usercmd	62	20416	0	0	0	0	5	0	0	0
+> clientcommand	set cl_freelook 0
+> clientmouse	-6	20	1360
+> clientsend	16	1
+frame	8	1376	20432	100	20000	5	0	0
+usercmd	63	20432	0	0	0	0	5	-15	0	0
+> clientcommand	+mlook
+> clientmouse	-6	20	1376
+> clientsend	16	1
+packet	31	e6db07e4
+frame	8	1392	20448	100	20000	5	0	0
+usercmd	64	20448	0	0	0	0	5	0	0	0
+> clientcommand	-mlook
+> clientkey	137	1	1393
+> clientmouse	25	-25	1392
+> clientsend	16	1
+frame	8	1408	20464	100	20000	5	0	0
+usercmd	65	20464	0	0	0	2048	5	1	4	0
+> clientkey	137	0	1409
+> clientcommand	set m_filter 0; set cl_mouseAccel 0; set sensitivity 5; set cl_freelook 1
+> clientcmdvalue	5	1
+> clientmouse	0	2000	1408
+> clientsend	16	1
+frame	8	1424	20480	100	20000	5	0	0
+usercmd	66	20480	16384	0	0	0	5	0	0	0
+> clientjoystick	0	60	1424
+> clientjoystick	1	-90	1424
+> clientjoystick	2	127	1424
+> clientjoystick	3	0	1424
+> clientsend	16	2
+packet	48	e8e4345b
+frame	8	1440	20496	100	20000	5	0	0
+usercmd	67	20496	16384	0	0	0	5	-90	0	127
+frame	8	1456	20512	100	20000	5	0	0
+usercmd	68	20512	16384	0	0	0	5	-90	0	127
+> clientcommand	+mlook
+> clientkey	137	1	1457
+> clientsend	16	1
+frame	8	1472	20528	100	20000	5	0	0
+usercmd	69	20528	0	0	0	2048	5	0	60	127
+> clientkey	137	0	1473
+> clientcommand	-mlook
+> clientjoystick	0	0	1472
+> clientjoystick	1	0	1472
+> clientjoystick	2	0	1472
+> clientjoystick	3	0	1472
+> clientkey	119	1	1473
+> clientsend	400	1
+packet	57	eaf07cf1
+frame	8	1872	20928	100	20000	5	0	0
+usercmd	70	20928	0	0	0	2048	5	127	0	0
+> clientsend	0	1
+frame	8	1872	20928	100	20000	5	0	0
+usercmd	71	20928	0	0	0	2048	5	-128	-128	-128
+> clientkey	119	0	1872
+> clientsend	16	1
+frame	8	1888	20944	100	20000	5	0	0
+usercmd	72	20944	0	0	0	0	5	0	0	0
+> clientcommand	set cl_maxpackets 30
+> clientsend	8	8
+frame	8	1896	20952	100	20000	5	0	0
+usercmd	73	20952	0	0	0	0	5	0	0	0
+frame	8	1904	20960	100	20000	5	0	0
+usercmd	74	20960	0	0	0	0	5	0	0	0
+packet	53	7ff95ade
+frame	8	1912	20968	100	20000	5	0	0
+usercmd	75	20968	0	0	0	0	5	0	0	0
+frame	8	1920	20976	100	20000	5	0	0
+usercmd	76	20976	0	0	0	0	5	0	0	0
+frame	8	1928	20984	100	20000	5	0	0
+usercmd	77	20984	0	0	0	0	5	0	0	0
+frame	8	1936	20992	100	20000	5	0	0
+usercmd	78	20992	0	0	0	0	5	0	0	0
+frame	8	1944	21000	100	20000	5	0	0
+usercmd	79	21000	0	0	0	0	5	0	0	0
+packet	39	e6a2c9d5
+frame	8	1952	21008	100	20000	5	0	0
+usercmd	80	21008	0	0	0	0	5	0	0	0
+> clientcommand	set cl_maxpackets 5
+> clientsend	8	8
+frame	8	1960	21016	100	20000	5	0	0
+usercmd	81	21016	0	0	0	0	5	0	0	0
+frame	8	1968	21024	100	20000	5	0	0
+usercmd	82	21024	0	0	0	0	5	0	0	0
+frame	8	1976	21032	100	20000	5	0	0
+usercmd	83	21032	0	0	0	0	5	0	0	0
+frame	8	1984	21040	100	20000	5	0	0
+usercmd	84	21040	0	0	0	0	5	0	0	0
+frame	8	1992	21048	100	20000	5	0	0
+usercmd	85	21048	0	0	0	0	5	0	0	0
+frame	8	2000	21056	100	20000	5	0	0
+usercmd	86	21056	0	0	0	0	5	0	0	0
+frame	8	2008	21064	100	20000	5	0	0
+usercmd	87	21064	0	0	0	0	5	0	0	0
+frame	8	2016	21072	100	20000	5	0	0
+usercmd	88	21072	0	0	0	0	5	0	0	0
+> clientcommand	set cl_maxpackets 200
+> clientsend	8	8
+packet	33	ce368e1e
+frame	8	2024	21080	100	20000	5	0	0
+usercmd	89	21080	0	0	0	0	5	0	0	0
+packet	29	749aeca7
+frame	8	2032	21088	100	20000	5	0	0
+usercmd	90	21088	0	0	0	0	5	0	0	0
+packet	22	a128d784
+frame	8	2040	21096	100	20000	5	0	0
+usercmd	91	21096	0	0	0	0	5	0	0	0
+packet	22	f645e2dd
+frame	8	2048	21104	100	20000	5	0	0
+usercmd	92	21104	0	0	0	0	5	0	0	0
+packet	22	8864e7c2
+frame	8	2056	21112	100	20000	5	0	0
+usercmd	93	21112	0	0	0	0	5	0	0	0
+packet	22	f97eb7fd
+frame	8	2064	21120	100	20000	5	0	0
+usercmd	94	21120	0	0	0	0	5	0	0	0
+packet	22	e19d49e8
+frame	8	2072	21128	100	20000	5	0	0
+usercmd	95	21128	0	0	0	0	5	0	0	0
+packet	22	0f1e7ff0
+frame	8	2080	21136	100	20000	5	0	0
+usercmd	96	21136	0	0	0	0	5	0	0	0
+> clientcommand	set cl_packetdup 3
+> clientsend	8	6
+packet	24	3547d844
+frame	8	2088	21144	100	20000	5	0	0
+usercmd	97	21144	0	0	0	0	5	0	0	0
+packet	24	3703b6b8
+frame	8	2096	21152	100	20000	5	0	0
+usercmd	98	21152	0	0	0	0	5	0	0	0
+packet	24	d5a2600d
+frame	8	2104	21160	100	20000	5	0	0
+usercmd	99	21160	0	0	0	0	5	0	0	0
+packet	24	ca5c56e8
+frame	8	2112	21168	100	20000	5	0	0
+usercmd	100	21168	0	0	0	0	5	0	0	0
+packet	24	16f928ec
+frame	8	2120	21176	100	20000	5	0	0
+usercmd	101	21176	0	0	0	0	5	0	0	0
+packet	24	a62ecbff
+frame	8	2128	21184	100	20000	5	0	0
+usercmd	102	21184	0	0	0	0	5	0	0	0
+> clientcommand	set cl_packetdup 9
+> clientsend	8	4
+packet	26	b2a608d7
+frame	8	2136	21192	100	20000	5	0	0
+usercmd	103	21192	0	0	0	0	5	0	0	0
+packet	26	ed5efadf
+frame	8	2144	21200	100	20000	5	0	0
+usercmd	104	21200	0	0	0	0	5	0	0	0
+packet	26	e7e696c1
+frame	8	2152	21208	100	20000	5	0	0
+usercmd	105	21208	0	0	0	0	5	0	0	0
+packet	26	1396dc5e
+frame	8	2160	21216	100	20000	5	0	0
+usercmd	106	21216	0	0	0	0	5	0	0	0
+> clientcommand	set cl_packetdup -1
+> clientsend	8	4
+packet	21	0a0e060a
+frame	8	2168	21224	100	20000	5	0	0
+usercmd	107	21224	0	0	0	0	5	0	0	0
+packet	21	70fe3b80
+frame	8	2176	21232	100	20000	5	0	0
+usercmd	108	21232	0	0	0	0	5	0	0	0
+packet	21	05cbf290
+frame	8	2184	21240	100	20000	5	0	0
+usercmd	109	21240	0	0	0	0	5	0	0	0
+packet	20	16cc3398
+frame	8	2192	21248	100	20000	5	0	0
+usercmd	110	21248	0	0	0	0	5	0	0	0
+> clientcommand	set cl_nodelta 1
+> clientsend	8	3
+packet	20	ea6b9015
+frame	8	2200	21256	100	20000	5	0	0
+usercmd	111	21256	0	0	0	0	5	0	0	0
+packet	21	fe377bc0
+frame	8	2208	21264	100	20000	5	0	0
+usercmd	112	21264	0	0	0	0	5	0	0	0
+packet	21	ef761e74
+frame	8	2216	21272	100	20000	5	0	0
+usercmd	113	21272	0	0	0	0	5	0	0	0
+> clientcommand	set cl_maxpackets 125; set cl_packetdup 1; set cl_nodelta 0
+> clientsend	8	3
+packet	22	ed3f567d
+frame	8	2224	21280	100	20000	5	0	0
+usercmd	114	21280	0	0	0	0	5	0	0	0
+packet	21	1a95a33c
+frame	8	2232	21288	100	20000	5	0	0
+usercmd	115	21288	0	0	0	0	5	0	0	0
+packet	22	9ea812ee
+frame	8	2240	21296	100	20000	5	0	0
+usercmd	116	21296	0	0	0	0	5	0	0	0

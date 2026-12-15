@@ -5,11 +5,13 @@ SwiftQuake3 comparison harness: capture-script verbs for id's keys, edit field a
 */
 #include "capture.h"
 
-#ifndef SQ3_NETWORK
+#if !defined( SQ3_NETWORK ) && !defined( SQ3_CLIENT )
 clientStatic_t cls;
 clientConnection_t clc;
 #endif
+#ifndef SQ3_CLIENT
 int g_console_field_width = 78;
+#endif
 extern int Key_StringToKeynum( char *name );
 extern void Console_Key( int key );
 extern void Field_CompleteCommand( field_t *field );

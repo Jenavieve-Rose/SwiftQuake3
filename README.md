@@ -16,7 +16,7 @@
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
   <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
   <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-8%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 8 of 18 phases closed"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-9%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 9 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 8 of 18 | 351 | 55,282 | 0 |
+| 9 of 18 | 362 | 69,056 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
@@ -50,7 +50,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 
 > [!IMPORTANT]
 > **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data, collision, the
-> machine that runs the game's bytecode, network messages and the server are done. There is no picture and no sound so far.
+> machine that runs the game's bytecode, network messages, the server and the client are done. There is no picture and no sound so far.
 
 **Working today**
 
@@ -70,16 +70,21 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   the operator's commands. Its packets are id's, byte for byte, and it builds each player's snapshot on its own core.
 - The game's rules in Swift: movement, players, combat, items, doors and triggers, and team games, beside the
   bytecode. Fed the same moves, both write the same lines and the same state, frame after frame.
+- The client: it connects over the loopback, reads snapshots, turns keys and mouse into id's commands, runs the HUD
+  and menu bytecode, and records and plays demos. Played without a screen, the retail demo asks for the same pictures
+  and sounds as id's own client, call for call.
+- The HUD and effects in Swift: the client game's code, beside its bytecode. Both play the retail demo to the same
+  calls, every frame.
 
 **Not yet**
 
-- A client, which is Phase 8 and next, and a second player over the network.
+- A second player over the network.
 - Drawing, sound, the game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 7 are closed, and the other ten are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 8 are closed, Phase 9 is under way, and the other eight are still to do.">
 </picture>
 
 <details>
@@ -95,8 +100,8 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 5 | QVM | 23 of 23 | Closed |
 | 6 | Network messages | 20 of 20 | Closed |
 | 7 | Server | 25 of 27 | Closed; two tests wait for Phase 15 |
-| 8 | Client and demos | 0 of 18 | To do |
-| 9 | Renderer I: Metal 4, materials, 2D | 0 of 17 | To do |
+| 8 | Client and demos | 23 of 23 | Closed; one deferred test waits for Phase 13 |
+| 9 | Renderer I: Metal 4, materials, 2D | 10 of 17 | Under way, on its own branch |
 | 10 | Renderer II: the world | 0 of 20 | To do |
 | 11 | Renderer III: models and effects | 0 of 17 | To do |
 | 12 | Audio on PHASE | 0 of 23 | To do |
@@ -111,7 +116,8 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 The [design document](https://claude.ai/artifact/3FQ68D4HCpVxwVGZbncsNC) holds the full plan and every checkbox.
 There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit record for each closed phase:
 [0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md), [3](Docs/audit-phase3.md),
-[4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md), [6](Docs/audit-phase6.md).
+[4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md), [6](Docs/audit-phase6.md), [7](Docs/audit-phase7.md),
+[8](Docs/audit-phase8.md).
 
 ## The app today
 
@@ -426,7 +432,7 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="55,282 lines of reference captures. 11,174 are maths. Of the others the server has the most, 17,813; then come the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="69,056 lines of reference captures. 11,174 are maths. Of the others the server has the most, 17,813; then come the client and demos, 13,774, the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.

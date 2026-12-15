@@ -152,6 +152,24 @@ public struct EditField: Equatable, Sendable {
         cursor = completion.cursor
     }
 
+    /// Returns the first byte to draw, after moving the scroll back if the text got shorter than it reaches
+    /// (the start of `Field_VariableSizeDraw`, `cl_keys.c`).
+    ///
+    /// A line that fits draws from its start. A longer one draws from ``scroll``, which moves back so that the
+    /// visible part, with the cursor's place after the text, is never past the end.
+    ///
+    /// ```swift
+    /// let start = field.scrollToShowEnd()
+    /// ```
+    ///
+    /// - Returns: The offset of the first byte to draw.
+    public mutating func scrollToShowEnd() -> Int {
+        let length = bytes.count + 1
+        guard length > visibleWidth else { return 0 }
+        if scroll + visibleWidth > length { scroll = max(length - visibleWidth, 0) }
+        return scroll
+    }
+
     /// Returns the control character of a letter.
     ///
     /// - Parameter letter: A lower-case letter.

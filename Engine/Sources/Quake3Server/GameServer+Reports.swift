@@ -45,7 +45,7 @@ extension GameServer {
     ///   - flag: The flag of the variables.
     func printInformation(_ heading: String, of flag: ConsoleVariableFlags) {
         let information = variables.infoString(of: flag, size: .standard).text
-        bridge.print(heading + Self.printedPairs(of: information))
+        bridge.print(heading + InfoString.printedPairs(of: information))
     }
 
     /// Prints the user information of a client named by the first argument (`SV_DumpUser_f`, `sv_ccmds.c`).
@@ -58,7 +58,7 @@ extension GameServer {
             return
         }
         guard let client = player(named: arguments[1]) else { return }
-        bridge.print("userinfo\n--------\n" + Self.printedPairs(of: bridge.clients[client].userInfo))
+        bridge.print("userinfo\n--------\n" + InfoString.printedPairs(of: bridge.clients[client].userInfo))
     }
 
     /// Prints how many entities each of the 64 parts of the world holds (`SV_SectorList_f`, `sv_world.c`).
@@ -90,33 +90,6 @@ extension GameServer {
         }
         self.game = consume machine
         return scores
-    }
-
-    /// Returns an info string as one line for each pair, the key padded to 20 bytes (`Info_Print`,
-    /// `common.c`).
-    ///
-    /// A key with no value ends the text with `MISSING VALUE`.
-    ///
-    /// ```swift
-    /// GameServer.printedPairs(of: "\\sv_hostname\\noname")  // "sv_hostname         noname\n"
-    /// ```
-    ///
-    /// - Parameter information: The info string.
-    /// - Returns: The lines.
-    static func printedPairs(of information: String) -> String {
-        var fields = information.gameBytes.split(separator: 0x5C, omittingEmptySubsequences: false)
-        if information.gameBytes.first == 0x5C { fields.removeFirst() }
-        if fields.last?.isEmpty == true { fields.removeLast() }
-        var text = ""
-        var index = 0
-        while index < fields.count {
-            let key = String(gameBytes: fields[index])
-            text += key + String(repeating: " ", count: max(20 - fields[index].count, 0))
-            guard index + 1 < fields.count else { return text + "MISSING VALUE\n" }
-            text += String(gameBytes: fields[index + 1]) + "\n"
-            index += 2
-        }
-        return text
     }
 
     /// Returns a number right-aligned in so many places, as `%3i`, `%5i` or `%7i` prints it.

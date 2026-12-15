@@ -96,7 +96,7 @@ void Sys_Error( const char *format, ... ) {
 	longjmp( abortframe, 1 );
 }
 
-#ifndef SQ3_NETWORK
+#if !defined( SQ3_NETWORK ) && !defined( SQ3_CLIENT )
 void CL_ForwardCommandToServer( const char *text ) {
 	WriteRow( "forward", text );
 }
@@ -109,11 +109,13 @@ void Com_Memset( void *destination, const int value, const size_t count ) { mems
 #ifndef SQ3_SERVER
 void SV_Shutdown( char *message ) {}
 #endif
+#ifndef SQ3_CLIENT
 void CL_Shutdown( void ) {}
 void CL_Disconnect( qboolean showMainMenu ) {}
 void CL_FlushMemory( void ) {}
 void CL_ConsolePrint( char *text ) {}
 void SCR_UpdateScreen( void ) {}
+#endif
 
 #ifndef SQ3_FILE_SYSTEM
 /* The first capture program has no file system: these stand in for files.c. */
@@ -190,6 +192,11 @@ int RunMovementStep( int count, char **field ) { return 0; }
 int RunVirtualMachineStep( int count, char **field ) { return 0; }
 #endif
 
+#ifndef SQ3_CLIENT
+/* Only the client capture program has id's client. */
+int RunGameClientStep( int count, char **field ) { return 0; }
+#endif
+
 static void RunStep( char *line ) {
 	char *field[MAX_FIELDS], *cursor = line;
 	int count = 0, index;
@@ -219,7 +226,7 @@ static void RunStep( char *line ) {
 			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field )
 			&& !RunVirtualMachineStep( count, field ) && !RunNetworkStep( count, field )
 			&& !RunWorldStep( count, field ) && !RunServerStep( count, field )
-			&& !RunMovementStep( count, field ) ) {
+			&& !RunMovementStep( count, field ) && !RunGameClientStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}
@@ -239,7 +246,7 @@ static void RunScript( const char *path ) {
 	Com_InitSmallZoneMemory();
 	Cvar_Init();
 	Cbuf_Init();
-#if defined( SQ3_ASSETS ) || defined( SQ3_COLLISION ) || defined( SQ3_SERVER )
+#if defined( SQ3_ASSETS ) || defined( SQ3_COLLISION ) || defined( SQ3_SERVER ) || defined( SQ3_CLIENT )
 	/* Room for the music, which the game reads a piece at a time and the captures read whole, and for maps. */
 	Cvar_Get( "com_zoneMegs", "64", CVAR_LATCH | CVAR_ARCHIVE );
 #endif

@@ -22,6 +22,7 @@ import sys
 import tempfile
 
 import build
+import client
 import deflate
 import idcapture
 import protocol71
@@ -47,6 +48,8 @@ FIXTURE_FOLDERS = {
     ENGINE_TESTS / 'Quake3ServerTests/Fixtures': [
         'world.txt', 'retail-server.txt', 'server-game-state.txt', 'retail-clients.txt', 'retail-snapshots.txt',
         'retail-commands.txt'],
+    ENGINE_TESTS / 'Quake3ClientTests/Fixtures': [
+        'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
     ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
 }
@@ -167,6 +170,15 @@ def capture_retail():
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         movements, movement_summary = idcapture.capture_retail_movement(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    client_traces = {}
+    for fixture, steps, damaged, calls in [('retail-demo.txt', client.demo_steps(), False, True),
+                                        ('retail-timedemo.txt', client.timedemo_steps(), False, True),
+                                        ('retail-damaged-demos.txt', client.damaged_steps(), True, True),
+                                        ('client-input.txt', client.input_steps(), False, False)]:
+        with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+            client_traces[fixture] = idcapture.capture_retail_client(
+                HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work), steps, damaged,
+                calls)
     # The whole traces come from the game's files, so they stay in the ignored folder, for finding a difference.
     CAPTURES.mkdir(exist_ok=True)
     (CAPTURES / 'retail-assets.txt').write_bytes(trace)
@@ -176,11 +188,13 @@ def capture_retail():
     (CAPTURES / 'retail-snapshots.txt').write_bytes(snapshots)
     (CAPTURES / 'retail-commands.txt').write_bytes(commands)
     (CAPTURES / 'retail-movement.txt').write_bytes(movements)
+    for name, (whole, _) in client_traces.items():
+        (CAPTURES / name.replace('.txt', '-whole.txt')).write_bytes(whole)
     return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary,
             'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state,
             'retail-server.txt': server_summary, 'retail-clients.txt': client_summary,
             'retail-snapshots.txt': snapshot_summary, 'retail-commands.txt': command_summary,
-            'retail-movement.tsv': movement_summary}
+            'retail-movement.tsv': movement_summary} | {name: summary for name, (_, summary) in client_traces.items()}
 
 
 def capture_ioquake3(use_built_binaries):

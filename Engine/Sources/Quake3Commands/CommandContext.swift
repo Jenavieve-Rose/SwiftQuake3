@@ -42,7 +42,8 @@ public protocol CommandContext: SendableMetatype {
     /// Offers a line that is neither a command nor a variable to the game modules and the server.
     ///
     /// - Parameter arguments: The line. ``CommandArguments/original`` has its quotes.
-    mutating func forward(_ arguments: CommandArguments)
+    /// - Throws: `EngineError` when a module that takes the line fails.
+    mutating func forward(_ arguments: CommandArguments) throws(EngineError)
 }
 
 extension CommandContext {
@@ -133,7 +134,7 @@ extension CommandContext {
         if case .handler(let handler) = commands.command(named: arguments[0]) {
             try handler(arguments, &self)
         } else if try !runVariable(arguments) {
-            forward(arguments)
+            try forward(arguments)
         }
     }
 }

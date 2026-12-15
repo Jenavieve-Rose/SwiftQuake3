@@ -67,7 +67,9 @@ int Sq3_CloseFolder( DIR *folder ) {
 }
 
 /* What files.c asks of the platform and the client. */
+#ifndef SQ3_CLIENT
 void S_ClearSoundBuffer( void ) {}
+#endif
 void Sys_BeginStreamedFile( fileHandle_t file, int readAhead ) {}
 void Sys_EndStreamedFile( fileHandle_t file ) {}
 int Sys_StreamedRead( void *buffer, int size, int count, fileHandle_t file ) { return FS_Read( buffer, size * count, file ); }

@@ -30,6 +30,7 @@ import sys
 import zipfile
 import zlib
 
+import client
 import collision
 import library
 import movement
@@ -56,6 +57,9 @@ NETWORK_FILES = ['qcommon/msg.c', 'qcommon/huffman.c', 'qcommon/net_chan.c', 'cl
                  'server/sv_net_chan.c', 'server/sv_main.c', 'server/sv_client.c']
 WORLD_FILES = ['server/sv_world.c', 'server/sv_game.c']
 SERVER_FILES = ['server/sv_init.c', 'server/sv_snapshot.c', 'server/sv_ccmds.c']
+# The client of the client capture: everything but sound, cinematics and the renderer, which the capture records.
+CLIENT_FILES = [f'client/cl_{name}.c' for name in ('main', 'parse', 'input', 'cgame', 'ui', 'console', 'scrn',
+                                                    'net_chan')]
 HEADER_FOLDERS = ['server', 'qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix', 'jpeg-6']
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
@@ -120,6 +124,25 @@ EDITS = {
          f'\tbuffer = mbuf->data{join} offset;') for join in (' +', '+ +')],
     # A count kept in a qboolean: signed, so clamped at zero, in the Windows build; unsigned for clang.
     'client/keys.h': [('extern\tqboolean\tanykeydown;', 'extern\tint\t\t\tanykeydown;')],
+    # As on x86: a float that doesn't fit an int, or isn't a number (a key's share of a frame of no time is
+    # 0 / 0), becomes the lowest int, which ClampChar makes -128; arm64 would give 0 or the nearest number.
+    # The bytes past a packet's last bit start from zeros, as the port's do (as sv_snapshot.c's below).
+    'client/cl_input.c': [
+        ('#include "client.h"\n', '#include "client.h"\nint Sq3_Truncate( float value );\n'),
+        ('\tside += movespeed * CL_KeyState (&in_right);', '\tside = Sq3_Truncate( side + movespeed * CL_KeyState (&in_right) );'),
+        ('\tside -= movespeed * CL_KeyState (&in_left);', '\tside = Sq3_Truncate( side - movespeed * CL_KeyState (&in_left) );'),
+        ('\tside += movespeed * CL_KeyState (&in_moveright);', '\tside = Sq3_Truncate( side + movespeed * CL_KeyState (&in_moveright) );'),
+        ('\tside -= movespeed * CL_KeyState (&in_moveleft);', '\tside = Sq3_Truncate( side - movespeed * CL_KeyState (&in_moveleft) );'),
+        ('\tup += movespeed * CL_KeyState (&in_up);', '\tup = Sq3_Truncate( up + movespeed * CL_KeyState (&in_up) );'),
+        ('\tup -= movespeed * CL_KeyState (&in_down);', '\tup = Sq3_Truncate( up - movespeed * CL_KeyState (&in_down) );'),
+        ('\tforward += movespeed * CL_KeyState (&in_forward);', '\tforward = Sq3_Truncate( forward + movespeed * CL_KeyState (&in_forward) );'),
+        ('\tforward -= movespeed * CL_KeyState (&in_back);', '\tforward = Sq3_Truncate( forward - movespeed * CL_KeyState (&in_back) );'),
+        ('ClampChar( cmd->rightmove + m_side->value * mx )',
+         'ClampChar( Sq3_Truncate( cmd->rightmove + m_side->value * mx ) )'),
+        ('ClampChar( cmd->forwardmove - m_forward->value * my )',
+         'ClampChar( Sq3_Truncate( cmd->forwardmove - m_forward->value * my ) )'),
+        ('\tbyte\t\tdata[MAX_MSGLEN];\n\tint\t\t\ti, j;', '\tbyte\t\tdata[MAX_MSGLEN] = { 0 };\n\tint\t\t\ti, j;'),
+    ],
 }
 # id's C targets little-endian Linux without assembly; char is signed, as on every machine id shipped for.
 COMPILE = ['xcrun', 'clang', '-arch', 'arm64', '-std=gnu89', '-w', '-O2', '-ffp-contract=off', '-fsigned-char',
@@ -138,6 +161,9 @@ COLLISION_FLAGS = ['-DHunk_Alloc=Sq3_HunkAlloc', '-DNDEBUG']
 # The server's random numbers (the checksum feed, challenges) come from the capture program, which draws them from
 # id's own Q_rand so that a test can draw the same (server_clients.c).
 SERVER_RANDOM = ['-Drand=Sq3_Random']
+
+# The modules ask how much of the hunk is left; the client capture answers as the port does (client.c).
+MEMORY_FLAGS = ['-DHunk_MemoryRemaining=Sq3_MemoryRemaining']
 
 # What an error makes the client shut down isn't linked, so the capture program's own empty functions take their place.
 CLIENT_FLAGS = ['-DCL_Shutdown=Sq3_ClientShutdown', '-DCL_Disconnect=Sq3_ClientDisconnect',
@@ -160,7 +186,8 @@ def stage_source(source, staged):
         for header in (source / folder).glob('*.h'):
             shutil.copy2(header, staged / folder / header.name)
     for name in ID_FILES + FILE_SYSTEM_FILES + INCLUDED_FILES + JPEG_FILES + COLLISION_FILES \
-            + VIRTUAL_MACHINE_FILES + NETWORK_FILES + WORLD_FILES + SERVER_FILES + [name for name in EDITS if name.endswith('.h')]:
+            + VIRTUAL_MACHINE_FILES + NETWORK_FILES + WORLD_FILES + SERVER_FILES + CLIENT_FILES \
+            + [name for name in EDITS if name.endswith('.h')]:
         text = (source / name).read_bytes()
         for old, new in EDITS.get(name, []):
             if text.count(old.encode()) != 1:
@@ -204,7 +231,8 @@ def link(program, sources, destination, staged, *flags, special=None):
         extra = (SORTED_LISTINGS if file.name == 'unix_shared.c' else
                  COLLISION_FLAGS if file.name.startswith('cm_') else
                  VIRTUAL_MACHINE_FLAGS if file.name.startswith('vm') else
-                 CLIENT_FLAGS if file.name == 'cl_main.c' else
+                 CLIENT_FLAGS if file.name == 'cl_main.c' and not program.name.endswith('-client') else
+                 MEMORY_FLAGS if file.name in ('cl_cgame.c', 'cl_ui.c') else
                  VIRTUAL_MACHINE_FLAGS + SERVER_RANDOM if file.name == 'sv_init.c' else
                  SERVER_RANDOM if file.name == 'sv_client.c' and program.name.endswith('-server') else [])
         file_flags = (special or {}).get(file, [])
@@ -218,14 +246,14 @@ def link(program, sources, destination, staged, *flags, special=None):
 
 def build(destination=HERE / 'build/id'):
     """Builds the capture programs and returns the path of the first; the others add `-files`, `-assets`, `-collision`,
-    `-virtual`, `-network`, `-world` or `-server`."""
+    `-virtual`, `-network`, `-world`, `-server`, `-movement` or `-client`."""
     staged = destination / 'source'
     stage_source(id_source(), staged)
     engine = [staged / name for name in ID_FILES]
     files = engine + [staged / name for name in FILE_SYSTEM_FILES]
     decoders = sorted((HERE / 'id').glob('assets*.c'))
     own = ('collision.c', 'virtualmachine.c', 'network.c', 'network_connection.c', 'world.c', 'server.c',
-           'server_clients.c', 'movement.c', 'library.c')
+           'server_clients.c', 'movement.c', 'library.c', 'client.c', 'client_renderer.c', 'client_sound.c')
     verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders and file.name not in own]
     program = destination / 'idcapture'
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
@@ -252,6 +280,11 @@ def build(destination=HERE / 'build/id'):
             + ['client/cl_net_chan.c']],
          destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_SERVER')
     link_movement(destination, staged, files + verbs)
+    messages = ['qcommon/msg.c', 'qcommon/huffman.c', 'qcommon/net_chan.c']
+    link(destination / 'idcapture-client',
+         files + verbs + [HERE / 'id/client.c', HERE / 'id/client_renderer.c', HERE / 'id/client_sound.c']
+         + [staged / name for name in COLLISION_FILES + VIRTUAL_MACHINE_FILES + messages + CLIENT_FILES],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_CLIENT')
     return program
 
 
@@ -509,6 +542,35 @@ def capture_retail_server(program, archives, work, steps=None):
     if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
         sys.exit(f"id's server stopped: {failed[0].decode()}")
     return trace, server.summary(trace)
+
+
+def capture_retail_client(program, archives, work, steps, damaged=False, calls=True):
+    """Runs id's client with the retail cgame and user interface (client.py), and returns the whole trace, which holds
+    the game's text and is never pinned, and its summary (client.py), which is.
+
+    With `damaged`, the damaged copies of the retail recording are put in the home folder first, as loose files.
+    Without `calls`, the summary leaves the renderer's and sound system's calls out.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+    if damaged:
+        demos = folder / 'home/baseq3/demos'
+        demos.mkdir(parents=True)
+        with zipfile.ZipFile(next(archive for archive in archives if archive.name == 'pak8.pk3')) as contents:
+            original = contents.read(client.DEMO)
+        for name, data in client.damaged(original).items():
+            (demos / name).write_bytes(data)
+    script, output = work / 'retail.script', work / 'retail-client.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount', *steps]) + '\n')
+    subprocess.run([program.with_name('idcapture-client'), 'script', script, output], check=True, timeout=900,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    blocks = output.read_bytes().removeprefix(b'> ').split(b'\n> ')[3:]
+    trace = b'> ' + b'\n> '.join(blocks)
+    if failed := client.errors(trace):
+        sys.exit(f"id's client stopped: {failed[0].decode()}")
+    return trace, client.summary(trace, calls)
 
 
 if __name__ == '__main__':

@@ -44,6 +44,8 @@ def capture_rows():
                 'Network messages': ['network.txt', 'protocol-71.txt', 'retail-game-state.txt'],
                 'Server': ['world.txt', 'retail-server.txt', 'server-game-state.txt', 'retail-clients.txt',
                            'retail-snapshots.txt', 'retail-commands.txt'],
+                'Client and demos': ['retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt',
+                                     'client-input.txt'],
                 'Movement': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
                 'Build identity': ['reference-identity.tsv']}
     files = {file.name: file for file in [*ROOT.glob('Engine/Tests/*/Fixtures/*'), *ROOT.glob('Reference/Fixtures/*')]

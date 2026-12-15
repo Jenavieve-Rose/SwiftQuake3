@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Quake3Commands
+import Quake3Foundation
 import Quake3TestSupport
 import Testing
 
@@ -20,11 +21,11 @@ struct ServerCommandTests {
     @Test("Info strings print a pair a line, the key padded to 20 bytes, as Info_Print does")
     func informationPrintsAsId() {
         #expect(
-            GameServer.printedPairs(of: "\\sv_hostname\\noname\\a\\b") == "sv_hostname         noname\na"
+            InfoString.printedPairs(of: "\\sv_hostname\\noname\\a\\b") == "sv_hostname         noname\na"
                 + String(repeating: " ", count: 19) + "b\n")
-        #expect(GameServer.printedPairs(of: "a_key_of_twenty_bytes\\x") == "a_key_of_twenty_bytesx\n")
+        #expect(InfoString.printedPairs(of: "a_key_of_twenty_bytes\\x") == "a_key_of_twenty_bytesx\n")
         #expect(
-            GameServer.printedPairs(of: "\\lonely") == "lonely" + String(repeating: " ", count: 14) + "MISSING VALUE\n")
-        #expect(GameServer.printedPairs(of: "").isEmpty)
+            InfoString.printedPairs(of: "\\lonely") == "lonely" + String(repeating: " ", count: 14) + "MISSING VALUE\n")
+        #expect(InfoString.printedPairs(of: "").isEmpty)
     }
 }

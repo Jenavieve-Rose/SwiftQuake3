@@ -88,10 +88,15 @@ struct OpenGameFile {
     /// Where the contents come from or go to.
     var source: Source
 
+    /// A Boolean value that indicates whether the file was opened as `FS_FOpenFileRead` opens one, without the size
+    /// that `FS_FOpenFileByMode` records.
+    var isKeptOnRestart = false
+
     /// A Boolean value that indicates whether ``GameFileSystem/restart(folders:checksumFeed:)`` closes the file.
     ///
-    /// id closes the files that have a size, which are those being read (`FS_Shutdown`).
-    var closesOnRestart: Bool { length > 0 }
+    /// id closes the files that have a size, which are those `FS_FOpenFileByMode` opened for reading
+    /// (`FS_Shutdown`).
+    var closesOnRestart: Bool { length > 0 && !isKeptOnRestart }
 
     /// Reads the next bytes (`FS_Read`).
     ///
