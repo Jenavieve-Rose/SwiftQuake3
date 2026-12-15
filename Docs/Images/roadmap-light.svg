@@ -55,8 +55,8 @@
 <text x="50.0" y="368.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">9</text>
 <text x="62.0" y="368.0" font-size="14" font-weight="600" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer I: Metal 4, materials, 2D</text>
 <path d="M380 356h276.5a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-276.5z" fill="#e9e4dd"/>
-<path d="M380 356h161.0a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-161.0z" fill="#d9480f"/>
-<text x="670.5" y="368.0" font-size="13" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">17</text>
+<path d="M380 356h276.5a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-276.5z" fill="#d9480f"/>
+<text x="670.5" y="368.0" font-size="13" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">closed</text>
 <text x="50.0" y="395.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">10</text>
 <text x="62.0" y="395.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer II: the world</text>
 <path d="M380 383h326.0a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-326.0z" fill="#e9e4dd"/>

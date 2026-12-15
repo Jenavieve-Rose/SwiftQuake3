@@ -25,7 +25,12 @@ step() { print -P "\n%B==> $1%b" }
 # package treats all of them as errors.
 build() {
     "$@" 2>&1 | tee "$build_root/build.log"
-    if grep -q 'warning: ' "$build_root/build.log"; then
+    # One line is not ours: SwiftPM's build system prints "missing creator for mutated node" for the
+    # Contents/MacOS folder of a resource bundle with a compiled .metal file, in debug builds only
+    # (Swift 6.4.3; a probe package with one .metal file shows it too). It is ignored for the renderer's
+    # bundle alone, so every other warning still fails the build.
+    if grep 'warning: ' "$build_root/build.log" \
+        | grep -qv 'missing creator for mutated node: .*_Quake3MetalRenderer\.bundle/Contents/MacOS'; then
         print "The build has warnings." >&2
         exit 1
     fi
@@ -99,9 +104,10 @@ for configuration in Debug Release; do
         -destination "$destination" -derivedDataPath "$derived_data" build
 done
 
-step "Engine package tests"
+step "Engine package tests, with Metal API and shader validation"
+# metal.md and audit A9.4: the renderer's tests must be clean under both validation layers.
 package_log="$build_root/package-tests.log"
-swift test --package-path Engine --scratch-path "$build_root/swiftpm-debug" 2>&1 | tee "$package_log"
+MTL_DEBUG_LAYER=1 MTL_SHADER_VALIDATION=1 swift test --package-path Engine --scratch-path "$build_root/swiftpm-debug" 2>&1 | tee "$package_log"
 
 step "Engine package tests under Thread Sanitizer"
 # Design doc 5.5 and D-11: every phase gate runs the suite once with data-race detection.
@@ -111,7 +117,7 @@ step "Every retail asset, map and module, optimised"
 # Without optimisation com_parallel 0 takes minutes, so the debug runs compare only a sample (T3.8), and one map of 36 (T4.3).
 retail_log="$build_root/retail-tests.log"
 swift test --package-path Engine --configuration release --arch arm64 --scratch-path "$build_root/swiftpm-release-tests" \
-    -Xswiftc -enable-testing --filter "Retail(Asset|Collision)Tests|MachineTraceTests|TranslatedModuleTests" 2>&1 | tee "$retail_log"
+    -Xswiftc -enable-testing --filter "Retail(Asset|Collision|Material|Texture)Tests|MachineTraceTests|TranslatedModuleTests" 2>&1 | tee "$retail_log"
 
 step "App and package tests through the SwiftQuake3 scheme"
 rm -rf "$build_root/app-tests.xcresult"

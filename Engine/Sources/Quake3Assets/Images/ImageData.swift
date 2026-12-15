@@ -23,4 +23,25 @@ public struct ImageData: Equatable, Sendable {
     ///
     /// An alpha of 255 is opaque.
     public let pixels: [UInt8]
+
+    /// Creates an image from its pixels.
+    ///
+    /// Decoders make images this way, and so does the renderer for images it draws itself (`R_CreateBuiltinImages`,
+    /// `tr_image.c`).
+    ///
+    /// ```swift
+    /// let white = ImageData(width: 1, height: 1, pixels: [255, 255, 255, 255])
+    /// ```
+    ///
+    /// - Precondition: `pixels` holds `width * height *` ``bytesPerPixel`` bytes.
+    /// - Parameters:
+    ///   - width: The number of pixels in a row.
+    ///   - height: The number of rows.
+    ///   - pixels: The pixels as red, green, blue and alpha, in rows from the top.
+    public init(width: Int, height: Int, pixels: [UInt8]) {
+        precondition(pixels.count == width * height * Self.bytesPerPixel, "Image size doesn't match its pixels")
+        self.width = width
+        self.height = height
+        self.pixels = pixels
+    }
 }

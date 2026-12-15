@@ -184,8 +184,9 @@ public protocol SceneRenderer: AnyObject {
     /// - Parameters:
     ///   - name: The font's name.
     ///   - pointSize: Its size.
-    /// - Returns: The structure's 20,548 bytes.
-    func registerFont(named name: String, pointSize: Int32) -> [UInt8]
+    /// - Returns: The structure's 20,548 bytes, or `nil` when there is no such font: id's renderer then left the
+    ///   module's structure as it was.
+    func registerFont(named name: String, pointSize: Int32) -> [UInt8]?
 
     /// Makes one shader draw as another from a time on (`RemapShader`).
     ///
@@ -208,4 +209,19 @@ public protocol SceneRenderer: AnyObject {
     ///   - second: The point looked for.
     /// - Returns: Whether the second can be seen from the first.
     func isInPotentiallyVisibleSet(_ first: Vector3, _ second: Vector3) -> Bool
+
+    /// Returns the error that stopped a call since the last time, and forgets it.
+    ///
+    /// id's renderer stopped the level from inside a call (`ri.Error`). The calls here don't throw, so a renderer
+    /// keeps the error and the client raises it at the end of the frame or of the registration it happened in.
+    ///
+    /// - Returns: The error, or `nil` when every call went through.
+    func takeError() -> EngineError?
+}
+
+extension SceneRenderer {
+    /// Returns `nil`: a renderer that never fails has no error to give.
+    ///
+    /// - Returns: `nil`.
+    public func takeError() -> EngineError? { nil }
 }

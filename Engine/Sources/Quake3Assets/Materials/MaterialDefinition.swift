@@ -38,6 +38,12 @@ public struct MaterialDefinition: Equatable, Sendable {
     /// The layers, at most ``maximumStageCount``, the first one drawn first.
     public internal(set) var stages: [MaterialStage] = []
 
+    /// The stage that was being read when the script turned out to be unusable, or `nil`.
+    ///
+    /// id's `ParseStage` marks a stage active before it reads it, so `FinishShader` and the renderer still see the
+    /// part that was read: maps draw unusable materials with it. See ``UnfinishedStage``.
+    public internal(set) var unfinishedStage: UnfinishedStage?
+
     /// The changes to the surface's shape, at most ``maximumDeformCount``, in the order they apply.
     public internal(set) var deforms: [MaterialDeform] = []
 
@@ -194,4 +200,31 @@ public struct MaterialSun: Equatable, Sendable {
 
     /// The direction towards the sun.
     public let direction: Vector3
+}
+
+/// The part of a stage that was read before its material turned out to be unusable (`ParseStage`, `tr_shader.c`).
+///
+/// id's parser writes a stage's images, colour, alpha, coordinates and modifiers as it reads them, and works out
+/// its blending, depth and alpha test only at the stage's closing brace. A stage that stops early therefore has
+/// none of those: it neither blends nor writes depth. ``MaterialDefinition/unfinishedStage`` holds one.
+///
+/// ```swift
+/// if let unfinished = definition.unfinishedStage, !unfinished.stage.images.isEmpty { draw(unfinished) }
+/// ```
+public struct UnfinishedStage: Equatable, Sendable {
+    /// The stage as far as it was read.
+    ///
+    /// Its images, film, lightmap use, coordinates, modifiers, alpha and detail flag are what the script gave.
+    /// Its colour counts only when ``hasColour`` is `true`. Its blending, alpha test and depth fields hold their
+    /// defaults and mean nothing.
+    public let stage: MaterialStage
+
+    /// A Boolean value that indicates whether the script gave the stage a colour before it stopped
+    /// (otherwise id's `CGEN_BAD`).
+    public let hasColour: Bool
+
+    /// The image the stage named that couldn't be found, or `nil` when the stage stopped for another reason.
+    ///
+    /// id's renderer looked for it, and said so, before it gave up on the material.
+    public let missingImage: MaterialImage?
 }

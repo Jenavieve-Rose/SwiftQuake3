@@ -1,12 +1,13 @@
 --- a/cmake/shared_sources.cmake
 +++ b/cmake/shared_sources.cmake
-@@ -29,6 +29,9 @@
+@@ -29,6 +29,10 @@
      ${SOURCE_DIR}/qcommon/vm_powerpc.c
      ${SOURCE_DIR}/qcommon/vm_sparc.c
      ${SOURCE_DIR}/qcommon/vm_x86.c
 +    # SwiftQuake3 reference: injected clock and seed, and the sq3_* capture commands.
 +    ${SOURCE_DIR}/qcommon/sq3_capture.c
 +    ${SOURCE_DIR}/qcommon/sq3_network.c
++    ${SOURCE_DIR}/qcommon/sq3_screen.c
  )
  
  disable_warnings(

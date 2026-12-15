@@ -29,7 +29,7 @@ extension RecordingRenderer {
     ///   - name: The font's name.
     ///   - pointSize: Its size in points.
     /// - Returns: The 20,548 zero bytes of a `fontInfo_t`.
-    public func registerFont(named name: String, pointSize: Int32) -> [UInt8] {
+    public func registerFont(named name: String, pointSize: Int32) -> [UInt8]? {
         recording.record("registerfont\t\(name)\t\(pointSize)")
         return [UInt8](repeating: 0, count: 20_548)
     }

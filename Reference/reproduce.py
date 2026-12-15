@@ -26,6 +26,7 @@ import client
 import deflate
 import idcapture
 import protocol71
+import screen
 import server
 
 HERE = Path(__file__).resolve().parent
@@ -52,6 +53,7 @@ FIXTURE_FOLDERS = {
         'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
     ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
+    ENGINE_TESTS / 'Quake3MetalRendererTests/Fixtures': ['assets-shaders.txt', 'assets-stages.txt', 'assets-textures.txt', 'retail-materials.tsv', 'retail-textures.tsv'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
 CAPTURES = HERE / 'captures'
@@ -168,6 +170,12 @@ def capture_retail():
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
             server.command_steps())
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        textures, texture_summary = idcapture.capture_retail_textures(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        materials, material_summary = idcapture.capture_retail_materials(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         movements, movement_summary = idcapture.capture_retail_movement(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     client_traces = {}
@@ -190,11 +198,14 @@ def capture_retail():
     (CAPTURES / 'retail-movement.txt').write_bytes(movements)
     for name, (whole, _) in client_traces.items():
         (CAPTURES / name.replace('.txt', '-whole.txt')).write_bytes(whole)
+    (CAPTURES / 'retail-textures.txt').write_bytes(textures)
+    (CAPTURES / 'retail-materials.txt').write_bytes(materials)
     return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary,
             'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state,
             'retail-server.txt': server_summary, 'retail-clients.txt': client_summary,
             'retail-snapshots.txt': snapshot_summary, 'retail-commands.txt': command_summary,
-            'retail-movement.tsv': movement_summary} | {name: summary for name, (_, summary) in client_traces.items()}
+            'retail-movement.tsv': movement_summary, 'retail-textures.tsv': texture_summary,
+            'retail-materials.tsv': material_summary} | {name: summary for name, (_, summary) in client_traces.items()}
 
 
 def capture_ioquake3(use_built_binaries):
@@ -207,6 +218,9 @@ def capture_ioquake3(use_built_binaries):
                 if use_built_binaries else build.build())
     for binary in binaries.values():
         print(subprocess.run([binary, '--version'], check=True, capture_output=True, text=True).stdout.strip())
+    # The main menu's screenshot (T9.6) is retail art: it stays in Reference/captures and is never pinned.
+    (CAPTURES / 'menu.log').write_text(
+        screen.capture_menu(binaries['ioquake3'], base_game, ID_ARCHIVES, CAPTURES))
     return capture(binaries['ioq3ded'], base_game) | capture_network(binaries['ioquake3'], base_game)
 
 

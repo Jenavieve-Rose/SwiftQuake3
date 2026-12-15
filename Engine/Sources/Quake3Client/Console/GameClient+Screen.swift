@@ -40,6 +40,7 @@ extension GameClient {
         try drawScreenField(calling: call)
         renderer.endFrame()
         screenDepth = 0
+        if let error = renderer.takeError() { throw error }
     }
 
     /// Draws the screen's contents for the state the client is in (`SCR_DrawScreenField`).

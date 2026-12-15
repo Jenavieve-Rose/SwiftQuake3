@@ -18,6 +18,21 @@ int RunMaterialStep( int count, char **field );
 int RunImageStep( int count, char **field );
 int RunModelStep( int count, char **field );
 int RunSoundStep( int count, char **field );
+int RunTextureStep( int count, char **field );
+int RunShaderStep( int count, char **field );
+int RunStageStep( int count, char **field );
+
+/* id's R_FindImageFile, which assets_materials.c replaces for the material captures. */
+image_t *Id_FindImageFile( const char *name, qboolean mipmap, qboolean allowPicmip, int glWrapClampMode );
+
+/* Sets up the cvars tr_image.c reads, once. */
+void PrepareTextures( void );
+
+/* Whether the texture stand-ins for OpenGL write what they are given (assets_textures.c). */
+extern int recordsTextures;
+
+/* Whether R_FindImageFile is id's own rather than the material steps' stand-in (assets_materials.c). */
+extern int usesIdImages;
 
 /* Sets up the functions id's renderer calls the engine through, once. */
 void PrepareRenderer( void );

@@ -7,7 +7,7 @@ SwiftQuake3 comparison harness: the engine as id's renderer files see it, and th
 trGlobals_t tr;
 glconfig_t glConfig;
 refimport_t ri;
-shaderCommands_t tess;
+/* tess is tr_shade.c's, which assets_stages.c includes. */
 backEndState_t backEnd;
 char filmName[MAX_QPATH];
 
@@ -96,5 +96,6 @@ void PrepareRenderer( void ) {
 int RunAssetStep( int count, char **field ) {
 	PrepareRenderer();
 	return RunMaterialStep( count, field ) || RunImageStep( count, field ) || RunModelStep( count, field )
-		|| RunSoundStep( count, field );
+		|| RunSoundStep( count, field ) || RunTextureStep( count, field ) || RunShaderStep( count, field )
+		|| RunStageStep( count, field );
 }

@@ -46,7 +46,8 @@ ID_FILES = ['qcommon/cmd.c', 'qcommon/cvar.c', 'qcommon/common.c', 'qcommon/md4.
 FILE_SYSTEM_FILES = ['qcommon/files.c', 'qcommon/unzip.c', 'unix/unix_shared.c']
 # The capture program's own files include these, because what they need of them is static.
 INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_model.c', 'renderer/tr_surface.c',
-                  'renderer/tr_font.c', 'client/snd_mem.c']
+                  'renderer/tr_font.c', 'renderer/tr_noise.c', 'renderer/tr_shade_calc.c', 'renderer/tr_shade.c',
+                  'client/snd_mem.c']
 # The decoding half of the Independent JPEG Group's library, as id changed it.
 JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
     'jcomapi', 'jdapimin', 'jdapistd', 'jdatasrc', 'jdcoefct', 'jdcolor', 'jddctmgr', 'jdhuff', 'jdinput', 'jdmainct',
@@ -424,6 +425,123 @@ def capture_retail(program, archives, work):
     kinds['material'] = [name + b'\n' + without_messages(definitions[name]) for name in sorted(definitions)]
     kinds['warning'] = [row + b'\n' for rows in ordered for row in rows if row.startswith(b'print\t')]
     return trace, b'\n'.join(digest_row(kind, blocks) for kind, blocks in sorted(kinds.items())) + b'\n'
+
+
+# The settings of each pass over the retail images: id's defaults, then full size with id's smoother mipmaps.
+RETAIL_TEXTURE_PASSES = {'texture': [], 'texture-smooth': [('r_picmip', '0'), ('r_simpleMipMaps', '0')]}
+# Textures made between restarts of the image list, well under id's limit of 2,048.
+RETAIL_TEXTURES_PER_LIST = 1000
+
+
+def retail_texture_steps(names):
+    """The steps that make every retail image a mipmapped, picmipped, repeating texture under each pass's settings."""
+    steps = ['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount']
+    for settings in RETAIL_TEXTURE_PASSES.values():
+        steps += [f'force\t{name}\t{value}' for name, value in settings] + ['glconfig\t1\t32\t16384\t1']
+        for start in range(0, len(names), RETAIL_TEXTURES_PER_LIST):
+            steps += ['initimages'] + [f'find\t{name}\t1\t1\trepeat' for name in names[start:start + RETAIL_TEXTURES_PER_LIST]]
+    return steps
+
+
+def capture_retail_textures(program, archives, work):
+    """Runs every image of the owner's archives through id's texture upload (tr_image.c).
+
+    Returns the whole trace, and the summary that is pinned: for each pass the number of images, and the size and
+    CRC-32 of what id gave OpenGL for them, without messages and with errors reduced to the word.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    names = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            names |= {entry.filename.lower() for entry in contents.infolist()
+                      if entry.file_size and entry.filename.lower().endswith(('.tga', '.jpg'))}
+    script, output = work / 'retail.script', work / 'retail-textures.txt'
+    script.write_text('\n'.join(retail_texture_steps(sorted(names))) + '\n')
+    subprocess.run([program.with_name('idcapture-assets'), 'script', script, output], check=True, timeout=1200,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    passes = trace.split(b'\n> glconfig\t')[1:]
+    summary = []
+    for kind, text in zip(RETAIL_TEXTURE_PASSES, passes):
+        blocks = []
+        for block in text.split(b'\n> ')[1:]:
+            step, *rows = block.splitlines()
+            if step.startswith(b'find\t'):
+                rows = [b'error' if row.startswith(b'error\t') else row for row in rows]
+                blocks.append(step + b'\n' + without_messages(rows))
+        summary.append(digest_row(kind, blocks))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
+# The cvars of each pass over the retail materials: id's defaults, vertex lighting, then the fast paths with detail
+# stages dropped.
+RETAIL_MATERIAL_PASSES = {
+    'material': [],
+    'material-vertex': [('r_vertexLight', '1')],
+    'material-fast': [('r_ignoreFastPath', '0'), ('r_detailtextures', '0')],
+}
+# Each name is found for the first lightmap, no light, vertex light, the white image and the screen.
+RETAIL_MATERIAL_LIGHTMAPS = ['0', '-1', '-3', '-2', '-4']
+# Names found between restarts of the shader list, so that neither id's shaders nor its images run out.
+RETAIL_MATERIALS_PER_LIST = 400
+
+
+def retail_material_steps(names):
+    """The steps that find every name for every kind of light under each pass's cvars."""
+    steps = ['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount']
+    for settings in RETAIL_MATERIAL_PASSES.values():
+        steps += [f'force\t{name}\t{value}' for name, value in settings]
+        for start in range(0, len(names), RETAIL_MATERIALS_PER_LIST):
+            steps.append('initshaders\t1')
+            steps += [f'findshader\t{name}\t{lightmap}\t1' for name in names[start:start + RETAIL_MATERIALS_PER_LIST]
+                      for lightmap in RETAIL_MATERIAL_LIGHTMAPS]
+        steps += [f'force\t{name}\t{value}' for name, value in DEFAULT_MATERIAL_CVARS if name in dict(settings)]
+    return steps
+
+
+# The defaults that a pass's cvars go back to afterwards (tr_init.c).
+DEFAULT_MATERIAL_CVARS = [('r_vertexLight', '0'), ('r_ignoreFastPath', '1'), ('r_detailtextures', '1')]
+
+
+def capture_retail_materials(program, archives, work):
+    """Finishes every retail shader, and an implicit shader for every retail image, with id's tr_shader.c.
+
+    Returns the whole trace, and the summary that is pinned: the digest of the names, then for each pass the number
+    of finds and the size and CRC-32 of the shaders id made for them.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    images = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            images |= {entry.filename.lower() for entry in contents.infolist()
+                       if entry.file_size and entry.filename.lower().endswith(('.tga', '.jpg'))}
+    script, listing = work / 'names.script', work / 'names.txt'
+    script.write_text('force\tfs_basepath\tdata\nforce\tfs_homepath\thome\nmount\nscripts\nmaterials\n')
+    subprocess.run([program.with_name('idcapture-assets'), 'script', script, listing], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    scripted = {row[5:].decode('latin-1').lower() for row in listing.read_bytes().splitlines()
+                if row.startswith(b'name\t')}
+    names = sorted(scripted | {image.split('.')[0] for image in images})
+    script, output = work / 'retail.script', work / 'retail-materials.txt'
+    script.write_text('\n'.join(retail_material_steps(names)) + '\n', encoding='latin-1')
+    subprocess.run([program.with_name('idcapture-assets'), 'script', script, output], check=True, timeout=1800,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    summary = [digest_row('names', [name.encode('latin-1') + b'\n' for name in names])]
+    lists = -(-len(names) // RETAIL_MATERIALS_PER_LIST)
+    blocks = {kind: [] for kind in RETAIL_MATERIAL_PASSES}
+    restarts = 0
+    for block in trace.removeprefix(b'> ').split(b'\n> '):
+        if block.startswith(b'initshaders\t'):
+            restarts += 1
+        elif block.startswith(b'findshader\t'):
+            blocks[list(RETAIL_MATERIAL_PASSES)[(restarts - 1) // lists]].append(block.rstrip(b'\n') + b'\n')
+    summary += [digest_row(kind, found) for kind, found in blocks.items()]
+    return trace, b'\n'.join(summary) + b'\n'
 
 
 def capture_retail_collision(program, archives, work):

@@ -27,7 +27,7 @@ extension GameClient {
         case .registerFont:
             let font = renderer.registerFont(
                 named: try arguments.string(0, in: memory), pointSize: arguments.integer(1, in: memory))
-            try memory.writeBytes(font, at: try arguments.address(2, in: memory))
+            if let font { try memory.writeBytes(font, at: try arguments.address(2, in: memory)) }
             renderer.clearScene()
         case .clearScene: renderer.clearScene()
         case .addEntity:

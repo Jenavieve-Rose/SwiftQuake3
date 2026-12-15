@@ -17,12 +17,16 @@ static image_t lightmapImage = { "*lightmap" };
 
 void R_InitSkyTexCoords( float cloudHeight ) {}
 
-/* Stands in for tr_image.c's: it answers as that does, but keeps only the name and the flags. */
+/* Stands in for tr_image.c's: it answers as that does, but keeps only the name and the flags. The shader steps
+   (assets_shaders.c) use id's own. */
 image_t *R_FindImageFile( const char *name, qboolean mipmap, qboolean allowPicmip, int glWrapClampMode ) {
 	static const char *builtIn[] = { "*default", "*white", "*identityLight", "*scratch", "*dlight", "*fog" };
 	image_t *image;
 	int index, isBuiltIn = 0;
 
+	if ( usesIdImages ) {
+		return Id_FindImageFile( name, mipmap, allowPicmip, glWrapClampMode );
+	}
 	for ( index = 0; index < 6; index++ ) {
 		isBuiltIn |= !strcmp( name, builtIn[index] );
 	}

@@ -22,8 +22,10 @@ public struct MaterialImage: Equatable, Sendable {
         /// Plain white.
         case white
 
-        /// The image shown for one that doesn't exist.
-        case placeholder
+        /// The image shown in place of a file of the sky's that doesn't exist, with the file's path.
+        ///
+        /// id's renderer still looks for the file when it makes the material, so the path is kept.
+        case placeholder(missing: String)
     }
 
     /// The names of the images that the renderer makes itself (`R_CreateBuiltinImages`).

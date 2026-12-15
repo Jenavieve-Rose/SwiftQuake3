@@ -172,7 +172,7 @@ public enum AlphaSource: Equatable, Sendable {
 /// ```swift
 /// let isAdditive = stage.sourceBlend == .one && stage.destinationBlend == .one
 /// ```
-public enum BlendFactor: Equatable, Sendable {
+public enum BlendFactor: Hashable, CaseIterable, Sendable {
     /// 0, so the colour is left out.
     case zero
 
@@ -214,7 +214,7 @@ public enum BlendFactor: Equatable, Sendable {
 /// ```swift
 /// let isCutOut = stage.alphaTest != nil
 /// ```
-public enum AlphaTest: Equatable, Sendable {
+public enum AlphaTest: Hashable, CaseIterable, Sendable {
     /// Those with any alpha at all.
     case greaterThanZero
 

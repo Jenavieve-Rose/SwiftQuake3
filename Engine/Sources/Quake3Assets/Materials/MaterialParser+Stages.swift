@@ -30,6 +30,18 @@ struct StageDraft {
     /// A Boolean value that indicates whether `depthwrite` is given, after which blending doesn't turn it off.
     var isDepthExplicit = false
 
+    /// Returns the stage as far as it was read, before the closing brace works out the rest.
+    ///
+    /// - Parameter missingImage: The image the stage named that couldn't be found, or `nil` if the stage stopped
+    ///   for another reason.
+    /// - Returns: The unfinished stage.
+    func unfinished(missingImage: MaterialImage?) -> UnfinishedStage {
+        var stage = stage
+        stage.images = animation.isEmpty ? firstImage.map { [$0] } ?? [] : animation
+        if let colour { stage.colour = colour }
+        return UnfinishedStage(stage: stage, hasColour: colour != nil, missingImage: missingImage)
+    }
+
     /// Returns the stage with everything filled in that the script leaves open (the end of `ParseStage`).
     ///
     /// - Returns: The stage.
@@ -56,10 +68,15 @@ extension MaterialParser {
     /// - Throws: `UnusableMaterial` when an image is missing, a directive is unknown or the stage isn't closed.
     mutating func parseStage() throws(UnusableMaterial) -> MaterialStage {
         var draft = StageDraft()
-        while true {
-            guard let word = reader.nextOnAnyLine() else { throw unusable("WARNING: no matching '}' found") }
-            if word.gameBytes.first == UInt8(ascii: "}") { return draft.finished() }
-            try parseStageDirective(word, into: &draft)
+        do throws(UnusableMaterial) {
+            while true {
+                guard let word = reader.nextOnAnyLine() else { throw unusable("WARNING: no matching '}' found") }
+                if word.gameBytes.first == UInt8(ascii: "}") { return draft.finished() }
+                try parseStageDirective(word, into: &draft)
+            }
+        } catch {
+            definition.unfinishedStage = draft.unfinished(missingImage: missingImage)
+            throw error
         }
     }
 
@@ -119,6 +136,8 @@ extension MaterialParser {
     /// - Throws: `UnusableMaterial` when it can't be loaded.
     private mutating func image(_ path: String, isClamped: Bool = false) throws(UnusableMaterial) -> MaterialImage {
         guard imageExists(path) else {
+            missingImage = MaterialImage(
+                .file(path), hasMipmaps: hasMipmaps, canBeReduced: canBeReduced, isClamped: isClamped)
             throw unusable("WARNING: R_FindImageFile could not find '\(path)' in shader '\(name)'")
         }
         return MaterialImage(

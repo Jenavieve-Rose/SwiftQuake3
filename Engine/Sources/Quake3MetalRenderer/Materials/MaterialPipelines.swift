@@ -1,0 +1,206 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+public import Metal
+import Quake3Assets
+public import Quake3Foundation
+
+/// The render pipelines and depth-stencil states that material stages are drawn with.
+///
+/// The renderer makes one at setup, with the six depth-stencil states every stage can need (depth written or not,
+/// tested less-or-equal, equal or not at all). Pipelines are compiled through the renderer's `MTL4Compiler` by
+/// ``prepare(_:)`` when ``MaterialRegistry`` reports new keys, which happens when materials are registered or a
+/// map is loaded, so that drawing only looks them up.
+///
+/// ```swift
+/// let pipelines = try MaterialPipelines(renderer: renderer)
+/// try pipelines.prepare(registry.takePendingPipelineKeys())
+/// let state = pipelines[key]
+/// ```
+public final class MaterialPipelines {
+    /// The pixel format of the target materials draw into.
+    public static let colourFormat = RenderTargets.framePixelFormat
+
+    /// The renderer whose library and compiler make the pipelines.
+    private let renderer: MetalRenderer
+
+    /// The pipelines by key.
+    private var pipelines: [PipelineKey: any MTLRenderPipelineState] = [:]
+
+    /// The depth-stencil states, by ``depthStateIndex(writesDepth:test:)``.
+    private let depthStates: [any MTLDepthStencilState]
+
+    /// Makes the depth-stencil states; no pipeline yet.
+    ///
+    /// - Parameter renderer: The renderer to draw with.
+    /// - Throws: `EngineError.fatal` when the device can't make a state.
+    public init(renderer: MetalRenderer) throws(EngineError) {
+        self.renderer = renderer
+        var states: [any MTLDepthStencilState] = []
+        for writesDepth in [false, true] {
+            for test in [DepthTest.lessOrEqual, .equal, .disabled] {
+                let descriptor = Self.depthDescriptor(writesDepth: writesDepth, test: test)
+                guard let state = renderer.device.makeDepthStencilState(descriptor: descriptor) else {
+                    throw EngineError.fatal("Couldn't make the depth state \(descriptor.label ?? "")")
+                }
+                states.append(state)
+            }
+        }
+        depthStates = states
+    }
+
+    /// The number of pipelines compiled.
+    public var count: Int { pipelines.count }
+
+    /// Accesses the pipeline for a key, or `nil` when ``prepare(_:)`` hasn't compiled it.
+    ///
+    /// - Parameter key: The stage's key.
+    public subscript(key: PipelineKey) -> (any MTLRenderPipelineState)? { pipelines[key] }
+
+    /// Returns the depth-stencil state for a stage.
+    ///
+    /// - Parameters:
+    ///   - writesDepth: `true` when the stage writes depth.
+    ///   - test: How the stage tests depth.
+    /// - Returns: The state, made at setup.
+    public func depthState(writesDepth: Bool, test: DepthTest) -> any MTLDepthStencilState {
+        depthStates[Self.depthStateIndex(writesDepth: writesDepth, test: test)]
+    }
+
+    /// Compiles the pipelines of keys that have none yet.
+    ///
+    /// - Parameter keys: The keys, as ``MaterialRegistry/takePendingPipelineKeys()`` gives them.
+    /// - Throws: `EngineError.fatal` when the compiler fails, which means the shader or a descriptor is wrong.
+    public func prepare(_ keys: some Sequence<PipelineKey>) throws(EngineError) {
+        for key in keys where pipelines[key] == nil {
+            do {
+                pipelines[key] = try renderer.compiler.makeRenderPipelineState(descriptor: descriptor(for: key))
+            } catch {
+                throw EngineError.fatal("Couldn't compile the material pipeline \(key): \(error)")
+            }
+        }
+    }
+
+    /// Returns the description of a key's pipeline.
+    ///
+    /// - Parameter key: The key.
+    /// - Returns: The description: `materialVertex`, `materialFragment` specialised for the key, and the key's
+    ///   blend on the one colour attachment.
+    private func descriptor(for key: PipelineKey) -> MTL4RenderPipelineDescriptor {
+        let vertexFunction = MTL4LibraryFunctionDescriptor()
+        vertexFunction.name = "materialVertex"
+        vertexFunction.library = renderer.library
+        let fragmentFunction = MTL4LibraryFunctionDescriptor()
+        fragmentFunction.name = "materialFragment"
+        fragmentFunction.library = renderer.library
+        var alphaTest = UInt32(Self.alphaTestNumber(key.alphaTest))
+        var multitexture = UInt32(Self.multitextureNumber(key.multitexture))
+        let constants = MTLFunctionConstantValues()
+        // Metal copies the values before the calls return.
+        unsafe constants.setConstantValue(&alphaTest, type: .uint, index: 0)
+        unsafe constants.setConstantValue(&multitexture, type: .uint, index: 1)
+        let specialised = MTL4SpecializedFunctionDescriptor()
+        specialised.functionDescriptor = fragmentFunction
+        specialised.constantValues = constants
+        let descriptor = MTL4RenderPipelineDescriptor()
+        descriptor.label = "Material \(key)"
+        descriptor.vertexFunctionDescriptor = vertexFunction
+        descriptor.fragmentFunctionDescriptor = specialised
+        let attachment = descriptor.colorAttachments[0]
+        attachment?.pixelFormat = Self.colourFormat
+        if key.blends {
+            attachment?.blendingState = .enabled
+            let source = Self.factor(key.sourceBlend ?? .one)
+            let destination = Self.factor(key.destinationBlend ?? .zero)
+            attachment?.sourceRGBBlendFactor = source
+            attachment?.sourceAlphaBlendFactor = source
+            attachment?.destinationRGBBlendFactor = destination
+            attachment?.destinationAlphaBlendFactor = destination
+        } else {
+            attachment?.blendingState = .disabled
+        }
+        return descriptor
+    }
+
+    /// Returns Metal's factor for one of id's blend factors.
+    ///
+    /// - Parameter factor: The factor.
+    /// - Returns: Metal's factor of the same meaning.
+    static func factor(_ factor: BlendFactor) -> MTLBlendFactor {
+        switch factor {
+        case .zero: .zero
+        case .one: .one
+        case .sourceColour: .sourceColor
+        case .oneMinusSourceColour: .oneMinusSourceColor
+        case .destinationColour: .destinationColor
+        case .oneMinusDestinationColour: .oneMinusDestinationColor
+        case .sourceAlpha: .sourceAlpha
+        case .oneMinusSourceAlpha: .oneMinusSourceAlpha
+        case .destinationAlpha: .destinationAlpha
+        case .oneMinusDestinationAlpha: .oneMinusDestinationAlpha
+        case .sourceAlphaSaturated: .sourceAlphaSaturated
+        }
+    }
+
+    /// Returns the value of `materialAlphaTest` in `Shaders/Material.metal` for an alpha test.
+    ///
+    /// - Parameter test: The test, or `nil` for none.
+    /// - Returns: 0 for none, 1 for greater than 0, 2 for less than a half, 3 for at least a half.
+    static func alphaTestNumber(_ test: AlphaTest?) -> Int {
+        switch test {
+        case nil: 0
+        case .greaterThanZero: 1
+        case .lessThanHalf: 2
+        case .atLeastHalf: 3
+        }
+    }
+
+    /// Returns the value of `materialMultitexture` in `Shaders/Material.metal` for a combination.
+    ///
+    /// - Parameter combine: The combination, or `nil` for one texture.
+    /// - Returns: 0 for one texture, 1 to multiply, 2 to add.
+    static func multitextureNumber(_ combine: MultitextureCombine?) -> Int {
+        switch combine {
+        case nil: 0
+        case .modulate: 1
+        case .add: 2
+        }
+    }
+
+    /// Returns where a depth-stencil state is in ``depthStates``.
+    ///
+    /// - Parameters:
+    ///   - writesDepth: `true` when the stage writes depth.
+    ///   - test: How the stage tests depth.
+    /// - Returns: 0 to 5: three tests without writing, then the same three with writing.
+    private static func depthStateIndex(writesDepth: Bool, test: DepthTest) -> Int {
+        let testIndex =
+            switch test {
+            case .lessOrEqual: 0
+            case .equal: 1
+            case .disabled: 2
+            }
+        return (writesDepth ? 3 : 0) + testIndex
+    }
+
+    /// Returns the description of a depth-stencil state, with Metal's 0-to-1 depth compared as ``Calibration``
+    /// says (`GL_State`, `tr_backend.c`).
+    ///
+    /// id turned the test off with `GLS_DEPTHTEST_DISABLE` and `glDisable(GL_DEPTH_TEST)`, which in OpenGL also
+    /// stops depth being written, so a stage that tests nothing writes nothing whatever its depth mask.
+    ///
+    /// - Parameters:
+    ///   - writesDepth: `true` to write depth.
+    ///   - test: How depth is tested.
+    /// - Returns: The description.
+    private static func depthDescriptor(writesDepth: Bool, test: DepthTest) -> MTLDepthStencilDescriptor {
+        let descriptor = MTLDepthStencilDescriptor()
+        descriptor.isDepthWriteEnabled = writesDepth && test != .disabled
+        descriptor.depthCompareFunction =
+            switch test {
+            case .lessOrEqual: Calibration.depthCompare
+            case .equal: .equal
+            case .disabled: .always
+            }
+        descriptor.label = "Depth \(writesDepth ? "write" : "keep") \(test)"
+        return descriptor
+    }
+}

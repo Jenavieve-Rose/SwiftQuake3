@@ -124,6 +124,7 @@ extension GameClient {
             whiteShader = renderer.registerShader("white", hasMipmaps: true)
             consoleShader = renderer.registerShader("console", hasMipmaps: true)
             consoleField.visibleWidth = Int(configuration.width / Self.smallCharacterWidth - 2)
+            if let error = renderer.takeError() { throw error }
         }
         if !isSoundStarted {
             isSoundStarted = true

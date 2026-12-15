@@ -26,6 +26,9 @@ struct MaterialParser {
     /// The sky so far, whose boxes may be named by a directive that fails later.
     private var sky = MaterialSky()
 
+    /// The image a stage named that couldn't be found, which made the material unusable; `nil` until then.
+    var missingImage: MaterialImage?
+
     /// Creates a parser.
     ///
     /// - Parameters:
@@ -167,7 +170,7 @@ struct MaterialParser {
         MaterialSky.sideSuffixes.map { suffix in
             let path = String(gameBytes: "\(box)_\(suffix).tga".gameBytes.prefix(GamePath.maximumLength - 1))
             return MaterialImage(
-                imageExists(path) ? .file(path) : .placeholder, hasMipmaps: true, canBeReduced: true,
+                imageExists(path) ? .file(path) : .placeholder(missing: path), hasMipmaps: true, canBeReduced: true,
                 isClamped: isClamped)
         }
     }

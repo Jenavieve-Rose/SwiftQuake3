@@ -1,0 +1,1659 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/pics/odd.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03\x00\x05\x00\x18\x00g#\xdf\x9bW\x12\xce\x8aF\x02\xbdy5\xf1\xadh$\xe0\x9cX\x13\xcf\x8bG\x03\xbez6\xf2\xaei%\xe1\x9dY\x14\xd0\x8cH\x04\xbf{7\xf3\xaf
+> loose	data/baseq3/pics/wide.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x05\x00\x02\x00 \x00l(\xe4\xa0[\x17\xd3\x8fK\x06\xc2~:\xf6\xb2m)\xe5\xa1]\x18\xd4\x90L\x08\xc3\x7f;\xf7\xb3n*\xe6\xa2^\x19\xd5\x91M\x09
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> glconfig	1	32	2048	1
+> initimages
+upload	0 16 16 rgba 9dc72b2b
+upload	1 8 8 rgba 798ce7c2
+upload	2 4 4 rgba c964a346
+upload	3 2 2 rgba 1fd80bb4
+upload	4 1 1 rgba cd7a536a
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb 4fa988b4
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 256 32 rgba b060c7d3
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+border	1 1 1 1
+light	1 127 3f000000
+gamma	00020406080a0c0e10121416181a1c1e20222426282a2c2e30323436383a3c3e40424446484a4c4e50525456585a5c5e60626466686a6c6e70727476787a7c7e80828486888a8c8e90929496989a9c9ea0a2a4a6a8aaacaeb0b2b4b6b8babcbec0c2c4c6c8caccced0d2d4d6d8dadcdee0e2e4e6e8eaeceef0f2f4f6f8fafcfeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+image	0 *default 16 16 16 16 rgba 1 0 repeat
+image	1 *white 8 8 8 8 rgb 0 0 repeat
+image	2 *identityLight 8 8 8 8 rgb 0 0 repeat
+image	3 *scratch 16 16 8 8 rgb 0 1 clamp
+image	4 *scratch 16 16 8 8 rgb 0 1 clamp
+image	5 *scratch 16 16 8 8 rgb 0 1 clamp
+image	6 *scratch 16 16 8 8 rgb 0 1 clamp
+image	7 *scratch 16 16 8 8 rgb 0 1 clamp
+image	8 *scratch 16 16 8 8 rgb 0 1 clamp
+image	9 *scratch 16 16 8 8 rgb 0 1 clamp
+image	10 *scratch 16 16 8 8 rgb 0 1 clamp
+image	11 *scratch 16 16 8 8 rgb 0 1 clamp
+image	12 *scratch 16 16 8 8 rgb 0 1 clamp
+image	13 *scratch 16 16 8 8 rgb 0 1 clamp
+image	14 *scratch 16 16 8 8 rgb 0 1 clamp
+image	15 *scratch 16 16 8 8 rgb 0 1 clamp
+image	16 *scratch 16 16 8 8 rgb 0 1 clamp
+image	17 *scratch 16 16 8 8 rgb 0 1 clamp
+image	18 *scratch 16 16 8 8 rgb 0 1 clamp
+image	19 *scratch 16 16 8 8 rgb 0 1 clamp
+image	20 *scratch 16 16 8 8 rgb 0 1 clamp
+image	21 *scratch 16 16 8 8 rgb 0 1 clamp
+image	22 *scratch 16 16 8 8 rgb 0 1 clamp
+image	23 *scratch 16 16 8 8 rgb 0 1 clamp
+image	24 *scratch 16 16 8 8 rgb 0 1 clamp
+image	25 *scratch 16 16 8 8 rgb 0 1 clamp
+image	26 *scratch 16 16 8 8 rgb 0 1 clamp
+image	27 *scratch 16 16 8 8 rgb 0 1 clamp
+image	28 *scratch 16 16 8 8 rgb 0 1 clamp
+image	29 *scratch 16 16 8 8 rgb 0 1 clamp
+image	30 *scratch 16 16 8 8 rgb 0 1 clamp
+image	31 *scratch 16 16 8 8 rgb 0 1 clamp
+image	32 *scratch 16 16 8 8 rgb 0 1 clamp
+image	33 *scratch 16 16 8 8 rgb 0 1 clamp
+image	34 *scratch 16 16 8 8 rgb 0 1 clamp
+image	35 *dlight 16 16 16 16 rgb 0 0 clamp
+image	36 *fog 256 32 256 32 rgba 0 0 clamp
+> pattern	p1	8	8	1	opaque	1	0	repeat
+upload	0 8 8 rgb d13e56e1
+upload	1 4 4 rgb 72b4db0a
+upload	2 2 2 rgb 3b143cc4
+upload	3 1 1 rgb ac28b58d
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	37 p1 8 8 8 8 rgb 1 0 repeat
+> pattern	p2	8	8	2	varied	1	1	repeat
+upload	0 4 4 rgba 5157fd0d
+upload	1 2 2 rgba b3c4e0c6
+upload	2 1 1 rgba 526e329a
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	38 p2 8 8 4 4 rgba 1 1 repeat
+> pattern	p3	6	3	3	opaque	0	0	clamp
+upload	0 4 2 rgb 932dc68c
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	39 p3 6 3 4 2 rgb 0 0 clamp
+> pattern	p4	1	8	4	varied	1	0	repeat
+upload	0 1 8 rgba ffea261d
+upload	1 1 4 rgba fdd90a21
+upload	2 1 2 rgba 35169e5a
+upload	3 1 1 rgba 49481a84
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	40 p4 1 8 1 8 rgba 1 0 repeat
+> pattern	p5	16	2	5	varied	1	1	repeat
+upload	0 8 1 rgba fdb7693b
+upload	1 4 1 rgba 326f9719
+upload	2 2 1 rgba 3005833d
+upload	3 1 1 rgba 5d57e05f
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	41 p5 16 2 8 1 rgba 1 1 repeat
+> pattern	p6	8	8	6	opaque	0	0	repeat
+upload	0 8 8 rgb d47a4ac2
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	42 p6 8 8 8 8 rgb 0 0 repeat
+> pattern	p7	8	8	7	varied	0	1	clamp
+upload	0 4 4 rgba 4fa4ea54
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	43 p7 8 8 4 4 rgba 0 1 clamp
+> pattern	*lightmap0	4	4	8	varied	0	0	clamp
+upload	0 4 4 rgb 40dbb174
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	44 *lightmap0 4 4 4 4 rgb 0 0 clamp
+> pattern	big	200	100	9	opaque	1	1	repeat
+upload	0 64 32 rgb d6fbceb9
+upload	1 32 16 rgb ed0469ab
+upload	2 16 8 rgb b52cd1ed
+upload	3 8 4 rgb c0dd56e4
+upload	4 4 2 rgb b9246983
+upload	5 2 1 rgb c1fc9f05
+upload	6 1 1 rgb cb46986f
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	45 big 200 100 64 32 rgb 1 1 repeat
+> pattern	wider	3000	2	10	opaque	0	0	repeat
+upload	0 2048 2 rgb cf21f0ac
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	46 wider 3000 2 2048 2 rgb 0 0 repeat
+> find	pics/odd.tga	1	1	repeat
+upload	0 1 2 rgb fdadb2aa
+upload	1 1 1 rgb 1a3d11f1
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	47 pics/odd.tga 3 5 1 2 rgb 1 1 repeat
+> find	pics/odd.tga	1	1	clamp
+print	WARNING: reused image pics/odd.tga with mixed glWrapClampMode parm\x0a
+image	47 pics/odd.tga 3 5 1 2 rgb 1 1 repeat
+> find	pics/odd.tga	0	0	repeat
+image	47 pics/odd.tga 3 5 1 2 rgb 1 1 repeat
+> find	*white	1	1	clamp
+image	1 *white 8 8 8 8 rgb 0 0 repeat
+> find	pics/missing.tga	1	1	repeat
+print	trying pics/missing.TGA...\x0a
+image	none
+> find	pics/wide.tga	1	0	clamp
+upload	0 4 2 rgba 1f1e8daf
+upload	1 2 1 rgba 1cb45178
+upload	2 1 1 rgba aafee640
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	48 pics/wide.tga 5 2 4 2 rgba 1 0 clamp
+> find	PICS/Wide.tga	1	0	clamp
+upload	0 4 2 rgba 1f1e8daf
+upload	1 2 1 rgba 1cb45178
+upload	2 1 1 rgba aafee640
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	49 PICS/Wide.tga 5 2 4 2 rgba 1 0 clamp
+> force	r_simpleMipMaps	0
+> pattern	q1	8	8	11	varied	1	0	repeat
+upload	0 8 8 rgba 74d9e892
+upload	1 4 4 rgba f89b01b7
+upload	2 2 2 rgba 6e4a79f4
+upload	3 1 1 rgba e7740f40
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	50 q1 8 8 8 8 rgba 1 0 repeat
+> pattern	q2	1	8	12	varied	1	0	repeat
+upload	0 1 8 rgba c0afa3bc
+upload	1 1 4 rgba 8a67f0db
+upload	2 1 2 rgba 13d69929
+upload	3 1 1 rgba 332e6e6b
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	51 q2 1 8 1 8 rgba 1 0 repeat
+> pattern	q3	8	2	13	varied	1	1	repeat
+upload	0 4 1 rgba 0207e1f1
+upload	1 2 1 rgba fbab8095
+upload	2 1 1 rgba f676a144
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	52 q3 8 2 4 1 rgba 1 1 repeat
+> pattern	q4	16	16	14	opaque	1	1	clamp
+upload	0 8 8 rgb da59a7d6
+upload	1 4 4 rgb d76841f9
+upload	2 2 2 rgb e3a418e8
+upload	3 1 1 rgb d9a1df37
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	53 q4 16 16 8 8 rgb 1 1 clamp
+> force	r_intensity	1.5
+> force	r_colorMipLevels	1
+> force	r_roundImagesDown	0
+> force	r_texturebits	16
+> force	r_picmip	2
+> force	r_simpleMipMaps	1
+> initimages
+upload	0 16 16 rgba4 be3e4ac3
+upload	1 8 8 rgba4 c6a26f69
+upload	2 4 4 rgba4 f4d2a7d2
+upload	3 2 2 rgba4 15d099d5
+upload	4 1 1 rgba4 d4813285
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb5 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb5 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb5 a3d72877
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb5 4fa988b4
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 256 32 rgba4 b060c7d3
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+border	1 1 1 1
+light	1 127 3f000000
+gamma	00020406080a0c0e10121416181a1c1e20222426282a2c2e30323436383a3c3e40424446484a4c4e50525456585a5c5e60626466686a6c6e70727476787a7c7e80828486888a8c8e90929496989a9c9ea0a2a4a6a8aaacaeb0b2b4b6b8babcbec0c2c4c6c8caccced0d2d4d6d8dadcdee0e2e4e6e8eaeceef0f2f4f6f8fafcfeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+image	0 *default 16 16 16 16 rgba4 1 0 repeat
+image	1 *white 8 8 8 8 rgb5 0 0 repeat
+image	2 *identityLight 8 8 8 8 rgb5 0 0 repeat
+image	3 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	4 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	5 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	6 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	7 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	8 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	9 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	10 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	11 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	12 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	13 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	14 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	15 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	16 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	17 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	18 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	19 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	20 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	21 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	22 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	23 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	24 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	25 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	26 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	27 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	28 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	29 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	30 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	31 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	32 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	33 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	34 *scratch 16 16 4 4 rgb5 0 1 clamp
+image	35 *dlight 16 16 16 16 rgb5 0 0 clamp
+image	36 *fog 256 32 256 32 rgba4 0 0 clamp
+> pattern	r1	12	6	15	varied	1	1	repeat
+upload	0 4 2 rgba4 68a20cdc
+upload	1 2 1 rgba4 0519494e
+upload	2 1 1 rgba4 0e13b243
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	37 r1 12 6 4 2 rgba4 1 1 repeat
+> pattern	r2	7	7	16	opaque	1	0	clamp
+upload	0 8 8 rgb5 46fe3122
+upload	1 4 4 rgb5 bf3d89f3
+upload	2 2 2 rgb5 fef1b6d0
+upload	3 1 1 rgb5 535c7459
+parameter	min linear_mipmap_nearest
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+image	38 r2 7 7 8 8 rgb5 1 0 clamp
+> texturemode	GL_NEAREST
+parameter	min nearest
+parameter	mag nearest
+parameter	min nearest
+parameter	mag nearest
+parameter	min nearest
+parameter	mag nearest
+> texturemode	GL_LINEAR_MIPMAP_LINEAR
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	min linear_mipmap_linear
+parameter	mag linear
+> texturemode	bogus
+print	bad filter name\x0a
+> force	r_texturebits	32
+> pattern	r3	4	4	17	opaque	1	0	repeat
+upload	0 4 4 rgb8 42e39abf
+upload	1 2 2 rgb8 85208c38
+upload	2 1 1 rgb8 db51f09f
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	39 r3 4 4 4 4 rgb8 1 0 repeat
+> pattern	r4	4	4	18	varied	1	0	repeat
+upload	0 4 4 rgba8 505a86ca
+upload	1 2 2 rgba8 83152aab
+upload	2 1 1 rgba8 0a18fb29
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	40 r4 4 4 4 4 rgba8 1 0 repeat
+> pattern	wider	3000	2	10	opaque	0	0	repeat
+error	ResampleTexture: max width
+> force	r_overBrightBits	2
+> force	r_gamma	1.3
+> force	r_colorMipLevels	0
+> force	r_intensity	2
+> glconfig	0	32	2048	0
+> initimages
+upload	0 16 16 rgba8 33c8c953
+upload	1 8 8 rgba8 5ad47284
+upload	2 4 4 rgba8 8227ed88
+upload	3 2 2 rgba8 abd7326d
+upload	4 1 1 rgba8 060f708f
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 4 4 rgb8 fa291075
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 4fa988b4
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 256 32 rgba8 b060c7d3
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+border	1 1 1 1
+light	0 255 3f800000
+gamma	000406080a0c0e1012131517181a1b1d1e20212324252728292b2c2d2f30313234353637393a3b3c3d3f4041424344454748494a4b4c4d4e4f5152535455565758595a5b5c5d5e5f6061626364666768696a6b6c6d6e6f70707172737475767778797a7b7c7d7e7f80818283848586868788898a8b8c8d8e8f90919292939495969798999a9b9b9c9d9e9fa0a1a2a3a3a4a5a6a7a8a9aaaaabacadaeafb0b0b1b2b3b4b5b6b6b7b8b9babbbcbcbdbebfc0c1c1c2c3c4c5c6c6c7c8c9cacbcbcccdcecfcfd0d1d2d3d4d4d5d6d7d8d8d9dadbdcdcdddedfe0e0e1e2e3e4e4e5e6e7e8e8e9eaebececedeeefeff0f1f2f3f3f4f5f6f6f7f8f9fafafbfcfdfdfeff
+image	0 *default 16 16 16 16 rgba8 1 0 repeat
+image	1 *white 8 8 8 8 rgb8 0 0 repeat
+image	2 *identityLight 8 8 8 8 rgb8 0 0 repeat
+image	3 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	4 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	5 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	6 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	7 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	8 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	9 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	10 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	11 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	12 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	13 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	14 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	15 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	16 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	17 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	18 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	19 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	20 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	21 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	22 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	23 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	24 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	25 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	26 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	27 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	28 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	29 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	30 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	31 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	32 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	33 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	34 *scratch 16 16 4 4 rgb8 0 1 clamp
+image	35 *dlight 16 16 16 16 rgb8 0 0 clamp
+image	36 *fog 256 32 256 32 rgba8 0 0 clamp
+> pattern	s1	8	8	19	varied	1	0	repeat
+upload	0 8 8 rgba8 60392a58
+upload	1 4 4 rgba8 236c70c7
+upload	2 2 2 rgba8 46472937
+upload	3 1 1 rgba8 01c2dcc3
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	37 s1 8 8 8 8 rgba8 1 0 repeat
+> pattern	s2	8	8	20	varied	0	1	repeat
+upload	0 2 2 rgba8 b21915d4
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	38 s2 8 8 2 2 rgba8 0 1 repeat
+> pattern	s3	8	8	21	varied	0	0	repeat
+upload	0 8 8 rgba8 2ce6a4a1
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	39 s3 8 8 8 8 rgba8 0 0 repeat
+> force	r_gamma	5
+> force	r_intensity	0.5
+> force	r_picmip	0
+> glconfig	1	16	8	1
+> initimages
+upload	0 8 8 rgba8 798ce7c2
+upload	1 4 4 rgba8 c964a346
+upload	2 2 2 rgba8 1fd80bb4
+upload	3 1 1 rgba8 cd7a536a
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 1a85e290
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 8 rgb8 d6112e68
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 8 1 rgba8 16c638de
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+border	1 1 1 1
+light	1 127 3f000000
+gamma	00506674808a929aa0a8aeb2b8bec2c6caced2d6dadee2e4e8eceef2f4f8fafcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+image	0 *default 16 16 8 8 rgba8 1 0 repeat
+image	1 *white 8 8 8 8 rgb8 0 0 repeat
+image	2 *identityLight 8 8 8 8 rgb8 0 0 repeat
+image	3 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	4 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	5 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	6 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	7 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	8 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	9 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	10 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	11 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	12 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	13 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	14 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	15 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	16 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	17 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	18 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	19 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	20 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	21 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	22 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	23 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	24 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	25 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	26 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	27 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	28 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	29 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	30 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	31 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	32 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	33 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	34 *scratch 16 16 8 8 rgb8 0 1 clamp
+image	35 *dlight 16 16 8 8 rgb8 0 0 clamp
+image	36 *fog 256 32 8 1 rgba8 0 0 clamp
+> pattern	t1	32	16	22	varied	1	0	repeat
+upload	0 8 4 rgba8 77149063
+upload	1 4 2 rgba8 9dbde268
+upload	2 2 1 rgba8 71b0e416
+upload	3 1 1 rgba8 d0ef7f8a
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+image	37 t1 32 16 8 4 rgba8 1 0 repeat
+> force	r_gamma	0.2
+> force	r_overBrightBits	-1
+> glconfig	1	24	2048	1
+> initimages
+upload	0 16 16 rgba8 9dc72b2b
+upload	1 8 8 rgba8 798ce7c2
+upload	2 4 4 rgba8 c964a346
+upload	3 2 2 rgba8 1fd80bb4
+upload	4 1 1 rgba8 cd7a536a
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 46153eda
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 4fa988b4
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 256 32 rgba8 b060c7d3
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+border	1 1 1 1
+light	0 255 3f800000
+gamma	00000000000000000000000001010101010101010202020202020303030304040404050505050606060707070808080909090a0a0b0b0b0c0c0d0d0e0e0f0f1010111112121313141415151617171818191a1a1b1c1c1d1e1e1f202021222323242526262728292a2a2b2c2d2e2f2f30313233343536373838393a3b3c3d3e3f4041424344454647494a4b4c4d4e4f5051525455565758595b5c5d5e5f61626364666768696b6c6d6f70717374757778797b7c7e7f808283858688898b8c8e8f9192949597989a9b9d9ea0a2a3a5a6a8aaabadafb0b2b4b5b7b9babcbec0c1c3c5c7c8cacccecfd1d3d5d7d9dadcdee0e2e4e6e8e9ebedeff1f3f5f7f9fbfdff
+image	0 *default 16 16 16 16 rgba8 1 0 repeat
+image	1 *white 8 8 8 8 rgb8 0 0 repeat
+image	2 *identityLight 8 8 8 8 rgb8 0 0 repeat
+image	3 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	4 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	5 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	6 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	7 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	8 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	9 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	10 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	11 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	12 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	13 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	14 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	15 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	16 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	17 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	18 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	19 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	20 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	21 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	22 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	23 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	24 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	25 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	26 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	27 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	28 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	29 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	30 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	31 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	32 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	33 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	34 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	35 *dlight 16 16 16 16 rgb8 0 0 clamp
+image	36 *fog 256 32 256 32 rgba8 0 0 clamp
+> force	r_overBrightBits	3
+> initimages
+upload	0 16 16 rgba8 9dc72b2b
+upload	1 8 8 rgba8 798ce7c2
+upload	2 4 4 rgba8 c964a346
+upload	3 2 2 rgba8 1fd80bb4
+upload	4 1 1 rgba8 cd7a536a
+parameter	min linear_mipmap_linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 3494dc8a
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 8 8 rgb8 66c015c1
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s repeat
+parameter	wrap_t repeat
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 aa26aaa7
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 16 16 rgb8 4fa988b4
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+upload	0 256 32 rgba8 b060c7d3
+parameter	min linear
+parameter	mag linear
+parameter	wrap_s clamp
+parameter	wrap_t clamp
+border	1 1 1 1
+light	2 63 3e800000
+gamma	00000000000000000000000004040404040404040808080808080c0c0c0c10101010141414141818181c1c1c20202024242428282c2c2c3030343438383c3c4040444448484c4c50505454585c5c60606468686c70707478787c808084888c8c909498989ca0a4a8a8acb0b4b8bcbcc0c4c8ccd0d4d8dce0e0e4e8ecf0f4f8fcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+image	0 *default 16 16 16 16 rgba8 1 0 repeat
+image	1 *white 8 8 8 8 rgb8 0 0 repeat
+image	2 *identityLight 8 8 8 8 rgb8 0 0 repeat
+image	3 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	4 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	5 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	6 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	7 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	8 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	9 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	10 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	11 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	12 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	13 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	14 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	15 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	16 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	17 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	18 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	19 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	20 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	21 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	22 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	23 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	24 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	25 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	26 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	27 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	28 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	29 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	30 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	31 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	32 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	33 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	34 *scratch 16 16 16 16 rgb8 0 1 clamp
+image	35 *dlight 16 16 16 16 rgb8 0 0 clamp
+image	36 *fog 256 32 256 32 rgba8 0 0 clamp

@@ -1,0 +1,2809 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/i/a.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/b.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/c.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/d.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/e.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/i/lm.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/s_rt.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/s_bk.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/s_lf.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/s_ft.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/s_up.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/env/s_dn.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/gfx/two.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/models/skin.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+> loose	data/baseq3/scripts/finish.shader	=c/none_filter\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/none_filter2\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/none_add\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/none_blend\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc blend\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter_filter\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter_filter2\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter_add\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter_blend\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc blend\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter2_filter\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter2_filter2\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter2_add\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/filter2_blend\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc blend\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/add_filter\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_DST_COLOR GL_ZERO\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/add_filter2\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ZERO GL_SRC_COLOR\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/add_add\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/add_blend\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc blend\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/lightmapfirst\x0a{\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09}\x0a}\x0ac/colours\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09}\x0a}\x0ac/waves\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen wave sin 0 1 0 1\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen wave sin 0 1 0 2\x0a\x09}\x0a}\x0ac/samewaves\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen wave sin 0 1 0 1\x0a\x09\x09alphaGen wave sin 0 1 0 1\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen wave sin 0 1 0 1\x0a\x09\x09alphaGen wave sin 0 1 0 3\x0a\x09}\x0a}\x0ac/addvertex\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a}\x0ac/depths\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09\x09depthFunc equal\x0a\x09}\x0a}\x0ac/alphatest\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09alphaFunc GE128\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09\x09alphaFunc GE128\x0a\x09}\x0a}\x0ac/depthwrite\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen identity\x0a\x09\x09depthWrite\x0a\x09}\x0a}\x0ac/eight\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/d.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/e.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0ac/modifiers\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09\x09tcMod scroll 1 2\x0a\x09}\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09\x09tcMod scale 2 2\x0a\x09}\x0a}\x0as/sky\x0a{\x0askyparms env/s 256 -\x0asurfaceparm sky\x0a}\x0as/skystages\x0a{\x0askyparms - 128 -\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0as/offset\x0a{\x0apolygonOffset\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc blend\x0a\x09}\x0a}\x0as/offsetsorted\x0a{\x0apolygonOffset\x0asort banner\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0as/seethrough\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc blend\x0a\x09\x09depthWrite\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc GL_ZERO GL_ONE_MINUS_SRC_COLOR\x0a\x09}\x0a}\x0as/blended\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc GL_ONE GL_ONE_MINUS_SRC_ALPHA\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc GL_ONE GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc GL_DST_COLOR GL_ONE\x0a\x09}\x0a\x09{\x0a\x09\x09map i/d.tga\x0a\x09\x09blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA\x0a\x09}\x0a}\x0as/firstopaque\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0as/portal\x0a{\x0aportal\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc blend\x0a\x09}\x0a}\x0as/fog\x0a{\x0asurfaceparm fog\x0asurfaceparm trans\x0afogparms ( 1 0 0 ) 128\x0a}\x0as/fogstages\x0a{\x0asurfaceparm fog\x0afogparms ( 1 0 0 ) 128\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0as/underwater\x0a{\x0asort underwater\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0am/noimage\x0a{\x0a\x09{\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0am/detail\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09detail\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/d.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0am/lastdetail\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09detail\x0a\x09}\x0a}\x0am/unknown\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09rgbGen vertex\x0a\x09\x09tcGen environment\x0a\x09\x09tcMod scroll 1 1\x0a\x09\x09wibble\x0a\x09}\x0a}\x0am/unknowncolourless\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09\x09wibble\x0a\x09}\x0a}\x0am/animmissing\x0a{\x0a\x09{\x0a\x09\x09animMap 2 i/a.tga i/b.tga i/missing.tga\x0a\x09}\x0a}\x0am/missing\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a\x09{\x0a\x09\x09map i/missing.tga\x0a\x09}\x0a}\x0am/general\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0awibble\x0a}\x0am/lightmapless\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a}\x0am/film\x0a{\x0a\x09{\x0a\x09\x09videoMap intro.roq\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0am/allimages\x0a{\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09}\x0a\x09{\x0a\x09\x09clampmap i/b.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09animMap 4 i/c.tga i/d.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map *white\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0am/nomip\x0a{\x0anomipmaps\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a\x09{\x0a\x09\x09clampmap i/b.tga\x0a\x09\x09blendFunc filter\x0a\x09}\x0a}\x0af/vertexlit\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen lightingDiffuse\x0a\x09}\x0a}\x0af/vertexlitdeform\x0a{\x0adeformVertexes wave 10 sin 0 1 0 1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen lightingDiffuse\x0a\x09}\x0a}\x0af/multitexture\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09}\x0a}\x0af/multitextureoffset\x0a{\x0apolygonOffset\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen identity\x0a\x09}\x0a}\x0av/ranks\x0a{\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09tcGen environment\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a\x09{\x0a\x09\x09map i/c.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen identity\x0a\x09}\x0a\x09{\x0a\x09\x09map i/d.tga\x0a\x09\x09blendFunc add\x0a\x09\x09tcMod scroll 1 1\x0a\x09}\x0a}\x0av/tesla\x0a{\x0asort additive\x0a\x09{\x0a\x09\x09map $lightmap\x0a\x09\x09blendFunc add\x0a\x09}\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen oneMinusEntity\x0a\x09}\x0a}\x0av/crossfade\x0a{\x0asort additive\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen wave sawtooth 0 1 0 1\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen wave inversesawtooth 0 1 0 1\x0a\x09}\x0a}\x0av/crossfade2\x0a{\x0asort additive\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen wave inversesawtooth 0 1 0 1\x0a\x09}\x0a\x09{\x0a\x09\x09map i/b.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen wave sawtooth 0 1 0 1\x0a\x09}\x0a}\x0av/one\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0aprojectionShadow\x0a{\x0a\x09{\x0a\x09\x09map $whiteimage\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen const ( 0.5 0.5 0.5 )\x0a\x09}\x0a}\x0asun\x0a{\x0a\x09{\x0a\x09\x09map i/e.tga\x0a\x09\x09blendFunc add\x0a\x09}\x0a}\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> initshaders	2
+shader	0 <default> -1 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 *default
+shader	1 <stencil shadow> -1 00 41600000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 *default
+shader	2 projectionShadow -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+shader	3 flareShader -1 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+shader	4 sun -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> findshader	c/none_filter	0	1
+found	5
+shader	5 c/none_filter -1 01 40400000 0 0 2 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_filter	-1	1
+found	5
+> findshader	c/none_filter2	0	1
+found	6
+shader	6 c/none_filter2 -1 01 40400000 0 0 2 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_filter2	-1	1
+found	6
+> findshader	c/none_add	0	1
+found	7
+shader	7 c/none_add -1 01 40400000 0 0 2 260 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_add	-1	1
+found	7
+> findshader	c/none_blend	0	1
+found	8
+shader	8 c/none_blend -1 01 40400000 0 0 3 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_blend	-1	1
+found	8
+> findshader	c/filter_filter	0	1
+found	9
+shader	9 c/filter_filter -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_filter	-1	1
+found	9
+> findshader	c/filter_filter2	0	1
+found	10
+shader	10 c/filter_filter2 -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_filter2	-1	1
+found	10
+> findshader	c/filter_add	0	1
+found	11
+shader	11 c/filter_add -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_add	-1	1
+found	11
+> findshader	c/filter_blend	0	1
+found	12
+shader	12 c/filter_blend -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_blend	-1	1
+found	12
+> findshader	c/filter2_filter	0	1
+found	13
+shader	13 c/filter2_filter -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_filter	-1	1
+found	13
+> findshader	c/filter2_filter2	0	1
+found	14
+shader	14 c/filter2_filter2 -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_filter2	-1	1
+found	14
+> findshader	c/filter2_add	0	1
+found	15
+shader	15 c/filter2_add -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_add	-1	1
+found	15
+> findshader	c/filter2_blend	0	1
+found	16
+shader	16 c/filter2_blend -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_blend	-1	1
+found	16
+> findshader	c/add_filter	0	1
+found	17
+shader	17 c/add_filter -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_filter	-1	1
+found	17
+> findshader	c/add_filter2	0	1
+found	18
+shader	18 c/add_filter2 -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_filter2	-1	1
+found	18
+> findshader	c/add_add	0	1
+found	19
+shader	19 c/add_add -1 01 41100000 0 0 2 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_add	-1	1
+found	19
+> findshader	c/add_blend	0	1
+found	20
+shader	20 c/add_blend -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_blend	-1	1
+found	20
+> findshader	c/lightmapfirst	0	1
+found	21
+shader	21 c/lightmapfirst 0 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	c/lightmapfirst	-1	1
+found	22
+shader	22 c/lightmapfirst -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	c/colours	0	1
+found	23
+shader	23 c/colours -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/colours	-1	1
+found	23
+> findshader	c/waves	0	1
+found	24
+shader	24 c/waves -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 8 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 8 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/waves	-1	1
+found	24
+> findshader	c/samewaves	0	1
+found	25
+shader	25 c/samewaves -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 8 7 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/samewaves	-1	1
+found	25
+> findshader	c/addvertex	0	1
+found	26
+shader	26 c/addvertex -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/addvertex	-1	1
+found	26
+> findshader	c/depths	0	1
+found	27
+shader	27 c/depths -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00020013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/depths	-1	1
+found	27
+> findshader	c/alphatest	0	1
+found	28
+shader	28 c/alphatest -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 40000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/alphatest	-1	1
+found	28
+> findshader	c/depthwrite	0	1
+found	29
+shader	29 c/depthwrite -1 01 41100000 0 0 1 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/depthwrite	-1	1
+found	29
+> findshader	c/eight	0	1
+found	30
+shader	30 c/eight -1 01 41100000 0 0 8 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/eight	-1	1
+found	30
+> findshader	c/modifiers	0	1
+found	31
+shader	31 c/modifiers 0 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+bundle	1 2 1 1 1 00000000 0 *lightmap0
+> findshader	c/modifiers	-1	1
+found	32
+shader	32 c/modifiers -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+bundle	1 2 1 1 1 00000000 0 *white
+> findshader	s/sky	0	1
+found	33
+shader	33 s/sky -1 01 40e00000 0 0 0 0 0 1 sky 0 00000004 00000000 00000000 00000000 0
+sky	43800000
+box	env/s_rt.tga:111 none
+box	env/s_bk.tga:111 none
+box	env/s_lf.tga:111 none
+box	env/s_ft.tga:111 none
+box	env/s_up.tga:111 none
+box	env/s_dn.tga:111 none
+> findshader	s/sky	-1	1
+found	33
+> findshader	s/skystages	0	1
+found	34
+shader	34 s/skystages -1 01 40000000 0 0 1 0 1 1 sky 0 00000000 00000000 00000000 00000000 0
+sky	43000000
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/skystages	-1	1
+found	34
+> findshader	s/offset	0	1
+found	35
+shader	35 s/offset -1 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offset	-1	1
+found	35
+> findshader	s/offsetsorted	0	1
+found	36
+shader	36 s/offsetsorted -1 01 40c00000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offsetsorted	-1	1
+found	36
+> findshader	s/seethrough	0	1
+found	37
+shader	37 s/seethrough -1 01 40a00000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000165 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000041 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	s/seethrough	-1	1
+found	37
+> findshader	s/blended	0	1
+found	38
+shader	38 s/blended -1 01 41100000 0 0 4 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000062 1 0 2 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000023 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+> findshader	s/blended	-1	1
+found	38
+> findshader	s/firstopaque	0	1
+found	39
+shader	39 s/firstopaque -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	s/firstopaque	-1	1
+found	39
+> findshader	s/portal	0	1
+found	40
+shader	40 s/portal -1 01 3f800000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/portal	-1	1
+found	40
+> findshader	s/fog	0	1
+found	41
+shader	41 s/fog -1 01 40e00000 0 0 0 0 2 0 generic 0 00000000 20000040 00000000 00000000 0
+> findshader	s/fog	-1	1
+found	41
+> findshader	s/fogstages	0	1
+found	42
+shader	42 s/fogstages -1 01 41100000 0 0 1 0 2 0 generic 0 00000000 00000040 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/fogstages	-1	1
+found	42
+> findshader	s/underwater	0	1
+found	43
+shader	43 s/underwater -1 01 41000000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/underwater	-1	1
+found	43
+> findshader	m/noimage	0	1
+print	Shader m/noimage has a stage with no image\x0a
+found	44
+shader	44 m/noimage -1 01 40400000 0 0 3 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	m/noimage	-1	1
+found	44
+> findshader	m/detail	0	1
+found	45
+shader	45 m/detail -1 01 40400000 0 0 4 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 1
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+> findshader	m/detail	-1	1
+found	45
+> findshader	m/lastdetail	0	1
+found	46
+shader	46 m/lastdetail -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 1
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	m/lastdetail	-1	1
+found	46
+> findshader	m/unknown	0	1
+print	WARNING: unknown parameter 'wibble' in shader 'm/unknown'\x0a
+found	47
+shader	47 m/unknown -1 10 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000000 6 4 0 0
+bundle	0 4 0 1 1 00000000 0 i/b.tga:110
+> findshader	m/unknown	-1	1
+found	47
+> findshader	m/unknowncolourless	0	1
+print	WARNING: unknown parameter 'wibble' in shader 'm/unknowncolourless'\x0a
+found	48
+shader	48 m/unknowncolourless -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000000 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/unknowncolourless	-1	1
+found	48
+> findshader	m/animmissing	0	1
+print	trying i/missing.TGA...\x0aWARNING: R_FindImageFile could not find 'i/missing.tga' in shader 'm/animmissing'\x0a
+found	49
+shader	49 m/animmissing -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000000 0 0 0 0
+bundle	0 3 0 0 2 40000000 0 i/a.tga:110 i/b.tga:110
+> findshader	m/animmissing	-1	1
+found	49
+> findshader	m/missing	0	1
+print	trying i/missing.TGA...\x0aWARNING: R_FindImageFile could not find 'i/missing.tga' in shader 'm/missing'\x0aShader m/missing has a stage with no image\x0a
+found	50
+shader	50 m/missing -1 10 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/missing	-1	1
+found	50
+> findshader	m/general	0	1
+print	WARNING: unknown general shader parameter 'wibble' in 'm/general'\x0a
+found	51
+shader	51 m/general -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/general	-1	1
+found	51
+> findshader	m/lightmapless	0	1
+found	52
+shader	52 m/lightmapless -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/lightmapless	-1	1
+found	52
+> findshader	m/film	0	1
+found	53
+shader	53 m/film -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 1 *scratch
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/film	-1	1
+found	53
+> findshader	m/allimages	0	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	54
+shader	54 m/allimages -1 01 40400000 0 0 4 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 2 40800000 0 i/c.tga:110 i/d.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	m/allimages	-1	1
+found	54
+> findshader	m/nomip	0	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	55
+shader	55 m/nomip -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	m/nomip	-1	1
+found	55
+> findshader	f/vertexlit	0	1
+found	56
+shader	56 f/vertexlit -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlit	-1	1
+found	56
+> findshader	f/vertexlitdeform	0	1
+found	57
+shader	57 f/vertexlitdeform -1 01 40400000 0 0 1 0 1 0 generic 1 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlitdeform	-1	1
+found	57
+> findshader	f/multitexture	0	1
+found	58
+shader	58 f/multitexture 0 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	f/multitexture	-1	1
+found	59
+shader	59 f/multitexture -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	f/multitextureoffset	0	1
+found	60
+shader	60 f/multitextureoffset 0 01 40800000 0 1 1 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	f/multitextureoffset	-1	1
+found	61
+shader	61 f/multitextureoffset -1 01 40800000 0 1 1 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	v/ranks	0	1
+found	62
+shader	62 v/ranks 0 01 40400000 0 0 4 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 4 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/d.tga:110
+> findshader	v/ranks	-1	1
+found	63
+shader	63 v/ranks -1 01 40400000 0 0 4 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 4 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/d.tga:110
+> findshader	v/tesla	0	1
+found	64
+shader	64 v/tesla 0 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 2 1 0 1 00000000 0 *lightmap0
+stage	1 00000022 4 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/tesla	-1	1
+found	65
+shader	65 v/tesla -1 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 2 1 0 1 00000000 0 *white
+stage	1 00000022 4 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/crossfade	0	1
+found	66
+shader	66 v/crossfade -1 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	v/crossfade	-1	1
+found	66
+> findshader	v/crossfade2	0	1
+found	67
+shader	67 v/crossfade2 -1 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	v/crossfade2	-1	1
+found	67
+> findshader	v/one	0	1
+found	68
+shader	68 v/one -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/one	-1	1
+found	68
+> findshader	projectionShadow	0	1
+found	69
+shader	69 projectionShadow -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	projectionShadow	-1	1
+found	69
+> findshader	sun	0	1
+found	70
+shader	70 sun -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> findshader	sun	-1	1
+found	70
+> findshader	i/a	-1	1
+found	71
+shader	71 i/a -1 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	i/a	-2	1
+found	72
+shader	72 i/a -2 00 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	i/a	-3	1
+found	73
+shader	73 i/a -3 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	i/a	-4	1
+found	74
+shader	74 i/a -4 00 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00010065 6 4 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	i/a	0	1
+found	75
+shader	75 i/a 0 00 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	i/a	1	1
+found	76
+shader	76 i/a 1 00 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap1
+> findshader	i/a	2	1
+found	73
+> findshader	i/a	7	1
+found	73
+> findshader	i/b.tga	0	1
+found	77
+shader	77 i/b 0 00 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	i/c	-4	0
+print	WARNING: reused image i/c.tga with mixed glWrapClampMode parm\x0a
+found	78
+shader	78 i/c -4 00 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00010065 6 4 3 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	gfx/two.jpg	-4	1
+print	trying gfx/two.JPG...\x0a
+found	79
+shader	79 gfx/two -4 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	GFX/TWO	-4	1
+found	79
+> findshader	i/missing	0	1
+print	trying i/missing.TGA...\x0a
+found	80
+shader	80 i/missing -1 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	i/missing	-1	1
+found	80
+> findshader	i/missing.jpg	-4	1
+found	80
+> findshader	c/add_add.tga	3	1
+found	81
+shader	81 c/add_add -3 01 41100000 0 0 2 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader		0	1
+found	0
+> findshader	models/skin	-1	1
+found	82
+shader	82 models/skin -1 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 models/skin.tga:110
+> register	2d	gfx/two
+handle	0
+> register	nomip	gfx/two
+handle	0
+> register	nomip	i/d
+print	WARNING: reused image i/d.tga with mixed glWrapClampMode parm\x0a
+handle	83
+shader	83 i/d -4 00 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00010065 6 4 3 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+> register	2d	i/missing
+handle	0
+> register	2d	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+print	Com_sprintf: overflow of 67 in 64\x0atrying xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxXXX...\x0a
+handle	0
+shader	84 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -4 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+> register	2d	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+print	Shader name exceeds MAX_QPATH\x0a
+handle	0
+> register	lightmap	i/e	1
+handle	85
+shader	85 i/e 1 00 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap1
+> register	lightmap	i/e	5
+handle	86
+shader	86 i/e -3 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> register	2d	m/unknown
+handle	0
+> register	2d	c/none_add
+handle	87
+shader	87 c/none_add -4 01 40400000 0 0 2 260 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> remap	i/a	c/add_add	2.5
+remapped	71 81 00000000
+remapped	72 81 00000000
+remapped	73 81 00000000
+remapped	74 81 00000000
+remapped	75 81 00000000
+remapped	76 81 00000000
+remapped	81 -1 40200000
+> remap	c/add_add	c/add_add
+remapped	19 81 00000000
+remapped	71 81 00000000
+remapped	72 81 00000000
+remapped	73 81 00000000
+remapped	74 81 00000000
+remapped	75 81 00000000
+remapped	76 81 00000000
+remapped	81 -1 40200000
+> remap	i/nothing	c/add_add
+print	trying i/nothing.TGA...\x0aWARNING: R_RemapShader: shader i/nothing not found\x0a
+remapped	19 81 00000000
+remapped	71 81 00000000
+remapped	72 81 00000000
+remapped	73 81 00000000
+remapped	74 81 00000000
+remapped	75 81 00000000
+remapped	76 81 00000000
+remapped	81 -1 40200000
+shader	88 i/nothing -1 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+> remap	i/a	i/nothing
+remapped	19 81 00000000
+remapped	71 88 00000000
+remapped	72 88 00000000
+remapped	73 88 00000000
+remapped	74 88 00000000
+remapped	75 88 00000000
+remapped	76 88 00000000
+remapped	81 -1 40200000
+> remap	m/missing	v/one
+remapped	19 81 00000000
+remapped	50 68 00000000
+remapped	71 88 00000000
+remapped	72 88 00000000
+remapped	73 88 00000000
+remapped	74 88 00000000
+remapped	75 88 00000000
+remapped	76 88 00000000
+remapped	81 -1 40200000
+> handle	-1
+print	R_GetShaderByHandle: out of range hShader '-1'\x0a
+handle	0
+> handle	3
+handle	3
+> handle	100000
+print	R_GetShaderByHandle: out of range hShader '100000'\x0a
+handle	0
+> sorted
+sorted	40 0
+sorted	34 1
+sorted	0 2
+sorted	5 3
+sorted	6 4
+sorted	7 5
+sorted	8 6
+sorted	21 7
+sorted	22 8
+sorted	23 9
+sorted	24 10
+sorted	25 11
+sorted	26 12
+sorted	27 13
+sorted	28 14
+sorted	31 15
+sorted	32 16
+sorted	39 17
+sorted	44 18
+sorted	45 19
+sorted	46 20
+sorted	47 21
+sorted	48 22
+sorted	49 23
+sorted	50 24
+sorted	51 25
+sorted	52 26
+sorted	53 27
+sorted	54 28
+sorted	55 29
+sorted	56 30
+sorted	57 31
+sorted	58 32
+sorted	59 33
+sorted	62 34
+sorted	63 35
+sorted	68 36
+sorted	71 37
+sorted	72 38
+sorted	73 39
+sorted	75 40
+sorted	76 41
+sorted	77 42
+sorted	82 43
+sorted	85 44
+sorted	86 45
+sorted	87 46
+sorted	35 47
+sorted	60 48
+sorted	61 49
+sorted	37 50
+sorted	36 51
+sorted	3 52
+sorted	33 53
+sorted	41 54
+sorted	79 55
+sorted	80 56
+sorted	84 57
+sorted	88 58
+sorted	43 59
+sorted	2 60
+sorted	4 61
+sorted	9 62
+sorted	10 63
+sorted	11 64
+sorted	12 65
+sorted	13 66
+sorted	14 67
+sorted	15 68
+sorted	16 69
+sorted	17 70
+sorted	18 71
+sorted	19 72
+sorted	20 73
+sorted	29 74
+sorted	30 75
+sorted	38 76
+sorted	42 77
+sorted	69 78
+sorted	70 79
+sorted	74 80
+sorted	78 81
+sorted	81 82
+sorted	83 83
+sorted	64 84
+sorted	65 85
+sorted	66 86
+sorted	67 87
+sorted	1 88
+> force	r_ignoreFastPath	0
+> force	r_detailtextures	0
+> initshaders	1
+shader	0 <default> -1 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 *default
+shader	1 <stencil shadow> -1 00 41600000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 *default
+shader	2 projectionShadow -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+shader	3 flareShader -1 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+shader	4 sun -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> findshader	c/none_filter	0	1
+found	5
+shader	5 c/none_filter -1 01 40400000 0 0 2 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_filter	-1	1
+found	5
+> findshader	c/none_filter	-3	1
+found	6
+shader	6 c/none_filter -3 01 40400000 0 0 2 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_filter2	0	1
+found	7
+shader	7 c/none_filter2 -1 01 40400000 0 0 2 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_filter2	-1	1
+found	7
+> findshader	c/none_filter2	-3	1
+found	8
+shader	8 c/none_filter2 -3 01 40400000 0 0 2 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_add	0	1
+found	9
+shader	9 c/none_add -1 01 40400000 0 0 2 260 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_add	-1	1
+found	9
+> findshader	c/none_add	-3	1
+found	10
+shader	10 c/none_add -3 01 40400000 0 0 2 260 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_blend	0	1
+found	11
+shader	11 c/none_blend -1 01 40400000 0 0 3 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/none_blend	-1	1
+found	11
+> findshader	c/none_blend	-3	1
+found	12
+shader	12 c/none_blend -3 01 40400000 0 0 3 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_filter	0	1
+found	13
+shader	13 c/filter_filter -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_filter	-1	1
+found	13
+> findshader	c/filter_filter	-3	1
+found	14
+shader	14 c/filter_filter -3 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_filter2	0	1
+found	15
+shader	15 c/filter_filter2 -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_filter2	-1	1
+found	15
+> findshader	c/filter_filter2	-3	1
+found	16
+shader	16 c/filter_filter2 -3 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_add	0	1
+found	17
+shader	17 c/filter_add -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_add	-1	1
+found	17
+> findshader	c/filter_add	-3	1
+found	18
+shader	18 c/filter_add -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_blend	0	1
+found	19
+shader	19 c/filter_blend -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter_blend	-1	1
+found	19
+> findshader	c/filter_blend	-3	1
+found	20
+shader	20 c/filter_blend -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_filter	0	1
+found	21
+shader	21 c/filter2_filter -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_filter	-1	1
+found	21
+> findshader	c/filter2_filter	-3	1
+found	22
+shader	22 c/filter2_filter -3 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_filter2	0	1
+found	23
+shader	23 c/filter2_filter2 -1 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_filter2	-1	1
+found	23
+> findshader	c/filter2_filter2	-3	1
+found	24
+shader	24 c/filter2_filter2 -3 01 41100000 0 0 2 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_add	0	1
+found	25
+shader	25 c/filter2_add -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_add	-1	1
+found	25
+> findshader	c/filter2_add	-3	1
+found	26
+shader	26 c/filter2_add -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_blend	0	1
+found	27
+shader	27 c/filter2_blend -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/filter2_blend	-1	1
+found	27
+> findshader	c/filter2_blend	-3	1
+found	28
+shader	28 c/filter2_blend -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_filter	0	1
+found	29
+shader	29 c/add_filter -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_filter	-1	1
+found	29
+> findshader	c/add_filter	-3	1
+found	30
+shader	30 c/add_filter -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_filter2	0	1
+found	31
+shader	31 c/add_filter2 -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_filter2	-1	1
+found	31
+> findshader	c/add_filter2	-3	1
+found	32
+shader	32 c/add_filter2 -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_add	0	1
+found	33
+shader	33 c/add_add -1 01 41100000 0 0 2 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_add	-1	1
+found	33
+> findshader	c/add_add	-3	1
+found	34
+shader	34 c/add_add -3 01 41100000 0 0 2 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_blend	0	1
+found	35
+shader	35 c/add_blend -1 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/add_blend	-1	1
+found	35
+> findshader	c/add_blend	-3	1
+found	36
+shader	36 c/add_blend -3 01 41100000 0 0 3 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000065 2 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/lightmapfirst	0	1
+found	37
+shader	37 c/lightmapfirst 0 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	c/lightmapfirst	-1	1
+found	38
+shader	38 c/lightmapfirst -1 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	c/lightmapfirst	-3	1
+found	39
+shader	39 c/lightmapfirst -3 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	c/colours	0	1
+found	40
+shader	40 c/colours -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/colours	-1	1
+found	40
+> findshader	c/colours	-3	1
+found	41
+shader	41 c/colours -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/waves	0	1
+found	42
+shader	42 c/waves -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 8 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 8 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/waves	-1	1
+found	42
+> findshader	c/waves	-3	1
+found	43
+shader	43 c/waves -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 8 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 8 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/samewaves	0	1
+found	44
+shader	44 c/samewaves -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 8 7 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/samewaves	-1	1
+found	44
+> findshader	c/samewaves	-3	1
+found	45
+shader	45 c/samewaves -3 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 8 7 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/addvertex	0	1
+found	46
+shader	46 c/addvertex -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/addvertex	-1	1
+found	46
+> findshader	c/addvertex	-3	1
+found	47
+shader	47 c/addvertex -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/depths	0	1
+found	48
+shader	48 c/depths -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00020013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/depths	-1	1
+found	48
+> findshader	c/depths	-3	1
+found	49
+shader	49 c/depths -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00020013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/alphatest	0	1
+found	50
+shader	50 c/alphatest -1 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 40000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/alphatest	-1	1
+found	50
+> findshader	c/alphatest	-3	1
+found	51
+shader	51 c/alphatest -3 01 40400000 0 0 1 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 40000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/depthwrite	0	1
+found	52
+shader	52 c/depthwrite -1 01 41100000 0 0 1 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/depthwrite	-1	1
+found	52
+> findshader	c/depthwrite	-3	1
+found	53
+shader	53 c/depthwrite -3 01 41100000 0 0 1 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/eight	0	1
+found	54
+shader	54 c/eight -1 01 41100000 0 0 8 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/eight	-1	1
+found	54
+> findshader	c/eight	-3	1
+found	55
+shader	55 c/eight -3 01 41100000 0 0 8 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	c/modifiers	0	1
+found	56
+shader	56 c/modifiers 0 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+bundle	1 2 1 1 1 00000000 0 *lightmap0
+> findshader	c/modifiers	-1	1
+found	57
+shader	57 c/modifiers -1 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+bundle	1 2 1 1 1 00000000 0 *white
+> findshader	c/modifiers	-3	1
+found	58
+shader	58 c/modifiers -3 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+bundle	1 2 1 1 1 00000000 0 *white
+> findshader	s/sky	0	1
+found	59
+shader	59 s/sky -1 01 40e00000 0 0 0 0 0 1 sky 0 00000004 00000000 00000000 00000000 0
+sky	43800000
+box	env/s_rt.tga:111 none
+box	env/s_bk.tga:111 none
+box	env/s_lf.tga:111 none
+box	env/s_ft.tga:111 none
+box	env/s_up.tga:111 none
+box	env/s_dn.tga:111 none
+> findshader	s/sky	-1	1
+found	59
+> findshader	s/sky	-3	1
+found	60
+shader	60 s/sky -3 01 40e00000 0 0 0 0 0 1 sky 0 00000004 00000000 00000000 00000000 0
+sky	43800000
+box	env/s_rt.tga:111 none
+box	env/s_bk.tga:111 none
+box	env/s_lf.tga:111 none
+box	env/s_ft.tga:111 none
+box	env/s_up.tga:111 none
+box	env/s_dn.tga:111 none
+> findshader	s/skystages	0	1
+found	61
+shader	61 s/skystages -1 01 40000000 0 0 1 0 1 1 sky 0 00000000 00000000 00000000 00000000 0
+sky	43000000
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/skystages	-1	1
+found	61
+> findshader	s/skystages	-3	1
+found	62
+shader	62 s/skystages -3 01 40000000 0 0 1 0 1 1 sky 0 00000000 00000000 00000000 00000000 0
+sky	43000000
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offset	0	1
+found	63
+shader	63 s/offset -1 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offset	-1	1
+found	63
+> findshader	s/offset	-3	1
+found	64
+shader	64 s/offset -3 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offsetsorted	0	1
+found	65
+shader	65 s/offsetsorted -1 01 40c00000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offsetsorted	-1	1
+found	65
+> findshader	s/offsetsorted	-3	1
+found	66
+shader	66 s/offsetsorted -3 01 40c00000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/seethrough	0	1
+found	67
+shader	67 s/seethrough -1 01 40a00000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000165 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000041 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	s/seethrough	-1	1
+found	67
+> findshader	s/seethrough	-3	1
+found	68
+shader	68 s/seethrough -3 01 40a00000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000165 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000041 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	s/blended	0	1
+found	69
+shader	69 s/blended -1 01 41100000 0 0 4 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000062 1 0 2 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000023 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+> findshader	s/blended	-1	1
+found	69
+> findshader	s/blended	-3	1
+found	70
+shader	70 s/blended -3 01 41100000 0 0 4 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000062 1 0 2 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000023 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/d.tga:110
+> findshader	s/firstopaque	0	1
+found	71
+shader	71 s/firstopaque -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	s/firstopaque	-1	1
+found	71
+> findshader	s/firstopaque	-3	1
+found	72
+shader	72 s/firstopaque -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	s/portal	0	1
+found	73
+shader	73 s/portal -1 01 3f800000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/portal	-1	1
+found	73
+> findshader	s/portal	-3	1
+found	74
+shader	74 s/portal -3 01 3f800000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/fog	0	1
+found	75
+shader	75 s/fog -1 01 40e00000 0 0 0 0 2 0 generic 0 00000000 20000040 00000000 00000000 0
+> findshader	s/fog	-1	1
+found	75
+> findshader	s/fog	-3	1
+found	76
+shader	76 s/fog -3 01 40e00000 0 0 0 0 2 0 generic 0 00000000 20000040 00000000 00000000 0
+> findshader	s/fogstages	0	1
+found	77
+shader	77 s/fogstages -1 01 41100000 0 0 1 0 2 0 generic 0 00000000 00000040 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/fogstages	-1	1
+found	77
+> findshader	s/fogstages	-3	1
+found	78
+shader	78 s/fogstages -3 01 41100000 0 0 1 0 2 0 generic 0 00000000 00000040 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/underwater	0	1
+found	79
+shader	79 s/underwater -1 01 41000000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/underwater	-1	1
+found	79
+> findshader	s/underwater	-3	1
+found	80
+shader	80 s/underwater -3 01 41000000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/noimage	0	1
+print	Shader m/noimage has a stage with no image\x0a
+found	81
+shader	81 m/noimage -1 01 40400000 0 0 3 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	m/noimage	-1	1
+found	81
+> findshader	m/noimage	-3	1
+print	Shader m/noimage has a stage with no image\x0a
+found	82
+shader	82 m/noimage -3 01 40400000 0 0 3 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	m/detail	0	1
+found	83
+shader	83 m/detail -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 0 0 0 1 00000000 0 i/c.tga:110
+> findshader	m/detail	-1	1
+found	83
+> findshader	m/detail	-3	1
+found	84
+shader	84 m/detail -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 0 0 0 1 00000000 0 i/c.tga:110
+> findshader	m/lastdetail	0	1
+found	85
+shader	85 m/lastdetail -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/lastdetail	-1	1
+found	85
+> findshader	m/lastdetail	-3	1
+found	86
+shader	86 m/lastdetail -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/unknown	0	1
+print	WARNING: unknown parameter 'wibble' in shader 'm/unknown'\x0a
+found	87
+shader	87 m/unknown -1 10 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000000 6 4 0 0
+bundle	0 4 0 1 1 00000000 0 i/b.tga:110
+> findshader	m/unknown	-1	1
+found	87
+> findshader	m/unknown	-3	1
+found	87
+> findshader	m/unknowncolourless	0	1
+print	WARNING: unknown parameter 'wibble' in shader 'm/unknowncolourless'\x0a
+found	88
+shader	88 m/unknowncolourless -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000000 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/unknowncolourless	-1	1
+found	88
+> findshader	m/unknowncolourless	-3	1
+found	88
+> findshader	m/animmissing	0	1
+print	trying i/missing.TGA...\x0aWARNING: R_FindImageFile could not find 'i/missing.tga' in shader 'm/animmissing'\x0a
+found	89
+shader	89 m/animmissing -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000000 0 0 0 0
+bundle	0 3 0 0 2 40000000 0 i/a.tga:110 i/b.tga:110
+> findshader	m/animmissing	-1	1
+found	89
+> findshader	m/animmissing	-3	1
+found	89
+> findshader	m/missing	0	1
+print	trying i/missing.TGA...\x0aWARNING: R_FindImageFile could not find 'i/missing.tga' in shader 'm/missing'\x0aShader m/missing has a stage with no image\x0a
+found	90
+shader	90 m/missing -1 10 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/missing	-1	1
+found	90
+> findshader	m/missing	-3	1
+found	90
+> findshader	m/general	0	1
+print	WARNING: unknown general shader parameter 'wibble' in 'm/general'\x0a
+found	91
+shader	91 m/general -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/general	-1	1
+found	91
+> findshader	m/general	-3	1
+found	91
+> findshader	m/lightmapless	0	1
+found	92
+shader	92 m/lightmapless -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/lightmapless	-1	1
+found	92
+> findshader	m/lightmapless	-3	1
+found	93
+shader	93 m/lightmapless -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/film	0	1
+found	94
+shader	94 m/film -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 1 *scratch
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/film	-1	1
+found	94
+> findshader	m/film	-3	1
+found	95
+shader	95 m/film -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 1 *scratch
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/allimages	0	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	96
+shader	96 m/allimages -1 01 40400000 0 0 4 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 2 40800000 0 i/c.tga:110 i/d.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	m/allimages	-1	1
+found	96
+> findshader	m/allimages	-3	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	97
+shader	97 m/allimages -3 01 40400000 0 0 4 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 2 40800000 0 i/c.tga:110 i/d.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	m/nomip	0	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	98
+shader	98 m/nomip -1 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	m/nomip	-1	1
+found	98
+> findshader	m/nomip	-3	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	99
+shader	99 m/nomip -3 01 40400000 0 0 2 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	f/vertexlit	0	1
+found	100
+shader	100 f/vertexlit -1 01 40400000 0 0 1 0 1 0 vertexlit 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlit	-1	1
+found	100
+> findshader	f/vertexlit	-3	1
+found	101
+shader	101 f/vertexlit -3 01 40400000 0 0 1 0 1 0 vertexlit 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlitdeform	0	1
+found	102
+shader	102 f/vertexlitdeform -1 01 40400000 0 0 1 0 1 0 generic 1 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlitdeform	-1	1
+found	102
+> findshader	f/vertexlitdeform	-3	1
+found	103
+shader	103 f/vertexlitdeform -3 01 40400000 0 0 1 0 1 0 generic 1 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/multitexture	0	1
+found	104
+shader	104 f/multitexture 0 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	f/multitexture	-1	1
+found	105
+shader	105 f/multitexture -1 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	f/multitexture	-3	1
+found	106
+shader	106 f/multitexture -3 01 40400000 0 0 1 8448 1 0 multitexture 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	f/multitextureoffset	0	1
+found	107
+shader	107 f/multitextureoffset 0 01 40800000 0 1 1 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+> findshader	f/multitextureoffset	-1	1
+found	108
+shader	108 f/multitextureoffset -1 01 40800000 0 1 1 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	f/multitextureoffset	-3	1
+found	109
+shader	109 f/multitextureoffset -3 01 40800000 0 1 1 8448 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+> findshader	v/ranks	0	1
+found	110
+shader	110 v/ranks 0 01 40400000 0 0 4 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 4 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *lightmap0
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/d.tga:110
+> findshader	v/ranks	-1	1
+found	111
+shader	111 v/ranks -1 01 40400000 0 0 4 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 4 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/d.tga:110
+> findshader	v/ranks	-3	1
+found	112
+shader	112 v/ranks -3 01 40400000 0 0 4 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 4 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/d.tga:110
+> findshader	v/tesla	0	1
+found	113
+shader	113 v/tesla 0 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 2 1 0 1 00000000 0 *lightmap0
+stage	1 00000022 4 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/tesla	-1	1
+found	114
+shader	114 v/tesla -1 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 2 1 0 1 00000000 0 *white
+stage	1 00000022 4 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/tesla	-3	1
+found	115
+shader	115 v/tesla -3 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 2 1 0 1 00000000 0 *white
+stage	1 00000022 4 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/crossfade	0	1
+found	116
+shader	116 v/crossfade -1 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	v/crossfade	-1	1
+found	116
+> findshader	v/crossfade	-3	1
+found	117
+shader	117 v/crossfade -3 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	v/crossfade2	0	1
+found	118
+shader	118 v/crossfade2 -1 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	v/crossfade2	-1	1
+found	118
+> findshader	v/crossfade2	-3	1
+found	119
+shader	119 v/crossfade2 -3 01 41200000 0 0 2 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+stage	1 00000022 8 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	v/one	0	1
+found	120
+shader	120 v/one -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/one	-1	1
+found	120
+> findshader	v/one	-3	1
+found	121
+shader	121 v/one -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	projectionShadow	0	1
+found	122
+shader	122 projectionShadow -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	projectionShadow	-1	1
+found	122
+> findshader	projectionShadow	-3	1
+found	123
+shader	123 projectionShadow -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	sun	0	1
+found	124
+shader	124 sun -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> findshader	sun	-1	1
+found	124
+> findshader	sun	-3	1
+found	125
+shader	125 sun -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> sorted
+sorted	73 0
+sorted	74 1
+sorted	61 2
+sorted	62 3
+sorted	0 4
+sorted	5 5
+sorted	6 6
+sorted	7 7
+sorted	8 8
+sorted	9 9
+sorted	10 10
+sorted	11 11
+sorted	12 12
+sorted	37 13
+sorted	38 14
+sorted	39 15
+sorted	40 16
+sorted	41 17
+sorted	42 18
+sorted	43 19
+sorted	44 20
+sorted	45 21
+sorted	46 22
+sorted	47 23
+sorted	48 24
+sorted	49 25
+sorted	50 26
+sorted	51 27
+sorted	56 28
+sorted	57 29
+sorted	58 30
+sorted	71 31
+sorted	72 32
+sorted	81 33
+sorted	82 34
+sorted	83 35
+sorted	84 36
+sorted	85 37
+sorted	86 38
+sorted	87 39
+sorted	88 40
+sorted	89 41
+sorted	90 42
+sorted	91 43
+sorted	92 44
+sorted	93 45
+sorted	94 46
+sorted	95 47
+sorted	96 48
+sorted	97 49
+sorted	98 50
+sorted	99 51
+sorted	100 52
+sorted	101 53
+sorted	102 54
+sorted	103 55
+sorted	104 56
+sorted	105 57
+sorted	106 58
+sorted	110 59
+sorted	111 60
+sorted	112 61
+sorted	120 62
+sorted	121 63
+sorted	63 64
+sorted	64 65
+sorted	107 66
+sorted	108 67
+sorted	109 68
+sorted	67 69
+sorted	68 70
+sorted	65 71
+sorted	66 72
+sorted	3 73
+sorted	59 74
+sorted	60 75
+sorted	75 76
+sorted	76 77
+sorted	79 78
+sorted	80 79
+sorted	2 80
+sorted	4 81
+sorted	13 82
+sorted	14 83
+sorted	15 84
+sorted	16 85
+sorted	17 86
+sorted	18 87
+sorted	19 88
+sorted	20 89
+sorted	21 90
+sorted	22 91
+sorted	23 92
+sorted	24 93
+sorted	25 94
+sorted	26 95
+sorted	27 96
+sorted	28 97
+sorted	29 98
+sorted	30 99
+sorted	31 100
+sorted	32 101
+sorted	33 102
+sorted	34 103
+sorted	35 104
+sorted	36 105
+sorted	52 106
+sorted	53 107
+sorted	54 108
+sorted	55 109
+sorted	69 110
+sorted	70 111
+sorted	77 112
+sorted	78 113
+sorted	122 114
+sorted	123 115
+sorted	124 116
+sorted	125 117
+sorted	113 118
+sorted	114 119
+sorted	115 120
+sorted	116 121
+sorted	117 122
+sorted	118 123
+sorted	119 124
+sorted	1 125
+> force	r_vertexLight	1
+> initshaders	1
+shader	0 <default> -1 00 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 *default
+shader	1 <stencil shadow> -1 00 41600000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 *default
+shader	2 projectionShadow -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+shader	3 flareShader -1 10 40e00000 0 0 0 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+shader	4 sun -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> findshader	c/none_filter	0	1
+found	5
+shader	5 c/none_filter -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_filter	-1	1
+found	5
+> findshader	c/none_filter	-3	1
+found	6
+shader	6 c/none_filter -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_filter2	0	1
+found	7
+shader	7 c/none_filter2 -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_filter2	-1	1
+found	7
+> findshader	c/none_filter2	-3	1
+found	8
+shader	8 c/none_filter2 -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_add	0	1
+found	9
+shader	9 c/none_add -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_add	-1	1
+found	9
+> findshader	c/none_add	-3	1
+found	10
+shader	10 c/none_add -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_blend	0	1
+found	11
+shader	11 c/none_blend -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/none_blend	-1	1
+found	11
+> findshader	c/none_blend	-3	1
+found	12
+shader	12 c/none_blend -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_filter	0	1
+found	13
+shader	13 c/filter_filter -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_filter	-1	1
+found	13
+> findshader	c/filter_filter	-3	1
+found	14
+shader	14 c/filter_filter -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_filter2	0	1
+found	15
+shader	15 c/filter_filter2 -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_filter2	-1	1
+found	15
+> findshader	c/filter_filter2	-3	1
+found	16
+shader	16 c/filter_filter2 -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_add	0	1
+found	17
+shader	17 c/filter_add -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_add	-1	1
+found	17
+> findshader	c/filter_add	-3	1
+found	18
+shader	18 c/filter_add -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_blend	0	1
+found	19
+shader	19 c/filter_blend -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter_blend	-1	1
+found	19
+> findshader	c/filter_blend	-3	1
+found	20
+shader	20 c/filter_blend -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_filter	0	1
+found	21
+shader	21 c/filter2_filter -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_filter	-1	1
+found	21
+> findshader	c/filter2_filter	-3	1
+found	22
+shader	22 c/filter2_filter -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_filter2	0	1
+found	23
+shader	23 c/filter2_filter2 -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_filter2	-1	1
+found	23
+> findshader	c/filter2_filter2	-3	1
+found	24
+shader	24 c/filter2_filter2 -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_add	0	1
+found	25
+shader	25 c/filter2_add -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_add	-1	1
+found	25
+> findshader	c/filter2_add	-3	1
+found	26
+shader	26 c/filter2_add -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_blend	0	1
+found	27
+shader	27 c/filter2_blend -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/filter2_blend	-1	1
+found	27
+> findshader	c/filter2_blend	-3	1
+found	28
+shader	28 c/filter2_blend -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000031 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_filter	0	1
+found	29
+shader	29 c/add_filter -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_filter	-1	1
+found	29
+> findshader	c/add_filter	-3	1
+found	30
+shader	30 c/add_filter -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_filter2	0	1
+found	31
+shader	31 c/add_filter2 -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_filter2	-1	1
+found	31
+> findshader	c/add_filter2	-3	1
+found	32
+shader	32 c/add_filter2 -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_add	0	1
+found	33
+shader	33 c/add_add -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_add	-1	1
+found	33
+> findshader	c/add_add	-3	1
+found	34
+shader	34 c/add_add -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_blend	0	1
+found	35
+shader	35 c/add_blend -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/add_blend	-1	1
+found	35
+> findshader	c/add_blend	-3	1
+found	36
+shader	36 c/add_blend -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/lightmapfirst	0	1
+found	37
+shader	37 c/lightmapfirst -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/lightmapfirst	-1	1
+found	37
+> findshader	c/lightmapfirst	-3	1
+found	38
+shader	38 c/lightmapfirst -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/colours	0	1
+found	39
+shader	39 c/colours -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/colours	-1	1
+found	39
+> findshader	c/colours	-3	1
+found	40
+shader	40 c/colours -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+> findshader	c/waves	0	1
+found	41
+shader	41 c/waves -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/waves	-1	1
+found	41
+> findshader	c/waves	-3	1
+found	42
+shader	42 c/waves -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/samewaves	0	1
+found	43
+shader	43 c/samewaves -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/samewaves	-1	1
+found	43
+> findshader	c/samewaves	-3	1
+found	44
+shader	44 c/samewaves -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/addvertex	0	1
+found	45
+shader	45 c/addvertex -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/addvertex	-1	1
+found	45
+> findshader	c/addvertex	-3	1
+found	46
+shader	46 c/addvertex -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/depths	0	1
+found	47
+shader	47 c/depths -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/depths	-1	1
+found	47
+> findshader	c/depths	-3	1
+found	48
+shader	48 c/depths -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/alphatest	0	1
+found	49
+shader	49 c/alphatest -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 40000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/alphatest	-1	1
+found	49
+> findshader	c/alphatest	-3	1
+found	50
+shader	50 c/alphatest -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 40000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/depthwrite	0	1
+found	51
+shader	51 c/depthwrite -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/depthwrite	-1	1
+found	51
+> findshader	c/depthwrite	-3	1
+found	52
+shader	52 c/depthwrite -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/eight	0	1
+found	53
+shader	53 c/eight -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/eight	-1	1
+found	53
+> findshader	c/eight	-3	1
+found	54
+shader	54 c/eight -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	c/modifiers	0	1
+found	55
+shader	55 c/modifiers -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+> findshader	c/modifiers	-1	1
+found	55
+> findshader	c/modifiers	-3	1
+found	56
+shader	56 c/modifiers -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 1 1 00000000 0 i/a.tga:110
+> findshader	s/sky	0	1
+found	57
+shader	57 s/sky -1 01 40e00000 0 0 0 0 0 1 sky 0 00000004 00000000 00000000 00000000 0
+sky	43800000
+box	env/s_rt.tga:111 none
+box	env/s_bk.tga:111 none
+box	env/s_lf.tga:111 none
+box	env/s_ft.tga:111 none
+box	env/s_up.tga:111 none
+box	env/s_dn.tga:111 none
+> findshader	s/sky	-1	1
+found	57
+> findshader	s/sky	-3	1
+found	58
+shader	58 s/sky -3 01 40e00000 0 0 0 0 0 1 sky 0 00000004 00000000 00000000 00000000 0
+sky	43800000
+box	env/s_rt.tga:111 none
+box	env/s_bk.tga:111 none
+box	env/s_lf.tga:111 none
+box	env/s_ft.tga:111 none
+box	env/s_up.tga:111 none
+box	env/s_dn.tga:111 none
+> findshader	s/skystages	0	1
+found	59
+shader	59 s/skystages -1 01 40000000 0 0 1 0 1 1 sky 0 00000000 00000000 00000000 00000000 0
+sky	43000000
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/skystages	-1	1
+found	59
+> findshader	s/skystages	-3	1
+found	60
+shader	60 s/skystages -3 01 40000000 0 0 1 0 1 1 sky 0 00000000 00000000 00000000 00000000 0
+sky	43000000
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+box	none none
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offset	0	1
+found	61
+shader	61 s/offset -1 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offset	-1	1
+found	61
+> findshader	s/offset	-3	1
+found	62
+shader	62 s/offset -3 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offsetsorted	0	1
+found	63
+shader	63 s/offsetsorted -1 01 40c00000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/offsetsorted	-1	1
+found	63
+> findshader	s/offsetsorted	-3	1
+found	64
+shader	64 s/offsetsorted -3 01 40c00000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/seethrough	0	1
+found	65
+shader	65 s/seethrough -1 01 40a00000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000165 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/seethrough	-1	1
+found	65
+> findshader	s/seethrough	-3	1
+found	66
+shader	66 s/seethrough -3 01 40a00000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000165 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/blended	0	1
+found	67
+shader	67 s/blended -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000062 1 0 2 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/blended	-1	1
+found	67
+> findshader	s/blended	-3	1
+found	68
+shader	68 s/blended -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000062 1 0 2 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/firstopaque	0	1
+found	69
+shader	69 s/firstopaque -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/firstopaque	-1	1
+found	69
+> findshader	s/firstopaque	-3	1
+found	70
+shader	70 s/firstopaque -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/portal	0	1
+found	71
+shader	71 s/portal -1 01 3f800000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/portal	-1	1
+found	71
+> findshader	s/portal	-3	1
+found	72
+shader	72 s/portal -3 01 3f800000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000065 1 0 3 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/fog	0	1
+found	73
+shader	73 s/fog -1 01 40e00000 0 0 0 0 2 0 generic 0 00000000 20000040 00000000 00000000 0
+> findshader	s/fog	-1	1
+found	73
+> findshader	s/fog	-3	1
+found	74
+shader	74 s/fog -3 01 40e00000 0 0 0 0 2 0 generic 0 00000000 20000040 00000000 00000000 0
+> findshader	s/fogstages	0	1
+found	75
+shader	75 s/fogstages -1 01 41100000 0 0 1 0 2 0 generic 0 00000000 00000040 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/fogstages	-1	1
+found	75
+> findshader	s/fogstages	-3	1
+found	76
+shader	76 s/fogstages -3 01 41100000 0 0 1 0 2 0 generic 0 00000000 00000040 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/underwater	0	1
+found	77
+shader	77 s/underwater -1 01 41000000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	s/underwater	-1	1
+found	77
+> findshader	s/underwater	-3	1
+found	78
+shader	78 s/underwater -3 01 41000000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/noimage	0	1
+print	Shader m/noimage has a stage with no image\x0a
+found	79
+shader	79 m/noimage -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	m/noimage	-1	1
+found	79
+> findshader	m/noimage	-3	1
+print	Shader m/noimage has a stage with no image\x0a
+found	80
+shader	80 m/noimage -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+> findshader	m/detail	0	1
+found	81
+shader	81 m/detail -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/detail	-1	1
+found	81
+> findshader	m/detail	-3	1
+found	82
+shader	82 m/detail -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/lastdetail	0	1
+found	83
+shader	83 m/lastdetail -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/lastdetail	-1	1
+found	83
+> findshader	m/lastdetail	-3	1
+found	84
+shader	84 m/lastdetail -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/unknown	0	1
+print	WARNING: unknown parameter 'wibble' in shader 'm/unknown'\x0a
+found	85
+shader	85 m/unknown -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/unknown	-1	1
+found	85
+> findshader	m/unknown	-3	1
+found	85
+> findshader	m/unknowncolourless	0	1
+print	WARNING: unknown parameter 'wibble' in shader 'm/unknowncolourless'\x0a
+found	86
+shader	86 m/unknowncolourless -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000000 0 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/unknowncolourless	-1	1
+found	86
+> findshader	m/unknowncolourless	-3	1
+found	86
+> findshader	m/animmissing	0	1
+print	trying i/missing.TGA...\x0aWARNING: R_FindImageFile could not find 'i/missing.tga' in shader 'm/animmissing'\x0a
+found	87
+shader	87 m/animmissing -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000000 0 0 0 0
+bundle	0 3 0 0 2 40000000 0 i/a.tga:110 i/b.tga:110
+> findshader	m/animmissing	-1	1
+found	87
+> findshader	m/animmissing	-3	1
+found	87
+> findshader	m/missing	0	1
+print	trying i/missing.TGA...\x0aWARNING: R_FindImageFile could not find 'i/missing.tga' in shader 'm/missing'\x0aShader m/missing has a stage with no image\x0a
+found	88
+shader	88 m/missing -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/missing	-1	1
+found	88
+> findshader	m/missing	-3	1
+found	88
+> findshader	m/general	0	1
+print	WARNING: unknown general shader parameter 'wibble' in 'm/general'\x0a
+found	89
+shader	89 m/general -1 10 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/general	-1	1
+found	89
+> findshader	m/general	-3	1
+found	89
+> findshader	m/lightmapless	0	1
+found	90
+shader	90 m/lightmapless -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/lightmapless	-1	1
+found	90
+> findshader	m/lightmapless	-3	1
+found	91
+shader	91 m/lightmapless -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/film	0	1
+found	92
+shader	92 m/film -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 1 *scratch
+> findshader	m/film	-1	1
+found	92
+> findshader	m/film	-3	1
+found	93
+shader	93 m/film -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 1 *scratch
+> findshader	m/allimages	0	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	94
+shader	94 m/allimages -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	m/allimages	-1	1
+found	94
+> findshader	m/allimages	-3	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	95
+shader	95 m/allimages -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	m/nomip	0	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	96
+shader	96 m/nomip -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	m/nomip	-1	1
+found	96
+> findshader	m/nomip	-3	1
+print	WARNING: reused image i/b.tga with mixed glWrapClampMode parm\x0a
+found	97
+shader	97 m/nomip -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlit	0	1
+found	98
+shader	98 f/vertexlit -1 01 40400000 0 0 1 0 1 0 vertexlit 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlit	-1	1
+found	98
+> findshader	f/vertexlit	-3	1
+found	99
+shader	99 f/vertexlit -3 01 40400000 0 0 1 0 1 0 vertexlit 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlitdeform	0	1
+found	100
+shader	100 f/vertexlitdeform -1 01 40400000 0 0 1 0 1 0 generic 1 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/vertexlitdeform	-1	1
+found	100
+> findshader	f/vertexlitdeform	-3	1
+found	101
+shader	101 f/vertexlitdeform -3 01 40400000 0 0 1 0 1 0 generic 1 00000000 00000000 00000000 00000000 0
+stage	1 00000100 9 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/multitexture	0	1
+found	102
+shader	102 f/multitexture -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/multitexture	-1	1
+found	102
+> findshader	f/multitexture	-3	1
+found	103
+shader	103 f/multitexture -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/multitextureoffset	0	1
+found	104
+shader	104 f/multitextureoffset -1 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	f/multitextureoffset	-1	1
+found	104
+> findshader	f/multitextureoffset	-3	1
+found	105
+shader	105 f/multitextureoffset -3 01 40800000 0 1 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/ranks	0	1
+found	106
+shader	106 v/ranks -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	v/ranks	-1	1
+found	106
+> findshader	v/ranks	-3	1
+found	107
+shader	107 v/ranks -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 5 1 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+> findshader	v/tesla	0	1
+found	108
+shader	108 v/tesla -1 01 41200000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/tesla	-1	1
+found	108
+> findshader	v/tesla	-3	1
+found	109
+shader	109 v/tesla -3 01 41200000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/crossfade	0	1
+found	110
+shader	110 v/crossfade -1 01 41200000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/crossfade	-1	1
+found	110
+> findshader	v/crossfade	-3	1
+found	111
+shader	111 v/crossfade -3 01 41200000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/crossfade2	0	1
+found	112
+shader	112 v/crossfade2 -1 01 41200000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/crossfade2	-1	1
+found	112
+> findshader	v/crossfade2	-3	1
+found	113
+shader	113 v/crossfade2 -3 01 41200000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/one	0	1
+found	114
+shader	114 v/one -1 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	v/one	-1	1
+found	114
+> findshader	v/one	-3	1
+found	115
+shader	115 v/one -3 01 40400000 0 0 1 0 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 1 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+> findshader	projectionShadow	0	1
+found	116
+shader	116 projectionShadow -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	projectionShadow	-1	1
+found	116
+> findshader	projectionShadow	-3	1
+found	117
+shader	117 projectionShadow -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000013 11 0 0 0
+bundle	0 3 0 0 1 00000000 0 *white
+> findshader	sun	0	1
+found	118
+shader	118 sun -1 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> findshader	sun	-1	1
+found	118
+> findshader	sun	-3	1
+found	119
+shader	119 sun -3 01 41100000 0 0 1 0 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/e.tga:110
+> force	r_uifullscreen	1
+> findshader	v/ranks	-4	1
+found	120
+shader	120 v/ranks -4 01 40400000 0 0 4 8448 1 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000100 2 0 0 0
+bundle	0 4 0 0 1 00000000 0 i/a.tga:110
+bundle	1 2 1 0 1 00000000 0 *white
+stage	1 00000022 6 4 0 0
+bundle	0 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 2 0 0 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110
+stage	1 00000022 1 0 0 0
+bundle	0 3 0 1 1 00000000 0 i/d.tga:110
+> findshader	c/add_add	-4	1
+found	121
+shader	121 c/add_add -4 01 41100000 0 0 2 260 0 0 generic 0 00000000 00000000 00000000 00000000 0
+stage	1 00000022 2 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/a.tga:110
+bundle	1 3 0 0 1 00000000 0 i/b.tga:110
+stage	1 00000022 1 0 1 0
+bundle	0 3 0 0 1 00000000 0 i/c.tga:110

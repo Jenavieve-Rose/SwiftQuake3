@@ -47,6 +47,8 @@ def capture_rows():
                 'Client and demos': ['retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt',
                                      'client-input.txt'],
                 'Movement': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
+                'Renderer': ['assets-textures.txt', 'assets-shaders.txt', 'assets-stages.txt', 'retail-textures.tsv',
+                             'retail-materials.tsv'],
                 'Build identity': ['reference-identity.tsv']}
     files = {file.name: file for file in [*ROOT.glob('Engine/Tests/*/Fixtures/*'), *ROOT.glob('Reference/Fixtures/*')]
              if file.suffix in ('.txt', '.tsv')}

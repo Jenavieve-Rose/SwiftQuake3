@@ -179,6 +179,25 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Freeing a local entity that isn't active (`CG_FreeLocalEntity`, `cg_localents.c`) | Stops the game | Nothing happens |
 | A command too old to keep, in the disconnection icon (`CG_DrawDisconnect`, `cg_draw.c`) | Reads an uninitialised command | Reads as empty, so nothing is drawn |
 | The direction of `EV_BULLET_HIT_FLESH` (`CG_EntityEvent`, `cg_event.c`) | An uninitialised vector, which `CG_Bullet` doesn't use for flesh | Zero |
+| Texture storage (`Upload32`, `tr_image.c`) | Asks OpenGL for the format `r_texturebits` picks: 16-bit, 32-bit or the driver's | The same format is chosen and recorded, but every texture is 8-bit RGBA; one without alpha reads alpha as 1 |
+| `GL_CLAMP` (`R_CreateImage`, `tr_image.c`) | Blends a clamped texture's edge with the border colour, which `R_CreateFogImage` says is not what it wants; many drivers of the time clamped to the edge instead | Clamps to the edge (`TextureSamplers.clampAddressMode`), the owner's call of 15 Dec 2026 |
+| Hardware gamma (`R_SetColorMappings`, `tr_image.c`) | Uses the display's gamma ramp when the driver has one, and bakes gamma into textures when not | The final pass is the ramp (design doc 10.7), so textures never hold gamma |
+| A texture that fails to upload (`R_CreateImage`, `tr_image.c`) | Takes a slot in `tr.images` before the error, which ends the level | Takes none; the level still ends |
+| Trilinear filtering on a Voodoo (`GL_TextureMode`, `tr_image.c`) | Refused | There is no Voodoo |
+| A stage's OpenGL state (`GL_State`, `tr_backend.c`; `GL_TexEnv`, `tr_shade.c`) | Set before each pass | Blend, alpha test and the second texture's combination pick a render pipeline (`PipelineKey`), compiled when materials are registered; depth writing and testing pick one of six depth states made at setup. The results are OpenGL's, including no depth writes while the test is off (T9.3) |
+| The back end's fast paths (`ComputeStageIteratorFunc`, `tr_shader.c`) | Draws vertex-lit and lightmapped two-texture materials by their own routines when `r_ignoreFastPath` is 0 | The choice is made and recorded as id's, but every material draws through the one path, as id's default `r_ignoreFastPath 1` does |
+| Films in stages (`videoMap`, `tr_shader.c`) | `CIN_PlayCinematic` starts the film when the material is made | `MaterialRegistry.startCinematic` asks the client, and no film plays until it is set |
+| A `tcMod` with missing parameters, or an unknown one (`ParseTexMod`, `tr_shader.c`) | Takes a slot anyway, and the slots (`texMods`) are never cleared, so it does whatever an earlier shader's modifier in that stage and slot did, with any numbers it did read written over it | Does nothing and ends the stage's modifiers, as a cleared slot (`TMOD_NONE`) would. No retail shader has one |
+| The noise table (`R_NoiseInit`, `tr_noise.c`) | Filled from the C library's `rand` after `srand(1001)`, so it differs between builds | The generator of the C library id's Windows build linked (`WindowsRandom`), the one most players ran |
+| `myftol` (`tr_local.h`, `tr_shade_calc.c`) | Rounds to nearest in the Windows build (x87 `fistp` in the default mode), truncates in the others | Truncates, as id's portable C does; the stage maths' tests allow one step of a byte (render-parity policy (b)) |
+| The stage maths (`ComputeColors`, `ComputeTexCoords`, `tr_shade.c`) | Worked out on the CPU for each pass | On the GPU by `stageVertices` (`Shaders/Stage.metal`), compiled without fast maths and with id's double-precision turbulence index carried exactly; `StageMaths` is the Swift reference, equal to id's bit for bit, and the kernel is within 1/255 and 10⁻⁴ of it (T9.4). Fog's colours and coordinates are Phase 11's |
+| The render thread (`R_SyncRenderThread`, `tr_cmds.c`; `RB_ExecuteRenderCommands`, `tr_backend.c`) | With SMP, a second thread runs the back end | One thread: `RE_EndFrame` plans the frame's commands (`FramePlanner`) and encodes them (`FrameEncoder`), and the GPU runs behind; a film's frame still leaves the open batch undrawn, as id's sync does |
+| A film's texture (`RE_UploadCinematic`, `tr_backend.c`) | Gives the `*scratch` image a new size with `qglTexImage2D` in place | Makes a new texture of the new size and keeps the old one until the frames that read it have finished; frames of the same size are copied into the same texture |
+| JPEG screenshots (`SaveJPG`, `jcapimin.c` and the rest of `jpeg-6`) | id's own JPEG encoder at quality 95 | ImageIO's encoder at 0.95: the pixels are the same before encoding, the file is not byte for byte id's |
+| Two screenshots in one frame (`R_TakeScreenshot`, `tr_init.c`) | Both name the one static buffer, so both read back to the last name | The same: only the last file is written |
+| Drawing every image at `RE_EndRegistration` (`RB_ShowImages`, `tr_backend.c`) | Draws each image once so the driver loads it | Not done: textures are resident when they are made |
+| Errors inside a renderer call (`ri.Error`) | Jump straight out of the call | The `SceneRenderer` calls don't throw: the renderer keeps the error (`takeError()`) and the client raises it at the end of the frame or the registration it happened in |
+| A font without its file (`RE_RegisterFont`, `tr_font.c`) | Leaves the caller's `fontInfo_t` as it was | `registerFont` returns `nil` and the client writes nothing |
 
 ## Harness-only changes
 
@@ -217,6 +236,10 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `WriteClients` writes no clients or configstrings after `killserver` | `SV_Shutdown` frees them; the port's test writes none either |
 | `sv_client.c` is built without `NDEBUG`, but the scripts never send an illegible message | Its drops for one are only in debug builds |
 | `bg_public.h` can be included twice | The capture's file for connections needs the client's and the server's headers |
+| `assets_textures.c` stands in for OpenGL: `qglTexImage2D` and `qglTexParameter*` write what they are given, and there is no second texture unit | `tr_image.c`'s output is what it gives OpenGL (T9.2) |
+| `assets_shaders.c` makes 2 × 2 black lightmaps, an empty back end, and a `CIN_PlayCinematic` that returns 0; `RE_RegisterShaderNoMip` and `R_FindShader` are reached under other names where `assets_materials.c` includes `tr_shader.c` | `tr_shader.c`'s output is the shaders it finishes (T9.3); lightmaps' texels and films are later phases' |
+| `assets_stages.c` includes `tr_noise.c`, `tr_shade_calc.c` and `tr_shade.c`, with `rand` and `srand` as the Windows C library's, clears `tess.svars` before each stage, and sets the entity, viewer and `tr.identityLight` itself | The stage maths' output is each vertex's colour and coordinates (T9.4); id would keep what the last stage left, and the world, the view and overbright light are later phases' |
+| The retail material capture restarts the shader list every 400 names | Keeps it under `MAX_SHADERS` and the images under `MAX_DRAWIMAGES`, as a level does |
 | Folders are read in name order | Otherwise listings depend on the disk |
 | `idcapture-movement` builds the game's `bg_pmove.c`, `bg_slidemove.c`, `bg_misc.c` and `q_math.c` as `qvmfloat.py` stages them: every float literal single, the constant expressions lcc folds written as the float they make, `sin`, `cos`, `atan2` and `sqrt` taken in double and rounded back as the engine's system calls do | The retail game is bytecode, whose arithmetic is all single precision; compiled natively, clang would keep `double` and give other bits |
 | The movement capture traces against the world alone, the entity being the world on a hit and none otherwise; contents are the world's | Entities come with the game's world (7.7b on); `SV_Trace` gives the same before it looks at them |
@@ -239,6 +262,7 @@ These are ours, made by `patches/` and the build options, and are not difference
 | Version string `1.36_sq3-reference` | A patched build must not pass for stock ioquake3 |
 | Injected clock, injected seed, `sq3_*` commands | Repeatable captures |
 | With an injected seed the client starts neither renderer nor sound | `sq3_network` needs the client's code, not its window |
+| `sq3_realtime` writes `cls.realtime` | T9.6 draws the main menu at the time the reference's screenshot was drawn (`screen.py`) |
 
 ## To check when its phase arrives
 

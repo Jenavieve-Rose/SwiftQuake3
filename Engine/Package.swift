@@ -101,7 +101,7 @@ let translationTargets = ["TranslatedVM", "TranslatedTestPrograms"]
 /// A phase adds its module here with its first test (audit A0.2).
 let testedModules = [
     "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3VM",
-    "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Client", "Quake3Host",
+    "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Client", "Quake3Host", "Quake3MetalRenderer",
 ]
 
 /// The names of the tested modules whose test folder has a `Fixtures` folder.

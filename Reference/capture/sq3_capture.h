@@ -22,4 +22,7 @@ void SQ3_RegisterCaptureCommands( void );
 /* Registers sq3_network, which only the client has. */
 void SQ3_RegisterNetworkCommand( void );
 
+/* Registers sq3_realtime, which only the client has. */
+void SQ3_RegisterScreenCommand( void );
+
 #endif

@@ -22,6 +22,7 @@ SDL2: every capture from id's files except the four whose names start with `reta
 | `patches/02-capture-hooks.patch` | The six call sites of the hooks: seed, system randomness, clock, command registration, source list, and no window or sound in a capture run |
 | `capture/sq3_capture.c`, `.h` | The injected seed (`SQ3_SEED`), the injected clock (`SQ3_CLOCK_STEP_MSEC`: every read advances it by that many milliseconds) and the `sq3_*` capture commands |
 | `capture/sq3_network.c` | The `sq3_network` command of the client build: both ends of a protocol 71 connection over the loopback, and the text of addresses |
+| `capture/sq3_screen.c` | The `sq3_realtime` command of the client build: the time the user interface was last drawn at |
 | `idcapture.py` | Copies id's files and headers into `Reference/build/id`, makes the `EDITS` in the copies, builds them with the capture program and runs every script. id's tree is never written to. A call to an engine function that isn't linked stops the capture |
 | `id/*.c`, `capture.h` | The capture program: one file of script verbs per subject (`console.c`, `keys.c`, `text.c`, `host.c`, `files.c`), the maths capture (`math.c`), and what stands in for the rest of the engine (`main.c`). `assets*.c` run id's decoders: they include id's renderer and sound files, to reach their static functions. `collision.c` drives id's `cm_*.c`, and `virtualmachine.c` drives `vm.c` and `vm_interpreted.c`. `network.c` and `network_connection.c` drive `msg.c`, `huffman.c`, `net_chan.c` and the files of the client and server that connect them. `world.c` drives `sv_world.c` and `sv_game.c` on the collision maps, and `server.c` spawns retail maps with `sv_init.c` and the retail game module. `client.c` drives id's client (`cl_*.c`) with the retail cgame and user interface, through the recording renderer of `client_renderer.c` and the recording sound system of `client_sound.c`, which write every call as a row |
 | `id/GL/` | Two headers that let id's renderer headers compile on macOS. Nothing calls OpenGL |
@@ -33,6 +34,7 @@ SDL2: every capture from id's files except the four whose names start with `reta
 | `server.py` | Makes the scripts of the server captures: four retail maps spawned one after another, some with another game type; scripted players on `q3dm1`; one player through 200 server frames; the operator's commands; and game states for made-up levels. Also the summary of a retail trace that is pinned: game text is kept as sizes and CRC-32s, and `Cvar_Set2`'s lines for developers are left out |
 | `client.py` | Makes the scripts of the client captures: the retail recording `four.dm_68` played in real time and as a timedemo, damaged copies of its start (messages lost, cut short, too long, garbage), and keys, mouse and joystick on a connection with no server. Also their pinned summary: rows of numbers as they are, and each frame's renderer and sound calls as a count and a CRC-32 |
 | `protocol71.py` | Makes the script that ioquake3 runs for `protocol-71.txt` |
+| `screen.py` | Runs ioquake3's client in a 640 × 480 window on the retail main menu and writes `captures/main-menu.tga` with `main-menu.txt` (its `realtime` and settings). Retail art, so never pinned |
 | `deflate.py` | Compresses generated data with zlib in every way DEFLATE allows, from 1 byte to 8 MB |
 | `reproduce.py` | Builds, runs the ioquake3 captures in a private folder that links only `pak0.pk3` … `pak8.pk3`, and compares every capture with its pinned fixture byte for byte. Stops if ioquake3 reports an archive that fails id's checksum |
 | `inputs/` | Capture inputs |
@@ -50,6 +52,8 @@ Tab-separated text. A backslash is written `\\` and every byte outside printable
 | `reference-identity.tsv` | `sq3_identity` | Version, architecture, protocols, the first three values of the seeded generator, two clock intervals | The harness itself: proves the build settings and both injections |
 | `command-tokens.tsv` | `sq3_tokens` over `inputs/command-lines.txt` | Per input line: `Cmd_Argc()`, `Cmd_Args()`, then each `Cmd_Argv()` | T1.2 |
 | `protocol-71.txt` | `sq3_network` over `protocol71.py`'s script, on q3dm1 | Every packet of two connections with checksums, each with one bit changed too; a client joining, with right and wrong challenges; the server's replies; 28 addresses | T6.8 |
+
+Not pinned: `main-menu.tga` (`screenshot` after `sq3_realtime`, by `screen.py`) is made of retail art, so it stays in `captures/`; T9.6 (`MainMenuProbeTests`) reads it from there and is skipped without it.
 
 ### From id's C files
 

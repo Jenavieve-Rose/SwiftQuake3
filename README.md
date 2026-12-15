@@ -42,7 +42,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 9 of 18 | 362 | 69,056 | 0 |
+| 9 of 18 | 432 | 83,154 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
@@ -75,16 +75,20 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   and sounds as id's own client, call for call.
 - The HUD and effects in Swift: the client game's code, beside its bytecode. Both play the retail demo to the same
   calls, every frame.
+- The renderer's foundation on Metal 4: every retail image is prepared and every material script built as id's code
+  does it, byte for byte, and the shaders' colours and texture coordinates are worked out on the GPU. Menus, text,
+  films and screenshots draw: the retail main menu matches a screenshot of id's renderer, all but the 3D banner, which
+  comes with models.
 
 **Not yet**
 
 - A second player over the network.
-- Drawing, sound, the game itself, bots and multiplayer.
+- Drawing the world and models, sound, the game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 8 are closed, Phase 9 is under way, and the other eight are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 9 are closed, though two tests of Phase 7 and one of Phase 8 wait for later phases, and the other eight are still to do.">
 </picture>
 
 <details>
@@ -101,7 +105,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 6 | Network messages | 20 of 20 | Closed |
 | 7 | Server | 25 of 27 | Closed; two tests wait for Phase 15 |
 | 8 | Client and demos | 23 of 23 | Closed; one deferred test waits for Phase 13 |
-| 9 | Renderer I: Metal 4, materials, 2D | 10 of 17 | Under way, on its own branch |
+| 9 | Renderer I: Metal 4, materials, 2D | 17 of 17 | Closed; one test re-runs on the whole screen at Phase 11 |
 | 10 | Renderer II: the world | 0 of 20 | To do |
 | 11 | Renderer III: models and effects | 0 of 17 | To do |
 | 12 | Audio on PHASE | 0 of 23 | To do |
@@ -136,6 +140,8 @@ You need:
 
 - a Mac with Apple Silicon and macOS 27;
 - Xcode 27, which has Swift 6.4;
+- Xcode's Metal toolchain, which compiles the renderer's shaders and is a separate download:
+  `xcodebuild -downloadComponent MetalToolchain`;
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen), if you change `project.yml` or run the full check;
 - your own *Quake III Arena*, updated to 1.32: the `baseq3` folder with `pak0.pk3` to `pak8.pk3`.
 
@@ -432,7 +438,7 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="69,056 lines of reference captures. 11,174 are maths. Of the others the server has the most, 17,813; then come the client and demos, 13,774, the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="83,154 lines of reference captures. 11,174 are maths. Of the others the server has the most, 17,813; then come the renderer, 14,098, the client and demos, 13,774, the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
