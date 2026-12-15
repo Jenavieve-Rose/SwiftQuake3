@@ -16,19 +16,22 @@ public import Quake3Foundation
 /// ```
 public final class FrameEncoder {
     /// The most surface vertices one frame holds.
-    static let vertexCapacity = 32_768
+    static let vertexCapacity = 131_072
 
     /// The most stage outputs one frame holds: every pass's copy of its batch's vertices.
-    static let outputCapacity = 65_536
+    static let outputCapacity = 262_144
 
     /// The most indices one frame holds.
-    static let indexCapacity = 49_152
+    static let indexCapacity = 393_216
 
     /// The most passes one frame draws.
-    static let drawCapacity = 4_096
+    static let drawCapacity = 16_384
 
     /// The most bytes of films' frames one frame copies: four 512 × 512 frames.
     static let cinematicCapacity = 4 * 512 * 512 * 4
+
+    /// The most matrices one frame's batches use: one for each entity of each 3D view.
+    static let transformCapacity = 4_096
 
     /// The renderer whose device and queue are used.
     let renderer: MetalRenderer
@@ -45,8 +48,42 @@ public final class FrameEncoder {
     /// The kernel's bindings.
     private let computeArguments: any MTL4ArgumentTable
 
-    /// The material passes' bindings.
-    private let renderArguments: any MTL4ArgumentTable
+    /// The material passes' bindings when the frame's own command buffer records them.
+    let renderArguments: any MTL4ArgumentTable
+
+    /// The pipelines that clear a 3D view's rectangle.
+    let viewClear: ViewClear
+
+    /// The lanes a long last run of passes is split over when ``isParallel`` is set.
+    let lanes: [EncodingLane]
+
+    /// The number of lanes the current frame records in, whose command buffers follow the frame's own; 0 when
+    /// the frame's own command buffer holds everything.
+    var activeLanes = 0
+
+    /// The command buffers that follow the lanes and record what comes after a split pass.
+    ///
+    /// Metal drops, without an error, work recorded after a resuming render pass in the same command buffer, so
+    /// the screen pass and any read-back after a split pass go here instead.
+    let tail: EncodingLane
+
+    /// The current frame's passes with their bindings looked up, kept between frames for their storage.
+    var resolved: [ResolvedDraw] = []
+
+    /// A Boolean value that indicates whether the frame's last run of passes is recorded in several lanes at
+    /// once (`com_parallel 1`) or by the frame's own command buffer alone (`com_parallel 0`); the GPU draws the
+    /// same pixels both ways (D-11).
+    public var isParallel = true
+
+    /// The most lanes one render pass is split over, besides the frame's own command buffer.
+    static let laneCount = 3
+
+    /// The fewest passes each piece records; a shorter run stays in one piece.
+    static let passesPerLane = 16
+
+    /// The depth bias of decals' passes: `r_offsetFactor` (per unit of slope) and `r_offsetUnits` (in the depth
+    /// buffer's smallest steps), as `glPolygonOffset` took them.
+    public var polygonOffset: (factor: Float, units: Float) = (-1, -2)
 
     /// Makes the kernel, the buffers and the bindings.
     ///
@@ -58,6 +95,7 @@ public final class FrameEncoder {
         self.renderer = renderer
         self.pipelines = pipelines
         kernel = try StageKernel(renderer: renderer)
+        viewClear = try ViewClear(renderer: renderer)
         buffers = try (0..<MetalRenderer.framesInFlight).map { slot throws(EngineError) in
             try FrameBuffers(device: renderer.device, slot: slot)
         }
@@ -66,16 +104,22 @@ public final class FrameEncoder {
             compute.maxBufferBindCount = 4
             computeArguments = try renderer.device.makeArgumentTable(descriptor: compute)
             let render = MTL4ArgumentTableDescriptor()
-            render.maxBufferBindCount = 2
+            render.maxBufferBindCount = 4
             render.maxTextureBindCount = 2
             render.maxSamplerStateBindCount = 2
             renderArguments = try renderer.device.makeArgumentTable(descriptor: render)
         } catch {
             throw EngineError.fatal("Couldn't make the frame's argument tables: \(error)")
         }
+        lanes = try (0..<Self.laneCount).map { index throws(EngineError) in
+            try EncodingLane(device: renderer.device, index: index)
+        }
+        tail = try EncodingLane(device: renderer.device, index: Self.laneCount)
         computeArguments.setAddress(kernel.tables.gpuAddress, index: StageKernel.Binding.tables.rawValue)
         // A film's frame is drawn with 2D's blend whatever materials are registered.
-        try pipelines.prepare([FramePlanner.rawKey])
+        try pipelines.prepare([
+            FramePlanner.rawKey, FramePlanner.lightKeys.additive, FramePlanner.lightKeys.modulated,
+        ])
         renderer.residency.addAllocations(buffers.flatMap(\.allocations) + [kernel.tables])
         renderer.residency.commit()
     }
@@ -100,61 +144,62 @@ public final class FrameEncoder {
         let cinematicBytes = plan.uploads.reduce(0) { $0 + $1.frame.pixels.count }
         guard plan.vertices.count <= Self.vertexCapacity, plan.indices.count <= Self.indexCapacity,
             outputCount <= Self.outputCapacity, plan.draws.count <= Self.drawCapacity,
-            cinematicBytes <= Self.cinematicCapacity
+            plan.transforms.count <= Self.transformCapacity, cinematicBytes <= Self.cinematicCapacity
         else {
             throw EngineError.fatal(
                 "A frame passed its limits: \(plan.vertices.count) vertices, \(plan.indices.count) indices, "
                     + "\(outputCount) stage outputs, \(plan.draws.count) passes, \(cinematicBytes) bytes of films")
         }
         frame.fill(plan)
+        activeLanes = 0
         let cinematicOffsets = frame.fillCinematics(plan.uploads)
+        try resolve(plan, frame: frame, uniforms: uniforms, textures: textures, registry: registry)
         if !plan.draws.isEmpty { try encodeStages(plan, frame: frame, into: commandBuffer) }
+        let layout = PassLayout(
+            views: plan.views, viewClear: viewClear,
+            size: SIMD2(renderer.targets.size.width, renderer.targets.size.height),
+            polygonOffset: SIMD2(polygonOffset.factor, polygonOffset.units))
         // The passes run in order, broken wherever a film's frame must reach its texture or the screenshot must
         // read the frame between two of them.
         var drawIndex = 0
         var uploadIndex = 0
-        var output = 0
         var isFirstPass = true
         var screenshotBreak = plan.screenshot?.beforeDraw
+        var nextView = 0
         while true {
             var due: [(CinematicUpload, Int)] = []
             while uploadIndex < plan.uploads.count, plan.uploads[uploadIndex].beforeDraw == drawIndex {
                 due.append((plan.uploads[uploadIndex], cinematicOffsets[uploadIndex]))
                 uploadIndex += 1
             }
-            if !due.isEmpty { try encodeUploads(due, from: frame.cinematics, into: commandBuffer, textures: textures) }
+            if !due.isEmpty {
+                try recordTail(main: commandBuffer, slot: slot) { buffer throws(EngineError) in
+                    try encodeUploads(due, from: frame.cinematics, into: buffer, textures: textures)
+                }
+            }
             if screenshotBreak == drawIndex {
-                try encodeReadback(into: commandBuffer)
+                try recordTail(main: commandBuffer, slot: slot) { buffer throws(EngineError) in
+                    try encodeReadback(into: buffer)
+                }
                 screenshotBreak = nil
             }
-            guard drawIndex < plan.draws.count else { break }
+            guard drawIndex < plan.draws.count || nextView < plan.views.count else { break }
             var end = plan.draws.count
             if uploadIndex < plan.uploads.count { end = min(end, plan.uploads[uploadIndex].beforeDraw) }
             if let screenshotBreak { end = min(end, screenshotBreak) }
-            let passes = PassRange(
-                draws: drawIndex..<end, firstOutput: output, isFirst: isFirstPass, isLast: end == plan.draws.count)
-            try encodePasses(
-                plan, passes, frame: frame, into: commandBuffer, uniforms: uniforms, textures: textures,
-                registry: registry)
-            output += plan.draws[drawIndex..<end].reduce(0) { $0 + $1.vertices.count }
+            let isLast = end == plan.draws.count
+            var viewEnd = nextView
+            while viewEnd < plan.views.count, isLast || plan.views[viewEnd].firstDraw < end { viewEnd += 1 }
+            let run = PassRun(draws: drawIndex..<end, views: nextView..<viewEnd, isFirst: isFirstPass, isLast: isLast)
+            if isParallel, isLast, run.draws.count >= 2 * Self.passesPerLane {
+                try recordInLanes(run, into: commandBuffer, slot: slot, layout: layout)
+            } else {
+                try recordRun(run, layout: layout, into: commandBuffer)
+            }
+            nextView = viewEnd
             drawIndex = end
             isFirstPass = false
         }
-    }
-
-    /// A run of passes drawn in one render pass, and where it lies in the frame.
-    private struct PassRange {
-        /// The passes, as a range of ``FramePlan/draws``.
-        let draws: Range<Int>
-
-        /// The kernel's output for the first pass, counted over every pass of the frame.
-        let firstOutput: Int
-
-        /// A Boolean value that indicates whether the run starts the frame, so depth is cleared.
-        let isFirst: Bool
-
-        /// A Boolean value that indicates whether the run ends the frame, so depth needn't be kept.
-        let isLast: Bool
     }
 
     /// Records the stage kernel for every pass.
@@ -184,81 +229,5 @@ public final class FrameEncoder {
             output += draw.vertices.count
         }
         encoder.endEncoding()
-    }
-
-    /// Records a render pass that draws a run of the plan's passes into the frame.
-    ///
-    /// - Parameters:
-    ///   - plan: The plan.
-    ///   - passes: The run.
-    ///   - frame: The slot's buffers, filled.
-    ///   - commandBuffer: The command buffer.
-    ///   - uniforms: The address of the projection.
-    ///   - textures: The textures.
-    ///   - registry: The textures' entries and filter mode.
-    /// - Throws: `EngineError.fatal` when a pipeline is missing or the encoder can't be made.
-    private func encodePasses(
-        _ plan: FramePlan, _ passes: PassRange, frame: FrameBuffers, into commandBuffer: any MTL4CommandBuffer,
-        uniforms: MTLGPUAddress,
-        textures: TextureCache, registry: TextureRegistry
-    ) throws(EngineError) {
-        let pass = MTL4RenderPassDescriptor()
-        pass.colorAttachments[0].texture = renderer.targets.frame
-        pass.colorAttachments[0].loadAction = .load
-        pass.colorAttachments[0].storeAction = .store
-        pass.depthAttachment.texture = renderer.targets.depth
-        pass.depthAttachment.loadAction = passes.isFirst ? .clear : .load
-        pass.depthAttachment.storeAction = passes.isLast ? .dontCare : .store
-        pass.depthAttachment.clearDepth = Calibration.clearDepth
-        guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else {
-            throw EngineError.fatal("Couldn't begin the frame's passes")
-        }
-        encoder.label = "Passes"
-        // The stage kernel's outputs are read as vertices, and films' frames as texels.
-        encoder.barrier(afterQueueStages: [.dispatch, .blit], beforeStages: [.vertex, .fragment])
-        encoder.setFrontFacing(Calibration.frontFacing)
-        let arguments = renderArguments
-        arguments.setAddress(uniforms, index: 1)
-        var output = passes.firstOutput
-        for draw in plan.draws[passes.draws] {
-            guard let pipeline = pipelines[draw.key] else {
-                encoder.endEncoding()
-                throw EngineError.fatal("No pipeline was compiled for \(draw.key)")
-            }
-            arguments.setAddress(frame.outputAddress(output), index: 0)
-            bind(draw.texture0, at: 0, in: arguments, textures: textures, registry: registry)
-            bind(draw.texture1 ?? draw.texture0, at: 1, in: arguments, textures: textures, registry: registry)
-            encoder.setArgumentTable(arguments, stages: [.vertex, .fragment])
-            encoder.setRenderPipelineState(pipeline)
-            encoder.setDepthStencilState(pipelines.depthState(writesDepth: draw.writesDepth, test: draw.depthTest))
-            encoder.setCullMode(Calibration.cullMode(for: draw.culling, isMirror: false))
-            encoder.drawIndexedPrimitives(
-                primitiveType: .triangle, indexCount: draw.indices.count, indexType: .uint32,
-                indexBuffer: frame.indexAddress(draw.indices.lowerBound),
-                indexBufferLength: draw.indices.count * MemoryLayout<UInt32>.stride)
-            output += draw.vertices.count
-        }
-        encoder.endEncoding()
-    }
-
-    /// Binds a texture and its sampler.
-    ///
-    /// - Parameters:
-    ///   - handle: The texture.
-    ///   - index: The texture and sampler slot.
-    ///   - arguments: The table.
-    ///   - textures: The textures.
-    ///   - registry: The textures' entries and filter mode.
-    private func bind(
-        _ handle: TextureHandle, at index: Int, in arguments: any MTL4ArgumentTable, textures: TextureCache,
-        registry: TextureRegistry
-    ) {
-        let found = textures[handle] ?? textures[registry.builtIn.defaultTexture]
-        guard let texture = found else { return }
-        let entry =
-            registry.entries.indices.contains(handle.rawValue)
-            ? registry[handle] : registry[registry.builtIn.defaultTexture]
-        arguments.setTexture(texture.gpuResourceID, index: index)
-        arguments.setSamplerState(textures.sampler(for: entry, mode: registry.textureMode).gpuResourceID, index: index)
     }
 }

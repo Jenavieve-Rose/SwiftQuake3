@@ -103,6 +103,12 @@ public struct MapSurface: Equatable, Sendable {
     /// The index in ``BSPFile/fogs`` of the fog the surface is in, or `nil` for none.
     public let fogIndex: Int?
 
+    /// The fog number as the file stores it, -1 for none.
+    ///
+    /// The renderer adds 1 to it without checking it, as `R_LoadSurfaces` does (`tr_bsp.c`), so a surface of a
+    /// map without fogs can still name fog 1; ``fogIndex`` is `nil` there.
+    public let fogNumber: Int
+
     /// The surface's shape.
     public let kind: MapSurfaceKind
 
@@ -141,6 +147,8 @@ public struct MapSurface: Equatable, Sendable {
     /// - Throws: `MalformedDataError` when an index, the shape or a patch's size is bad.
     init(reading reader: inout BinaryReader, in directory: BSPDirectory) throws(MalformedDataError) {
         materialIndex = try directory.index(into: .materials, from: &reader)
+        var fogReader = reader
+        fogNumber = Int((try? fogReader.read(Int32.self)) ?? -1)
         fogIndex = try Self.fogIndex(from: &reader, in: directory)
         let kindStart = reader
         let shape = try reader.read(Int32.self)

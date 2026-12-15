@@ -56,8 +56,14 @@ public final class MetalRenderer {
     /// The textures each frame is drawn into before the screen pass.
     var targets: RenderTargets
 
-    /// The pass that copies each frame to the surface.
+    /// The pass that shows each frame on the surface through the display's ramp.
     let screenPass: ScreenPass
+
+    /// The display's ramp: the byte shown for each of the frame's levels, the same for red, green and blue.
+    ///
+    /// It replaces 1.32b's hardware gamma ramp (`GLimp_SetGamma`): the scene renderer sets it to the colour
+    /// mappings' gamma table, which includes the overbright shift, and it starts as the identity.
+    public var displayRamp: [UInt8] = Array(0...255)
 
     /// The errors the GPU reported for committed frames, collected on Metal's feedback queue.
     let faults = GPUFaultLog()

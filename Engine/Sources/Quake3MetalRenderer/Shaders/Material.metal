@@ -50,6 +50,15 @@ vertex MaterialFragmentIn materialVertex(
     return out;
 }
 
+/// Returns coordinates in the texture's own space as coordinates in the texture it is drawn from.
+///
+/// - point: The coordinates.
+/// - window: Where the texture lies; the identity for a texture of its own.
+/// - Returns: The coordinates clamped to the window's bounds, then scaled and moved.
+static float2 windowed(float2 point, constant TextureWindow &window) {
+    return clamp(point, window.bounds.xy, window.bounds.zw) * window.transform.xy + window.transform.zw;
+}
+
 /// Fragment stage of a material stage: the texture times the colour, the second texture combined, alpha tested.
 ///
 /// `GL_MODULATE` multiplies colour and alpha by the second texture's. `GL_ADD` adds the second texture's colour,
@@ -60,15 +69,18 @@ vertex MaterialFragmentIn materialVertex(
 /// - texture1: The second texture, at texture index 1; any texture when there is none.
 /// - sampler0: The first texture's sampler, at sampler index 0.
 /// - sampler1: The second texture's sampler, at sampler index 1.
+/// - window0: Where the first texture lies in `texture0`, at buffer index 2.
+/// - window1: Where the second texture lies in `texture1`, at buffer index 3.
 /// - Returns: The colour that the pipeline blends with what is drawn.
 fragment float4 materialFragment(
     MaterialFragmentIn in [[stage_in]], texture2d<float> texture0 [[texture(0)]],
-    texture2d<float> texture1 [[texture(1)]], sampler sampler0 [[sampler(0)]], sampler sampler1 [[sampler(1)]]) {
-    float4 colour = texture0.sample(sampler0, in.texture0) * in.colour;
+    texture2d<float> texture1 [[texture(1)]], sampler sampler0 [[sampler(0)]], sampler sampler1 [[sampler(1)]],
+    constant TextureWindow &window0 [[buffer(2)]], constant TextureWindow &window1 [[buffer(3)]]) {
+    float4 colour = texture0.sample(sampler0, windowed(in.texture0, window0)) * in.colour;
     if (materialMultitexture == 1) {
-        colour *= texture1.sample(sampler1, in.texture1);
+        colour *= texture1.sample(sampler1, windowed(in.texture1, window1));
     } else if (materialMultitexture == 2) {
-        float4 second = texture1.sample(sampler1, in.texture1);
+        float4 second = texture1.sample(sampler1, windowed(in.texture1, window1));
         colour = float4(min(colour.rgb + second.rgb, 1.0), colour.a * second.a);
     }
     // GL_State (tr_backend.c): glAlphaFunc GL_GREATER 0, GL_LESS 0.5 and GL_GEQUAL 0.5.

@@ -69,6 +69,25 @@ public struct Plane: Equatable, Sendable {
         signBits = (normal.x < 0 ? 1 : 0) | (normal.y < 0 ? 2 : 0) | (normal.z < 0 ? 4 : 0)
     }
 
+    /// Creates a plane that tests boxes as a slanted one whatever its normal.
+    ///
+    /// id's view frustum marks its four planes `PLANE_NON_AXIAL` (`R_SetupFrustum`, `tr_main.c`), so a box is
+    /// measured against them by its corners even when a normal lies along an axis.
+    ///
+    /// ```swift
+    /// let side = Plane(slantedNormal: normal, distance: origin.dot(normal))
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - normal: The direction of the front, of unit length.
+    ///   - distance: The distance from the origin along the normal, in world units.
+    public init(slantedNormal normal: Vector3, distance: Float) {
+        self.normal = normal
+        self.distance = distance
+        kind = .nonAxial
+        signBits = (normal.x < 0 ? 1 : 0) | (normal.y < 0 ? 2 : 0) | (normal.z < 0 ? 4 : 0)
+    }
+
     /// Creates the plane through three points (`PlaneFromPoints`, `q_math.c`).
     ///
     /// The front is the side from which the points run clockwise. The result is `nil` when the points lie on one

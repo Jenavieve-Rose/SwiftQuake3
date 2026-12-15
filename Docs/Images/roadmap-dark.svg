@@ -58,9 +58,10 @@
 <path d="M380 356h276.5a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-276.5z" fill="#f0641e"/>
 <text x="670.5" y="368.0" font-size="13" font-weight="400" text-anchor="start" fill="#f0eeea" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">closed</text>
 <text x="50.0" y="395.0" font-size="13" font-weight="400" text-anchor="end" fill="#a5a199" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">10</text>
-<text x="62.0" y="395.0" font-size="14" font-weight="400" text-anchor="start" fill="#f0eeea" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer II: the world</text>
+<text x="62.0" y="395.0" font-size="14" font-weight="600" text-anchor="start" fill="#f0eeea" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer II: the world</text>
 <path d="M380 383h326.0a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-326.0z" fill="#2c3138"/>
-<text x="720.0" y="395.0" font-size="13" font-weight="400" text-anchor="start" fill="#a5a199" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">20</text>
+<path d="M380 383h326.0a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-326.0z" fill="#f0641e"/>
+<text x="720.0" y="395.0" font-size="13" font-weight="400" text-anchor="start" fill="#f0eeea" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">closed</text>
 <text x="50.0" y="422.0" font-size="13" font-weight="400" text-anchor="end" fill="#a5a199" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">11</text>
 <text x="62.0" y="422.0" font-size="14" font-weight="400" text-anchor="start" fill="#f0eeea" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer III: models and effects</text>
 <path d="M380 410h276.5a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-276.5z" fill="#2c3138"/>

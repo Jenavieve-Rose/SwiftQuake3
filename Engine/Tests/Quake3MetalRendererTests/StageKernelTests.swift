@@ -94,7 +94,9 @@ struct StageKernelTests {
 
     /// Returns the Swift layout of ``StageProgram``: its stride, alignment and every field's offset.
     ///
-    /// - Returns: 21 values, in the order `shaderLayouts` writes them.
+    /// Then those of ``ScreenUniforms`` and ``TextureWindow``.
+    ///
+    /// - Returns: 28 values, in the order `shaderLayouts` writes them.
     private static func programLayout() -> [Int?] {
         typealias Layout = MemoryLayout<StageProgram>
         return [
@@ -105,6 +107,11 @@ struct StageKernelTests {
             Layout.offset(of: \.colourKind), Layout.offset(of: \.colourFunction), Layout.offset(of: \.alphaKind),
             Layout.offset(of: \.alphaFunction), Layout.offset(of: \.constantColour),
             Layout.offset(of: \.entityColour), Layout.offset(of: \.vertexCount), Layout.offset(of: \.bundles),
+            MemoryLayout<ScreenUniforms>.stride, MemoryLayout<ScreenUniforms>.alignment,
+            MemoryLayout<ScreenUniforms>.offset(of: \.ramp) ?? -1,
+            MemoryLayout<TextureWindow>.stride, MemoryLayout<TextureWindow>.alignment,
+            MemoryLayout<TextureWindow>.offset(of: \.transform) ?? -1,
+            MemoryLayout<TextureWindow>.offset(of: \.bounds) ?? -1,
         ]
     }
 

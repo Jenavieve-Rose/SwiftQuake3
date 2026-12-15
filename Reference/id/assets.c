@@ -54,8 +54,12 @@ static void QDECL Error( int level, const char *format, ... ) {
 	longjmp( abortframe, 1 );
 }
 
-static void *Allocate( int size, ha_pref preference ) { return calloc( 1, size ); }
-static void *AllocateTemporary( int size ) { return calloc( 1, size ); }
+/*
+Every block has 16 zero bytes past its end: id's R_StitchPatches reads one error past a grid's last
+(Reference/DIFFERENCES.md), and the capture reads zeros there, as the port does.
+*/
+static void *Allocate( int size, ha_pref preference ) { return calloc( 1, size + 16 ); }
+static void *AllocateTemporary( int size ) { return calloc( 1, size + 16 ); }
 static void Free( void *memory ) { free( memory ); }
 
 static int PlayFilm( const char *name, int x, int y, int width, int height, int flags ) {
@@ -97,5 +101,5 @@ int RunAssetStep( int count, char **field ) {
 	PrepareRenderer();
 	return RunMaterialStep( count, field ) || RunImageStep( count, field ) || RunModelStep( count, field )
 		|| RunSoundStep( count, field ) || RunTextureStep( count, field ) || RunShaderStep( count, field )
-		|| RunStageStep( count, field );
+		|| RunStageStep( count, field ) || RunRenderWorldStep( count, field );
 }

@@ -22,6 +22,10 @@ public struct TextureUpload: Sendable {
     /// The kind of texture id asked for.
     public let format: TextureFormat
 
+    /// A Boolean value that indicates whether the texture is a map's lightmap, which the cache packs into an
+    /// atlas (``LightmapAtlas``).
+    public let isLightmap: Bool
+
     /// Makes a texture's levels.
     ///
     /// One quirk is kept: a texture without mipmaps whose size needs no change is uploaded as it is, without the
@@ -39,6 +43,7 @@ public struct TextureUpload: Sendable {
         image: ImageData, isMipmapped: Bool, allowsPicmip: Bool, isLightmap: Bool, settings: TextureSettings,
         mappings: ColorMappings
     ) throws(EngineError) {
+        self.isLightmap = isLightmap
         var texels = image.pixels
         var width = image.width
         var height = image.height

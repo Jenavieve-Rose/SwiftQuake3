@@ -13,8 +13,8 @@ using namespace metal;
 /// Compute stage that writes the size, alignment and field offsets of every shared structure, in bytes.
 ///
 /// One thread writes, for each structure in turn (MaterialVertex, MaterialUniforms, SurfaceVertex,
-/// StageModifier, StageBundle, StageProgram), its size, its alignment and the offset of each field in
-/// declaration order: 50 values in all.
+/// StageModifier, StageBundle, StageProgram, ScreenUniforms, TextureWindow), its size, its alignment and the
+/// offset of each field in declaration order: 57 values in all.
 ///
 /// - layout: The values, bound at buffer index 0.
 kernel void shaderLayouts(device uint *layout [[buffer(0)]]) {
@@ -68,4 +68,11 @@ kernel void shaderLayouts(device uint *layout [[buffer(0)]]) {
     layout[47] = __builtin_offsetof(StageProgram, entityColour);
     layout[48] = __builtin_offsetof(StageProgram, vertexCount);
     layout[49] = __builtin_offsetof(StageProgram, bundles);
+    layout[50] = sizeof(ScreenUniforms);
+    layout[51] = alignof(ScreenUniforms);
+    layout[52] = __builtin_offsetof(ScreenUniforms, ramp);
+    layout[53] = sizeof(TextureWindow);
+    layout[54] = alignof(TextureWindow);
+    layout[55] = __builtin_offsetof(TextureWindow, transform);
+    layout[56] = __builtin_offsetof(TextureWindow, bounds);
 }

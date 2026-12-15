@@ -235,7 +235,7 @@ static void RunStep( char *line ) {
 }
 
 static void RunScript( const char *path ) {
-	static char line[100000];
+	static char line[1000000];
 	FILE *input = fopen( path, "rb" );
 
 	if ( !input ) {

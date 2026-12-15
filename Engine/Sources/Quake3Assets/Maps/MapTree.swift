@@ -121,6 +121,10 @@ public struct MapLeaf: Equatable, Sendable {
     /// The leaf's entries in ``BSPFile/leafSurfaces``.
     public let surfaces: Range<Int>
 
+    /// The first of the leaf's surfaces as the file stores it, which for a leaf without surfaces may be any
+    /// number; the renderer keeps it as id's tree does (`R_LoadNodesAndLeafs`, `tr_bsp.c`).
+    public let surfaceStart: Int
+
     /// The leaf's entries in ``BSPFile/leafBrushes``.
     public let brushes: Range<Int>
 
@@ -140,6 +144,8 @@ public struct MapLeaf: Equatable, Sendable {
             throw start.malformed("area \(area), not below \(BSPFile.maximumAreaCount)")
         }
         bounds = try reader.readWholeBounds()
+        var startReader = reader
+        surfaceStart = Int((try? startReader.read(Int32.self)) ?? 0)
         surfaces = try directory.range(in: .leafSurfaces, from: &reader)
         brushes = try directory.range(in: .leafBrushes, from: &reader)
     }
@@ -160,6 +166,10 @@ public struct MapModel: Equatable, Sendable {
     /// The model's surfaces in ``BSPFile/surfaces``.
     public let surfaces: Range<Int>
 
+    /// The first of the model's surfaces as the file stores it, which for a model without surfaces may be any
+    /// number; the renderer keeps it as id's brush models do (`R_LoadSubmodels`, `tr_bsp.c`).
+    public let surfaceStart: Int
+
     /// The model's brushes in ``BSPFile/brushes``.
     public let brushes: Range<Int>
 
@@ -171,6 +181,8 @@ public struct MapModel: Equatable, Sendable {
     /// - Throws: `MalformedDataError` when an index is bad.
     init(reading reader: inout BinaryReader, in directory: BSPDirectory) throws(MalformedDataError) {
         bounds = try reader.readBounds()
+        var startReader = reader
+        surfaceStart = Int((try? startReader.read(Int32.self)) ?? 0)
         surfaces = try directory.range(in: .surfaces, from: &reader)
         brushes = try directory.range(in: .brushes, from: &reader)
     }

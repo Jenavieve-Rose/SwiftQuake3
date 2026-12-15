@@ -50,6 +50,7 @@ struct ScreenPass {
         let tableDescriptor = MTL4ArgumentTableDescriptor()
         tableDescriptor.label = "Screen pass"
         tableDescriptor.maxTextureBindCount = Self.frameTextureIndex + 1
+        tableDescriptor.maxBufferBindCount = 1
         do {
             pipeline = try compiler.makeRenderPipelineState(descriptor: descriptor)
             arguments = try device.makeArgumentTable(descriptor: tableDescriptor)
@@ -67,16 +68,16 @@ struct ScreenPass {
         arguments.setTexture(frame.gpuResourceID, index: Self.frameTextureIndex)
     }
 
-    /// Records the pass: waits for the earlier passes' writes, then draws the frame over `target`.
-    ///
-    /// Metal 4 tracks no resources, so the encoder starts with a barrier: its fragment stage waits for
-    /// every earlier fragment stage on the queue, which wrote the frame texture.
+    /// Encodes the pass: the frame, each level looked up in the display's ramp, drawn over `target`.
     ///
     /// - Parameters:
-    ///   - commandBuffer: The frame's command buffer, begun.
-    ///   - target: The texture to draw into, the size of the frame texture.
+    ///   - commandBuffer: The frame's command buffer.
+    ///   - target: The surface's texture for this frame.
+    ///   - uniforms: The address of the frame's ``ScreenUniforms``.
     /// - Throws: `EngineError.fatal` when the encoder can't be made.
-    func encode(into commandBuffer: any MTL4CommandBuffer, target: any MTLTexture) throws(EngineError) {
+    func encode(
+        into commandBuffer: any MTL4CommandBuffer, target: any MTLTexture, uniforms: MTLGPUAddress
+    ) throws(EngineError) {
         let pass = MTL4RenderPassDescriptor()
         pass.colorAttachments[0].texture = target
         pass.colorAttachments[0].loadAction = .dontCare
@@ -87,8 +88,29 @@ struct ScreenPass {
         encoder.label = "Screen pass"
         encoder.barrier(afterQueueStages: .fragment, beforeStages: .fragment)
         encoder.setRenderPipelineState(pipeline)
+        arguments.setAddress(uniforms, index: 0)
         encoder.setArgumentTable(arguments, stages: .fragment)
         encoder.drawPrimitives(primitiveType: .triangle, vertexStart: 0, vertexCount: 3)
         encoder.endEncoding()
+    }
+}
+
+/// What the final pass reads besides the frame: the display's ramp (`ScreenUniforms` in `ShaderTypes.h`).
+///
+/// ``MetalRenderer`` pushes one into the frame's uniforms each time it shows a frame, from
+/// ``MetalRenderer/displayRamp``.
+///
+/// ```swift
+/// let address = try slot.push(ScreenUniforms(ramp: renderer.displayRamp))
+/// ```
+struct ScreenUniforms: BitwiseCopyable {
+    /// The shown level of each of the frame's 256 levels, 0 to 1.
+    var ramp: InlineArray<256, Float>
+
+    /// Creates the uniforms from a ramp of bytes.
+    ///
+    /// - Parameter ramp: The shown byte for each level; missing levels show as themselves.
+    init(ramp: [UInt8]) {
+        self.ramp = InlineArray { index in Float(index < ramp.count ? ramp[index] : UInt8(index)) / 255 }
     }
 }

@@ -107,7 +107,7 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Fake checksum (`files.c`) | Meant to spoil a tampered client's proof; its `random()` makes it zero almost always | Not ported |
 | Map with a node twice in its tree (`tr_bsp.c`, `cm_load.c`) | Loops or overruns the stack | Refused |
 | Bad numbers in a map or model (`tr_bsp.c`, `cm_load.c`, `tr_model.c`) | Mostly used unchecked | Refused, with the file, section and offset |
-| A surface's fog in a map without fogs (`tr_bsp.c`) | Looks past the end of its list of fogs | No fog |
+| A surface's fog in a map without fogs (`tr_bsp.c`) | Looks past the end of its list of fogs | Keeps id's number in the sort key, so the draw order is id's, but nothing is fogged |
 | TGA with a colour map, of 16 bits or of another type (`tr_image.c`) | Stops the game | The image is missing, with a warning |
 | JPEG (`tr_image.c`, `jpeg-6`) | For greyscale the alphas are written past the end of the picture; damaged data gives a partly wrong picture or stops the game; progressive files stop the game | Greyscale and progressive files work, the latter through ImageIO; a damaged file is refused |
 | PCX and BMP images, MD4 models (`tr_image.c`, `tr_model.c`) | Read | Not ported: the game has none |
@@ -198,6 +198,16 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Drawing every image at `RE_EndRegistration` (`RB_ShowImages`, `tr_backend.c`) | Draws each image once so the driver loads it | Not done: textures are resident when they are made |
 | Errors inside a renderer call (`ri.Error`) | Jump straight out of the call | The `SceneRenderer` calls don't throw: the renderer keeps the error (`takeError()`) and the client raises it at the end of the frame or the registration it happened in |
 | A font without its file (`RE_RegisterFont`, `tr_font.c`) | Leaves the caller's `fontInfo_t` as it was | `registerFont` returns `nil` and the client writes nothing |
+| A face of more than 64 points (`ParseFace`, `tr_bsp.c`) | Keeps 64 points but all its triangles, which then read past the points | Keeps 64 points and the triangles that name only those |
+| Stitching a patch's backwards span (`R_StitchPatches`, `tr_curve.c`) | Takes the span's error from one place past its table, whatever lies there | 0 |
+| The light grid's last point on an axis (`R_SetupEntityLightingGrid`, `tr_light.c`) | The filter reads one step past it, outside the grid | Reads zeros, which the filter skips as unlit |
+| A map with one lightmap (`R_LoadLightmaps`, `tr_bsp.c`) | Makes a second one from the bytes after the first, a hack its comment says covers maps turning up fullbright | One lightmap. No retail map has only one |
+| Lightmaps (`R_LoadLightmaps`, `tr_bsp.c`) | One 128 × 128 texture each, clamped to its edge | Each is still made and named as id's (`*lightmap0` onwards), but the texture cache packs them into atlas pages of up to 2,048 × 2,048 (`LightmapAtlas`, design doc 10.1); the fragment stage clamps a lightmap's coordinates to its own texel centres before moving them into its cell, which is what clamping to its edge gave, so no neighbour bleeds in. On q3dm1 the pixels are a texture each's within 1/255, about 20 channels in a million differing by one |
+| Patches (`R_SubdividePatchToGrid`, `tr_curve.c`; `RB_SurfaceGrid`, `tr_surface.c`) | Subdivided at load, tessellated at each level of detail as a batch is drawn | The same, on the CPU into the frame's buffers: the level of detail depends on the view, so nothing is kept between frames |
+| A frame's draw surfaces past `MAX_DRAWSURFS` (`R_AddDrawSurf`, `R_SortDrawSurfs`, `tr_main.c`) | The index wraps, and a view that crosses the end is sorted as it lies, past the end of the array | The same ring, but a view that crosses its end is moved to the start before sorting, so it is sorted in one piece |
+| Clearing a view (`RB_BeginDrawingView`, `tr_backend.c`) | `glClear` of depth, and of colour with `r_fastsky`, inside the view's scissor | One triangle over the view at depth 1 (`ViewClear.metal`), because a Metal pass clears only its whole target |
+| Drawing the world (`R_RenderView`, `tr_main.c`; `RB_RenderDrawSurfList`, `tr_backend.c`) | One thread, or the back end on a second with `r_smp` | With `com_parallel 1` the leaf marking and the culling of the walk's surfaces are split into ranges that run at once, and the frame's last long render pass is recorded in up to four pieces at once (Metal 4's suspending and resuming encoders); the draw list and the pixels are the same as with `com_parallel 0` (T10.7) |
+| `r_speeds` (`R_PerformanceCounters`, `tr_cmds.c`) | Counts overdraw with the stencil buffer, models, and flares | Overdraw (`dc`), models' culls and flares print 0 until their phases: there is no stencil count, models are Phase 11 and flares too |
 
 ## Harness-only changes
 
@@ -239,6 +249,9 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `assets_textures.c` stands in for OpenGL: `qglTexImage2D` and `qglTexParameter*` write what they are given, and there is no second texture unit | `tr_image.c`'s output is what it gives OpenGL (T9.2) |
 | `assets_shaders.c` makes 2 × 2 black lightmaps, an empty back end, and a `CIN_PlayCinematic` that returns 0; `RE_RegisterShaderNoMip` and `R_FindShader` are reached under other names where `assets_materials.c` includes `tr_shader.c` | `tr_shader.c`'s output is the shaders it finishes (T9.3); lightmaps' texels and films are later phases' |
 | `assets_stages.c` includes `tr_noise.c`, `tr_shade_calc.c` and `tr_shade.c`, with `rand` and `srand` as the Windows C library's, clears `tess.svars` before each stage, and sets the entity, viewer and `tr.identityLight` itself | The stage maths' output is each vertex's colour and coordinates (T9.4); id would keep what the last stage left, and the world, the view and overbright light are later phases' |
+| `tr_main.c`'s `SWAP_DRAW_SURF` swaps whole `drawSurf_t`s, and its size check expects two pointers | A `drawSurf_t` is a sort key and a pointer: 8 bytes on id's machines and 16 on arm64, where the macro's two `int`s swap only half of each |
+| `assets_world.c` sets `max_polys` and `max_polyverts` to `tr_init.c`'s minimums and gives the scene's polygons fixed arrays | `R_Init` sets them from `r_maxpolys` and `r_maxpolyverts`, whose defaults are those minimums |
+| `assets_view.c` writes the sorted list where `R_AddDrawSurfCmd` would queue it, and `assets_world.c` replaces `GLimp_LogComment` and the clock | The trace is the list; there is no back end |
 | The retail material capture restarts the shader list every 400 names | Keeps it under `MAX_SHADERS` and the images under `MAX_DRAWIMAGES`, as a level does |
 | Folders are read in name order | Otherwise listings depend on the disk |
 | `idcapture-movement` builds the game's `bg_pmove.c`, `bg_slidemove.c`, `bg_misc.c` and `q_math.c` as `qvmfloat.py` stages them: every float literal single, the constant expressions lcc folds written as the float they make, `sin`, `cos`, `atan2` and `sqrt` taken in double and rounded back as the engine's system calls do | The retail game is bytecode, whose arithmetic is all single precision; compiled natively, clang would keep `double` and give other bits |
@@ -263,6 +276,7 @@ These are ours, made by `patches/` and the build options, and are not difference
 | Injected clock, injected seed, `sq3_*` commands | Repeatable captures |
 | With an injected seed the client starts neither renderer nor sound | `sq3_network` needs the client's code, not its window |
 | `sq3_realtime` writes `cls.realtime` | T9.6 draws the main menu at the time the reference's screenshot was drawn (`screen.py`) |
+| `sq3_view` draws one view of the world with `RE_RenderScene` and takes a screenshot of it | T10.5 compares the port's views of q3dm1 with ioquake3's; `screen.py` runs the views from a config file because the client keeps only 32 `+` commands, and sets `r_fastsky 1`, `sv_pure 0` and `bot_enable 0` |
 
 ## To check when its phase arrives
 

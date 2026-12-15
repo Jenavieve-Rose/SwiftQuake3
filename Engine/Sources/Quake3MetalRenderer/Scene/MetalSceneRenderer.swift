@@ -84,6 +84,29 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// The loaded map's name without its folder and extension (`tr.world->baseName`), for levelshots.
     var worldBaseName: String?
 
+    /// How the world is loaded and drawn: `r_subdivisions`, `r_vertexLight`, `r_fastsky` and the rest.
+    ///
+    /// A change to a loading setting takes effect at the next map; the others at the next view.
+    public var worldSettings = WorldSettings()
+
+    /// The loaded map's renderer data, or `nil` before `loadWorld` (`tr.world`).
+    var world: RenderWorld?
+
+    /// The models the client registered and the map's brush models, by handle (`tr.models`).
+    var models = RenderModels()
+
+    /// The frame's scenes: entities, lights and polygons.
+    var scene = SceneLists()
+
+    /// Turns each scene into a sorted list of draw surfaces.
+    var frontEnd = ViewFrontEnd(settings: WorldSettings())
+
+    /// The display gamma the renderer's ramp was last made for (`r_gamma`), or `nil` before the first.
+    var rampGamma: Float?
+
+    /// The texels the last frame's textures hold, which `r_speeds 1` prints as `mtex`.
+    var lastImageBytes = 0
+
     /// Makes the renderer's lasting parts: the texture cache, the pipelines and the frame encoder.
     ///
     /// - Parameters:
@@ -118,6 +141,7 @@ public final class MetalSceneRenderer: SceneRenderer {
             materials.startCinematic = { _ in nil }
             planner = FramePlanner(
                 registry: materials, identityLight: textures.mappings.identityLight, milliseconds: milliseconds)
+            setDisplayRamp(textures.mappings)
             self.materials = materials
             isRegistered = true
             try sendToGPU()
@@ -172,10 +196,25 @@ public final class MetalSceneRenderer: SceneRenderer {
         }
         cache.removeAll()
         materials = nil
+        world = nil
+        models.reset()
+        scene.beginFrame()
+        frontEnd = ViewFrontEnd(settings: worldSettings)
         planner = nil
         fonts.removeAll()
         _ = commands.takeCommands()
         isRegistered = false
+    }
+
+    /// Sets the final pass's ramp from colour mappings (`R_SetColorMappings`, `GLimp_SetGamma`).
+    ///
+    /// Without a device ramp (`deviceSupportsGamma` off) the frame is shown as it is, as id left the display
+    /// alone then.
+    ///
+    /// - Parameter mappings: The mappings, whose gamma table includes the overbright shift.
+    func setDisplayRamp(_ mappings: ColorMappings) {
+        renderer.displayRamp = textureSettings.deviceSupportsGamma ? mappings.gammaTable : Array(0...255)
+        rampGamma = textureSettings.gamma
     }
 
     /// Sends what registrations made since the last call to the GPU: new textures, and pipelines for new keys.

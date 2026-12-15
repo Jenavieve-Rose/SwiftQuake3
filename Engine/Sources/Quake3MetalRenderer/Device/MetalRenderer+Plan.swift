@@ -51,15 +51,23 @@ extension MetalRenderer {
                 plan, slot: slotIndex, into: commandBuffer, uniforms: uniforms, textures: textures, registry: registry)
             if plan.isShown {
                 target = surface.nextTarget()
-                if let target { try screenPass.encode(into: commandBuffer, target: target.texture) }
+                if let target {
+                    let uniforms = try slots[slotIndex].push(ScreenUniforms(ramp: displayRamp))
+                    let screenPass = screenPass
+                    try encoder.recordTail(main: commandBuffer, slot: slotIndex) { buffer throws(EngineError) in
+                        try screenPass.encode(into: buffer, target: target.texture, uniforms: uniforms)
+                    }
+                }
             }
         } catch {
+            encoder.abandonLanes(slot: slotIndex)
             commandBuffer.endCommandBuffer()
             queue.signalEvent(frameEvent, value: frameNumber)
             throw error
         }
-        commandBuffer.endCommandBuffer()
-        submit(commandBuffer, drawable: target?.drawable)
+        encoder.finish(main: commandBuffer, slot: slotIndex) { buffers in
+            submit(buffers, drawable: target?.drawable)
+        }
         statistics.framesDrawn += 1
         if plan.isShown && target == nil { statistics.framesNotShown += 1 }
         guard let request = plan.screenshot?.request else { return nil }

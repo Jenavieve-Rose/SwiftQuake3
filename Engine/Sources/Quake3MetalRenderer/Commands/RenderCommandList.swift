@@ -94,6 +94,10 @@ public enum RenderCommand: Equatable, Sendable {
     /// Reads the frame back for a screenshot where the command falls (`RC_SCREENSHOT`, `R_TakeScreenshot`).
     case screenshot(ScreenshotRequest)
 
+    /// Draws a 3D view: its sorted draw surfaces, which the planner reads from the front end's list
+    /// (`RC_DRAW_SURFS`, `R_AddDrawSurfCmd`).
+    case drawSurfaces(RenderedView)
+
     /// The size id's 32-bit build gave the command in its list, in bytes.
     var size: Int {
         switch self {
@@ -102,6 +106,8 @@ public enum RenderCommand: Equatable, Sendable {
         case .drawBuffer: 8
         case .swapBuffers: 4
         case .screenshot: 28
+        // The id, the refdef (408 bytes), the view's parameters (492), and the surfaces' pointer and count.
+        case .drawSurfaces: 912
         case .stretchRaw, .uploadCinematic: 0
         }
     }

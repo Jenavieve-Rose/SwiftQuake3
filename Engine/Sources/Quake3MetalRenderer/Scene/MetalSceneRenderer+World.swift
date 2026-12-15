@@ -1,15 +1,23 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+import Quake3Assets
 import Quake3Client
 public import Quake3Foundation
 public import Quake3Game
 
-/// The world, models, skins and the scene, answered by the stand-in until chunks 10.1 to 11.7 draw them.
+/// The world, models and the scene: the world and the scene are drawn by the Metal renderer (Phase 10), while
+/// model files, skins, tags and marks are answered by the stand-in until Phase 11.
 extension MetalSceneRenderer {
     /// Returns a model's handle, as id's `RE_RegisterModel` numbers them.
     ///
+    /// The stand-in reads the file; the renderer keeps the same handles for drawing.
+    ///
     /// - Parameter name: The model's path, or `*n` for the map's nth inline model.
     /// - Returns: The handle, or 0 when it can't be loaded.
-    public func registerModel(_ name: String) -> Int32 { stand.registerModel(name) }
+    public func registerModel(_ name: String) -> Int32 {
+        let handle = stand.registerModel(name)
+        let drawn = models.register(name, exists: handle != 0)
+        return isRegistered ? drawn : handle
+    }
 
     /// Returns a skin's handle (`RE_RegisterSkin`).
     ///
@@ -17,7 +25,9 @@ extension MetalSceneRenderer {
     /// - Returns: The handle, or 0.
     public func registerSkin(_ name: String) -> Int32 { stand.registerSkin(name) }
 
-    /// Loads a map for its entities, inline models and visibility (`RE_LoadWorldMap`); drawing it is chunk 10.1.
+    /// Loads a map: its entities, inline models and visibility, and everything that draws it (`RE_LoadWorldMap`).
+    ///
+    /// The lightmaps become textures and the map's materials are found; both go to the GPU before this returns.
     ///
     /// - Parameter name: The BSP file's path.
     /// - Throws: `EngineError.drop(_:)` when a world is loaded already, or the file is missing or damaged.
@@ -26,18 +36,46 @@ extension MetalSceneRenderer {
         // COM_SkipPath, then COM_StripExtension, which cuts at the first dot.
         let file = name.split(separator: "/", omittingEmptySubsequences: false).last.map(String.init) ?? name
         worldBaseName = String(file.prefix { $0 != "." })
+        guard var materials else { return }
+        let map: BSPFile
+        do {
+            map = try assets.map(at: name)
+        } catch {
+            throw .drop("RE_LoadWorldMap: \(name): \(error)")
+        }
+        let loaded = try RenderWorld(map: map, name: name, materials: &materials, settings: worldSettings)
+        self.materials = materials
+        notices += loaded.notices
+        world = loaded
+        models.addBrushModels(count: loaded.submodels.count)
+        frontEnd.settings = worldSettings
+        frontEnd.load(loaded)
+        try sendToGPU()
     }
 
     /// Notes the world's visibility for the next scenes (`R_SetWorldVisData`).
     public func setWorldVisibility() { stand.setWorldVisibility() }
 
     /// Empties the scene (`RE_ClearScene`).
-    public func clearScene() { stand.clearScene() }
+    public func clearScene() {
+        stand.clearScene()
+        scene.clearScene()
+    }
 
     /// Adds an entity to the scene (`RE_AddRefEntityToScene`).
     ///
+    /// A bad entity type stops the game, after the call, as id's `ERR_DROP` did.
+    ///
     /// - Parameter entity: The entity.
-    public func addEntity(_ entity: RenderEntity) { stand.addEntity(entity) }
+    public func addEntity(_ entity: RenderEntity) {
+        stand.addEntity(entity)
+        guard isRegistered else { return }
+        do {
+            try scene.add(entity)
+        } catch {
+            pendingError = error
+        }
+    }
 
     /// Adds polygons to the scene (`RE_AddPolyToScene`).
     ///
@@ -48,14 +86,22 @@ extension MetalSceneRenderer {
     ///   - count: The polygons.
     public func addPolygons(shader: Int32, vertexCount: Int32, vertices: [PolygonVertex], count: Int32) {
         stand.addPolygons(shader: shader, vertexCount: vertexCount, vertices: vertices, count: count)
+        guard isRegistered else { return }
+        let used = Array(vertices.prefix(Int(max(vertexCount, 0)) * Int(max(count, 0))))
+        notices += scene.addPolygons(
+            material: shader, vertexCount: Int(vertexCount), vertices: used, fogs: world?.fogs ?? [])
     }
 
-    /// Returns the light at a point of the world (`R_LightForPoint`).
+    /// Returns the light at a point of the world (`R_LightForPoint`, `tr_light.c`).
     ///
     /// - Parameter point: The point.
     /// - Returns: The ambient and directed light, the light's direction, and whether the world has a light grid.
     public func light(at point: Vector3) -> (ambient: Vector3, directed: Vector3, direction: Vector3, isFound: Bool) {
-        stand.light(at: point)
+        _ = stand.light(at: point)
+        guard let grid = world?.lightGrid else { return (.zero, .zero, .zero, false) }
+        let light = EntityLighting.sample(
+            grid, at: point, ambientScale: worldSettings.ambientScale, directedScale: worldSettings.directedScale)
+        return (light.ambient, light.directed, light.direction, true)
     }
 
     /// Adds a dynamic light to the scene (`RE_AddLightToScene`, `RE_AddAdditiveLightToScene`).
@@ -67,12 +113,33 @@ extension MetalSceneRenderer {
     ///   - isAdditive: Whether it adds without the usual scaling.
     public func addLight(at origin: Vector3, intensity: Float, colour: Vector3, isAdditive: Bool) {
         stand.addLight(at: origin, intensity: intensity, colour: colour, isAdditive: isAdditive)
+        guard isRegistered else { return }
+        scene.add(DynamicLight(origin: origin, radius: intensity, colour: colour, isAdditive: isAdditive))
     }
 
-    /// Draws the scene (`RE_RenderScene`); chunks 10.6 and 11.1 draw it, until then nothing is drawn.
+    /// Draws the scene (`RE_RenderScene`): the front end sorts what the view sees, and the frame's commands
+    /// gain the view for the back end.
+    ///
+    /// A scene without a world that asks for one stops the game after the call, as id's `ERR_DROP` did.
     ///
     /// - Parameter view: What it is seen from.
-    public func renderScene(_ view: RenderView) { stand.renderScene(view) }
+    public func renderScene(_ view: RenderView) {
+        stand.renderScene(view)
+        guard isRegistered, let materials else { return }
+        defer { scene.clearScene() }
+        // The front end reads its cvars at each view, as id's does.
+        frontEnd.settings = worldSettings
+        do {
+            let rendered = try frontEnd.render(
+                view, scene: scene, world: world, materials: materials, models: models,
+                screenHeight: Int32(renderer.targets.size.height))
+            notices += frontEnd.takeNotices()
+            if let rendered { commands.add(.drawSurfaces(rendered)) }
+        } catch {
+            notices += frontEnd.takeNotices()
+            pendingError = error
+        }
+    }
 
     /// Returns the pieces of the world's surfaces a mark falls on (`R_MarkFragments`).
     ///

@@ -79,19 +79,19 @@ struct MainMenuCapture {
         return MainMenuCapture(width: image.width, height: image.height, realTime: realTime, pixels: image.pixels)
     }
 
-    /// Writes the port's frame beside the reference as `main-menu-port.tga`, to look at when the test fails.
+    /// Writes a port's frame beside the reference, to look at when a probe fails.
     ///
     /// - Parameters:
     ///   - pixels: The frame as red, green, blue and alpha bytes, rows top first.
     ///   - width: Its width in pixels.
     ///   - height: Its height in pixels.
+    ///   - name: The file's name in `Reference/captures`.
     /// - Throws: `EngineError` or a file error when it can't be written.
-    static func save(_ pixels: [UInt8], width: Int, height: Int) throws {
+    static func save(_ pixels: [UInt8], width: Int, height: Int, as name: String = "main-menu-port.tga") throws {
         let shot = Screenshot(
-            request: ScreenshotRequest(path: "main-menu-port.tga", format: .targa), width: width, height: height,
-            pixels: pixels)
+            request: ScreenshotRequest(path: name, format: .targa), width: width, height: height, pixels: pixels)
         let file = try shot.file(gammaTable: Array(0...255), overbrightBits: 0)
-        try Data(file).write(to: folder.appending(path: "main-menu-port.tga"))
+        try Data(file).write(to: folder.appending(path: name))
     }
 }
 

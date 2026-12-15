@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+import Foundation
 import Quake3Assets
 import Quake3Client
 import Quake3Commands
@@ -142,21 +143,46 @@ extension MetalSceneRenderer {
             pendingError = .fatal("RE_BeginFrame: Stereo is disabled, but stereoFrame was \(stereoFrame)")
             return
         }
+        // RE_BeginFrame: a changed r_gamma remakes the colour mappings' ramp.
+        if rampGamma != textureSettings.gamma { setDisplayRamp(ColorMappings(settings: textureSettings)) }
         commands.add(.drawBuffer)
     }
 
     /// Ends the frame: plans its commands, draws them and shows the frame (`RE_EndFrame`, `R_IssueRenderCommands`).
     ///
-    /// A screenshot the frame took is written to its file.
+    /// A screenshot the frame took is written to its file. The frame drains its own autorelease pool, which
+    /// catches the encoders and descriptors Metal autoreleases: a game thread, an actor's included, drains none,
+    /// and without it every frame would keep them (A10.1).
     public func endFrame() {
         guard isRegistered else { return }
+        autoreleasepool { finishFrame() }
+    }
+
+    /// Plans, draws and shows the frame that ``endFrame()`` ends, keeping any error for ``takeError()``.
+    private func finishFrame() {
         commands.add(.swapBuffers)
         _ = standRecording.takeLines()
         do {
             try sendToGPU()
+            defer {
+                // R_ToggleSmpFrame: the next frame's scenes start empty.
+                scene.beginFrame()
+                frontEnd.beginFrame()
+            }
+            if let report = speedsReport(imageBytes: lastImageBytes) { notices.append(report) }
             guard var planner, let materials else { return }
+            planner.drawSurfaces = frontEnd.drawSurfaces
+            planner.polygons = scene.polygons
+            planner.world = world
+            planner.worldSettings = worldSettings
+            planner.screenSize = SIMD2(renderer.targets.size.width, renderer.targets.size.height)
+            encoder.polygonOffset = (worldSettings.offsetFactor, worldSettings.offsetUnits)
+            encoder.isParallel = worldSettings.isParallel
             let plan = try planner.plan(commands.takeCommands())
+            planner.drawSurfaces = []
+            planner.polygons = []
             self.planner = planner
+            if worldSettings.speeds == 1 { lastImageBytes = Self.imageBytes(of: plan, registry: materials.textures) }
             if let shot = try renderer.drawFrame(
                 plan, encoder: encoder, textures: cache, registry: materials.textures)
             {

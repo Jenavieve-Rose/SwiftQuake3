@@ -19,7 +19,7 @@ final class StageKernelHarness {
     static let vertexCapacity = 64
 
     /// The number of values `shaderLayouts` writes.
-    static let layoutCount = 50
+    static let layoutCount = 57
 
     /// The renderer whose queue runs the kernel.
     let renderer: MetalRenderer

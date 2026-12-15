@@ -30,6 +30,9 @@ public final class TextureCache {
     /// The set that keeps every texture resident.
     let residency: any MTLResidencySet
 
+    /// Each handle's ``TextureWindow``, indexed by handle: the identity but for lightmaps in an atlas page.
+    let windows: any MTLBuffer
+
     /// Cinematic textures a new size replaced, each kept until the GPU has finished the frame numbered with it.
     ///
     /// Metal 4 command buffers don't keep their resources alive, so a texture a frame in flight samples must
@@ -65,9 +68,16 @@ public final class TextureCache {
         guard let commandBuffer = device.makeCommandBuffer(), let finished = device.makeSharedEvent() else {
             throw EngineError.fatal("Couldn't make the texture cache's command buffer")
         }
+        let length = TextureRegistry.maximumCount * MemoryLayout<TextureWindow>.stride
+        guard let windows = device.makeBuffer(length: length, options: .storageModeShared) else {
+            throw EngineError.fatal("Couldn't make the texture cache's windows")
+        }
+        windows.label = "Texture windows"
         self.commandBuffer = commandBuffer
         self.finished = finished
+        self.windows = windows
         renderer.queue.addResidencySet(residency)
+        removeAll()
     }
 
     deinit {
@@ -92,7 +102,17 @@ public final class TextureCache {
         samplers.sampler(for: entry, mode: mode)
     }
 
+    /// The largest side of a lightmap atlas page, in texels: 256 lightmaps of 128 × 128.
+    static let atlasSide = 2_048
+
+    /// A Boolean value that indicates whether lightmaps go into atlas pages; `false` gives each a texture of its
+    /// own, as id did, which tests compare the atlas with.
+    var packsLightmaps = true
+
     /// Makes textures for a batch of levels and copies the levels into them, then waits for the GPU.
+    ///
+    /// Lightmaps go into atlas pages (``LightmapAtlas``), and their handles name the page with a window into it;
+    /// every other texture is a texture of its own.
     ///
     /// - Parameter uploads: Levels from ``TextureRegistry/takePendingUploads()``.
     /// - Throws: `EngineError.fatal` when Metal can't make a texture or the GPU doesn't finish.
@@ -103,45 +123,63 @@ public final class TextureCache {
         guard let staging = device.makeBuffer(length: size, options: .storageModeShared) else {
             throw EngineError.fatal("Couldn't make a buffer of \(size) bytes for textures")
         }
-        var made: [(TextureHandle, any MTLTexture)] = []
+        let atlas = LightmapAtlas(packsLightmaps ? uploads : [], largestSide: Self.atlasSide)
+        let pages = try atlas.pageSides.map { side throws(EngineError) in try Self.makePage(device, side: side) }
+        var made: [any MTLTexture] = pages
+        var placed: [(TextureHandle, any MTLTexture, TextureWindow)] = []
         var offset = 0
         var copies: [LevelCopy] = []
-        for (handle, upload) in uploads {
-            let texture = try Self.makeTexture(device, for: upload)
-            made.append((handle, texture))
-            for (level, image) in upload.levels.enumerated() {
-                image.pixels.withUnsafeBytes { bytes in
-                    if let base = bytes.baseAddress {
-                        unsafe (staging.contents() + offset).copyMemory(from: base, byteCount: bytes.count)
-                    }
+        func stage(_ image: ImageData, level: Int, into texture: any MTLTexture, at origin: SIMD2<Int>) {
+            image.pixels.withUnsafeBytes { bytes in
+                if let base = bytes.baseAddress {
+                    unsafe (staging.contents() + offset).copyMemory(from: base, byteCount: bytes.count)
                 }
-                copies.append(
-                    LevelCopy(offset: offset, level: level, width: image.width, height: image.height, texture: texture))
-                offset += image.pixels.count
+            }
+            copies.append(
+                LevelCopy(
+                    offset: offset, level: level, width: image.width, height: image.height, origin: origin,
+                    texture: texture))
+            offset += image.pixels.count
+        }
+        for (handle, upload) in uploads {
+            if let cell = atlas.cells[handle] {
+                stage(upload.levels[0], level: 0, into: pages[cell.page], at: cell.origin)
+                placed.append((handle, pages[cell.page], cell.window))
+            } else {
+                let texture = try Self.makeTexture(device, for: upload)
+                made.append(texture)
+                for (level, image) in upload.levels.enumerated() {
+                    stage(image, level: level, into: texture, at: .zero)
+                }
+                placed.append((handle, texture, .identity))
             }
         }
         // Metal 4 runs a command only on resident memory: the staging buffer stays in the set while it is read.
-        residency.addAllocations([staging] + made.map(\.1))
+        residency.addAllocations([staging] + made)
         residency.commit()
         try copy(copies, from: staging)
         residency.removeAllocation(staging)
         residency.commit()
-        for (handle, texture) in made {
+        for (handle, texture, window) in placed {
             if textures.count <= handle.rawValue {
                 textures += Array(repeating: nil, count: handle.rawValue + 1 - textures.count)
             }
             textures[handle.rawValue] = texture
+            setWindow(window, for: handle)
         }
     }
 
-    /// Lets every texture go, the cinematics' included, once the cache's own copies have finished.
+    /// Lets every texture go, the cinematics' included, once the cache's own copies have finished, and puts every
+    /// window back to the identity.
     ///
     /// Frames that draw with the textures are the renderer's: wait for them first
     /// (``MetalRenderer/waitUntilIdle()``), as ``MetalSceneRenderer`` does when a registration ends.
     public func removeAll() {
         _ = finished.wait(untilSignaledValue: submissions, timeoutMS: MetalRenderer.gpuTimeout)
         residency.removeAllAllocations()
+        residency.addAllocation(windows)
         residency.commit()
+        for index in 0..<TextureRegistry.maximumCount { setWindow(.identity, for: TextureHandle(rawValue: index)) }
         textures = []
         retired = []
     }
@@ -159,6 +197,9 @@ public final class TextureCache {
 
         /// The height in texels.
         let height: Int
+
+        /// Where its top-left texel goes in the texture.
+        let origin: SIMD2<Int>
 
         /// The texture it goes into.
         let texture: any MTLTexture
@@ -181,7 +222,7 @@ public final class TextureCache {
                     sourceBytesPerImage: copy.width * copy.height * 4,
                     sourceSize: MTLSize(width: copy.width, height: copy.height, depth: 1),
                     destinationTexture: copy.texture, destinationSlice: 0, destinationLevel: copy.level,
-                    destinationOrigin: MTLOrigin(x: 0, y: 0, z: 0))
+                    destinationOrigin: MTLOrigin(x: copy.origin.x, y: copy.origin.y, z: 0))
             }
             encoder.endEncoding()
         }

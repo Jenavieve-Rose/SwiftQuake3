@@ -31,7 +31,7 @@ public struct FramePlanner {
     public var milliseconds: () -> Int
 
     /// The colour of the next pictures as bytes (`backEnd.color2D`).
-    private var colour: SIMD4<UInt8> = [255, 255, 255, 255]
+    var colour: SIMD4<UInt8> = [255, 255, 255, 255]
 
     /// A Boolean value that indicates whether 2D drawing has started this frame (`backEnd.projection2D`).
     var isTwoDimensional = false
@@ -43,13 +43,43 @@ public struct FramePlanner {
     var batchMaterial: MaterialHandle?
 
     /// The batch's material time (`tess.shaderTime`).
-    private var batchTime: Float = 0
+    var batchTime: Float = 0
 
     /// The batch's vertices.
-    private var batchVertices: [SurfaceVertex] = []
+    var batchVertices: [SurfaceVertex] = []
 
     /// The batch's indices.
-    private var batchIndices: [UInt32] = []
+    var batchIndices: [UInt32] = []
+
+    /// Where the open batch is drawn: its view, its entity's space and its stages' entity; `nil` in 2D.
+    var batchPlacement: BatchPlacement?
+
+    /// The dynamic lights that touch the open batch's surfaces, one bit for each (`tess.dlightBits`).
+    var batchLights = 0
+
+    /// The space of the entity the draw list is on (`backEnd.or`), for patches' level of detail.
+    var batchOrientation = Orientation.world(viewOrigin: .zero)
+
+    /// What the back end counted in the last plan, for `r_speeds` (`backEnd.pc`).
+    public internal(set) var speeds = BackEndSpeeds()
+
+    /// The polygons of the frame's scenes, which draw surfaces name by index.
+    public var polygons: [ScenePolygon] = []
+
+    /// The view being drawn's lights, in the space of the entity being drawn (`R_TransformDlights`).
+    var viewLights: [DynamicLight] = []
+
+    /// Every view's draw surfaces, as the front end sorted them; a draw-surfaces command names its range.
+    public var drawSurfaces: [DrawSurface] = []
+
+    /// The world being drawn, if a map is loaded.
+    public var world: RenderWorld?
+
+    /// How the world is drawn: `r_lodCurveError`, `r_fastsky` and the rest.
+    public var worldSettings = WorldSettings()
+
+    /// The size of the screen in pixels, which turns id's bottom-up viewports into Metal's top-down ones.
+    public var screenSize = SIMD2<Int>(640, 480)
 
     /// The plan being made.
     var frame = FramePlan()
@@ -78,7 +108,8 @@ public struct FramePlanner {
     /// - Returns: The plan.
     /// - Throws: `EngineError.drop` for a stage id's back end stopped the game at.
     public mutating func plan(_ commands: [RenderCommand]) throws(EngineError) -> FramePlan {
-        frame = FramePlan()
+        frame.removeAll()
+        speeds = BackEndSpeeds()
         for command in commands {
             switch command {
             case .setColour(let rgba):
@@ -94,6 +125,7 @@ public struct FramePlanner {
                 frame.isShown = true
             case .stretchRaw(let rectangle, let picture): try drawRaw(picture, over: rectangle)
             case .uploadCinematic(let picture): try upload(picture)
+            case .drawSurfaces(let view): try drawSurfaces(view)
             case .screenshot(let request):
                 // RB_TakeScreenshotCmd reads the frame without drawing the open batch first.
                 frame.screenshot = (request, frame.draws.count)
@@ -143,11 +175,12 @@ public struct FramePlanner {
     /// Starts a batch of a material (`RB_BeginSurface`).
     ///
     /// - Parameter handle: The material asked for; the batch draws its remapping, if any.
-    private mutating func begin(_ handle: MaterialHandle) {
+    mutating func begin(_ handle: MaterialHandle) {
         let material = registry[registry[handle].remapped ?? handle]
         batchMaterial = material.handle
-        batchVertices = []
-        batchIndices = []
+        batchLights = 0
+        batchVertices.removeAll(keepingCapacity: true)
+        batchIndices.removeAll(keepingCapacity: true)
         batchTime = time - material.timeOffset
         if material.clampTime != 0 && batchTime >= material.clampTime { batchTime = material.clampTime }
     }
@@ -159,13 +192,21 @@ public struct FramePlanner {
     mutating func endBatch() throws(EngineError) {
         guard let handle = batchMaterial, !batchIndices.isEmpty else { return }
         defer {
-            batchVertices = []
-            batchIndices = []
+            batchVertices.removeAll(keepingCapacity: true)
+            batchIndices.removeAll(keepingCapacity: true)
+            batchLights = 0
         }
         let material = registry[handle]
-        // The world's entity in 2D is backEnd.entity2D, which id never fills: every field is 0.
-        let entity = StageEntity(colour: .zero, lightDirection: .zero)
-        let scene = StageScene(time: batchTime, identityLight: identityLight, viewOrigin: .zero, entity: entity)
+        speeds.batches += 1
+        speeds.vertices += batchVertices.count
+        speeds.indexes += batchIndices.count
+        speeds.totalIndexes += batchIndices.count * material.unfoggedPassCount
+        // The sky draws nothing with r_fastsky, and its own way from Phase 11 (RB_StageIteratorSky).
+        if batchPlacement != nil && material.iterator == .sky { return }
+        let placement = batchPlacement ?? .twoDimensional
+        let scene = StageScene(
+            time: batchTime, identityLight: identityLight, viewOrigin: placement.viewOrigin,
+            worldViewOrigin: placement.worldViewOrigin, entity: placement.entity)
         let vertexStart = frame.vertices.count
         let indexStart = frame.indices.count
         frame.vertices += batchVertices
@@ -180,15 +221,17 @@ public struct FramePlanner {
                     writesDepth: stage.writesDepth, depthTest: stage.depthTest, culling: material.culling,
                     texture0: texture, texture1: stage.secondBundle.map { boundTexture($0).texture },
                     film: film, vertices: vertexStart..<frame.vertices.count,
-                    indices: indexStart..<frame.indices.count))
+                    indices: indexStart..<frame.indices.count, transform: placement.transform,
+                    view: placement.view, hasPolygonOffset: material.hasPolygonOffset))
         }
+        if batchLights != 0, batchPlacement != nil { try addLightPasses(material, vertexStart: vertexStart) }
     }
 
     /// Returns the texture a bundle shows at the batch's time (`R_BindAnimatedImage`, `tr_shade.c`).
     ///
     /// - Parameter bundle: The bundle.
     /// - Returns: The texture, and the cinematic to run first when a film plays in it.
-    private func boundTexture(_ bundle: TextureBundle) -> (texture: TextureHandle, film: Int?) {
+    func boundTexture(_ bundle: TextureBundle) -> (texture: TextureHandle, film: Int?) {
         let textures = bundle.textures
         // GL_Bind falls back to the default image for a stage without one.
         guard let first = textures.first else { return (registry.textures.builtIn.defaultTexture, nil) }
@@ -199,4 +242,38 @@ public struct FramePlanner {
         if index < 0 { index = 0 }
         return (textures[Int(index) % textures.count], nil)
     }
+}
+
+/// What the back end counts for `r_speeds` (`backEndCounters_t`, `tr_local.h`).
+///
+/// ``FramePlanner`` zeroes them as it starts a plan and counts as it batches, so after a plan they describe that
+/// frame. id printed them at the next frame's end, which the scene renderer keeps.
+///
+/// ```swift
+/// let triangles = planner.speeds.indexes / 3
+/// ```
+public struct BackEndSpeeds: Equatable, Sendable {
+    /// The batches drawn (`c_shaders`).
+    public var batches = 0
+
+    /// The draw surfaces of every 3D view (`c_surfaces`).
+    public var surfaces = 0
+
+    /// The points of every batch (`c_vertexes`).
+    public var vertices = 0
+
+    /// The indexes of every batch (`c_indexes`).
+    public var indexes = 0
+
+    /// The indexes of every batch times its passes, dynamic lights' passes added (`c_totalIndexes`).
+    public var totalIndexes = 0
+
+    /// The points dynamic lights were projected onto (`c_dlightVertexes`).
+    public var lightVertices = 0
+
+    /// The indexes dynamic lights' passes drew (`c_dlightIndexes`).
+    public var lightIndexes = 0
+
+    /// Creates zeroed counters.
+    public init() {}
 }

@@ -33,6 +33,9 @@ struct MaterialDraw {
     /// The colour and alpha of every vertex.
     var colour: SIMD4<Float>
 
+    /// The first texture's coordinates at every vertex.
+    var texture = SIMD2<Float>.zero
+
     /// Returns the three corners of a triangle that covers the whole target.
     ///
     /// Clip space is the world here: the corners are at (−1, −1), (−1, 3) and (3, −1), which go round clockwise on
@@ -41,7 +44,7 @@ struct MaterialDraw {
     /// - Returns: The corners.
     func corners() -> [MaterialVertex] {
         let points: [SIMD2<Float>] = isClockwise ? [[-1, -1], [-1, 3], [3, -1]] : [[-1, -1], [3, -1], [-1, 3]]
-        return points.map { MaterialVertex(position: SIMD3($0, depth), colour: colour) }
+        return points.map { MaterialVertex(position: SIMD3($0, depth), texture0: texture, colour: colour) }
     }
 }
 
@@ -104,20 +107,27 @@ final class MaterialDrawHarness {
     ///   - renderer: The renderer to draw with.
     ///   - first: The first texture's texel, red, green, blue and alpha.
     ///   - second: The second texture's texel.
+    ///   - firstPage: The first texture's texels, a square top row first, in place of `first`; sampled nearest.
+    ///   - firstWindow: Where the first texture lies in `firstPage`.
     /// - Throws: `EngineError` or Metal's error when something can't be made.
-    init(renderer: MetalRenderer, first: SIMD4<UInt8> = [255, 255, 255, 255], second: SIMD4<UInt8>) throws {
+    init(
+        renderer: MetalRenderer, first: SIMD4<UInt8> = [255, 255, 255, 255], second: SIMD4<UInt8>,
+        firstPage: [SIMD4<UInt8>]? = nil, firstWindow: TextureWindow = .identity
+    ) throws {
         self.renderer = renderer
         let device = renderer.device
         pipelines = try MaterialPipelines(renderer: renderer)
         colour = try Self.texture(device, size: Self.size, format: .rgba8Unorm, usage: .renderTarget)
         depth = try Self.texture(device, size: Self.size, format: .depth32Float, usage: .renderTarget)
-        let textures = try [first, second].map { texel in
-            let texture = try Self.texture(device, size: 1, format: .rgba8Unorm, usage: .shaderRead)
-            let bytes = [texel.x, texel.y, texel.z, texel.w]
+        let textures = try [firstPage ?? [first], [second]].map { texels in
+            let side = Int(Double(texels.count).squareRoot())
+            let texture = try Self.texture(device, size: side, format: .rgba8Unorm, usage: .shaderRead)
+            let bytes = texels.flatMap { [$0.x, $0.y, $0.z, $0.w] }
             bytes.withUnsafeBytes { buffer in
                 if let base = buffer.baseAddress {
                     unsafe texture.replace(
-                        region: MTLRegionMake2D(0, 0, 1, 1), mipmapLevel: 0, withBytes: base, bytesPerRow: 4)
+                        region: MTLRegionMake2D(0, 0, side, side), mipmapLevel: 0, withBytes: base,
+                        bytesPerRow: side * 4)
                 }
             }
             return texture
@@ -129,24 +139,31 @@ final class MaterialDrawHarness {
                 length: Self.vertexCapacity * MemoryLayout<MaterialVertex>.stride, options: .storageModeShared),
             let uniforms = device.makeBuffer(
                 length: MemoryLayout<MaterialUniforms>.stride, options: .storageModeShared),
+            let window = device.makeBuffer(
+                length: 2 * MemoryLayout<TextureWindow>.stride, options: .storageModeShared),
             let sampler = device.makeSamplerState(descriptor: samplerDescriptor),
             let finished = device.makeSharedEvent(), let commandBuffer = device.makeCommandBuffer()
         else { throw EngineError.fatal("Couldn't make the harness's buffers") }
         unsafe uniforms.contents().storeBytes(
             of: MaterialUniforms(clipFromWorld: matrix_identity_float4x4), as: MaterialUniforms.self)
+        unsafe window.contents().storeBytes(of: firstWindow, as: TextureWindow.self)
+        unsafe window.contents().storeBytes(
+            of: TextureWindow.identity, toByteOffset: MemoryLayout<TextureWindow>.stride, as: TextureWindow.self)
         let table = MTL4ArgumentTableDescriptor()
-        table.maxBufferBindCount = 2
+        table.maxBufferBindCount = 4
         table.maxTextureBindCount = 2
         table.maxSamplerStateBindCount = 2
         arguments = try device.makeArgumentTable(descriptor: table)
         arguments.setAddress(vertices.gpuAddress, index: 0)
         arguments.setAddress(uniforms.gpuAddress, index: 1)
+        arguments.setAddress(window.gpuAddress, index: 2)
+        arguments.setAddress(window.gpuAddress + UInt64(MemoryLayout<TextureWindow>.stride), index: 3)
         for (index, texture) in textures.enumerated() {
             arguments.setTexture(texture.gpuResourceID, index: index)
             arguments.setSamplerState(sampler.gpuResourceID, index: index)
         }
         residency = try device.makeResidencySet(descriptor: MTLResidencySetDescriptor())
-        residency.addAllocations([vertices, uniforms, colour, depth] + textures)
+        residency.addAllocations([vertices, uniforms, window, colour, depth] + textures)
         residency.commit()
         renderer.queue.addResidencySet(residency)
         allocator = try device.makeCommandAllocator(descriptor: MTL4CommandAllocatorDescriptor())

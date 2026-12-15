@@ -40,6 +40,20 @@ struct MaterialUniforms {
     metal::float4x4 clipFromWorld;
 };
 
+/// Where a texture lies in the texture it is drawn from, and the coordinates it keeps to there.
+///
+/// 32 bytes, 16-byte aligned. A lightmap packed into an atlas page clamps its coordinates to its own texel
+/// centres, which is what clamping to its edge did when it was a texture of its own, then scales and moves them
+/// into its cell. Every other texture has the identity: no clamp, scale 1, offset 0. `TextureWindow` in Swift has
+/// the same layout.
+struct TextureWindow {
+    /// The scale (x, y) and the offset (z, w) taking the texture's coordinates into the page's.
+    metal::float4 transform;
+
+    /// The lowest (x, y) and highest (z, w) coordinates, in the texture's own space.
+    metal::float4 bounds;
+};
+
 /// One vertex of a surface before any stage (`tess.xyz`, `tess.normal`, `tess.texCoords`, `tess.vertexColors`).
 ///
 /// 64 bytes: the position at 0, the normal at 16, the surface's coordinates at 32, the lightmap's at 40 and the
@@ -171,6 +185,14 @@ struct StageProgram {
 
     /// The two textures' coordinates.
     StageBundle bundles[2];
+};
+
+/// What the final pass reads besides the frame (`Screen.metal`): the display's ramp, which replaces 1.32b's hardware
+/// gamma ramp (`GLimp_SetGamma`).
+struct ScreenUniforms {
+    /// The shown level of each of the frame's 256 levels, 0 to 1: `r_gamma`'s curve, scaled by the overbright
+    /// bits and held at 1 (`ColorMappings.gammaTable`), or the identity when the display ramp is off.
+    float ramp[256];
 };
 
 #endif

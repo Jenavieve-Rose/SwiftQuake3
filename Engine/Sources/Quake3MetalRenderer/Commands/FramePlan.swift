@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Quake3Assets
+public import simd
 
 /// One stage of one batch, ready for the GPU: the stage maths' program, what to draw and how.
 ///
@@ -46,6 +47,18 @@ public struct StageDraw: Sendable {
 
     /// The batch's indices, as a range of ``FramePlan/indices``; each counts from the batch's first vertex.
     public var indices: Range<Int>
+
+    /// The index in the plan's ``FramePlan/transforms`` of the matrix from the batch's space to clip space;
+    /// `nil` for 2D, which uses the screen's matrix.
+    public var transform: Int?
+
+    /// The index in the plan's ``FramePlan/views`` of the 3D view the pass belongs to; `nil` for 2D, which
+    /// covers the whole screen.
+    public var view: Int?
+
+    /// A Boolean value that indicates whether the pass is pulled toward the viewer, for decals
+    /// (`polygonOffset`, `r_offsetFactor` and `r_offsetUnits`).
+    public var hasPolygonOffset = false
 }
 
 /// Everything one frame draws, worked out on the CPU from its command list.
@@ -64,6 +77,12 @@ public struct FramePlan: Sendable {
     /// The passes, in drawing order.
     public var draws: [StageDraw] = []
 
+    /// The matrices from each batch's space to clip space: one for each entity of each 3D view.
+    public var transforms: [simd_float4x4] = []
+
+    /// The 3D views, in the order their commands came.
+    public var views: [PlannedView] = []
+
     /// The films' frames to copy into their textures, in order.
     public var uploads: [CinematicUpload] = []
 
@@ -78,6 +97,18 @@ public struct FramePlan: Sendable {
 
     /// Creates an empty plan.
     public init() {}
+
+    /// Empties the plan, keeping its storage for the next frame.
+    mutating func removeAll() {
+        vertices.removeAll(keepingCapacity: true)
+        indices.removeAll(keepingCapacity: true)
+        draws.removeAll(keepingCapacity: true)
+        transforms.removeAll(keepingCapacity: true)
+        views.removeAll(keepingCapacity: true)
+        uploads.removeAll(keepingCapacity: true)
+        screenshot = nil
+        isShown = false
+    }
 }
 
 /// A film's frame to copy into its texture before a pass of the frame.
@@ -95,4 +126,25 @@ public struct CinematicUpload: Sendable {
     /// The number of the first pass that sees the new texels, or the count of ``FramePlan/draws`` when no pass
     /// follows.
     public var beforeDraw: Int
+}
+
+/// A 3D view of a frame: where on the screen it goes, and how it starts (`RB_BeginDrawingView`, `tr_backend.c`).
+///
+/// ``FramePlanner`` adds one for each draw-surfaces command. Before the view's first pass the encoder clears
+/// the depth inside the viewport, and the colour too when ``clearsColour`` is set; every pass of the view is
+/// drawn with the viewport and a scissor of the same rectangle.
+///
+/// ```swift
+/// let first = plan.views.first { $0.firstDraw == drawIndex }
+/// ```
+public struct PlannedView: Equatable, Sendable {
+    /// The viewport in pixels, from the top left of the screen: *x*, *y*, width and height.
+    public var viewport: SIMD4<Int>
+
+    /// A Boolean value that indicates whether the colour inside the viewport is cleared to black first, as
+    /// `r_fastsky` does for a view of the world.
+    public var clearsColour: Bool
+
+    /// The index in ``FramePlan/draws`` of the view's first pass, which is the count of passes before it.
+    public var firstDraw: Int
 }

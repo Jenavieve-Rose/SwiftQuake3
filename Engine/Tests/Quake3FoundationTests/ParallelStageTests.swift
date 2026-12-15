@@ -19,4 +19,22 @@ struct ParallelStageTests {
         #expect(await ParallelStage.map([Int](), isParallel: true) { $0 }.isEmpty)
         #expect(await ParallelStage.map([7], isParallel: true) { $0 + 1 } == [8])
     }
+
+    @Test("The synchronous stage gives its results in the inputs' order, serially and in parallel")
+    func synchronousStageKeepsOrder() {
+        let inputs = Array(0..<500)
+        let serial = ParallelStage.mapNow(inputs, isParallel: false) { $0 * 3 }
+        let parallel = ParallelStage.mapNow(inputs, isParallel: true) { $0 * 3 }
+        #expect(serial == inputs.map { $0 * 3 })
+        #expect(parallel == serial)
+        #expect(ParallelStage.mapNow([Int](), isParallel: true) { $0 }.isEmpty)
+    }
+
+    @Test("Ranges cover every element once, in order, each of the given size but the last")
+    func rangesCoverCount() {
+        #expect(ParallelStage.ranges(count: 10, size: 4) == [0..<4, 4..<8, 8..<10])
+        #expect(ParallelStage.ranges(count: 8, size: 4) == [0..<4, 4..<8])
+        #expect(ParallelStage.ranges(count: 0).isEmpty)
+        #expect(ParallelStage.ranges(count: 3, size: 0) == [0..<1, 1..<2, 2..<3])
+    }
 }

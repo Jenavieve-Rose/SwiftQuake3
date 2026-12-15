@@ -27,6 +27,9 @@ struct FrameBuffers {
     /// The films' frames on their way to their textures.
     let cinematics: any MTLBuffer
 
+    /// The matrices from each batch's space to clip space, in the plan's order.
+    let transforms: any MTLBuffer
+
     /// Makes the buffers.
     ///
     /// - Parameters:
@@ -49,10 +52,12 @@ struct FrameBuffers {
         outputs = try make(
             FrameEncoder.outputCapacity * MemoryLayout<MaterialVertex>.stride, .storageModePrivate, "outputs")
         cinematics = try make(FrameEncoder.cinematicCapacity, .storageModeShared, "cinematics")
+        transforms = try make(
+            FrameEncoder.transformCapacity * MemoryLayout<MaterialUniforms>.stride, .storageModeShared, "transforms")
     }
 
     /// Every buffer, for the renderer's residency set.
-    var allocations: [any MTLAllocation] { [vertices, indices, programs, outputs, cinematics] }
+    var allocations: [any MTLAllocation] { [vertices, indices, programs, outputs, cinematics, transforms] }
 
     /// Copies a plan's vertices, indices and programs into the buffers, which must be large enough.
     ///
@@ -61,6 +66,7 @@ struct FrameBuffers {
         Self.copy(plan.vertices, into: vertices)
         Self.copy(plan.indices, into: indices)
         Self.copy(plan.draws.map(\.program), into: programs)
+        Self.copy(plan.transforms.map { MaterialUniforms(clipFromWorld: $0) }, into: transforms)
     }
 
     /// Returns the address of a pass's program.
@@ -77,6 +83,14 @@ struct FrameBuffers {
     /// - Returns: The address.
     func outputAddress(_ index: Int) -> MTLGPUAddress {
         outputs.gpuAddress + UInt64(index * MemoryLayout<MaterialVertex>.stride)
+    }
+
+    /// Returns the address of a batch's matrix.
+    ///
+    /// - Parameter index: The matrix's number in the plan's ``FramePlan/transforms``.
+    /// - Returns: The address.
+    func transformAddress(_ index: Int) -> MTLGPUAddress {
+        transforms.gpuAddress + UInt64(index * MemoryLayout<MaterialUniforms>.stride)
     }
 
     /// Returns the address of an index.

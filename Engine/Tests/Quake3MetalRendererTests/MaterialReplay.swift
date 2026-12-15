@@ -24,7 +24,7 @@ struct MaterialReplay {
     private let workspace: TemporaryWorkspace?
 
     /// The decoders over the trace's files.
-    private let assets: GameAssets
+    let assets: GameAssets
 
     /// The cvars the next `initshaders` uses.
     private var settings = MaterialSettings()

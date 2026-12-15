@@ -36,6 +36,7 @@ import library
 import movement
 import network
 import qvmfloat
+import render
 import server
 import virtualmachine
 import world
@@ -47,7 +48,8 @@ FILE_SYSTEM_FILES = ['qcommon/files.c', 'qcommon/unzip.c', 'unix/unix_shared.c']
 # The capture program's own files include these, because what they need of them is static.
 INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_model.c', 'renderer/tr_surface.c',
                   'renderer/tr_font.c', 'renderer/tr_noise.c', 'renderer/tr_shade_calc.c', 'renderer/tr_shade.c',
-                  'client/snd_mem.c']
+                  'renderer/tr_bsp.c', 'renderer/tr_curve.c', 'renderer/tr_world.c', 'renderer/tr_light.c',
+                  'renderer/tr_main.c', 'renderer/tr_scene.c', 'client/snd_mem.c']
 # The decoding half of the Independent JPEG Group's library, as id changed it.
 JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
     'jcomapi', 'jdapimin', 'jdapistd', 'jdatasrc', 'jdcoefct', 'jdcolor', 'jddctmgr', 'jdhuff', 'jdinput', 'jdmainct',
@@ -68,6 +70,15 @@ EDITS = {
     # `long` was 32 bits on every machine id shipped for; on arm64 it is 64.
     'qcommon/md4.c': [('typedef unsigned long int UINT4;', 'typedef unsigned int UINT4;')],
     'game/q_math.c': [('\tlong i;', '\tint i;'), ('* ( long * ) &y', '* ( int * ) &y')],
+    # A drawSurf_t is a sort key and a pointer: 8 bytes on id's machines, 16 on arm64, where the macro's two ints swap
+    # only half of each.
+    'renderer/tr_main.c': [
+        ('#define\tSWAP_DRAW_SURF(a,b) temp=((int *)a)[0];((int *)a)[0]=((int *)b)[0];((int *)b)[0]=temp; '
+         'temp=((int *)a)[1];((int *)a)[1]=((int *)b)[1];((int *)b)[1]=temp;',
+         '#define\tSWAP_DRAW_SURF(a,b) { drawSurf_t swapped = *(drawSurf_t *)(a); '
+         '*(drawSurf_t *)(a) = *(drawSurf_t *)(b); *(drawSurf_t *)(b) = swapped; temp = 0; }'),
+        ('if ( sizeof(drawSurf_t) != 8 ) {', 'if ( sizeof(drawSurf_t) != 2 * sizeof(void *) ) {'),
+    ],
     # Key-up commands print `time`, which this function never receives: it is the address of the C
     # library's time(), different in every run. The port passes the event's time, so the copy does too.
     'client/cl_keys.c': [
@@ -162,6 +173,9 @@ COLLISION_FLAGS = ['-DHunk_Alloc=Sq3_HunkAlloc', '-DNDEBUG']
 # The server's random numbers (the checksum feed, challenges) come from the capture program, which draws them from
 # id's own Q_rand so that a test can draw the same (server_clients.c).
 SERVER_RANDOM = ['-Drand=Sq3_Random']
+
+# tr_main.c defines `tr` and `ri` as assets.c does, both without a value; common symbols let them be one.
+ASSET_FLAGS = ['-fcommon']
 
 # The modules ask how much of the hunk is left; the client capture answers as the port does (client.c).
 MEMORY_FLAGS = ['-DHunk_MemoryRemaining=Sq3_MemoryRemaining']
@@ -260,7 +274,7 @@ def build(destination=HERE / 'build/id'):
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
     link(destination / 'idcapture-files', files + verbs, destination, staged, '-DSQ3_FILE_SYSTEM')
     link(destination / 'idcapture-assets', files + verbs + decoders + [staged / name for name in JPEG_FILES],
-         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_ASSETS')
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_ASSETS', *ASSET_FLAGS)
     link(destination / 'idcapture-collision',
          files + verbs + [HERE / 'id/collision.c'] + [staged / name for name in COLLISION_FILES],
          destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_COLLISION')
@@ -348,7 +362,8 @@ def capture(program, work):
     for name, script in (('collision', collision.script), ('virtual-machine', virtualmachine.script),
                          ('network', network.script), ('world', world.script),
                          ('server-game-state', server.game_state_script), ('movement', movement.script),
-                         ('movement-library', library.script)):
+                         ('movement-library', library.script),
+                         ('assets-world', render.script)):
         made.append(work / f'{name}.script')
         made[-1].write_text(script())
     runs = [('math.txt', ['math'])]
@@ -572,6 +587,31 @@ def capture_retail_collision(program, archives, work):
             summary.append(b'\t'.join([step, *(row for row in rows if row.startswith(b'map\t'))]))
         else:
             summary.append(digest_row(step.decode(), [without_messages(rows)]))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
+def capture_retail_world(program, archives, work):
+    """Loads three retail maps with id's renderer, draws 50 views of each and samples its light grid (render.py).
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of what it wrote, without
+    what id printed.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+    script, output = work / 'retail.script', work / 'retail-world.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *render.retail_steps(archives)]) + '\n')
+    subprocess.run([program.with_name('idcapture-assets'), 'script', script, output], check=True, timeout=1800,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace.split(b'\n> initshaders', 1)[-1], re.MULTILINE):
+        sys.exit(f"id's renderer stopped on a retail map: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        summary.append(digest_row(step.decode('latin-1'), [without_messages(rows)]))
     return trace, b'\n'.join(summary) + b'\n'
 
 

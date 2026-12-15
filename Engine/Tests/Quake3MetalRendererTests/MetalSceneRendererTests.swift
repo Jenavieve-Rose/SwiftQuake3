@@ -158,14 +158,15 @@ struct MetalSceneRendererTests {
         #expect(Array(jpeg.prefix(2)) == [0xFF, 0xD8])
     }
 
-    @Test("With overbright bits 2D draws at the light scale, and the screenshot puts the display's ramp back")
+    @Test("With overbright bits 2D draws at the light scale; the final pass and the screenshot put the ramp back")
     func overbrightScreenshot() throws {
         let stack = try Stack()
         stack.scene.textureSettings.overBrightBits = 1
         _ = stack.scene.beginRegistration()
         let solid = stack.scene.registerShader("2d/solid", hasMipmaps: false)
         stack.drawFrame(solid, colour: [1, 0, 0, 1])
-        #expect(try stack.pixels()[0] == [127, 0, 0, 255])
+        // The frame holds 127; the final pass shows it through the display's ramp, shifted left by one bit.
+        #expect(try stack.pixels()[0] == [254, 0, 0, 255])
         stack.scene.screenshot(arguments: ["bright"], format: .targa)
         stack.drawFrame(solid, colour: [1, 0, 0, 1])
         let file = try [UInt8](Data(contentsOf: stack.savedGame.appending(path: "screenshots/bright.tga")))

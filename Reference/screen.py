@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The reference screen for T9.6: ioquake3's client drawing the retail main menu (`ui.qvm`) in a window.
+"""The reference screens: ioquake3's client drawing the retail main menu (`ui.qvm`, T9.6) and the world of
+`q3dm1` from named viewpoints (`sq3_view`, T10.5), in a window.
 
 The screenshot is made from the retail art, so it is never pinned or committed: it goes to Reference/captures,
 which is git-ignored, with the time it was drawn at. The Metal renderer's test (MainMenuProbeTests.swift) draws the
@@ -67,4 +68,63 @@ def capture_menu(client, base_game, archives, captures):
         (captures / 'main-menu.txt').write_text(
             f'realtime\t{realtime}\nwidth\t{WIDTH}\nheight\t{HEIGHT}\n'
             + ''.join(f'{name}\t{value}\n' for name, value in SETTINGS))
+        return log
+
+
+# T10.5's viewpoints on q3dm1: its intermission point and its six deathmatch spawn points, at eye height, looking
+# the way each faces and a little down. Fields: name, x, y, z, pitch, yaw.
+VIEWPOINTS = [
+    ('intermission', 668, 2304, 128, 10, 270),
+    ('spawn-1', 216, 1328, 50, 5, 0),
+    ('spawn-2', 212, 2360, 82, 5, 315),
+    ('spawn-3', 1052, 1432, 50, 5, 135),
+    ('spawn-4', 416, 824, 10, 5, 315),
+    ('spawn-5', 1024, 1000, 50, 5, 90),
+    ('spawn-6', 936, 824, 10, 5, 225),
+]
+
+# The view's fields of view and time: 90 degrees across a 4:3 screen, and 10 seconds into the map, which every
+# waving and scrolling stage sees alike.
+VIEW_FOV, VIEW_TIME = (90, 73.739792), 10000
+
+# Settings on top of SETTINGS for the views: the sky is cleared to black (`r_fastsky`), as the port draws it until
+# Phase 11, and the map is loaded with cheats so it runs without a game in front.
+VIEW_SETTINGS = [('r_fastsky', '1'), ('sv_pure', '0'), ('bot_enable', '0')]
+
+
+def capture_views(client, base_game, archives, captures):
+    """Loads q3dm1 in the client and writes view-<name>.tga for each viewpoint, and views.txt, into `captures`;
+    returns the log."""
+    with tempfile.TemporaryDirectory(prefix='sq3-views-') as work:
+        work = Path(work)
+        base_path, home_path = work / 'base', work / 'home'
+        (base_path / 'baseq3').mkdir(parents=True)
+        home_path.mkdir()
+        for archive in archives:
+            (base_path / 'baseq3' / archive).symlink_to((base_game / archive).resolve())
+        if (base_game / 'q3key').is_file():
+            (base_path / 'baseq3' / 'q3key').symlink_to((base_game / 'q3key').resolve())
+        # The client keeps only 32 of the command line's commands (MAX_CONSOLE_LINES), so the views are a script.
+        (home_path / 'baseq3').mkdir()
+        (home_path / 'baseq3/sq3-views.cfg').write_text(
+            ''.join(f'sq3_view {x} {y} {z} {pitch} {yaw} {VIEW_FOV[0]} {VIEW_FOV[1]} {VIEW_TIME} view-{name}\nwait 5\n'
+                    for name, x, y, z, pitch, yaw in VIEWPOINTS) + 'quit\n')
+        arguments = ['+set', 'fs_basepath', base_path, '+set', 'fs_homepath', home_path]
+        for name, value in SETTINGS + VIEW_SETTINGS:
+            arguments += ['+set', name, value]
+        arguments += ['+devmap', 'q3dm1', '+wait', str(FRAMES), '+exec', 'sq3-views.cfg']
+        environment = {name: value for name, value in os.environ.items() if not name.startswith('SQ3_')}
+        result = subprocess.run([client, *arguments], stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                errors='replace', env=environment, timeout=300)
+        log = result.stdout + result.stderr
+        captures.mkdir(exist_ok=True)
+        for name, *_ in VIEWPOINTS:
+            shot = home_path / f'baseq3/screenshots/view-{name}.tga'
+            if result.returncode != 0 or not shot.is_file():
+                raise SystemExit(f'The view capture failed (status {result.returncode}):\n{log[-2000:]}')
+            (captures / f'view-{name}.tga').write_bytes(shot.read_bytes())
+        (captures / 'views.txt').write_text(
+            f'width\t{WIDTH}\nheight\t{HEIGHT}\nfov\t{VIEW_FOV[0]}\t{VIEW_FOV[1]}\ntime\t{VIEW_TIME}\n'
+            + ''.join(f'view\t{name}\t{x}\t{y}\t{z}\t{pitch}\t{yaw}\n' for name, x, y, z, pitch, yaw in VIEWPOINTS)
+            + ''.join(f'{name}\t{value}\n' for name, value in SETTINGS + VIEW_SETTINGS))
         return log

@@ -32,7 +32,9 @@ extension MetalRenderer {
             try encodeClear(into: commandBuffer, colour: colour)
             target = surface.nextTarget()
             if let target {
-                try screenPass.encode(into: commandBuffer, target: target.texture)
+                try screenPass.encode(
+                    into: commandBuffer, target: target.texture,
+                    uniforms: try slots[slotIndex].push(ScreenUniforms(ramp: displayRamp)))
             }
         } catch {
             // Leave the queue able to finish: close the buffer unsubmitted and still signal the frame.
@@ -41,7 +43,7 @@ extension MetalRenderer {
             throw error
         }
         commandBuffer.endCommandBuffer()
-        submit(commandBuffer, drawable: target?.drawable)
+        submit([commandBuffer], drawable: target?.drawable)
         statistics.framesDrawn += 1
         if target == nil { statistics.framesNotShown += 1 }
     }
@@ -82,14 +84,16 @@ extension MetalRenderer {
         encoder.endEncoding()
     }
 
-    /// Commits `commandBuffer`, presents `drawable` if there is one, and signals the frame's completion.
+    /// Commits a frame's command buffers together, presents `drawable` if there is one, and signals the frame's
+    /// completion.
     ///
-    /// The order is Metal 4's: wait for the drawable on the queue, commit, signal the drawable, present.
+    /// The order is Metal 4's: wait for the drawable on the queue, commit, signal the drawable, present. The
+    /// buffers run in the order given; a render pass split over several of them is stitched back into one.
     ///
     /// - Parameters:
-    ///   - commandBuffer: The frame's command buffer, ended.
+    ///   - commandBuffers: The frame's own command buffer, then any encoding lanes' buffers, all ended.
     ///   - drawable: The drawable the screen pass drew into, or `nil` for an offscreen frame or none.
-    func submit(_ commandBuffer: any MTL4CommandBuffer, drawable: (any MTLDrawable)?) {
+    func submit(_ commandBuffers: [any MTL4CommandBuffer], drawable: (any MTLDrawable)?) {
         let options = MTL4CommitOptions()
         let faults = faults
         let frame = frameNumber
@@ -99,7 +103,7 @@ extension MetalRenderer {
             }
         }
         if let drawable { queue.waitForDrawable(drawable) }
-        queue.commit([commandBuffer], options: options)
+        queue.commit(commandBuffers, options: options)
         if let drawable {
             queue.signalDrawable(drawable)
             drawable.present()
