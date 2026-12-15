@@ -19,6 +19,7 @@ static char **clockField;
 static int clockReads, clockCount;
 static int serverMsec;
 
+#ifndef SQ3_SERVER
 /* Each read of the system's events finds none, at the next time the script lists. */
 sysEvent_t Sys_GetEvent( void ) {
 	sysEvent_t event;
@@ -31,10 +32,11 @@ sysEvent_t Sys_GetEvent( void ) {
 	event.evTime = atoi( clockField[++clockReads] );
 	return event;
 }
+#endif
 
 int Sys_Milliseconds( void ) { return 0; }
-#ifndef SQ3_NETWORK
-/* The sixth program has id's own. */
+#if !defined( SQ3_NETWORK ) && !defined( SQ3_SERVER )
+/* The sixth and eighth programs have id's own. */
 qboolean NET_GetLoopPacket( netsrc_t socket, netadr_t *from, msg_t *message ) { return qfalse; }
 void MSG_Init( msg_t *buffer, byte *data, int length ) {}
 void SV_Frame( int msec ) { serverMsec = msec; }

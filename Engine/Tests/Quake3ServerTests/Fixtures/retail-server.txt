@@ -1,0 +1,522 @@
+> force	bot_enable	0
+> force	dedicated	1
+> serverinit
+> spawn	q3dm1
+line	35	27b799cb
+line	13	4d9d5df8
+line	29	415e852b
+line	22	2f05a8dc
+line	20	323244b9
+line	11	f2a2c781
+line	30	da18f844
+line	30	15952e08
+line	31	dd8bb44b
+line	30	339c987a
+line	32	903d0613
+line	30	9fe94b6b
+line	32	74732a15
+line	31	3fbb1a4f
+line	33	9558b5f1
+line	11	62589f25
+line	0	00000000
+line	22	6d2cda76
+line	23	3bde372c
+line	30	8d1f347a
+line	36	3b690ac4
+line	35	4764f694
+line	16	1d5522cb
+line	21	821dd185
+line	60	d423bfba
+line	314	878f76b4
+line	23	fd980c81
+line	19	34398b4f
+line	35	b4ea0213
+line	35	b4ea0213
+configstring	0	304	9b5864c5
+configstring	1	375	5c91b76f
+configstring	2	17	b654ec88
+configstring	3	10	34116d91
+configstring	20	8	82137e49
+configstring	21	1	f4dbdf21
+configstring	27	36	a83bbd78
+configstring	289	20	662d5049
+configstring	290	21	05e839de
+configstring	291	33	7d7f24a8
+configstring	608	7	ad26a7c7
+configstring	609	9	f4c17c06
+configstring	610	9	f4c17c06
+configstring	611	9	f4c17c06
+configstring	612	11	581e45d6
+configstring	613	11	581e45d6
+configstring	614	11	581e45d6
+configstring	615	7	009307c3
+configstring	616	7	009307c3
+configstring	617	7	009307c3
+configstring	618	7	009307c3
+configstring	619	5	5f047393
+configstring	620	5	5f047393
+entities	130	27	808	776
+baseline	75	edbb0cc4
+baseline	76	d6e06f3e
+baseline	77	56fe4394
+baseline	80	2cb49100
+baseline	81	e7665a1a
+baseline	82	634e578f
+baseline	83	5ab559a4
+baseline	84	20410854
+baseline	85	6ed01970
+baseline	86	9375ab5b
+baseline	91	9559a17f
+baseline	92	a799f138
+baseline	100	88b5d99a
+baseline	101	f2f273fd
+baseline	102	36bc4654
+baseline	104	1c88b8a8
+baseline	105	b2f2c49d
+baseline	106	3326f786
+baseline	107	fc1ff707
+baseline	108	c5670c92
+baseline	109	b6bb31e5
+baseline	110	5b5c5e16
+baseline	111	27907ae2
+baseline	112	e633076d
+baseline	113	db65daed
+baseline	114	ba84a189
+baseline	127	03a197fe
+variable	mapname	5	2e5d1f01
+variable	sv_mapChecksum	10	2cb4ca12
+variable	sv_serverid	1	f4dbdf21
+variable	nextmap	13	cdcd7176
+variable	sv_paks	96	593579d5
+variable	sv_pakNames	44	194ccd3f
+variable	sv_referencedPaks	21	07f69c01
+variable	sv_referencedPakNames	30	1c096f41
+variable	g_gametype	1	f4dbdf21
+variable	sv_running	1	83dcefb7
+time	400	2
+> force	g_gametype	4
+> spawn	q3ctf1
+line	22	cc9344da
+line	13	010834b4
+line	60	d423bfba
+line	35	27b799cb
+line	14	4b2d6311
+line	29	415e852b
+line	22	2f05a8dc
+line	20	323244b9
+line	11	f2a2c781
+line	30	da18f844
+line	30	15952e08
+line	31	dd8bb44b
+line	30	339c987a
+line	32	903d0613
+line	30	9fe94b6b
+line	32	74732a15
+line	31	3fbb1a4f
+line	33	9558b5f1
+line	11	62589f25
+line	0	00000000
+line	22	6d2cda76
+line	24	cfccf7a3
+line	30	8d1f347a
+line	36	3b690ac4
+line	35	4764f694
+line	16	1d5522cb
+line	21	821dd185
+line	60	d423bfba
+line	315	e3c13993
+line	40	d15c8536
+line	23	19e57f12
+line	19	d517812b
+line	35	b4ea0213
+line	35	b4ea0213
+configstring	0	305	c4dfaf2b
+configstring	1	375	5c91b76f
+configstring	2	20	1ae3c337
+configstring	3	13	d3195926
+configstring	20	8	82137e49
+configstring	21	3	25bc9201
+configstring	23	2	b84614a0
+configstring	27	36	f0ad23d4
+configstring	289	20	662d5049
+configstring	290	23	4dcab155
+configstring	291	31	fc20535a
+configstring	292	30	87c476c9
+configstring	293	24	abca833b
+configstring	294	21	05e839de
+configstring	608	7	ad26a7c7
+configstring	609	9	f7434af9
+configstring	610	9	f7434af9
+configstring	611	9	f7434af9
+configstring	612	9	f7434af9
+configstring	613	9	f7434af9
+configstring	614	10	00188e34
+configstring	615	10	00188e34
+configstring	616	10	00188e34
+configstring	617	12	9f5edb23
+configstring	618	12	9f5edb23
+configstring	619	9	f4c17c06
+configstring	620	9	f4c17c06
+configstring	621	9	f4c17c06
+configstring	622	9	f4c17c06
+configstring	623	9	f4c17c06
+configstring	624	9	f4c17c06
+configstring	625	9	a3eb04ae
+configstring	626	9	a3eb04ae
+configstring	627	9	a3eb04ae
+configstring	628	11	199d707e
+configstring	629	11	199d707e
+configstring	630	8	b8c9a49b
+configstring	631	8	b8c9a49b
+configstring	632	8	b8c9a49b
+configstring	633	8	b8c9a49b
+entities	242	75	808	776
+baseline	78	c9aacc77
+baseline	80	a11f3741
+baseline	83	defc1d55
+baseline	84	9e136dd3
+baseline	85	fdee3069
+baseline	86	6010ef1e
+baseline	87	f42404be
+baseline	88	c3eb57cb
+baseline	89	535f1d26
+baseline	90	d751335e
+baseline	91	b4ada54d
+baseline	92	f36852fd
+baseline	93	71a0a820
+baseline	94	01e06a34
+baseline	95	cd4d5fec
+baseline	96	e267eb7a
+baseline	99	930208e5
+baseline	100	01b89e75
+baseline	101	b52fabce
+baseline	102	5c4b4e23
+baseline	117	ace798ab
+baseline	118	cfc0c79c
+baseline	119	9f9c2392
+baseline	120	5026bf50
+baseline	121	4d75a0a7
+baseline	122	9019306a
+baseline	123	8825d68a
+baseline	124	13bbcc1a
+baseline	125	75da7c7f
+baseline	126	33fb4a12
+baseline	127	2cd45a10
+baseline	128	2b23f923
+baseline	129	98531c8a
+baseline	130	e05ce277
+baseline	131	85d5307a
+baseline	132	66cb3a6c
+baseline	133	e69c3409
+baseline	134	7b7aea7b
+baseline	135	a943b816
+baseline	136	377fc9fe
+baseline	137	193267b2
+baseline	165	de0015b7
+baseline	166	31f6db52
+baseline	210	6b6b9c63
+baseline	211	97f2cf1c
+baseline	212	0012c462
+baseline	213	ae9bfe61
+baseline	214	cf968f74
+baseline	215	38f91939
+baseline	216	5f6cb123
+baseline	217	c8d837b0
+baseline	218	d899d5d9
+baseline	219	b63735ea
+baseline	220	2101f455
+baseline	221	c80b84e4
+baseline	222	b7f8fcf8
+baseline	223	fb2da021
+baseline	224	89d495b6
+baseline	225	1d98c183
+baseline	226	f1a6b980
+baseline	227	d1605463
+baseline	228	e5d57411
+baseline	229	906e7563
+baseline	230	d0bacf25
+baseline	231	5e8bf3e7
+baseline	232	664a1e96
+baseline	233	4e849d80
+baseline	234	e8e6b0e4
+baseline	235	3b00d661
+baseline	236	3f2ddd00
+baseline	237	2f94a8c8
+baseline	238	0fdcb38d
+baseline	239	f4b02720
+baseline	240	a82fa75b
+baseline	241	c0047a14
+variable	mapname	6	8f2fe9eb
+variable	sv_mapChecksum	10	26793a6f
+variable	sv_serverid	1	f4dbdf21
+variable	nextmap	13	cdcd7176
+variable	sv_paks	96	593579d5
+variable	sv_pakNames	44	194ccd3f
+variable	sv_referencedPaks	21	07f69c01
+variable	sv_referencedPakNames	30	1c096f41
+variable	g_gametype	1	f3b61b38
+variable	sv_running	1	83dcefb7
+time	800	2
+> force	g_gametype	1
+> spawn	q3tourney2
+line	22	cc9344da
+line	13	010834b4
+line	60	d423bfba
+line	35	27b799cb
+line	18	682de006
+line	29	415e852b
+line	22	2f05a8dc
+line	20	323244b9
+line	11	f2a2c781
+line	30	da18f844
+line	30	15952e08
+line	31	dd8bb44b
+line	30	339c987a
+line	32	903d0613
+line	30	9fe94b6b
+line	32	74732a15
+line	31	3fbb1a4f
+line	33	9558b5f1
+line	11	62589f25
+line	0	00000000
+line	22	6d2cda76
+line	24	d810c43e
+line	30	8d1f347a
+line	36	3b690ac4
+line	35	4764f694
+line	16	1d5522cb
+line	21	821dd185
+line	60	d423bfba
+line	319	b85962e9
+line	40	d15c8536
+line	23	fd980c81
+line	19	34398b4f
+line	35	b4ea0213
+line	35	b4ea0213
+configstring	0	309	e84a4a6a
+configstring	1	375	5c91b76f
+configstring	2	16	ca32ca09
+configstring	3	19	457a20ec
+configstring	20	8	82137e49
+configstring	21	3	2ca66b65
+configstring	27	36	c0263daf
+configstring	289	20	662d5049
+configstring	290	24	5e53474e
+configstring	291	23	4dcab155
+configstring	292	32	8822530d
+configstring	293	13	e8a277c4
+configstring	294	21	3308ec8e
+configstring	295	23	4ab81e56
+configstring	296	22	252f32e7
+configstring	297	22	628f4837
+configstring	298	22	5fef6187
+configstring	299	23	bebbc87b
+configstring	300	23	f91bb2ab
+configstring	301	21	05e839de
+configstring	302	23	61ee2761
+entities	173	67	808	776
+baseline	75	a19a72fc
+baseline	76	e122696b
+baseline	78	4e9d04ff
+baseline	80	a8bf7124
+baseline	82	f9110807
+baseline	83	09a261cb
+baseline	84	a5fece66
+baseline	85	c4dbd6dc
+baseline	86	4c80f872
+baseline	87	45faf557
+baseline	88	ba130178
+baseline	89	bc72e4a3
+baseline	90	e557494a
+baseline	91	37aa88ed
+baseline	93	b2af3a27
+baseline	94	b17716fa
+baseline	95	b8711890
+baseline	96	c1a9fbb3
+baseline	98	cd46b177
+baseline	100	8848ab8b
+baseline	101	ed12a9b0
+baseline	104	be1911bc
+baseline	106	74b01abb
+baseline	107	678a5bd4
+baseline	108	1e27ab8c
+baseline	110	012cc009
+baseline	111	995a6fdb
+baseline	112	fd81148f
+baseline	113	caac680c
+baseline	114	4b17f82e
+baseline	115	45912f2c
+baseline	116	766e491d
+baseline	117	7a88d6e5
+baseline	118	9df210f8
+baseline	119	cc1e3a44
+baseline	120	e1cfa1e2
+baseline	121	ff9c0337
+baseline	122	5665945f
+baseline	123	a7812e0e
+baseline	124	d32a0dbc
+baseline	126	c8670770
+baseline	129	6c4fd356
+baseline	130	15628f1d
+baseline	131	c24824b6
+baseline	133	4d1b4365
+baseline	136	47619346
+baseline	137	3aff1b04
+baseline	138	b46cd1e2
+baseline	140	945e4db4
+baseline	143	820e4743
+baseline	144	69c048f8
+baseline	145	fa3445ce
+baseline	146	bba78499
+baseline	147	9ef9e1d5
+baseline	148	b80bf585
+baseline	149	7e0d4981
+baseline	150	13026754
+baseline	151	72b4a19e
+baseline	152	3a947f98
+baseline	153	19f1b086
+baseline	154	abc3be8f
+baseline	155	7155d2eb
+baseline	156	cec9ea17
+baseline	157	edac2509
+baseline	164	bf15250b
+baseline	165	0ca597c8
+baseline	166	a605afe5
+variable	mapname	10	c36becb8
+variable	sv_mapChecksum	11	e696f142
+variable	sv_serverid	1	f4dbdf21
+variable	nextmap	13	cdcd7176
+variable	sv_paks	96	593579d5
+variable	sv_pakNames	44	194ccd3f
+variable	sv_referencedPaks	21	07f69c01
+variable	sv_referencedPakNames	30	1c096f41
+variable	g_gametype	1	83dcefb7
+variable	sv_running	1	83dcefb7
+time	1200	2
+> force	g_gametype	0
+> spawn	q3dm17
+line	22	cc9344da
+line	13	010834b4
+line	60	d423bfba
+line	35	27b799cb
+line	14	d994adf1
+line	29	415e852b
+line	22	2f05a8dc
+line	20	323244b9
+line	11	f2a2c781
+line	30	da18f844
+line	30	15952e08
+line	31	dd8bb44b
+line	30	339c987a
+line	32	903d0613
+line	30	9fe94b6b
+line	32	74732a15
+line	31	3fbb1a4f
+line	33	9558b5f1
+line	11	62589f25
+line	0	00000000
+line	22	6d2cda76
+line	24	d7bd5211
+line	30	8d1f347a
+line	36	3b690ac4
+line	35	4764f694
+line	16	1d5522cb
+line	21	821dd185
+line	60	d423bfba
+line	315	dd3ec660
+line	40	d15c8536
+line	23	fd980c81
+line	19	3f915c49
+line	35	b4ea0213
+line	35	b4ea0213
+configstring	0	305	fa2050d8
+configstring	1	375	5c91b76f
+configstring	2	16	ca32ca09
+configstring	3	16	7b32f7f2
+configstring	20	8	82137e49
+configstring	21	4	b7a37779
+configstring	27	36	542e9ca8
+configstring	289	20	662d5049
+configstring	290	24	5e53474e
+configstring	291	23	4dcab155
+configstring	292	22	a971dd21
+configstring	293	23	4ab81e56
+configstring	294	30	f5bafc5b
+configstring	295	20	6840a49c
+configstring	296	22	5fef6187
+configstring	297	22	628f4837
+configstring	298	13	e8a277c4
+entities	168	62	808	776
+baseline	72	bd0aca93
+baseline	75	f57184f9
+baseline	76	e122696b
+baseline	77	cfdb8140
+baseline	78	4a160a4d
+baseline	79	eed9c919
+baseline	80	899130ec
+baseline	81	8675daf7
+baseline	82	65375e78
+baseline	86	ec907c89
+baseline	87	6406741e
+baseline	88	8d14bf4c
+baseline	89	e2f36b25
+baseline	90	3f3d380d
+baseline	95	261562eb
+baseline	96	7c5e403f
+baseline	97	f575afc1
+baseline	98	311a0eb6
+baseline	99	959c5a0f
+baseline	101	b3af4dee
+baseline	105	86043324
+baseline	106	e5dcc8e7
+baseline	107	92de31ac
+baseline	108	993a7515
+baseline	109	e7379836
+baseline	110	d8da90f9
+baseline	111	b3752869
+baseline	115	494ad4a0
+baseline	116	04755535
+baseline	117	9a8f727d
+baseline	118	854dd23f
+baseline	119	9137644f
+baseline	120	5f49d7e9
+baseline	121	f2509cb1
+baseline	122	9365fbdc
+baseline	123	66edaa3d
+baseline	124	3c6e7ebd
+baseline	125	0b5e169c
+baseline	131	4edc89a8
+baseline	133	7a4ff49f
+baseline	134	dbb6c294
+baseline	137	e3a00111
+baseline	138	9af25c28
+baseline	139	55de02bd
+baseline	141	1c6eafad
+baseline	142	9a057c33
+baseline	143	bd813a01
+baseline	144	f139407a
+baseline	145	f8e4dc81
+baseline	146	fd9bbc0c
+baseline	151	6dbcffa3
+baseline	152	c4ca3dbd
+baseline	153	cf807b14
+baseline	154	c1229e4e
+baseline	155	f67f038a
+baseline	156	7152f3b8
+baseline	157	c5a54236
+baseline	158	da5137a5
+baseline	159	27ac9aad
+baseline	160	a3ee3115
+baseline	161	c38305e0
+baseline	162	ef3af62b
+variable	mapname	6	1d96270b
+variable	sv_mapChecksum	11	b183ca0a
+variable	sv_serverid	1	f4dbdf21
+variable	nextmap	13	cdcd7176
+variable	sv_paks	96	593579d5
+variable	sv_pakNames	44	194ccd3f
+variable	sv_referencedPaks	21	07f69c01
+variable	sv_referencedPakNames	30	1c096f41
+variable	g_gametype	1	f4dbdf21
+variable	sv_running	1	83dcefb7
+time	1600	2

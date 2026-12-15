@@ -13,10 +13,10 @@ public import Quake3Foundation
 /// ```
 public struct TraceResult: Equatable, Sendable {
     /// A Boolean value that indicates whether the whole way is inside something solid.
-    public internal(set) var isAllSolid = false
+    public var isAllSolid = false
 
     /// A Boolean value that indicates whether the start is inside something solid.
-    public internal(set) var startsInSolid = false
+    public var startsInSolid = false
 
     /// The part of the way that is free, from 0 to 1.
     public internal(set) var fraction: Float = 1

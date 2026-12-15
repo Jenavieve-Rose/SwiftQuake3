@@ -1,0 +1,60 @@
+loadmap	maps/room.bsp	map	5a1b1557	4	72	1	128	13
+movement	1001	300	100 -200 40	walk	1	429000	614db419
+movement	1002	300	-380 190 160	walk	1	429000	0ef48621
+movement	1003	300	300 -300 80	flight	1	429001	b01795e6
+movement	1004	300	0 -320 64	flight	1	429000	9acfeba5
+movement	1005	300	-160 -200 140	haste	1	429000	d7831365
+movement	1006	300	-50 250 100	haste	1	429000	cd521a43
+movement	1007	300	-380 190 160	invulnerable	1	429000	07ba60e5
+movement	1008	300	100 -200 40	invulnerable	1	429023	cf731de2
+movement	1009	300	0 -320 64	noclip	1	429000	7c2db6ea
+movement	1010	300	300 -300 80	noclip	1	429000	2e674e99
+movement	1011	300	-50 250 100	spectator	1	429000	149b5ba0
+movement	1012	300	-160 -200 140	spectator	1	429000	2122a740
+movement	1013	300	100 -200 40	dead	1	429000	2349aabd
+movement	1014	300	-380 190 160	dead	1	429000	c24d4f31
+movement	1015	300	300 -300 80	freeze	1	429000	14731316
+movement	1016	300	0 -320 64	freeze	1	429000	4968c6eb
+movement	1017	300	-160 -200 140	fixed	1	429000	88b054d9
+movement	1018	300	-50 250 100	fixed	1	429000	55244fec
+movement	1019	300	-380 190 160	grapple	1	429000	065b86a9
+movement	1020	300	100 -200 40	grapple	1	429000	af080c35
+movement	1021	300	0 -320 64	quiet	1	429000	ca99ce17
+movement	1022	300	300 -300 80	quiet	1	429093	7c2d5c70
+movement	1023	600	100 -200 40	walk	1	858071	03107819
+movement	1024	600	300 -300 80	walk	1	858071	66cb9b19
+movement	1025	600	-160 -200 140	walk	1	858000	7e0c60ca
+movement	1026	600	-380 190 160	walk	1	858052	fbef4ff0
+movement	1027	600	0 -320 64	walk	1	858079	bf179270
+movement	1028	600	-50 250 100	walk	1	858000	7ce7ea39
+trajectories	1	3000	1	180000	cfe3901d
+grabs	2	4000	1	36000	3ab079df
+jumppads	3	2000	1	1882000	401bbc3d
+items	1	5029	f4f281e2
+finditem	weapon	1	1	8	3f6a1139
+finditem	weapon	2	1	9	4795017c
+finditem	weapon	3	1	8	26712078
+finditem	weapon	4	1	9	5e8e303d
+finditem	weapon	5	1	9	75a363fe
+finditem	weapon	6	1	9	6cb852bf
+finditem	weapon	7	1	9	23f9c478
+finditem	weapon	8	1	9	3ae2f539
+finditem	weapon	9	1	9	11cfa6fa
+finditem	weapon	10	1	9	08d497bb
+finditem	powerup	0	1	9	4bb26a29
+finditem	powerup	1	1	9	8d0a352d
+finditem	powerup	2	1	9	9411046c
+finditem	powerup	3	1	9	4411d512
+finditem	powerup	4	1	9	5d0ae453
+finditem	powerup	5	1	9	7627b790
+finditem	powerup	6	1	9	6f3c86d1
+finditem	powerup	7	1	9	207d1016
+finditem	powerup	8	1	9	39662157
+finditem	powerup	9	1	9	4bb26a29
+finditem	powerup	10	1	9	4bb26a29
+finditem	powerup	11	1	9	4bb26a29
+finditem	powerup	12	1	9	4bb26a29
+finditem	powerup	13	1	9	4bb26a29
+finditem	powerup	14	1	9	4bb26a29
+finditem	holdable	1	1	9	138918a3
+finditem	holdable	2	1	9	0a9229e2

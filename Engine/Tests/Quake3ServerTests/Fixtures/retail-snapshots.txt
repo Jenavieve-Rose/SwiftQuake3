@@ -1,0 +1,2602 @@
+> force	bot_enable	0
+> force	dedicated	1
+> force	sv_pure	0
+> force	developer	1
+> serverinit
+line	57	39143343
+> frametime	5000
+> spawn	q3dm1
+line	35	27b799cb
+line	13	4d9d5df8
+line	29	415e852b
+line	22	2f05a8dc
+line	69	2ab02222
+line	20	323244b9
+line	11	f2a2c781
+line	30	da18f844
+line	30	15952e08
+line	31	dd8bb44b
+line	30	339c987a
+line	32	903d0613
+line	30	9fe94b6b
+line	32	74732a15
+line	31	3fbb1a4f
+line	33	9558b5f1
+line	11	62589f25
+line	0	00000000
+line	22	6d2cda76
+line	23	3bde372c
+line	31	7ac833a7
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	43	e132531b
+line	60	ab291e41
+line	30	8d1f347a
+line	24	a3f425c3
+line	40	cf3f054e
+line	36	3b690ac4
+line	35	4764f694
+line	16	1d5522cb
+line	21	821dd185
+line	59	236419ca
+line	60	d423bfba
+line	314	878f76b4
+line	23	fd980c81
+line	19	34398b4f
+line	35	b4ea0213
+line	35	b4ea0213
+configstring	0	304	9b5864c5
+configstring	1	212	d780aecc
+configstring	2	17	b654ec88
+configstring	3	10	34116d91
+configstring	20	8	82137e49
+configstring	21	1	f4dbdf21
+configstring	27	36	a83bbd78
+configstring	289	20	662d5049
+configstring	290	21	05e839de
+configstring	291	33	7d7f24a8
+configstring	608	7	ad26a7c7
+configstring	609	9	f4c17c06
+configstring	610	9	f4c17c06
+configstring	611	9	f4c17c06
+configstring	612	11	581e45d6
+configstring	613	11	581e45d6
+configstring	614	11	581e45d6
+configstring	615	7	009307c3
+configstring	616	7	009307c3
+configstring	617	7	009307c3
+configstring	618	7	009307c3
+configstring	619	5	5f047393
+configstring	620	5	5f047393
+entities	130	27	808	776
+baseline	75	edbb0cc4
+baseline	76	d6e06f3e
+baseline	77	56fe4394
+baseline	80	2cb49100
+baseline	81	e7665a1a
+baseline	82	634e578f
+baseline	83	5ab559a4
+baseline	84	20410854
+baseline	85	6ed01970
+baseline	86	9375ab5b
+baseline	91	9559a17f
+baseline	92	a799f138
+baseline	100	88b5d99a
+baseline	101	f2f273fd
+baseline	102	36bc4654
+baseline	104	1c88b8a8
+baseline	105	b2f2c49d
+baseline	106	3326f786
+baseline	107	fc1ff707
+baseline	108	c5670c92
+baseline	109	b6bb31e5
+baseline	110	5b5c5e16
+baseline	111	27907ae2
+baseline	112	e633076d
+baseline	113	db65daed
+baseline	114	ba84a189
+baseline	127	03a197fe
+variable	mapname	5	2e5d1f01
+variable	sv_mapChecksum	10	2cb4ca12
+variable	sv_serverid	4	3b453440
+variable	nextmap	13	cdcd7176
+variable	sv_paks	0	00000000
+variable	sv_pakNames	0	00000000
+variable	sv_referencedPaks	21	07f69c01
+variable	sv_referencedPakNames	30	1c096f41
+variable	g_gametype	1	f4dbdf21
+variable	sv_running	1	83dcefb7
+time	400	2
+> playerconnect	0	1001	\\name\\Alice\\rate\\25000\\snaps\\20\\model\\sarge\\handicap\\100
+toserver	0	92	61ecec47
+line	28	42b5a883
+line	20	0048a9b8
+line	16	42e1c509
+line	137	a97d1be0
+line	39	d5b06663
+line	44	c49db4f9
+toclient	0	19	57b02356
+oob	0	15	7f9cdf4e
+client	0	2	99999	50	0	0	0	0	0	-1	0	0	400	400	400	0	0	1	0
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+configstring	0	304	9b5864c5
+configstring	1	212	d780aecc
+configstring	2	17	b654ec88
+configstring	3	10	34116d91
+configstring	6	1	f4dbdf21
+configstring	7	5	086b702e
+configstring	20	8	82137e49
+configstring	21	1	f4dbdf21
+configstring	27	36	a83bbd78
+configstring	289	20	662d5049
+configstring	290	21	05e839de
+configstring	291	33	7d7f24a8
+configstring	544	112	6497841b
+configstring	608	7	ad26a7c7
+configstring	609	9	f4c17c06
+configstring	610	9	f4c17c06
+configstring	611	9	f4c17c06
+configstring	612	11	581e45d6
+configstring	613	11	581e45d6
+configstring	614	11	581e45d6
+configstring	615	7	009307c3
+configstring	616	7	009307c3
+configstring	617	7	009307c3
+configstring	618	7	009307c3
+configstring	619	5	5f047393
+configstring	620	5	5f047393
+> playersend	0	0	0	0	0	0
+toserver	0	11	25d27ab6
+line	36	84b9bc98
+line	34	8b737050
+line	46	af60c8c0
+toclient	0	1308	30f5646c
+client	0	3	99999	50	0	0	0	0	0	1	0	0	400	400	399	0	0	1	1
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+> playerfragments	0	0
+toclient	0	216	1d7cc1b2
+gamestate	0	0	26	27	0	138041027	5000
+client	0	3	99999	50	0	0	0	0	0	1	0	0	400	400	399	0	0	2	1
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+> playersend	0	1	0	300	16	1
+toserver	0	33	67b1954a
+line	43	11a89d92
+line	46	a8f11354
+line	14	fc8e7ac5
+client	0	4	99999	50	1	0	0	0	1	1	-1	300	400	400	400	0	0	2	2
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+servercommand	0	1	36	1a8a56a5
+player	0	20e1416b
+> playersend	0	3	1	318	16	100
+toserver	0	63	9036ad65
+client	0	4	99999	50	1	0	0	0	1	1	1	350	400	400	400	0	0	2	3
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+servercommand	0	1	36	1a8a56a5
+player	0	6f46a0bd
+> serverframe	0	50	0
+toclient	0	161	2c513355
+client	0	4	99999	50	1	0	1	0	1	1	1	350	400	400	449	0	0	3	3
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+servercommand	0	1	36	1a8a56a5
+player	0	6f46a0bd
+> playersend	0	3	1	368	16	101
+toserver	0	63	119af181
+client	0	4	99999	50	1	1	1	0	2	1	2	400	450	400	449	0	0	3	4
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	963f9991
+> serverframe	0	50	0
+toclient	0	63	aa323b12
+client	0	4	99999	50	1	1	1	0	2	1	2	400	450	400	499	0	0	4	4
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	963f9991
+> playersend	0	3	1	418	16	102
+toserver	0	63	35d7d3f8
+client	0	4	99999	50	1	1	1	0	3	1	3	450	500	400	499	0	0	4	5
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ec26569f
+> serverframe	0	50	0
+toclient	0	59	6e1dbe7a
+client	0	4	99999	50	1	1	1	0	3	1	3	450	500	400	549	0	0	5	5
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ec26569f
+> playersend	0	3	1	468	16	103
+toserver	0	64	b11215d9
+client	0	4	99999	50	1	1	1	0	4	1	4	500	550	400	549	0	0	5	6
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9d43e8af
+> serverframe	0	50	0
+toclient	0	66	4474fc70
+client	0	4	99999	50	1	1	1	0	4	1	4	500	550	400	599	0	0	6	6
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9d43e8af
+> playersend	0	3	1	518	16	104
+toserver	0	65	9f147fb5
+client	0	4	99999	50	1	1	1	0	5	1	5	550	600	400	599	0	0	6	7
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	13f86d64
+> serverframe	0	50	0
+toclient	0	64	fad08476
+client	0	4	99999	50	1	1	1	0	5	1	5	550	600	400	649	0	0	7	7
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	13f86d64
+> playersend	0	3	1	568	16	105
+toserver	0	62	5741735e
+client	0	4	99999	50	1	1	1	0	6	1	6	600	650	400	649	0	0	7	8
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0c3b56ca
+> serverframe	0	50	0
+toclient	0	63	7441fa52
+client	0	4	99999	50	1	1	1	0	6	1	6	600	650	400	699	0	0	8	8
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0c3b56ca
+> playersend	0	3	1	618	16	106
+toserver	0	65	9c503ffc
+client	0	4	99999	50	1	1	1	0	7	1	7	650	700	400	699	0	0	8	9
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	048e44e9
+> serverframe	0	50	0
+toclient	0	64	1cad0130
+client	0	4	99999	50	1	1	1	0	7	1	7	650	700	400	749	0	0	9	9
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	048e44e9
+> playersend	0	3	1	668	16	107
+toserver	0	63	2ed56b9a
+client	0	4	99999	50	1	1	1	0	8	1	8	700	750	400	749	0	0	9	10
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0add6896
+> serverframe	0	50	0
+toclient	0	61	e0ccdc64
+client	0	4	99999	50	1	1	1	0	8	1	8	700	750	400	799	0	0	10	10
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0add6896
+> playersend	0	3	1	718	16	108
+toserver	0	64	63ef08b2
+client	0	4	99999	50	1	1	1	0	9	1	9	750	800	400	799	0	0	10	11
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7219fcbb
+> serverframe	0	50	0
+toclient	0	59	0a4712bd
+client	0	4	99999	50	1	1	1	0	9	1	9	750	800	400	849	0	0	11	11
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7219fcbb
+> playersend	0	3	1	768	16	109
+toserver	0	64	40ce41c5
+client	0	4	99999	50	1	1	1	0	10	1	10	800	850	400	849	0	0	11	12
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	87912820
+> serverframe	0	50	0
+toclient	0	63	42c0b4fd
+client	0	4	99999	50	1	1	1	0	10	1	10	800	850	400	899	0	0	12	12
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	87912820
+> playersend	0	3	1	818	16	110
+toserver	0	63	cd90788c
+client	0	4	99999	50	1	1	1	0	11	1	11	850	900	400	899	0	0	12	13
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1479e17c
+> serverframe	0	50	0
+toclient	0	64	a7dae4cf
+client	0	4	99999	50	1	1	1	0	11	1	11	850	900	400	949	0	0	13	13
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1479e17c
+> playersend	0	3	1	868	16	111
+toserver	0	62	4f0c66ea
+client	0	4	99999	50	1	1	1	0	12	1	12	900	950	400	949	0	0	13	14
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4e774900
+> serverframe	0	50	0
+toclient	0	50	df8e330b
+client	0	4	99999	50	1	1	1	0	12	1	12	900	950	400	999	0	0	14	14
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4e774900
+> playersend	0	3	1	918	16	112
+toserver	0	63	fd90f4e1
+client	0	4	99999	50	1	1	1	0	13	1	13	950	1000	400	999	0	0	14	15
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	eeff056b
+> serverframe	0	50	0
+toclient	0	61	25f0baad
+client	0	4	99999	50	1	1	1	0	13	1	13	950	1000	400	1049	0	0	15	15
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	eeff056b
+> playersend	0	3	1	968	16	113
+toserver	0	64	844052ae
+client	0	4	99999	50	1	1	1	0	14	1	14	1000	1050	400	1049	0	0	15	16
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	71a0ff99
+> serverframe	0	50	0
+toclient	0	63	3276e84c
+client	0	4	99999	50	1	1	1	0	14	1	14	1000	1050	400	1099	0	0	16	16
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	71a0ff99
+> playersend	0	3	1	1018	16	114
+toserver	0	64	470bc154
+client	0	4	99999	50	1	1	1	0	15	1	15	1050	1100	400	1099	0	0	16	17
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8a0118da
+> serverframe	0	50	0
+toclient	0	66	9d5d5fdd
+client	0	4	99999	50	1	1	1	0	15	1	15	1050	1100	400	1149	0	0	17	17
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8a0118da
+> playersend	0	3	1	1068	16	115
+toserver	0	64	ab730463
+client	0	4	99999	50	1	1	1	0	16	1	16	1100	1150	400	1149	0	0	17	18
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3f645e23
+> serverframe	0	50	0
+toclient	0	60	ccf10e63
+client	0	4	99999	50	1	1	1	0	16	1	16	1100	1150	400	1199	0	0	18	18
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3f645e23
+> playersend	0	3	1	1118	16	116
+toserver	0	64	6243fafd
+client	0	4	99999	50	1	1	1	0	17	1	17	1150	1200	400	1199	0	0	18	19
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3eff2a2e
+> serverframe	0	50	0
+toclient	0	69	42ea954b
+client	0	4	99999	50	1	1	1	0	17	1	17	1150	1200	400	1249	0	0	19	19
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3eff2a2e
+> playersend	0	3	1	1168	16	117
+toserver	0	62	c9dd318d
+client	0	4	99999	50	1	1	1	0	18	1	18	1200	1250	400	1249	0	0	19	20
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ebe2b290
+> serverframe	0	50	0
+toclient	0	60	af98a4fa
+client	0	4	99999	50	1	1	1	0	18	1	18	1200	1250	400	1299	0	0	20	20
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	fba78a5e
+> playersend	0	3	1	1218	16	118
+toserver	0	62	696b2b39
+client	0	4	99999	50	1	1	1	0	19	1	19	1250	1300	400	1299	0	0	20	21
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	adfd858b
+> serverframe	0	50	0
+toclient	0	69	22e7a70d
+client	0	4	99999	50	1	1	1	0	19	1	19	1250	1300	400	1349	0	0	21	21
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	adfd858b
+> playersend	0	3	1	1268	16	119
+toserver	0	65	6b837054
+client	0	4	99999	50	1	1	1	0	20	1	20	1300	1350	400	1349	0	0	21	22
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	19b2b66e
+> serverframe	0	50	0
+toclient	0	65	a2db3bed
+client	0	4	99999	50	1	1	1	0	20	1	20	1300	1350	400	1399	0	0	22	22
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	19b2b66e
+> playersend	0	3	1	1318	16	120
+toserver	0	65	fe128a83
+client	0	4	99999	50	1	1	1	0	21	1	21	1350	1400	400	1399	0	0	22	23
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1e674400
+> serverframe	0	50	0
+toclient	0	60	638c141f
+client	0	4	99999	50	1	1	1	0	21	1	21	1350	1400	400	1449	0	0	23	23
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1e674400
+> playersend	0	3	1	1368	16	121
+toserver	0	66	f0443224
+client	0	4	99999	50	1	1	1	0	22	1	22	1400	1450	400	1449	0	0	23	24
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3e3aa229
+> serverframe	0	50	0
+toclient	0	59	4d327e2b
+client	0	4	99999	50	1	1	1	0	22	1	22	1400	1450	400	1499	0	0	24	24
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3e3aa229
+> playersend	0	3	1	1418	16	122
+toserver	0	63	28928e6f
+client	0	4	99999	50	1	1	1	0	23	1	23	1450	1500	400	1499	0	0	24	25
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d64b90ff
+> serverframe	0	50	0
+toclient	0	61	d0c2d9a7
+client	0	4	99999	50	1	1	1	0	23	1	23	1450	1500	400	1549	0	0	25	25
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d64b90ff
+> playersend	0	3	1	1468	16	123
+toserver	0	64	6f342c52
+client	0	4	99999	50	1	1	1	0	24	1	24	1500	1550	400	1549	0	0	25	26
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a7194e1e
+> serverframe	0	50	0
+toclient	0	55	f27bd0b5
+client	0	4	99999	50	1	1	1	0	24	1	24	1500	1550	400	1599	0	0	26	26
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a7194e1e
+> playersend	0	3	1	1518	16	124
+toserver	0	65	988a35b9
+client	0	4	99999	50	1	1	1	0	25	1	25	1550	1600	400	1599	0	0	26	27
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c17f7fe1
+> serverframe	0	50	0
+toclient	0	52	a3a4c8bc
+client	0	4	99999	50	1	1	1	0	25	1	25	1550	1600	400	1649	0	0	27	27
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c17f7fe1
+> playersend	0	3	1	1568	16	125
+toserver	0	63	b1570ed6
+client	0	4	99999	50	1	1	1	0	26	1	26	1600	1650	400	1649	0	0	27	28
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5e0f8a48
+> serverframe	0	50	0
+toclient	0	65	55471d77
+client	0	4	99999	50	1	1	1	0	26	1	26	1600	1650	400	1699	0	0	28	28
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5e0f8a48
+> playersend	0	3	1	1618	16	126
+toserver	0	66	943c74c9
+client	0	4	99999	50	1	1	1	0	27	1	27	1650	1700	400	1699	0	0	28	29
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3e732c66
+> serverframe	0	50	0
+toclient	0	53	3945e5a1
+client	0	4	99999	50	1	1	1	0	27	1	27	1650	1700	400	1749	0	0	29	29
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3e732c66
+> playersend	0	3	1	1668	16	127
+toserver	0	64	cb756fd3
+client	0	4	99999	50	1	1	1	0	28	1	28	1700	1750	400	1749	0	0	29	30
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	6044041a
+> serverframe	0	50	0
+toclient	0	61	cde5331a
+client	0	4	99999	50	1	1	1	0	28	1	28	1700	1750	400	1799	0	0	30	30
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	6044041a
+> playersend	0	3	1	1718	16	128
+toserver	0	64	a223f66e
+client	0	4	99999	50	1	1	1	0	29	1	29	1750	1800	400	1799	0	0	30	31
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9a50d867
+> serverframe	0	50	0
+toclient	0	64	7767799f
+client	0	4	99999	50	1	1	1	0	29	1	29	1750	1800	400	1849	0	0	31	31
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9a50d867
+> playersend	0	3	1	1768	16	129
+toserver	0	65	4a1b0046
+client	0	4	99999	50	1	1	1	0	30	1	30	1800	1850	400	1849	0	0	31	32
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	817ef714
+> serverframe	0	50	0
+toclient	0	69	023eaaa3
+client	0	4	99999	50	1	1	1	0	30	1	30	1800	1850	400	1899	0	0	32	32
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	817ef714
+> playersend	0	3	1	1818	16	130
+toserver	0	62	10f131de
+client	0	4	99999	50	1	1	1	0	31	1	31	1850	1900	400	1899	0	0	32	33
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c596e9e4
+> serverframe	0	50	0
+toclient	0	45	45d50db6
+client	0	4	99999	50	1	1	1	0	31	1	31	1850	1900	400	1949	0	0	33	33
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c596e9e4
+> playersend	0	3	1	1868	16	131
+toserver	0	64	981ce25a
+client	0	4	99999	50	1	1	1	0	32	1	32	1900	1950	400	1949	0	0	33	34
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f102a139
+> serverframe	0	50	0
+toclient	0	67	c70f8b9a
+client	0	4	99999	50	1	1	1	0	32	1	32	1900	1950	400	1999	0	0	34	34
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f102a139
+> playersend	0	3	1	1918	16	132
+toserver	0	63	bd8dd6a8
+client	0	4	99999	50	1	1	1	0	33	1	33	1950	2000	400	1999	0	0	34	35
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	df50f984
+> serverframe	0	50	0
+toclient	0	65	5c9fcc0d
+client	0	4	99999	50	1	1	1	0	33	1	33	1950	2000	400	2049	0	0	35	35
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	df50f984
+> playersend	0	3	1	1968	16	133
+toserver	0	64	c49cf93d
+client	0	4	99999	50	1	1	1	0	34	1	34	2000	2050	400	2049	0	0	35	36
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b0ac0db2
+> serverframe	0	50	0
+toclient	0	63	60e4425f
+client	0	4	99999	50	1	1	1	0	34	1	34	2000	2050	400	2099	0	0	36	36
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b0ac0db2
+> playersend	0	3	1	2018	16	134
+toserver	0	64	facc1a58
+client	0	4	99999	50	1	1	1	0	35	1	35	2050	2100	400	2099	0	0	36	37
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	79e8b626
+> serverframe	0	50	0
+toclient	0	65	41ee634d
+client	0	4	99999	50	1	1	1	0	35	1	35	2050	2100	400	2149	0	0	37	37
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	79e8b626
+> playersend	0	3	1	2068	16	135
+toserver	0	63	2faeec1c
+client	0	4	99999	50	1	1	1	0	36	1	36	2100	2150	400	2149	0	0	37	38
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	2d9f1754
+> serverframe	0	50	0
+toclient	0	62	7976a144
+client	0	4	99999	50	1	1	1	0	36	1	36	2100	2150	400	2199	0	0	38	38
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	2d9f1754
+> playersend	0	3	1	2118	16	136
+toserver	0	62	69b91c1c
+client	0	4	99999	50	1	1	1	0	37	1	37	2150	2200	400	2199	0	0	38	39
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d28e475e
+> serverframe	0	50	0
+toclient	0	59	f37a746b
+client	0	4	99999	50	1	1	1	0	37	1	37	2150	2200	400	2249	0	0	39	39
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d28e475e
+> playersend	0	3	1	2168	16	137
+toserver	0	64	5e970bb1
+client	0	4	99999	50	1	1	1	0	38	1	38	2200	2250	400	2249	0	0	39	40
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8fb4763e
+> serverframe	0	50	0
+toclient	0	51	34c249f3
+client	0	4	99999	50	1	1	1	0	38	1	38	2200	2250	400	2299	0	0	40	40
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	fe6fdc54
+> playersend	0	3	1	2218	16	138
+toserver	0	65	613d6c6a
+client	0	4	99999	50	1	1	1	0	39	1	39	2250	2300	400	2299	0	0	40	41
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ae685d38
+> serverframe	0	50	0
+toclient	0	61	0d7f98b4
+client	0	4	99999	50	1	1	1	0	39	1	39	2250	2300	400	2349	0	0	41	41
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ae685d38
+> playersend	0	3	1	2268	16	139
+toserver	0	64	68a47978
+client	0	4	99999	50	1	1	1	0	40	1	40	2300	2350	400	2349	0	0	41	42
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	75fb512d
+> serverframe	0	50	0
+toclient	0	62	027e1082
+client	0	4	99999	50	1	1	1	0	40	1	40	2300	2350	400	2399	0	0	42	42
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	75fb512d
+> playersend	0	3	1	2318	16	140
+toserver	0	65	0d0ca5ef
+client	0	4	99999	50	1	1	1	0	41	1	41	2350	2400	400	2399	0	0	42	43
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e86b0805
+> serverframe	0	50	0
+toclient	0	60	633dbc6e
+client	0	4	99999	50	1	1	1	0	41	1	41	2350	2400	400	2449	0	0	43	43
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e86b0805
+> playersend	0	3	1	2368	16	141
+toserver	0	65	ebdbf06a
+client	0	4	99999	50	1	1	1	0	42	1	42	2400	2450	400	2449	0	0	43	44
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e1298a29
+> serverframe	0	50	0
+toclient	0	59	3ca6635c
+client	0	4	99999	50	1	1	1	0	42	1	42	2400	2450	400	2499	0	0	44	44
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e1298a29
+> playersend	0	3	1	2418	16	142
+toserver	0	65	aca131e2
+client	0	4	99999	50	1	1	1	0	43	1	43	2450	2500	400	2499	0	0	44	45
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9a38b038
+> serverframe	0	50	0
+toclient	0	60	262eb512
+client	0	4	99999	50	1	1	1	0	43	1	43	2450	2500	400	2549	0	0	45	45
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9a38b038
+> playersend	0	3	1	2468	16	143
+toserver	0	63	f3df355b
+client	0	4	99999	50	1	1	1	0	44	1	44	2500	2550	400	2549	0	0	45	46
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f3acb40c
+> serverframe	0	50	0
+toclient	0	60	00ff1e71
+client	0	4	99999	50	1	1	1	0	44	1	44	2500	2550	400	2599	0	0	46	46
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f3acb40c
+> playersend	0	3	1	2518	16	144
+toserver	0	64	99c8d0c9
+client	0	4	99999	50	1	1	1	0	45	1	45	2550	2600	400	2599	0	0	46	47
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e0c74f14
+> serverframe	0	50	0
+toclient	0	67	c9ce0efa
+client	0	4	99999	50	1	1	1	0	45	1	45	2550	2600	400	2649	0	0	47	47
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e0c74f14
+> playersend	0	3	1	2568	16	145
+toserver	0	64	0db48c10
+client	0	4	99999	50	1	1	1	0	46	1	46	2600	2650	400	2649	0	0	47	48
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	eda61a48
+> serverframe	0	50	0
+toclient	0	69	a9c7ceaa
+client	0	4	99999	50	1	1	1	0	46	1	46	2600	2650	400	2699	0	0	48	48
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	eda61a48
+> playersend	0	3	1	2618	16	146
+toserver	0	65	34ce7468
+client	0	4	99999	50	1	1	1	0	47	1	47	2650	2700	400	2699	0	0	48	49
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d9931fa0
+> serverframe	0	50	0
+toclient	0	66	52d97af6
+client	0	4	99999	50	1	1	1	0	47	1	47	2650	2700	400	2749	0	0	49	49
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d9931fa0
+> playersend	0	3	1	2668	16	147
+toserver	0	65	92575592
+client	0	4	99999	50	1	1	1	0	48	1	48	2700	2750	400	2749	0	0	49	50
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f01ccb8a
+> serverframe	0	50	0
+toclient	0	69	e3146bc8
+client	0	4	99999	50	1	1	1	0	48	1	48	2700	2750	400	2799	0	0	50	50
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f01ccb8a
+> playersend	0	3	1	2718	16	148
+toserver	0	63	310bcc86
+client	0	4	99999	50	1	1	1	0	49	1	49	2750	2800	400	2799	0	0	50	51
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	290c10aa
+> serverframe	0	50	0
+toclient	0	64	7f1abbd8
+client	0	4	99999	50	1	1	1	0	49	1	49	2750	2800	400	2849	0	0	51	51
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	290c10aa
+> playersend	0	3	1	2768	16	149
+toserver	0	65	1f8030ac
+client	0	4	99999	50	1	1	1	0	50	1	50	2800	2850	400	2849	0	0	51	52
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8fafeefa
+> serverframe	0	50	0
+toclient	0	63	3c46c5f3
+client	0	4	99999	50	1	1	1	0	50	1	50	2800	2850	400	2899	0	0	52	52
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8fafeefa
+> playersend	0	3	1	2818	16	150
+toserver	0	62	64d0a2ad
+client	0	4	99999	50	1	1	1	0	51	1	51	2850	2900	400	2899	0	0	52	53
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	74e374cc
+> serverframe	0	50	0
+toclient	0	61	034654ba
+client	0	4	99999	50	1	1	1	0	51	1	51	2850	2900	400	2949	0	0	53	53
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	74e374cc
+> playersend	0	3	1	2868	16	151
+toserver	0	63	9929ee83
+client	0	4	99999	50	1	1	1	0	52	1	52	2900	2950	400	2949	0	0	53	54
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	cf88c282
+> serverframe	0	50	0
+toclient	0	62	8f470878
+client	0	4	99999	50	1	1	1	0	52	1	52	2900	2950	400	2999	0	0	54	54
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	cf88c282
+> playersend	0	3	1	2918	16	152
+toserver	0	65	3f6d14f7
+client	0	4	99999	50	1	1	1	0	53	1	53	2950	3000	400	2999	0	0	54	55
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b9cef858
+> serverframe	0	50	0
+toclient	0	61	986448e0
+client	0	4	99999	50	1	1	1	0	53	1	53	2950	3000	400	3049	0	0	55	55
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b9cef858
+> playersend	0	3	1	2968	16	153
+toserver	0	62	c4669334
+client	0	4	99999	50	1	1	1	0	54	1	54	3000	3050	400	3049	0	0	55	56
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a1fb6e13
+> serverframe	0	50	0
+toclient	0	65	778a41dc
+client	0	4	99999	50	1	1	1	0	54	1	54	3000	3050	400	3099	0	0	56	56
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a1fb6e13
+> playersend	0	3	1	3018	16	154
+toserver	0	61	cd1ffb39
+client	0	4	99999	50	1	1	1	0	55	1	55	3050	3100	400	3099	0	0	56	57
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	585c03c8
+> serverframe	0	50	0
+toclient	0	62	9eee0bc7
+client	0	4	99999	50	1	1	1	0	55	1	55	3050	3100	400	3149	0	0	57	57
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	585c03c8
+> playersend	0	3	1	3068	16	155
+toserver	0	63	263c017f
+client	0	4	99999	50	1	1	1	0	56	1	56	3100	3150	400	3149	0	0	57	58
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ef690c49
+> serverframe	0	50	0
+toclient	0	53	035a6f66
+client	0	4	99999	50	1	1	1	0	56	1	56	3100	3150	400	3199	0	0	58	58
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ef690c49
+> playersend	0	3	1	3118	16	156
+toserver	0	64	82d527ac
+client	0	4	99999	50	1	1	1	0	57	1	57	3150	3200	400	3199	0	0	58	59
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	44c62666
+> serverframe	0	50	0
+toclient	0	61	bd1ff9db
+client	0	4	99999	50	1	1	1	0	57	1	57	3150	3200	400	3249	0	0	59	59
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	44c62666
+> playersend	0	3	1	3168	16	157
+toserver	0	65	0f6fae49
+client	0	4	99999	50	1	1	1	0	58	1	58	3200	3250	400	3249	0	0	59	60
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	af8cec47
+> serverframe	0	50	0
+toclient	0	60	b535f927
+client	0	4	99999	50	1	1	1	0	58	1	58	3200	3250	400	3299	0	0	60	60
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	bfc9d489
+> playersend	0	3	1	3218	16	158
+toserver	0	64	8b8da434
+client	0	4	99999	50	1	1	1	0	59	1	59	3250	3300	400	3299	0	0	60	61
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7866957a
+> serverframe	0	50	0
+toclient	0	65	e5236afc
+client	0	4	99999	50	1	1	1	0	59	1	59	3250	3300	400	3349	0	0	61	61
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7866957a
+> playersend	0	3	1	3268	16	159
+toserver	0	63	5ca8680c
+client	0	4	99999	50	1	1	1	0	60	1	60	3300	3350	400	3349	0	0	61	62
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4967bb3d
+> serverframe	0	50	0
+toclient	0	58	b79717ea
+client	0	4	99999	50	1	1	1	0	60	1	60	3300	3350	400	3399	0	0	62	62
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4967bb3d
+> playersend	0	3	1	3318	16	160
+toserver	0	65	a1468b57
+client	0	4	99999	50	1	1	1	0	61	1	61	3350	3400	400	3399	0	0	62	63
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	25ac9b33
+> serverframe	0	50	1
+lost	0	58	9308ab4f
+client	0	4	99999	50	1	1	1	0	61	1	61	3350	3400	400	3449	0	0	63	63
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	25ac9b33
+> playersend	0	3	1	3368	16	161
+toserver	0	62	48b15391
+client	0	4	99999	50	1	1	1	0	61	1	61	3400	3450	400	3449	0	0	63	64
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	dc2db223
+> serverframe	0	50	1
+lost	0	71	b398cb59
+client	0	4	99999	50	1	1	1	0	61	1	61	3400	3450	400	3499	0	0	64	64
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	724523b2
+> playersend	0	3	1	3418	16	162
+toserver	0	63	48b3f363
+client	0	4	99999	50	1	1	1	0	61	1	61	3450	3500	400	3499	0	0	64	65
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b5327ac2
+> serverframe	0	50	1
+lost	0	73	ba85de36
+client	0	4	99999	50	1	1	1	0	61	1	61	3450	3500	400	3549	0	0	65	65
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	32925fa1
+> playersend	0	3	1	3468	16	163
+toserver	0	64	3c03f931
+client	0	4	99999	50	1	1	1	0	61	1	61	3500	3550	400	3549	0	0	65	66
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	878ad215
+> serverframe	0	50	1
+lost	0	71	e8e66f37
+client	0	4	99999	50	1	1	1	0	61	1	61	3500	3550	400	3599	0	0	66	66
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d41bbbf1
+> playersend	0	3	1	3518	16	164
+toserver	0	62	0b1fd96c
+client	0	4	99999	50	1	1	1	0	61	1	61	3550	3600	400	3599	0	0	66	67
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b1d1030b
+> serverframe	0	50	1
+lost	0	70	f5460765
+client	0	4	99999	50	1	1	1	0	61	1	61	3550	3600	400	3649	0	0	67	67
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	36712668
+> playersend	0	3	1	3568	16	165
+toserver	0	64	5886cdd7
+client	0	4	99999	50	1	1	1	0	61	1	61	3600	3650	400	3649	0	0	67	68
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e31f70ae
+> serverframe	0	50	0
+toclient	0	66	169ebb42
+client	0	4	99999	50	1	1	1	0	61	1	61	3600	3650	400	3699	0	0	68	68
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c39d8605
+> playersend	0	3	1	3618	16	166
+toserver	0	65	2ac686a9
+client	0	4	99999	50	1	1	1	0	67	1	67	3650	3700	400	3699	0	0	68	69
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	23dbe848
+> serverframe	0	50	0
+toclient	0	63	7e42ea72
+client	0	4	99999	50	1	1	1	0	67	1	67	3650	3700	400	3749	0	0	69	69
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	23dbe848
+> playersend	0	3	1	3668	16	167
+toserver	0	63	6978b305
+client	0	4	99999	50	1	1	1	0	68	1	68	3700	3750	400	3749	0	0	69	70
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8f28dce4
+> serverframe	0	50	0
+toclient	0	62	f2310174
+client	0	4	99999	50	1	1	1	0	68	1	68	3700	3750	400	3799	0	0	70	70
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8f28dce4
+> playersend	0	3	1	3718	16	168
+toserver	0	65	5e633b17
+client	0	4	99999	50	1	1	1	0	69	1	69	3750	3800	400	3799	0	0	70	71
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b17b0b29
+> serverframe	0	50	0
+toclient	0	60	c9db233e
+client	0	4	99999	50	1	1	1	0	69	1	69	3750	3800	400	3849	0	0	71	71
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b17b0b29
+> playersend	0	3	1	3768	16	169
+toserver	0	65	f12dfbc4
+client	0	4	99999	50	1	1	1	0	70	1	70	3800	3850	400	3849	0	0	71	72
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	55689bd0
+> serverframe	0	50	0
+toclient	0	64	948c830f
+client	0	4	99999	50	1	1	1	0	70	1	70	3800	3850	400	3899	0	0	72	72
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	55689bd0
+> playersend	0	3	1	3818	16	170
+toserver	0	66	26932444
+client	0	4	99999	50	1	1	1	0	71	1	71	3850	3900	400	3899	0	0	72	73
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	cf2ef6e3
+> serverframe	0	50	0
+toclient	0	64	2e45cdf6
+client	0	4	99999	50	1	1	1	0	71	1	71	3850	3900	400	3949	0	0	73	73
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	cf2ef6e3
+> playersend	0	3	1	3868	16	171
+toserver	0	65	51043097
+client	0	4	99999	50	1	1	1	0	72	1	72	3900	3950	400	3949	0	0	73	74
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	116a4250
+> serverframe	0	50	0
+toclient	0	63	a5195816
+client	0	4	99999	50	1	1	1	0	72	1	72	3900	3950	400	3999	0	0	74	74
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	116a4250
+> playersend	0	3	1	3918	16	172
+toserver	0	65	3335745e
+client	0	4	99999	50	1	1	1	0	73	1	73	3950	4000	400	3999	0	0	74	75
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	530dcdf0
+> serverframe	0	50	0
+toclient	0	62	3bb697ba
+client	0	4	99999	50	1	1	1	0	73	1	73	3950	4000	400	4049	0	0	75	75
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	530dcdf0
+> playersend	0	3	1	3968	16	173
+toserver	0	64	d4e3ad7e
+client	0	4	99999	50	1	1	1	0	74	1	74	4000	4050	400	4049	0	0	75	76
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	372b229b
+> serverframe	0	50	0
+toclient	0	65	6343a9fd
+client	0	4	99999	50	1	1	1	0	74	1	74	4000	4050	400	4099	0	0	76	76
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	372b229b
+> playersend	0	3	1	4018	16	174
+toserver	0	64	a828e6af
+client	0	4	99999	50	1	1	1	0	75	1	75	4050	4100	400	4099	0	0	76	77
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d51f2a43
+> serverframe	0	50	0
+toclient	0	61	fa464c0a
+client	0	4	99999	50	1	1	1	0	75	1	75	4050	4100	400	4149	0	0	77	77
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d51f2a43
+> playersend	0	3	1	4068	16	175
+toserver	0	64	8aae4874
+client	0	4	99999	50	1	1	1	0	76	1	76	4100	4150	400	4149	0	0	77	78
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	786d99ba
+> serverframe	0	50	0
+toclient	0	68	89b3d5b3
+client	0	4	99999	50	1	1	1	0	76	1	76	4100	4150	400	4199	0	0	78	78
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	786d99ba
+> playersend	0	3	1	4118	16	176
+toserver	0	63	0548fe93
+client	0	4	99999	50	1	1	1	0	77	1	77	4150	4200	400	4199	0	0	78	79
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e5fd4b5a
+> serverframe	0	50	0
+toclient	0	64	189a2ebe
+client	0	4	99999	50	1	1	1	0	77	1	77	4150	4200	400	4249	0	0	79	79
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e5fd4b5a
+> playersend	0	3	1	4168	16	177
+toserver	0	64	b85d7b94
+client	0	4	99999	50	1	1	1	0	78	1	78	4200	4250	400	4249	0	0	79	80
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	658f87f3
+> serverframe	0	50	0
+toclient	0	59	a3eaf802
+client	0	4	99999	50	1	1	1	0	78	1	78	4200	4250	400	4299	0	0	80	80
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5540cea1
+> playersend	0	3	1	4218	16	178
+toserver	0	64	3ee25447
+client	0	4	99999	50	1	1	1	0	79	1	79	4250	4300	400	4299	0	0	80	81
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ecda9f39
+> serverframe	0	50	0
+toclient	0	64	b17a79af
+client	0	4	99999	50	1	1	1	0	79	1	79	4250	4300	400	4349	0	0	81	81
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ecda9f39
+> playersend	0	3	1	4268	16	179
+toserver	0	63	8f7cf689
+client	0	4	99999	50	1	1	1	0	80	1	80	4300	4350	400	4349	0	0	81	82
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8cb02529
+> serverframe	0	50	0
+toclient	0	61	87dd10b0
+client	0	4	99999	50	1	1	1	0	80	1	80	4300	4350	400	4399	0	0	82	82
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8cb02529
+> playersend	0	3	1	4318	16	180
+toserver	0	63	fadf62d4
+client	0	4	99999	50	1	1	1	0	81	1	81	4350	4400	400	4399	0	0	82	83
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	072ed9b5
+> servercommand	0	print "snapshot\x0a"
+client	0	4	99999	50	2	1	1	0	81	1	81	4350	4400	400	4399	0	0	82	83
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+servercommand	0	2	20	165a65f0
+player	0	072ed9b5
+> serverframe	0	50	0
+toclient	0	75	00f62724
+client	0	4	99999	50	2	1	2	0	81	1	81	4350	4400	400	4449	0	0	83	83
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+servercommand	0	2	20	165a65f0
+player	0	072ed9b5
+> playersend	0	3	1	4368	16	181
+toserver	0	64	5041543f
+client	0	4	99999	50	2	2	2	0	82	1	82	4400	4450	400	4449	0	0	83	84
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ea3fc4f2
+> serverframe	0	50	0
+toclient	0	59	de7ef6e5
+client	0	4	99999	50	2	2	2	0	82	1	82	4400	4450	400	4499	0	0	84	84
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ea3fc4f2
+> playersend	0	3	1	4418	16	182
+toserver	0	65	aa78fe8c
+client	0	4	99999	50	2	2	2	0	83	1	83	4450	4500	400	4499	0	0	84	85
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	887d0a6d
+> serverframe	0	50	0
+toclient	0	65	01bf65a4
+client	0	4	99999	50	2	2	2	0	83	1	83	4450	4500	400	4549	0	0	85	85
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	887d0a6d
+> playersend	0	3	1	4468	16	183
+toserver	0	63	5c3205b5
+client	0	4	99999	50	2	2	2	0	84	1	84	4500	4550	400	4549	0	0	85	86
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b837ea6c
+> serverframe	0	50	0
+toclient	0	55	679cad54
+client	0	4	99999	50	2	2	2	0	84	1	84	4500	4550	400	4599	0	0	86	86
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b837ea6c
+> playersend	0	3	1	4518	16	184
+toserver	0	66	b0e3a307
+client	0	4	99999	50	2	2	2	0	85	1	85	4550	4600	400	4599	0	0	86	87
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1a224f81
+> serverframe	0	50	0
+toclient	0	59	3fa44947
+client	0	4	99999	50	2	2	2	0	85	1	85	4550	4600	400	4649	0	0	87	87
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1a224f81
+> playersend	0	3	1	4568	16	185
+toserver	0	65	fd95dc5b
+client	0	4	99999	50	2	2	2	0	86	1	86	4600	4650	400	4649	0	0	87	88
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f4836a56
+> serverframe	0	50	0
+toclient	0	62	982cc1d6
+client	0	4	99999	50	2	2	2	0	86	1	86	4600	4650	400	4699	0	0	88	88
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f4836a56
+> playersend	0	3	1	4618	16	186
+toserver	0	67	c47a3ae0
+client	0	4	99999	50	2	2	2	0	87	1	87	4650	4700	400	4699	0	0	88	89
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	66d2f4fc
+> serverframe	0	50	0
+toclient	0	58	7afed3a1
+client	0	4	99999	50	2	2	2	0	87	1	87	4650	4700	400	4749	0	0	89	89
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	66d2f4fc
+> playersend	0	3	1	4668	16	187
+toserver	0	64	749108b8
+client	0	4	99999	50	2	2	2	0	88	1	88	4700	4750	400	4749	0	0	89	90
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	26188154
+> serverframe	0	50	0
+toclient	0	63	4f746cee
+client	0	4	99999	50	2	2	2	0	88	1	88	4700	4750	400	4799	0	0	90	90
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	26188154
+> playersend	0	3	1	4718	16	188
+toserver	0	64	c3ed7158
+client	0	4	99999	50	2	2	2	0	89	1	89	4750	4800	400	4799	0	0	90	91
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f51128c9
+> serverframe	0	50	0
+toclient	0	62	3a3f8287
+client	0	4	99999	50	2	2	2	0	89	1	89	4750	4800	400	4849	0	0	91	91
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f51128c9
+> playersend	0	3	1	4768	16	189
+toserver	0	65	856b5d0e
+client	0	4	99999	50	2	2	2	0	90	1	90	4800	4850	400	4849	0	0	91	92
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e20ec482
+> serverframe	0	50	0
+toclient	0	63	97921429
+client	0	4	99999	50	2	2	2	0	90	1	90	4800	4850	400	4899	0	0	92	92
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	e20ec482
+> playersend	0	3	1	4818	16	190
+toserver	0	64	98d05545
+client	0	4	99999	50	2	2	2	0	91	1	91	4850	4900	400	4899	0	0	92	93
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	6d2fc4e3
+> serverframe	0	50	0
+toclient	0	56	17d18a7b
+client	0	4	99999	50	2	2	2	0	91	1	91	4850	4900	400	4949	0	0	93	93
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	6d2fc4e3
+> playersend	0	3	1	4868	16	191
+toserver	0	64	ff8ba904
+client	0	4	99999	50	2	2	2	0	92	1	92	4900	4950	400	4949	0	0	93	94
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	608ac462
+> serverframe	0	50	0
+toclient	0	66	3ae4f765
+client	0	4	99999	50	2	2	2	0	92	1	92	4900	4950	400	4999	0	0	94	94
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	608ac462
+> playersend	0	3	1	4918	16	192
+toserver	0	66	11338e0e
+client	0	4	99999	50	2	2	2	0	93	1	93	4950	5000	400	4999	0	0	94	95
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c1eb3f5b
+> serverframe	0	50	0
+toclient	0	66	90d7c87d
+client	0	4	99999	50	2	2	2	0	93	1	93	4950	5000	400	5049	0	0	95	95
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1c903185
+> playersend	0	3	1	4968	16	193
+toserver	0	64	0264280f
+client	0	4	99999	50	2	2	2	0	94	1	94	5000	5050	400	5049	0	0	95	96
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	78428d4e
+> serverframe	0	50	0
+toclient	0	68	9560f0e9
+client	0	4	99999	50	2	2	2	0	94	1	94	5000	5050	400	5099	0	0	96	96
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	78428d4e
+> playersend	0	3	1	5018	16	194
+toserver	0	65	87fa927f
+client	0	4	99999	50	2	2	2	0	95	1	95	5050	5100	400	5099	0	0	96	97
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d1ea66f3
+> serverframe	0	50	0
+toclient	0	63	72ad7ccd
+client	0	4	99999	50	2	2	2	0	95	1	95	5050	5100	400	5149	0	0	97	97
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d1ea66f3
+> playersend	0	3	1	5068	16	195
+toserver	0	66	7bf733d4
+client	0	4	99999	50	2	2	2	0	96	1	96	5100	5150	400	5149	0	0	97	98
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d794a146
+> serverframe	0	50	0
+toclient	0	70	c04e0990
+client	0	4	99999	50	2	2	2	0	96	1	96	5100	5150	400	5199	0	0	98	98
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d794a146
+> playersend	0	3	1	5118	16	196
+toserver	0	65	b8db8f19
+client	0	4	99999	50	2	2	2	0	97	1	97	5150	5200	400	5199	0	0	98	99
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1f11097b
+> serverframe	0	50	0
+toclient	0	55	083375c6
+client	0	4	99999	50	2	2	2	0	97	1	97	5150	5200	400	5249	0	0	99	99
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1f11097b
+> playersend	0	3	1	5168	16	197
+toserver	0	67	3a7173b5
+client	0	4	99999	50	2	2	2	0	98	1	98	5200	5250	400	5249	0	0	99	100
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	433fdf15
+> serverframe	0	50	0
+toclient	0	58	75d253f3
+client	0	4	99999	50	2	2	2	0	98	1	98	5200	5250	400	5299	0	0	100	100
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	537ae7db
+> playersend	0	3	1	5218	16	198
+toserver	0	66	232ad31c
+client	0	4	99999	50	2	2	2	0	99	1	99	5250	5300	400	5299	0	0	100	101
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	18d8004d
+> serverframe	0	50	0
+toclient	0	57	57f164d0
+client	0	4	99999	50	2	2	2	0	99	1	99	5250	5300	400	5349	0	0	101	101
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	18d8004d
+> playersend	0	3	1	5268	16	199
+toserver	0	65	2c442408
+client	0	4	99999	50	2	2	2	0	100	1	100	5300	5350	400	5349	0	0	101	102
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	dcf4069d
+> serverframe	0	50	0
+toclient	0	59	d0c74517
+client	0	4	99999	50	2	2	2	0	100	1	100	5300	5350	400	5399	0	0	102	102
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	dcf4069d
+> playersend	0	3	1	5318	16	200
+toserver	0	63	4ab15b98
+client	0	4	99999	50	2	2	2	0	101	1	101	5350	5400	400	5399	0	0	102	103
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8908eb1c
+> serverframe	0	30	0
+client	0	4	99999	50	2	2	2	0	101	1	101	5350	5400	400	5399	0	0	102	103
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8908eb1c
+> serverframe	0	20	0
+toclient	0	56	dd710c1d
+client	0	4	99999	50	2	2	2	0	101	1	101	5350	5400	400	5449	0	0	103	103
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8908eb1c
+> playersend	0	3	1	5368	16	201
+toserver	0	64	bd8e7831
+client	0	4	99999	50	2	2	2	0	102	1	102	5400	5450	400	5449	0	0	103	104
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c71b7267
+> serverframe	0	50	0
+toclient	0	64	00da8f35
+client	0	4	99999	50	2	2	2	0	102	1	102	5400	5450	400	5499	0	0	104	104
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c71b7267
+> playersend	0	3	1	5418	16	202
+toserver	0	64	e6a29fa1
+client	0	4	99999	50	2	2	2	0	103	1	103	5450	5500	400	5499	0	0	104	105
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	67f4cd60
+> serverframe	0	50	0
+toclient	0	65	49ea42c7
+client	0	4	99999	50	2	2	2	0	103	1	103	5450	5500	400	5549	0	0	105	105
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	67f4cd60
+> playersend	0	3	1	5468	16	203
+toserver	0	65	bcb959a7
+client	0	4	99999	50	2	2	2	0	104	1	104	5500	5550	400	5549	0	0	105	106
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1e1109a4
+> serverframe	0	50	0
+toclient	0	60	1744e62b
+client	0	4	99999	50	2	2	2	0	104	1	104	5500	5550	400	5599	0	0	106	106
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1e1109a4
+> playersend	0	3	1	5518	16	204
+toserver	0	62	d665643e
+client	0	4	99999	50	2	2	2	0	105	1	105	5550	5600	400	5599	0	0	106	107
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8bc831d0
+> serverframe	0	50	0
+toclient	0	69	94f7f436
+client	0	4	99999	50	2	2	2	0	105	1	105	5550	5600	400	5649	0	0	107	107
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8bc831d0
+> playersend	0	3	1	5568	16	205
+toserver	0	64	22509221
+client	0	4	99999	50	2	2	2	0	106	1	106	5600	5650	400	5649	0	0	107	108
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	45bffe74
+> serverframe	0	50	0
+toclient	0	60	21cdab92
+client	0	4	99999	50	2	2	2	0	106	1	106	5600	5650	400	5699	0	0	108	108
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	45bffe74
+> playersend	0	3	1	5618	16	206
+toserver	0	61	16209317
+client	0	4	99999	50	2	2	2	0	107	1	107	5650	5700	400	5699	0	0	108	109
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	29bc7c23
+> serverframe	0	50	0
+toclient	0	65	3c5cee3c
+client	0	4	99999	50	2	2	2	0	107	1	107	5650	5700	400	5749	0	0	109	109
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	29bc7c23
+> playersend	0	3	1	5668	16	207
+toserver	0	65	b71444bf
+client	0	4	99999	50	2	2	2	0	108	1	108	5700	5750	400	5749	0	0	109	110
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	669426c3
+> serverframe	0	50	0
+toclient	0	65	10b1b775
+client	0	4	99999	50	2	2	2	0	108	1	108	5700	5750	400	5799	0	0	110	110
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	669426c3
+> playersend	0	3	1	5718	16	208
+toserver	0	62	18c7170f
+client	0	4	99999	50	2	2	2	0	109	1	109	5750	5800	400	5799	0	0	110	111
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	db6b347c
+> serverframe	0	50	0
+toclient	0	61	ccbe66ab
+client	0	4	99999	50	2	2	2	0	109	1	109	5750	5800	400	5849	0	0	111	111
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	db6b347c
+> playersend	0	3	1	5768	16	209
+toserver	0	64	d963437f
+client	0	4	99999	50	2	2	2	0	110	1	110	5800	5850	400	5849	0	0	111	112
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9b91fe27
+> serverframe	0	50	0
+toclient	0	63	2017de9d
+client	0	4	99999	50	2	2	2	0	110	1	110	5800	5850	400	5899	0	0	112	112
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9b91fe27
+> playersend	0	3	1	5818	16	210
+toserver	0	63	73020ba4
+client	0	4	99999	50	2	2	2	0	111	1	111	5850	5900	400	5899	0	0	112	113
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7d4a867f
+> serverframe	0	50	0
+toclient	0	63	f7064571
+client	0	4	99999	50	2	2	2	0	111	1	111	5850	5900	400	5949	0	0	113	113
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7d4a867f
+> playersend	0	3	1	5868	16	211
+toserver	0	65	f2c804d9
+client	0	4	99999	50	2	2	2	0	112	1	112	5900	5950	400	5949	0	0	113	114
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	2d053903
+> serverframe	0	50	0
+toclient	0	55	c77707b1
+client	0	4	99999	50	2	2	2	0	112	1	112	5900	5950	400	5999	0	0	114	114
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	2d053903
+> playersend	0	3	1	5918	16	212
+toserver	0	65	0a00ac17
+client	0	4	99999	50	2	2	2	0	113	1	113	5950	6000	400	5999	0	0	114	115
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	175ce9a3
+> serverframe	0	50	0
+toclient	0	65	cd6cee17
+client	0	4	99999	50	2	2	2	0	113	1	113	5950	6000	400	6049	0	0	115	115
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	175ce9a3
+> playersend	0	3	1	5968	16	213
+toserver	0	64	7a131678
+client	0	4	99999	50	2	2	2	0	114	1	114	6000	6050	400	6049	0	0	115	116
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0e6ebd03
+> serverframe	0	50	0
+toclient	0	60	1499f4b1
+client	0	4	99999	50	2	2	2	0	114	1	114	6000	6050	400	6099	0	0	116	116
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0e6ebd03
+> playersend	0	3	1	6018	16	214
+toserver	0	63	43c148ec
+client	0	4	99999	50	2	2	2	0	115	1	115	6050	6100	400	6099	0	0	116	117
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	934944db
+> serverframe	0	50	0
+toclient	0	62	f805ab48
+client	0	4	99999	50	2	2	2	0	115	1	115	6050	6100	400	6149	0	0	117	117
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	934944db
+> playersend	0	3	1	6068	16	215
+toserver	0	64	b965e18f
+client	0	4	99999	50	2	2	2	0	116	1	116	6100	6150	400	6149	0	0	117	118
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3eb7d872
+> serverframe	0	50	0
+toclient	0	64	1392b547
+client	0	4	99999	50	2	2	2	0	116	1	116	6100	6150	400	6199	0	0	118	118
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3eb7d872
+> playersend	0	3	1	6118	16	216
+toserver	0	64	84082ce6
+client	0	4	99999	50	2	2	2	0	117	1	117	6150	6200	400	6199	0	0	118	119
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b973e882
+> serverframe	0	50	0
+toclient	0	56	5248cc54
+client	0	4	99999	50	2	2	2	0	117	1	117	6150	6200	400	6249	0	0	119	119
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b973e882
+> playersend	0	3	1	6168	16	217
+toserver	0	63	21a1b100
+client	0	4	99999	50	2	2	2	0	118	1	118	6200	6250	400	6249	0	0	119	120
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4272bee7
+> serverframe	0	50	0
+toclient	0	68	62ea6606
+client	0	4	99999	50	2	2	2	0	118	1	118	6200	6250	400	6299	0	0	120	120
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b180d2fd
+> playersend	0	3	1	6218	16	218
+toserver	0	66	413ce12d
+client	0	4	99999	50	2	2	2	0	119	1	119	6250	6300	400	6299	0	0	120	121
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	96517fbb
+> serverframe	0	50	0
+toclient	0	54	a6ee1137
+client	0	4	99999	50	2	2	2	0	119	1	119	6250	6300	400	6349	0	0	121	121
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	96517fbb
+> playersend	0	3	1	6268	16	219
+toserver	0	63	673a1a1d
+client	0	4	99999	50	2	2	2	0	120	1	120	6300	6350	400	6349	0	0	121	122
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	104a0813
+> serverframe	0	50	0
+toclient	0	70	c6bb3bb8
+client	0	4	99999	50	2	2	2	0	120	1	120	6300	6350	400	6399	0	0	122	122
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	104a0813
+> playersend	0	3	1	6318	16	220
+toserver	0	64	cb6b6a3a
+client	0	4	99999	50	2	2	2	0	121	1	121	6350	6400	400	6399	0	0	122	123
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ed2cd907
+> serverframe	0	50	1
+lost	0	73	edde683d
+client	0	4	99999	50	2	2	2	0	121	1	121	6350	6400	400	6449	0	0	123	123
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ed2cd907
+> playersend	0	3	1	6368	16	221
+toserver	0	60	9b58375c
+client	0	4	99999	50	2	2	2	0	121	1	121	6400	6450	400	6449	0	0	123	124
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	bb4e03b9
+> serverframe	0	50	1
+lost	0	70	1178ac2e
+client	0	4	99999	50	2	2	2	0	121	1	121	6400	6450	400	6499	0	0	124	124
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	15269228
+> playersend	0	3	1	6418	16	222
+toserver	0	64	64d73b54
+client	0	4	99999	50	2	2	2	0	121	1	121	6450	6500	400	6499	0	0	124	125
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0f13da7e
+> serverframe	0	50	1
+lost	0	74	8e355c9d
+client	0	4	99999	50	2	2	2	0	121	1	121	6450	6500	400	6549	0	0	125	125
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	88b3ff1d
+> playersend	0	3	1	6468	16	223
+toserver	0	65	aede0424
+client	0	4	99999	50	2	2	2	0	121	1	121	6500	6550	400	6549	0	0	125	126
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	cf6a63ce
+> serverframe	0	50	1
+lost	0	70	82f35ffc
+client	0	4	99999	50	2	2	2	0	121	1	121	6500	6550	400	6599	0	0	126	126
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9cfb0a2a
+> playersend	0	3	1	6518	16	224
+toserver	0	66	a4bb4990
+client	0	4	99999	50	2	2	2	0	121	1	121	6550	6600	400	6599	0	0	126	127
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	cf40cc44
+> serverframe	0	50	1
+lost	0	71	999cd382
+client	0	4	99999	50	2	2	2	0	121	1	121	6550	6600	400	6649	0	0	127	127
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	48e0e927
+> playersend	0	3	1	6568	16	225
+toserver	0	65	302ee06f
+client	0	4	99999	50	2	2	2	0	121	1	121	6600	6650	400	6649	0	0	127	128
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a8de63a0
+> serverframe	0	50	1
+lost	0	71	5b23460b
+client	0	4	99999	50	2	2	2	0	121	1	121	6600	6650	400	6699	0	0	128	128
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	885c950b
+> playersend	0	3	1	6618	16	226
+toserver	0	64	4c18c6d5
+client	0	4	99999	50	2	2	2	0	121	1	121	6650	6700	400	6699	0	0	128	129
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	23bdc37b
+> serverframe	0	50	1
+lost	0	70	125fb6f9
+client	0	4	99999	50	2	2	2	0	121	1	121	6650	6700	400	6749	0	0	129	129
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a41de618
+> playersend	0	3	1	6668	16	227
+toserver	0	65	5e4c3c14
+client	0	4	99999	50	2	2	2	0	121	1	121	6700	6750	400	6749	0	0	129	130
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3dd0aca2
+> serverframe	0	50	1
+lost	0	68	6e5c0bec
+client	0	4	99999	50	2	2	2	0	121	1	121	6700	6750	400	6799	0	0	130	130
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	478971b4
+> playersend	0	3	1	6718	16	228
+toserver	0	64	a2f649c7
+client	0	4	99999	50	2	2	2	0	121	1	121	6750	6800	400	6799	0	0	130	131
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f6df2314
+> serverframe	0	50	1
+lost	0	67	aab67575
+client	0	4	99999	50	2	2	2	0	121	1	121	6750	6800	400	6849	0	0	131	131
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	307aeb21
+> playersend	0	3	1	6768	16	229
+toserver	0	65	dfaf7ae6
+client	0	4	99999	50	2	2	2	0	121	1	121	6800	6850	400	6849	0	0	131	132
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	08b4ebb2
+> serverframe	0	50	1
+lost	0	72	6ae4db30
+client	0	4	99999	50	2	2	2	0	121	1	121	6800	6850	400	6899	0	0	132	132
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	217c5f40
+> playersend	0	3	1	6818	16	230
+toserver	0	63	658bad35
+client	0	4	99999	50	2	2	2	0	121	1	121	6850	6900	400	6899	0	0	132	133
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	fa4f3a3d
+> serverframe	0	50	1
+lost	0	71	37b267d0
+client	0	4	99999	50	2	2	2	0	121	1	121	6850	6900	400	6949	0	0	133	133
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8016e72b
+> playersend	0	3	1	6868	16	231
+toserver	0	65	bb501389
+client	0	4	99999	50	2	2	2	0	121	1	121	6900	6950	400	6949	0	0	133	134
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	016197a4
+> serverframe	0	50	1
+lost	0	73	f9e0cdc4
+client	0	4	99999	50	2	2	2	0	121	1	121	6900	6950	400	6999	0	0	134	134
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a643446c
+> playersend	0	3	1	6918	16	232
+toserver	0	63	2b7ab026
+client	0	4	99999	50	2	2	2	0	121	1	121	6950	7000	400	6999	0	0	134	135
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ab23207a
+> serverframe	0	50	1
+lost	0	68	be14668a
+client	0	4	99999	50	2	2	2	0	121	1	121	6950	7000	400	7049	0	0	135	135
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7f126cfd
+> playersend	0	3	1	6968	16	233
+toserver	0	64	9d1a85fe
+client	0	4	99999	50	2	2	2	0	121	1	121	7000	7050	400	7049	0	0	135	136
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4f331c9a
+> serverframe	0	50	1
+lost	0	70	9f14e241
+client	0	4	99999	50	2	2	2	0	121	1	121	7000	7050	400	7099	0	0	136	136
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	19098ab1
+> playersend	0	3	1	7018	16	234
+toserver	0	62	6b0536a7
+client	0	4	99999	50	2	2	2	0	121	1	121	7050	7100	400	7099	0	0	136	137
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a4c228f7
+> serverframe	0	50	1
+lost	0	73	c5046999
+client	0	4	99999	50	2	2	2	0	121	1	121	7050	7100	400	7149	0	0	137	137
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	70f36470
+> playersend	0	3	1	7068	16	235
+toserver	0	63	c6d5582d
+client	0	4	99999	50	2	2	2	0	121	1	121	7100	7150	400	7149	0	0	137	138
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c641786c
+> serverframe	0	50	1
+lost	0	72	25f30c55
+client	0	4	99999	50	2	2	2	0	121	1	121	7100	7150	400	7199	0	0	138	138
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	32f2c240
+> playersend	0	3	1	7118	16	236
+toserver	0	65	1e4d5b53
+client	0	4	99999	50	2	2	2	0	121	1	121	7150	7200	400	7199	0	0	138	139
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5cacea6f
+> serverframe	0	50	1
+lost	0	72	30f104e0
+client	0	4	99999	50	2	2	2	0	121	1	121	7150	7200	400	7249	0	0	139	139
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9a09225a
+> playersend	0	3	1	7168	16	237
+toserver	0	65	b485e82b
+client	0	4	99999	50	2	2	2	0	121	1	121	7200	7250	400	7249	0	0	139	140
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	aa406710
+> serverframe	0	50	1
+lost	0	73	8cdffc5f
+client	0	4	99999	50	2	2	2	0	121	1	121	7200	7250	400	7299	0	0	140	140
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4eb6e5f2
+> playersend	0	3	1	7218	16	238
+toserver	0	66	4a201b36
+client	0	4	99999	50	2	2	2	0	121	1	121	7250	7300	400	7299	0	0	140	141
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	2612454c
+> serverframe	0	50	1
+lost	0	75	b4aec198
+client	0	4	99999	50	2	2	2	0	121	1	121	7250	7300	400	7349	0	0	141	141
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	8a67691a
+> playersend	0	3	1	7268	16	239
+toserver	0	62	31458377
+client	0	4	99999	50	2	2	2	0	121	1	121	7300	7350	400	7349	0	0	141	142
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	9518ea5c
+> serverframe	0	50	1
+lost	0	74	940e5b1a
+client	0	4	99999	50	2	2	2	0	121	1	121	7300	7350	400	7399	0	0	142	142
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4863e482
+> playersend	0	3	1	7318	16	240
+toserver	0	65	f2e4007e
+client	0	4	99999	50	2	2	2	0	121	1	121	7350	7400	400	7399	0	0	142	143
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	beea447d
+> serverframe	0	50	1
+lost	0	72	e0eb0aa6
+client	0	4	99999	50	2	2	2	0	121	1	121	7350	7400	400	7449	0	0	143	143
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	ac7ec0cf
+> playersend	0	3	1	7368	16	241
+toserver	0	64	48d7fb6f
+client	0	4	99999	50	2	2	2	0	121	1	121	7400	7450	400	7449	0	0	143	144
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	2480ff47
+> serverframe	0	50	1
+lost	0	74	008c01aa
+client	0	4	99999	50	2	2	2	0	121	1	121	7400	7450	400	7499	0	0	144	144
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	83a22c8f
+> playersend	0	3	1	7418	16	242
+toserver	0	65	e0012255
+client	0	4	99999	50	2	2	2	0	121	1	121	7450	7500	400	7499	0	0	144	145
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5bfad204
+> serverframe	0	50	1
+lost	0	75	74ddd1f9
+client	0	4	99999	50	2	2	2	0	121	1	121	7450	7500	400	7549	0	0	145	145
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	048a0676
+> playersend	0	3	1	7468	16	243
+toserver	0	65	6446484b
+client	0	4	99999	50	2	2	2	0	121	1	121	7500	7550	400	7549	0	0	145	146
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0a99abbc
+> serverframe	0	50	1
+lost	0	73	a3723d81
+client	0	4	99999	50	2	2	2	0	121	1	121	7500	7550	400	7599	0	0	146	146
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	42d604b3
+> playersend	0	3	1	7518	16	244
+toserver	0	64	31160aa0
+client	0	4	99999	50	2	2	2	0	121	1	121	7550	7600	400	7599	0	0	146	147
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	411cf5ac
+> serverframe	0	50	1
+lost	0	73	d1b92275
+client	0	4	99999	50	2	2	2	0	121	1	121	7550	7600	400	7649	0	0	147	147
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	f9db9b01
+> playersend	0	3	1	7568	16	245
+toserver	0	65	b6a229b4
+client	0	4	99999	50	2	2	2	0	121	1	121	7600	7650	400	7649	0	0	147	148
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1adcf1ce
+> serverframe	0	50	1
+lost	0	73	6601caac
+client	0	4	99999	50	2	2	2	0	121	1	121	7600	7650	400	7699	0	0	148	148
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d9d2c634
+> playersend	0	3	1	7618	16	246
+toserver	0	61	3fd4c4d6
+client	0	4	99999	50	2	2	2	0	121	1	121	7650	7700	400	7699	0	0	148	149
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	0b63d8e6
+> serverframe	0	50	1
+lost	0	73	1c7a3c12
+client	0	4	99999	50	2	2	2	0	121	1	121	7650	7700	400	7749	0	0	149	149
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c691ef4d
+> playersend	0	3	1	7668	16	247
+toserver	0	64	01fadddf
+client	0	4	99999	50	2	2	2	0	121	1	121	7700	7750	400	7749	0	0	149	150
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	4463023c
+> serverframe	0	50	1
+lost	0	72	2968ed09
+client	0	4	99999	50	2	2	2	0	121	1	121	7700	7750	400	7799	0	0	150	150
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	3aad95a0
+> playersend	0	3	1	7718	16	248
+toserver	0	66	1afdaffb
+client	0	4	99999	50	2	2	2	0	121	1	121	7750	7800	400	7799	0	0	150	151
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	97aa7e95
+> serverframe	0	50	1
+line	45	4421611f
+lost	0	120	ed81adbf
+client	0	4	99999	50	2	2	2	0	121	1	121	7750	7800	400	7849	0	0	151	151
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5ff3b6f1
+> playersend	0	3	1	7768	16	249
+toserver	0	66	38c96094
+client	0	4	99999	50	2	2	2	0	121	1	121	7800	7850	400	7849	0	0	151	152
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	114207ad
+> serverframe	0	50	1
+line	45	4421611f
+lost	0	123	7ed21d7a
+client	0	4	99999	50	2	2	2	0	121	1	121	7800	7850	400	7899	0	0	152	152
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	b5edede3
+> playersend	0	3	1	7818	16	250
+toserver	0	60	65b04977
+client	0	4	99999	50	2	2	2	0	121	1	121	7850	7900	400	7899	0	0	152	153
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	20005754
+> serverframe	0	50	1
+line	45	4421611f
+lost	0	119	d50c3707
+client	0	4	99999	50	2	2	2	0	121	1	121	7850	7900	400	7949	0	0	153	153
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	38377f74
+> playersend	0	3	1	7868	16	251
+toserver	0	64	94d24baf
+client	0	4	99999	50	2	2	2	0	121	1	121	7900	7950	400	7949	0	0	153	154
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	c4592924
+> serverframe	0	50	1
+line	45	4421611f
+lost	0	119	68a52da0
+client	0	4	99999	50	2	2	2	0	121	1	121	7900	7950	400	7999	0	0	154	154
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	a0d9fc12
+> playersend	0	3	1	7918	16	252
+toserver	0	64	9d84e405
+client	0	4	99999	50	2	2	2	0	121	1	121	7950	8000	400	7999	0	0	154	155
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	574e4abc
+> serverframe	0	50	0
+line	45	4421611f
+toclient	0	125	d298c955
+client	0	4	99999	50	2	2	2	0	121	1	121	7950	8000	400	8049	0	0	155	155
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	de76b8c3
+> playersend	0	3	1	7968	16	253
+toserver	0	63	2fddc949
+client	0	4	99999	50	2	2	2	0	154	1	154	8000	8050	400	8049	0	0	155	156
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	80f6d79b
+> serverframe	0	50	0
+toclient	0	65	7825cba3
+client	0	4	99999	50	2	2	2	0	154	1	154	8000	8050	400	8099	0	0	156	156
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	80f6d79b
+> playersend	0	3	1	8018	16	254
+toserver	0	64	4891a061
+client	0	4	99999	50	2	2	2	0	155	1	155	8050	8100	400	8099	0	0	156	157
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7377a9f6
+> serverframe	0	50	0
+toclient	0	62	174d0714
+client	0	4	99999	50	2	2	2	0	155	1	155	8050	8100	400	8149	0	0	157	157
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7377a9f6
+> playersend	0	3	1	8068	16	255
+toserver	0	64	665fa3e1
+client	0	4	99999	50	2	2	2	0	156	1	156	8100	8150	400	8149	0	0	157	158
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	69f243af
+> serverframe	0	50	0
+toclient	0	57	af60f090
+client	0	4	99999	50	2	2	2	0	156	1	156	8100	8150	400	8199	0	0	158	158
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	69f243af
+> playersend	0	3	1	8118	16	256
+toserver	0	66	c68e6e56
+client	0	4	99999	50	2	2	2	0	157	1	157	8150	8200	400	8199	0	0	158	159
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	93b5150c
+> serverframe	0	50	0
+toclient	0	55	f385e23a
+client	0	4	99999	50	2	2	2	0	157	1	157	8150	8200	400	8249	0	0	159	159
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	93b5150c
+> playersend	0	3	1	8168	16	257
+toserver	0	62	fe8d9093
+client	0	4	99999	50	2	2	2	0	158	1	158	8200	8250	400	8249	0	0	159	160
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	02a42461
+> serverframe	0	50	0
+toclient	0	59	b932266a
+client	0	4	99999	50	2	2	2	0	158	1	158	8200	8250	400	8299	0	0	160	160
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	326b6d33
+> playersend	0	3	1	8218	16	258
+toserver	0	64	4b4a97b1
+client	0	4	99999	50	2	2	2	0	159	1	159	8250	8300	400	8299	0	0	160	161
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	df08cddc
+> serverframe	0	50	0
+toclient	0	54	b86bfd4e
+client	0	4	99999	50	2	2	2	0	159	1	159	8250	8300	400	8349	0	0	161	161
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	df08cddc
+> playersend	0	3	1	8268	16	259
+toserver	0	62	a361634b
+client	0	4	99999	50	2	2	2	0	160	1	160	8300	8350	400	8349	0	0	161	162
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5891da08
+> serverframe	0	50	0
+toclient	0	56	58a91359
+client	0	4	99999	50	2	2	2	0	160	1	160	8300	8350	400	8399	0	0	162	162
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	5891da08
+> playersend	0	3	1	8318	16	260
+toserver	0	63	2997363a
+client	0	4	99999	50	2	2	2	0	161	1	161	8350	8400	400	8399	0	0	162	163
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	789ca975
+> serverframe	0	50	0
+toclient	0	62	3eca398e
+client	0	4	99999	50	2	2	2	0	161	1	161	8350	8400	400	8449	0	0	163	163
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	789ca975
+> playersend	0	3	1	8368	16	261
+toserver	0	64	f5176e3b
+client	0	4	99999	50	2	2	2	0	162	1	162	8400	8450	400	8449	0	0	163	164
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7aab6b31
+> serverframe	0	50	0
+toclient	0	61	164aba4c
+client	0	4	99999	50	2	2	2	0	162	1	162	8400	8450	400	8499	0	0	164	164
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	7aab6b31
+> playersend	0	3	1	8418	16	262
+toserver	0	62	fdbd93ad
+client	0	4	99999	50	2	2	2	0	163	1	163	8450	8500	400	8499	0	0	164	165
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	db2dd1b3
+> serverframe	0	50	0
+toclient	0	63	c3aa35fa
+client	0	4	99999	50	2	2	2	0	163	1	163	8450	8500	400	8549	0	0	165	165
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	db2dd1b3
+> playersend	0	3	1	8468	16	263
+toserver	0	63	39aae0a5
+client	0	4	99999	50	2	2	2	0	164	1	164	8500	8550	400	8549	0	0	165	166
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d24d6bb9
+> serverframe	0	50	0
+toclient	0	64	9da67f12
+client	0	4	99999	50	2	2	2	0	164	1	164	8500	8550	400	8599	0	0	166	166
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	d24d6bb9
+> playersend	0	3	1	8518	16	264
+toserver	0	65	6d81cf70
+client	0	4	99999	50	2	2	2	0	165	1	165	8550	8600	400	8599	0	0	166	167
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	85f7208f
+> serverframe	0	50	0
+toclient	0	61	9693521e
+client	0	4	99999	50	2	2	2	0	165	1	165	8550	8600	400	8649	0	0	167	167
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	85f7208f
+> playersend	0	3	1	8568	16	265
+toserver	0	63	d2062f62
+client	0	4	99999	50	2	2	2	0	166	1	166	8600	8650	400	8649	0	0	167	168
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1d7bf645
+> serverframe	0	50	0
+toclient	0	64	043b03b2
+client	0	4	99999	50	2	2	2	0	166	1	166	8600	8650	400	8699	0	0	168	168
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	1d7bf645
+> playersend	0	3	1	8618	16	266
+toserver	0	64	e35b95e0
+client	0	4	99999	50	2	2	2	0	167	1	167	8650	8700	400	8699	0	0	168	169
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	87359331
+> serverframe	0	50	0
+toclient	0	64	b342c992
+client	0	4	99999	50	2	2	2	0	167	1	167	8650	8700	400	8749	0	0	169	169
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	87359331
+> playersend	0	3	1	8668	16	267
+toserver	0	64	9255ff0c
+client	0	4	99999	50	2	2	2	0	168	1	168	8700	8750	400	8749	0	0	169	170
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	429435a8
+> serverframe	0	50	0
+toclient	0	70	568334bb
+client	0	4	99999	50	2	2	2	0	168	1	168	8700	8750	400	8799	0	0	170	170
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	429435a8
+> playersend	0	3	1	8718	16	268
+toserver	0	63	4882d747
+client	0	4	99999	50	2	2	2	0	169	1	169	8750	8800	400	8799	0	0	170	171
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	65bb4735
+> serverframe	0	50	0
+toclient	0	65	702c7f14
+client	0	4	99999	50	2	2	2	0	169	1	169	8750	8800	400	8849	0	0	171	171
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	65bb4735
+> playersend	0	3	1	8768	16	269
+toserver	0	64	f0714606
+client	0	4	99999	50	2	2	2	0	170	1	170	8800	8850	400	8849	0	0	171	172
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	347b21c1
+> playercommand	0	userinfo "\\name\\Alice\\rate\\1000\\snaps\\10\\model\\sarge\\handicap\\100"
+> serverframe	0	50	0
+toclient	0	61	2242753d
+client	0	4	99999	50	2	2	2	0	170	1	170	8800	8850	400	8899	0	0	172	172
+name	0	5	e64f9343
+userinfo	0	122	6222bf4b
+player	0	347b21c1
+> playersend	0	3	1	8818	16	270
+toserver	0	134	65e5be88
+line	103	152c81ee
+line	137	a97d1be0
+client	0	4	99999	100	2	2	2	1	171	1	171	8850	8900	400	8899	0	9900	172	173
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	e8790c8d
+> serverframe	0	50	0
+toclient	0	77	ec6aea32
+client	0	4	99999	100	2	2	2	1	171	1	171	8850	8900	400	8949	0	9900	173	173
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	e8790c8d
+> playersend	0	3	1	8868	16	271
+toserver	0	66	34f477f4
+client	0	4	99999	100	2	2	2	1	172	1	172	8900	8950	400	8949	0	9900	173	174
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9dc9eb37
+> serverframe	0	50	0
+toclient	0	58	eb2c2641
+client	0	4	99999	100	2	2	2	1	172	1	172	8900	8950	400	8999	0	9900	174	174
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9dc9eb37
+> playersend	0	3	1	8918	16	272
+toserver	0	64	20b9ef25
+client	0	4	99999	100	2	2	2	1	173	1	173	8950	9000	400	8999	0	9900	174	175
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	87d8a894
+> serverframe	0	50	0
+toclient	0	61	a3300f81
+client	0	4	99999	100	2	2	2	1	173	1	173	8950	9000	400	9049	0	9900	175	175
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	87d8a894
+> playersend	0	3	1	8968	16	273
+toserver	0	65	970328b3
+client	0	4	99999	100	2	2	2	1	174	1	174	9000	9050	400	9049	0	9900	175	176
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	8208b2af
+> serverframe	0	50	0
+toclient	0	57	40f87eda
+client	0	4	99999	100	2	2	2	1	174	1	174	9000	9050	400	9099	0	9900	176	176
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	8208b2af
+> playersend	0	3	1	9018	16	274
+toserver	0	65	42202632
+client	0	4	99999	100	2	2	2	1	175	1	175	9050	9100	400	9099	0	9900	176	177
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9792ed8b
+> serverframe	0	50	0
+toclient	0	64	8b81778f
+client	0	4	99999	100	2	2	2	1	175	1	175	9050	9100	400	9149	0	9900	177	177
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9792ed8b
+> playersend	0	3	1	9068	16	275
+toserver	0	63	7d706dc9
+client	0	4	99999	100	2	2	2	1	176	1	176	9100	9150	400	9149	0	9900	177	178
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	808b5cea
+> serverframe	0	50	0
+toclient	0	59	1a921b2e
+client	0	4	99999	100	2	2	2	1	176	1	176	9100	9150	400	9199	0	9900	178	178
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	808b5cea
+> playersend	0	3	1	9118	16	276
+toserver	0	64	76dc85d8
+client	0	4	99999	100	2	2	2	1	177	1	177	9150	9200	400	9199	0	9900	178	179
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9a8af5e7
+> serverframe	0	50	0
+toclient	0	64	def837b9
+client	0	4	99999	100	2	2	2	1	177	1	177	9150	9200	400	9249	0	9900	179	179
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9a8af5e7
+> playersend	0	3	1	9168	16	277
+toserver	0	64	5b97cde0
+client	0	4	99999	100	2	2	2	1	178	1	178	9200	9250	400	9249	0	9900	179	180
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	f5b61c11
+> serverframe	0	50	0
+toclient	0	70	b39873be
+client	0	4	99999	100	2	2	2	1	178	1	178	9200	9250	400	9299	0	9900	180	180
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	e5f324df
+> playersend	0	3	1	9218	16	278
+toserver	0	62	f05c1e1e
+client	0	4	99999	100	2	2	2	1	179	1	179	9250	9300	400	9299	0	9900	180	181
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	806f1bcf
+> serverframe	0	50	0
+toclient	0	58	f959471f
+client	0	4	99999	100	2	2	2	1	179	1	179	9250	9300	400	9349	0	9900	181	181
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	806f1bcf
+> playersend	0	3	1	9268	16	279
+toserver	0	65	1de2a113
+client	0	4	99999	100	2	2	2	1	180	1	180	9300	9350	400	9349	0	9900	181	182
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9db2b44d
+> serverframe	0	50	0
+toclient	0	63	9def23b8
+client	0	4	99999	100	2	2	2	1	180	1	180	9300	9350	400	9399	0	9900	182	182
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9db2b44d
+> playersend	0	3	1	9318	16	280
+toserver	0	62	b7e3472a
+client	0	4	99999	100	2	2	2	1	181	1	181	9350	9400	400	9399	0	9900	182	183
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	48635ac9
+> serverframe	0	50	0
+toclient	0	64	53ae6296
+client	0	4	99999	100	2	2	2	1	181	1	181	9350	9400	400	9449	0	9900	183	183
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	48635ac9
+> playersend	0	3	1	9368	16	281
+toserver	0	64	65f90423
+client	0	4	99999	100	2	2	2	1	182	1	182	9400	9450	400	9449	0	9900	183	184
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	8f9b2d49
+> serverframe	0	50	0
+toclient	0	71	6b682058
+client	0	4	99999	100	2	2	2	1	182	1	182	9400	9450	400	9499	0	9900	184	184
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	8f9b2d49
+> playersend	0	3	1	9418	16	282
+toserver	0	64	66834470
+client	0	4	99999	100	2	2	2	1	183	1	183	9450	9500	400	9499	0	9900	184	185
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a1354850
+> serverframe	0	50	0
+toclient	0	59	d8881df2
+client	0	4	99999	100	2	2	2	1	183	1	183	9450	9500	400	9549	0	9900	185	185
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a1354850
+> playersend	0	3	1	9468	16	283
+toserver	0	64	7ab2fa87
+client	0	4	99999	100	2	2	2	1	184	1	184	9500	9550	400	9549	0	9900	185	186
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	cec49de0
+> serverframe	0	50	0
+toclient	0	69	03331476
+client	0	4	99999	100	2	2	2	1	184	1	184	9500	9550	400	9599	0	9900	186	186
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	cec49de0
+> playersend	0	3	1	9518	16	284
+toserver	0	62	2ee371e6
+client	0	4	99999	100	2	2	2	1	185	1	185	9550	9600	400	9599	0	9900	186	187
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a2c4d17f
+> serverframe	0	50	0
+toclient	0	59	e9dd3dbf
+client	0	4	99999	100	2	2	2	1	185	1	185	9550	9600	400	9649	0	9900	187	187
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a2c4d17f
+> playersend	0	3	1	9568	16	285
+toserver	0	63	8b10e2ae
+client	0	4	99999	100	2	2	2	1	186	1	186	9600	9650	400	9649	0	9900	187	188
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	cc994ee9
+> serverframe	0	50	0
+toclient	0	62	75861bbb
+client	0	4	99999	100	2	2	2	1	186	1	186	9600	9650	400	9699	0	9900	188	188
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	cc994ee9
+> playersend	0	3	1	9618	16	286
+toserver	0	63	52a91e44
+client	0	4	99999	100	2	2	2	1	187	1	187	9650	9700	400	9699	0	9900	188	189
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a24d272b
+> serverframe	0	50	0
+toclient	0	66	d97fbd32
+client	0	4	99999	100	2	2	2	1	187	1	187	9650	9700	400	9749	0	9900	189	189
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a24d272b
+> playersend	0	3	1	9668	16	287
+toserver	0	64	e24362a1
+client	0	4	99999	100	2	2	2	1	188	1	188	9700	9750	400	9749	0	9900	189	190
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9f16132b
+> serverframe	0	50	0
+toclient	0	66	9ea88187
+client	0	4	99999	100	2	2	2	1	188	1	188	9700	9750	400	9799	0	9900	190	190
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9f16132b
+> playersend	0	3	1	9718	16	288
+toserver	0	64	472382f8
+client	0	4	99999	100	2	2	2	1	189	1	189	9750	9800	400	9799	0	9900	190	191
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	e8f5430d
+> serverframe	0	50	0
+toclient	0	60	132e80d6
+client	0	4	99999	100	2	2	2	1	189	1	189	9750	9800	400	9849	0	9900	191	191
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	e8f5430d
+> playersend	0	3	1	9768	16	289
+toserver	0	65	448e7d33
+client	0	4	99999	100	2	2	2	1	190	1	190	9800	9850	400	9849	0	9900	191	192
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	c559c894
+> serverframe	0	50	0
+toclient	0	66	728ddad0
+client	0	4	99999	100	2	2	2	1	190	1	190	9800	9850	400	9899	0	9900	192	192
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	c559c894
+> playersend	0	3	1	9818	16	290
+toserver	0	63	877bd6f5
+client	0	4	99999	100	2	2	2	1	191	1	191	9850	9900	400	9899	0	9900	192	193
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9fdda70e
+> serverframe	0	50	0
+toclient	0	58	80b21910
+client	0	4	99999	100	2	2	2	1	191	1	191	9850	9900	400	9949	0	9900	193	193
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	9fdda70e
+> playersend	0	3	1	9868	16	291
+toserver	0	63	5c5026af
+client	0	4	99999	100	2	2	2	1	192	1	192	9900	9950	400	9949	0	9900	193	194
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	3d1253be
+> serverframe	0	50	0
+toclient	0	57	d7c86143
+client	0	4	99999	100	2	2	2	1	192	1	192	9900	9950	400	9999	0	9900	194	194
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	3d1253be
+> playersend	0	3	1	9918	16	292
+toserver	0	64	4af06610
+client	0	4	99999	100	2	2	2	1	193	1	193	9950	10000	400	9999	0	9900	194	195
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	d97d1432
+> serverframe	0	50	0
+toclient	0	63	846bdaef
+client	0	4	99999	100	2	2	2	1	193	1	193	9950	10000	400	10049	0	9900	195	195
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	d97d1432
+> playersend	0	3	1	9968	16	293
+toserver	0	63	cd5f55d7
+client	0	4	99999	100	2	2	2	1	194	1	194	10000	10050	400	10049	0	9900	195	196
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	99a09150
+> serverframe	0	50	0
+toclient	0	63	4b1b34e8
+client	0	4	99999	100	2	2	2	1	194	1	194	10000	10050	400	10099	0	9900	196	196
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	99a09150
+> playersend	0	3	1	10018	16	294
+toserver	0	63	8152f6d5
+client	0	4	99999	100	2	2	2	1	195	1	195	10050	10100	400	10099	0	9900	196	197
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	2dc1d02a
+> serverframe	0	50	0
+toclient	0	62	2158aad2
+client	0	4	99999	100	2	2	2	1	195	1	195	10050	10100	400	10149	0	9900	197	197
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	2dc1d02a
+> playersend	0	3	1	10068	16	295
+toserver	0	64	83ff0c23
+client	0	4	99999	100	2	2	2	1	196	1	196	10100	10150	400	10149	0	9900	197	198
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	1d476fcf
+> serverframe	0	50	0
+toclient	0	63	7d1cb46d
+client	0	4	99999	100	2	2	2	1	196	1	196	10100	10150	400	10199	0	9900	198	198
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	1d476fcf
+> playersend	0	3	1	10118	16	296
+toserver	0	64	77569da6
+client	0	4	99999	100	2	2	2	1	197	1	197	10150	10200	400	10199	0	9900	198	199
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	4fa1de01
+> serverframe	0	50	0
+toclient	0	70	2662d003
+client	0	4	99999	100	2	2	2	1	197	1	197	10150	10200	400	10249	0	9900	199	199
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	4fa1de01
+> playersend	0	3	1	10168	16	297
+toserver	0	64	c6debf68
+client	0	4	99999	100	2	2	2	1	198	1	198	10200	10250	400	10249	0	9900	199	200
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	a99fcc7d
+> serverframe	0	50	0
+toclient	0	48	613d6616
+client	0	4	99999	100	2	2	2	1	198	1	198	10200	10250	400	10299	0	9900	200	200
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	d8446617
+> playersend	0	3	1	10218	16	298
+toserver	0	63	55f738dd
+client	0	4	99999	100	2	2	2	1	199	1	199	10250	10300	400	10299	0	9900	200	201
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	8eb3acea
+> serverframe	0	50	0
+toclient	0	54	03f86863
+client	0	4	99999	100	2	2	2	1	199	1	199	10250	10300	400	10349	0	9900	201	201
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	8eb3acea
+> playersend	0	3	1	10268	16	299
+toserver	0	63	174de226
+client	0	4	99999	100	2	2	2	1	200	1	200	10300	10350	400	10349	0	9900	201	202
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	35900398
+> serverframe	0	50	0
+toclient	0	68	6cea1486
+client	0	4	99999	100	2	2	2	1	200	1	200	10300	10350	400	10399	0	9900	202	202
+name	0	5	e64f9343
+userinfo	0	80	c805cc31
+player	0	35900398

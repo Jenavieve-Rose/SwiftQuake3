@@ -121,6 +121,9 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | A path that is too long in a script (`tr_shader.c`) | Cut, with a message | Cut without one |
 | Skin with an unclosed quote (`tr_image.c`) | Reads past the file | The quote ends with the file |
 | Temporary capsule model (`cm_load.c`) | `CM_ClipHandleToModel` refuses the handle that `CM_TempBoxModel` gave for it, so the game stops | Can be traced against, and for point contents counts as its box |
+| An entity whose number or place in the game's memory is outside it (`sv_game.c`, `sv_world.c`) | Reads and writes wherever the address falls | The call ends with an error |
+| An entity's size of 255 or more, below 1, or not a number, packed for clients (`sv_world.c`) | Converted to an integer as it is, which C leaves undefined | Kept to 1 to 255 |
+| The type and sign bits of a trace's plane (`cm_load.c`, `cm_trace.c`) | A box's planes have their axis as type on both sides; a turned part keeps those of the plane before it was turned, and a curve those the last plane left | Worked out from the plane's normal (`PlaneTypeForNormal`, `SetPlaneSignbits`). Only the bot code copies them, and nothing reads them |
 | A curve that needs more than 129 columns or rows (`cm_patch.c`) | Writes past its grid | The map is refused |
 | A curve's cell without a plane (`cm_patch.c`) | Looks for an edge's plane in front of its list, nearly always at zeros | The edge has no plane |
 | A facet with more than 26 borders (`cm_patch.c`) | Prints an error and writes past its list | All are kept |
@@ -152,6 +155,22 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | A short message while a long one is going out (`net_chan.c`) | The long one's last state stays, so more parts of it seem due | The long one is given up. The callers send all of it first, as id's do |
 | Port identifier over 65,535 in `connect` (`sv_client.c`) | Never matches the 16 bits that the client's packets have | Cut to 16 bits, so it does |
 | Packet outside a connection that only the other end gets (`cl_main.c`, `sv_main.c`) | Falls through to a message in the log | Isn't read as one |
+| Game state that overflows (`sv_client.c`) | Sent cut short | Not sent, with a warning |
+| More moves announced than a packet holds (`sv_client.c`) | Read past the end of the message, as zeros or what the buffer held | Reading stops at the last whole move |
+| Illegible client message (`sv_client.c`) | id's debug builds drop the client; its release builds, which shipped, go on | As the release builds |
+| Delta asked for from a frame of the last level (`sv_snapshot.c`) | Read from the entity store `SV_SpawnServer` has just made anew and zeroed, so the delta is against entities the client never had | Against the frame's own entities, which every frame keeps. id's client never asks for one |
+| Trajectory of an unknown kind (`BG_EvaluateTrajectory`, `BG_EvaluateTrajectoryDelta`, `bg_misc.c`) | Stops the game with `Com_Error` | Its base for the position and no speed; the game only makes the six kinds |
+| Item index past the list, or an ammunition or item number out of range (`BG_CanItemBeGrabbed`, `BG_FindItemFor*`, `bg_misc.c`) | Stops the game with `Com_Error`, or reads past the array | Not grabbable, not found (`nil`), or 0 and the empty item |
+| `pmove_fixed` with `pmove_msec` under 1 (`Pmove`, `bg_pmove.c`) | Loops for ever; the game clamps the cvar to 8 to 33 first | Steps of 1 ms |
+| Movement debug prints (`pm->debugLevel`, `bg_pmove.c`) | Printed with `Com_Printf` | Left out: they are a developer's aid with no effect on the move |
+| `gamedate` of the native game module (`G_InitGame`, `g_main.c`) | `__DATE__` of the build | `Sep 30 2002`, the retail bytecode's, so that both modules print and set the same |
+| Referenced archives with the native game module (`SV_InitGameProgs`, `sv_game.c`) | Loading `vm/qagame.qvm` references `pak8.pk3`; with a native library id's engine loads no file and references none | The same: `vm_game 0` references no archive for the game module. The native module's comparison test leaves `sv_referencedPak*` out |
+| A `%` at the very end of a format (`vsprintf`, `bg_lib.c`) | Reads past the format | Stops there |
+| A backslash at the very end of a map's text (`G_NewString`, `g_spawn.c`) | Skips the terminating zero, so the copy runs on into what the pool holds next | Ends the copy |
+| The native module's memory pool (`G_Alloc`, `g_mem.c`) | 256 KB that the module's text lives in | Text is Swift values; only the bytes id's pool would hold are counted, so it runs out where id's does |
+| An address with fewer than four numbers (`G_FilterPacket`, `g_svcmds.c`) | The parts it doesn't read are whatever the stack held | 0, so `10.1:27960` is `10.1.0.0` |
+| `vote` with no word (`Cmd_Vote_f`, `g_cmds.c`) | Tests the word's second byte, past its end, which is whatever the stack held | 0, so the vote is no |
+| The flags' status at the start of capture the flag (`Team_InitGame` and `Team_SetFlagStatus`, `g_team.c`) | Setting the red flag's status while the blue one's is still -1 reads `ctfFlagStatusRemap[-1]`, the byte before the table | `?` for that byte. The next call, for the blue flag, replaces the string before any client is sent it |
 
 ## Harness-only changes
 
@@ -161,6 +180,7 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | --- | --- |
 | `long` becomes `int` in `md4.c` and `q_math.c` | It had 32 bits on every machine id shipped for, and has 64 on arm64 |
 | `CL_AddKeyUpCommands` receives the event's time | Otherwise the trace holds an address that changes with every run |
+| The server captures write the folder they run in as `<work>` | With `developer` on, id prints `fs_basepath`'s default, the working folder, which is a new temporary folder in each run |
 | `anykeydown` is a signed `int` | id clamps it at zero, which needs a sign; clang makes a `qboolean` unsigned |
 | `paksort` gets the size of a pointer, not 4 | Pointers have 64 bits on arm64 |
 | `FS_SetRestrictions` returns at once | It wants the retail `productid.txt`, and the scripts make their own archives |
@@ -169,13 +189,33 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `CM_EdgePlaneNum` gives no plane for a cell without one | id reads in front of its list, and what is there depends on the build |
 | The collision files use the program's own `Hunk_Alloc`, and are built with `NDEBUG` | id's hunk keeps addresses in an `int`. Its release builds had no assertions, and one fails for a capsule that grazes a sphere |
 | Traces print a plane without a normal as plain zeros | The signs of the zeros mean nothing, and the port has no plane there |
+| `world.c` only marks a point in a temporary capsule | 1.32b stops the game there; the copy that takes the handle tests the planes of the last box made |
+| `VM_Call` gathers its arguments into an array before calling the interpreter (`vm.c`) | id passes them on as variable arguments read as an array, which only some ABIs allow; arm64 isn't one |
+| `server.c` stands in for the client, the bot library and the network, and its clock stands still at 0 | They come in later phases; without them the server's own code runs unchanged. Bots are off (`bot_enable 0`) until Phase 14 |
+| The port's spawn test compares only the lines the game prints | The engine's own lines list the hunk and the files, which differ between the two programs |
 | `vm_interpreted.c` starts with a zeroed operand stack | What a `PUSH` uncovers is otherwise left from other code |
 | `vm_interpreted.c` has `BCOM` as `vm_x86.c` does, and `CVFI` as x86 does | See above; arm64 gives other numbers for `CVFI` |
 | `Huff_Compress` and `Huff_Decompress` start with a zeroed buffer | Their last byte can otherwise be what was on the stack |
+| `SV_SendClientSnapshot` (`sv_snapshot.c`) starts with a zeroed buffer | A snapshot that ends on a whole byte carries one byte more that nothing wrote, which id fills from its stack; the port and the copy send zero, scrambled. The client never reads it |
 | The capture sets `net_qport` before each channel | id reads it once for a process, and the capture runs many clients |
+| `server_clients.c` plays the players with id's client channel code (`cl_net_chan.c`), which registers `sv_pure` a second time | The capture's own warning; the port's client test compares that step without its printed lines |
+| The players' messages start from a zeroed buffer | A message that ends on a whole byte carries one byte more that nothing wrote; id's client sends what its stack held there. The server never reads it |
+| `rand` is `Q_rand` from 1999 in the server program, and `Com_Milliseconds` is 0 | The level's checksum feed, which keys the moves, is then known |
+| The bot library answers only whether a map for bots is loaded, with no | The game asks as a player joins, even with bots off. The port answers the same until Phase 14 |
+| The summary leaves out the lines `Cvar_Set2` prints for developers | The port sets variables in silence on purpose (above) |
+| `serverinit` registers `cl_paused` and `sv_paused`, and `NET_Sleep` returns at once | `SV_Frame` reads the first two, which `Com_Init` registers, and a dedicated server waits in the third for its next frame, which the script's next step is |
+| The commands scenario's player asks for no delta after a level change until a snapshot comes | id's client does the same (`CL_WritePacket`, `cl_input.c`); asked for one, id deltas from its new, zeroed entity store and the port from the old frame's own entities (above) |
+| The test of `retail-commands.txt` skips id's "Can't find maps/nosuchmap.bsp" line | `FS_FOpenFileRead` (`files.c`) prints it for developers; the port's file system reports a missing file by returning nothing, and `SV_Map_f`'s own line follows in both |
+| `WriteClients` writes no clients or configstrings after `killserver` | `SV_Shutdown` frees them; the port's test writes none either |
+| `sv_client.c` is built without `NDEBUG`, but the scripts never send an illegible message | Its drops for one are only in debug builds |
 | `bg_public.h` can be included twice | The capture's file for connections needs the client's and the server's headers |
 | Folders are read in name order | Otherwise listings depend on the disk |
+| `idcapture-movement` builds the game's `bg_pmove.c`, `bg_slidemove.c`, `bg_misc.c` and `q_math.c` as `qvmfloat.py` stages them: every float literal single, the constant expressions lcc folds written as the float they make, `sin`, `cos`, `atan2` and `sqrt` taken in double and rounded back as the engine's system calls do | The retail game is bytecode, whose arithmetic is all single precision; compiled natively, clang would keep `double` and give other bits |
+| The movement capture traces against the world alone, the entity being the world on a hit and none otherwise; contents are the world's | Entities come with the game's world (7.7b on); `SV_Trace` gives the same before it looks at them |
+| The movement capture's `trap_SnapVector` rounds to nearest-even (`rintf`) | `Sys_SnapVector` does on id's x86 builds. The bytecode's own `SnapVector` truncates, and the port has both |
+| The movement capture starts players at a spawn point it chooses by number, 9 units up, or at a place it is given | `SelectSpawnPoint` (`g_client.c`) is in the game module and draws from `rand` |
 | Built as little-endian Linux without assembly, with signed `char` | The nearest of id's own platforms. `M_PI` is a `double` there, as in id's Mac build |
+| `idcapture-movement` also builds the game's `bg_lib.c` as `qvmfloat.py` stages it, its functions renamed `Lib_*` | The bytecode's own C library (`rand`, `atoi`, `atof`, `sscanf`, `vsprintf`), which differs from the system's; `movement-library.txt` checks the port's against it |
 
 ### ioquake3
 

@@ -25,6 +25,7 @@ import build
 import deflate
 import idcapture
 import protocol71
+import server
 
 HERE = Path(__file__).resolve().parent
 ENGINE_TESTS = HERE.parent / 'Engine/Tests'
@@ -43,7 +44,11 @@ FIXTURE_FOLDERS = {
         'virtual-machine.txt', 'operations.qvm', 'sequences.qvm', 'faults.qvm', 'retail-virtual-machine.txt'],
     ENGINE_TESTS / 'Quake3NetworkingTests/Fixtures': [
         'network.txt', 'protocol-71.txt', 'retail-game-state.txt'],
+    ENGINE_TESTS / 'Quake3ServerTests/Fixtures': [
+        'world.txt', 'retail-server.txt', 'server-game-state.txt', 'retail-clients.txt', 'retail-snapshots.txt',
+        'retail-commands.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
+    ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
 CAPTURES = HERE / 'captures'
@@ -144,12 +149,38 @@ def capture_retail():
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         game_state = idcapture.capture_retail_network(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        servers, server_summary = idcapture.capture_retail_server(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        clients, client_summary = idcapture.capture_retail_server(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            server.client_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        snapshots, snapshot_summary = idcapture.capture_retail_server(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            server.snapshot_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        commands, command_summary = idcapture.capture_retail_server(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            server.command_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        movements, movement_summary = idcapture.capture_retail_movement(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     # The whole traces come from the game's files, so they stay in the ignored folder, for finding a difference.
     CAPTURES.mkdir(exist_ok=True)
     (CAPTURES / 'retail-assets.txt').write_bytes(trace)
     (CAPTURES / 'retail-collision.txt').write_bytes(collisions)
+    (CAPTURES / 'retail-server.txt').write_bytes(servers)
+    (CAPTURES / 'retail-clients.txt').write_bytes(clients)
+    (CAPTURES / 'retail-snapshots.txt').write_bytes(snapshots)
+    (CAPTURES / 'retail-commands.txt').write_bytes(commands)
+    (CAPTURES / 'retail-movement.txt').write_bytes(movements)
     return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary,
-            'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state}
+            'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state,
+            'retail-server.txt': server_summary, 'retail-clients.txt': client_summary,
+            'retail-snapshots.txt': snapshot_summary, 'retail-commands.txt': command_summary,
+            'retail-movement.tsv': movement_summary}
 
 
 def capture_ioquake3(use_built_binaries):

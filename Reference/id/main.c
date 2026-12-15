@@ -106,7 +106,9 @@ void CL_ForwardCommandToServer( const char *text ) {
 void Com_Memcpy( void *destination, const void *source, const size_t count ) { memcpy( destination, source, count ); }
 void Com_Memset( void *destination, const int value, const size_t count ) { memset( destination, value, count ); }
 
+#ifndef SQ3_SERVER
 void SV_Shutdown( char *message ) {}
+#endif
 void CL_Shutdown( void ) {}
 void CL_Disconnect( qboolean showMainMenu ) {}
 void CL_FlushMemory( void ) {}
@@ -168,6 +170,21 @@ int RunCollisionStep( int count, char **field ) { return 0; }
 int RunNetworkStep( int count, char **field ) { return 0; }
 #endif
 
+#ifndef SQ3_SERVER
+/* Only the eighth capture program has id's whole server. */
+int RunServerStep( int count, char **field ) { return 0; }
+#endif
+
+#ifndef SQ3_WORLD
+/* Only the seventh capture program has the entities of id's server. */
+int RunWorldStep( int count, char **field ) { return 0; }
+#endif
+
+#ifndef SQ3_MOVEMENT
+/* Only the eighth capture program has the game's movement code. */
+int RunMovementStep( int count, char **field ) { return 0; }
+#endif
+
 #ifndef SQ3_VIRTUAL_MACHINE
 /* Only the fifth capture program has id's virtual machine. */
 int RunVirtualMachineStep( int count, char **field ) { return 0; }
@@ -200,7 +217,9 @@ static void RunStep( char *line ) {
 		if ( !RunConsoleStep( count, field ) && !RunKeyStep( count, field )
 			&& !RunTextStep( count, field ) && !RunHostStep( count, field ) && !RunFileStep( count, field )
 			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field )
-			&& !RunVirtualMachineStep( count, field ) && !RunNetworkStep( count, field ) ) {
+			&& !RunVirtualMachineStep( count, field ) && !RunNetworkStep( count, field )
+			&& !RunWorldStep( count, field ) && !RunServerStep( count, field )
+			&& !RunMovementStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}
@@ -220,7 +239,7 @@ static void RunScript( const char *path ) {
 	Com_InitSmallZoneMemory();
 	Cvar_Init();
 	Cbuf_Init();
-#if defined( SQ3_ASSETS ) || defined( SQ3_COLLISION )
+#if defined( SQ3_ASSETS ) || defined( SQ3_COLLISION ) || defined( SQ3_SERVER )
 	/* Room for the music, which the game reads a piece at a time and the captures read whole, and for maps. */
 	Cvar_Get( "com_zoneMegs", "64", CVAR_LATCH | CVAR_ARCHIVE );
 #endif

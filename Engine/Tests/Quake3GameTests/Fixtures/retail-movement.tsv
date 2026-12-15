@@ -1,0 +1,177 @@
+loadmap	maps/pro-q3dm13.bsp	map	7d11f295	4	2004	2	3980	94
+movement	100	400	0	walk	1	572000	ae419125
+movement	101	400	1	walk	1	572000	783456c7
+movement	102	400	2	walk	1	572000	d1bbb3db
+loadmap	maps/pro-q3dm6.bsp	map	c61b258e	4	2605	4	5112	358
+movement	110	400	0	walk	1	572000	8e067f07
+movement	111	400	1	walk	1	572000	9b6d2290
+movement	112	400	2	walk	1	572000	50453cff
+loadmap	maps/pro-q3tourney2.bsp	map	e58b1ebd	13	2220	2	4776	243
+movement	120	400	0	walk	1	572000	588eb032
+movement	121	400	1	walk	1	572000	f9127ac0
+movement	122	400	2	walk	1	572000	f0e1aa94
+loadmap	maps/pro-q3tourney4.bsp	map	c143ed0e	19	988	3	2000	16
+movement	130	400	0	walk	1	572000	3f6b797c
+movement	131	400	1	walk	1	572000	00b4b26b
+movement	132	400	2	walk	1	572000	4157ed26
+loadmap	maps/q3ctf1.bsp	map	d39ff5c4	7	1541	3	3388	226
+movement	140	400	0	walk	1	572000	4b6fa709
+movement	141	400	1	walk	1	572000	e048fa2e
+movement	142	400	2	walk	1	572000	ab614eef
+loadmap	maps/q3ctf2.bsp	map	a5534cd1	51	2775	5	5826	536
+movement	150	400	0	walk	1	572000	2fc6cfd7
+movement	151	400	1	walk	1	573078	242978bb
+movement	152	400	2	walk	1	572000	c43bb1ae
+loadmap	maps/q3ctf3.bsp	map	f5be9501	5	3206	2	7024	506
+movement	160	400	0	walk	1	572000	92277f94
+movement	161	400	1	walk	1	572000	c0a17318
+movement	162	400	2	walk	1	572000	667d2a30
+loadmap	maps/q3ctf4.bsp	map	c0a13591	29	776	1	1281	26
+movement	170	400	0	walk	1	572000	71a49acb
+movement	171	400	1	walk	1	572000	0cf944a7
+movement	172	400	2	walk	1	572000	3b320b37
+loadmap	maps/q3dm0.bsp	map	10c6336a	14	1672	5	3330	46
+movement	180	400	0	walk	1	572000	d8cfb6ec
+movement	181	400	1	walk	1	572000	d99d9d57
+movement	182	400	2	walk	1	572000	19649de3
+loadmap	maps/q3dm1.bsp	map	73e12e27	1	942	2	2109	113
+movement	190	400	0	walk	1	572000	c55a1775
+movement	191	400	1	walk	1	572000	b113de7a
+movement	192	400	2	walk	1	572000	46e16a8c
+movement	5180	300	0	walk	1	429000	e03fa3e6
+movement	5181	300	1	flight	1	429000	58c7da4c
+movement	5182	300	2	haste	1	429000	2bcd701a
+movement	5183	300	3	invulnerable	1	429000	ce644431
+movement	5184	300	0	noclip	1	429000	820a057f
+movement	5185	300	1	spectator	1	429000	795a3fd5
+movement	5186	300	2	dead	1	429000	7092907a
+movement	5187	300	3	freeze	1	429000	72f57bd4
+movement	5188	300	0	fixed	1	429000	fc221c71
+movement	5189	300	1	grapple	1	429000	6011cd69
+movement	5190	300	2	quiet	1	429000	2950b2b1
+loadmap	maps/q3dm10.bsp	map	e3a25790	3	1382	1	2931	220
+movement	200	400	0	walk	1	572000	7123fc7a
+movement	201	400	1	walk	1	572000	9afca9ef
+movement	202	400	2	walk	1	572000	fcd1d3ea
+loadmap	maps/q3dm11.bsp	map	54c134cb	33	3210	3	7110	102
+movement	210	400	0	walk	1	572000	6e6b5be3
+movement	211	400	1	walk	1	572000	10db3aa9
+movement	212	400	2	walk	1	572182	00e919ba
+loadmap	maps/q3dm12.bsp	map	73826cc9	64	2463	11	5651	254
+movement	220	400	0	walk	1	572637	a27984b9
+movement	221	400	1	walk	1	574177	b7b5f86a
+movement	222	400	2	walk	1	572000	8f817b78
+loadmap	maps/q3dm13.bsp	map	1a1f4838	4	1697	3	3372	81
+movement	230	400	0	walk	1	572000	e76b838f
+movement	231	400	1	walk	1	572000	5ca2e787
+movement	232	400	2	walk	1	572056	29e5b72d
+loadmap	maps/q3dm14.bsp	map	2b2b030d	17	2484	2	5356	315
+movement	240	400	0	walk	1	572000	bd3ca410
+movement	241	400	1	walk	1	572000	7a6f0697
+movement	242	400	2	walk	1	572000	bf49b240
+loadmap	maps/q3dm15.bsp	map	69c0fa30	21	2232	1	4949	312
+movement	250	400	0	walk	1	572000	464e7637
+movement	251	400	1	walk	1	572000	dbefa991
+movement	252	400	2	walk	1	572000	f1f7ab16
+loadmap	maps/q3dm16.bsp	map	455f6578	12	1097	1	2076	101
+movement	260	400	0	walk	1	572000	799e2378
+movement	261	400	1	walk	1	572000	cddeb98a
+movement	262	400	2	walk	1	572000	7a218b05
+loadmap	maps/q3dm17.bsp	map	83f07bfc	20	424	1	756	32
+movement	270	400	0	walk	1	572000	a61f21fd
+movement	271	400	1	walk	1	572000	32042b8b
+movement	272	400	2	walk	1	572000	45babfdb
+movement	5340	300	0	walk	1	429000	19a50c9d
+movement	5341	300	1	flight	1	429000	81b8270e
+movement	5342	300	2	haste	1	429000	302d2370
+movement	5343	300	3	invulnerable	1	429000	2137cbf3
+movement	5344	300	0	noclip	1	429000	5ff2d03d
+movement	5345	300	1	spectator	1	429000	c104e266
+movement	5346	300	2	dead	1	429000	4f5281a1
+movement	5347	300	3	freeze	1	429000	6d95d723
+movement	5348	300	0	fixed	1	429000	cddd5c27
+movement	5349	300	1	grapple	1	429000	9858be3b
+movement	5350	300	2	quiet	1	429000	7b46c7f3
+loadmap	maps/q3dm18.bsp	map	1c2e6ea5	19	1890	1	3362	222
+movement	280	400	0	walk	1	572000	83ff750c
+movement	281	400	1	walk	1	572000	a5c0751b
+movement	282	400	2	walk	1	572000	400b00ae
+loadmap	maps/q3dm19.bsp	map	8a5eb00f	18	206	1	434	0
+movement	290	400	0	walk	1	572000	b9194622
+movement	291	400	1	walk	1	572000	a51fe262
+movement	292	400	2	walk	1	572000	629a29bb
+loadmap	maps/q3dm2.bsp	map	7794ee14	3	1147	4	2484	236
+movement	300	400	0	walk	1	572000	3c4561de
+movement	301	400	1	walk	1	572000	4d135917
+movement	302	400	2	walk	1	572000	5eca6802
+loadmap	maps/q3dm3.bsp	map	df40e3cd	1	521	2	1172	109
+movement	310	400	0	walk	1	572000	d37ab779
+movement	311	400	1	walk	1	572000	793e35c9
+movement	312	400	2	walk	1	572000	6a2aea18
+loadmap	maps/q3dm4.bsp	map	4fe9a7fb	10	1678	3	3340	375
+movement	320	400	0	walk	1	572000	7e33eb78
+movement	321	400	1	walk	1	572000	d2b46626
+movement	322	400	2	walk	1	572000	98fd22e4
+loadmap	maps/q3dm5.bsp	map	70e37172	4	1055	1	2245	226
+movement	330	400	0	walk	1	572000	6ce8d8b7
+movement	331	400	1	walk	1	572000	1bb65a26
+movement	332	400	2	walk	1	572000	632b7795
+loadmap	maps/q3dm6.bsp	map	bcf6d70c	4	2612	4	5108	358
+movement	340	400	0	walk	1	572000	9752d239
+movement	341	400	1	walk	1	572000	bfda9766
+movement	342	400	2	walk	1	572000	70895c9a
+movement	5480	300	0	walk	1	429000	abc254b3
+movement	5481	300	1	flight	1	429000	816c4348
+movement	5482	300	2	haste	1	429000	3313e947
+movement	5483	300	3	invulnerable	1	429000	4137d6f2
+movement	5484	300	0	noclip	1	429000	e799b7ea
+movement	5485	300	1	spectator	1	429000	2801a8f5
+movement	5486	300	2	dead	1	429000	c5e2106b
+movement	5487	300	3	freeze	1	429000	5cd339ed
+movement	5488	300	0	fixed	1	429000	f3302a4e
+movement	5489	300	1	grapple	1	429000	a98e5b76
+movement	5490	300	2	quiet	1	429000	708fac9a
+loadmap	maps/q3dm7.bsp	map	40842d71	8	2333	3	4840	189
+movement	350	400	0	walk	1	572000	afcbab05
+movement	351	400	1	walk	1	572000	4ac04510
+movement	352	400	2	walk	1	572539	aa390537
+loadmap	maps/q3dm8.bsp	map	13beded5	29	1117	4	2382	357
+movement	360	400	0	walk	1	574268	b602d486
+movement	361	400	1	walk	1	572000	d1d44533
+movement	362	400	2	walk	1	572000	afbd837d
+loadmap	maps/q3dm9.bsp	map	9c64ee6a	27	2197	5	4400	402
+movement	370	400	0	walk	1	572000	d8159a73
+movement	371	400	1	walk	1	572000	a0acc209
+movement	372	400	2	walk	1	572000	11696172
+loadmap	maps/q3tourney1.bsp	map	5657288a	4	731	2	1587	343
+movement	380	400	0	walk	1	572000	c54f419d
+movement	381	400	1	walk	1	572000	6bf13f87
+movement	382	400	2	walk	1	572000	3e58b867
+loadmap	maps/q3tourney2.bsp	map	9dea9981	11	1994	1	4180	206
+movement	390	400	0	walk	1	572000	d00cad39
+movement	391	400	1	walk	1	572000	91936f48
+movement	392	400	2	walk	1	572000	b9b1f28b
+loadmap	maps/q3tourney3.bsp	map	eff2d3cb	15	985	2	2019	119
+movement	400	400	0	walk	1	572000	a17aa4c5
+movement	401	400	1	walk	1	572000	b105e067
+movement	402	400	2	walk	1	572000	469318e9
+loadmap	maps/q3tourney4.bsp	map	91c6b773	17	845	3	1705	16
+movement	410	400	0	walk	1	572112	1c9aebbc
+movement	411	400	1	walk	1	572000	622eb601
+movement	412	400	2	walk	1	572000	22a7ebeb
+loadmap	maps/q3tourney5.bsp	map	c363a87c	2	329	1	708	59
+movement	420	400	0	walk	1	572000	7cb9916b
+movement	421	400	1	walk	1	572000	031ffbd4
+movement	422	400	2	walk	1	572000	f95a298f
+loadmap	maps/q3tourney6.bsp	map	2de10130	22	916	1	1459	4
+movement	430	400	0	walk	1	572000	8702f9e4
+movement	431	400	1	walk	1	572000	d1f5a917
+movement	432	400	2	walk	1	572000	48181eb9
+loadmap	maps/q3tourney6_ctf.bsp	map	e45d877b	22	940	1	1498	4
+movement	440	400	0	walk	1	572000	fb0bd60d
+movement	441	400	1	walk	1	572000	9ae3c500
+movement	442	400	2	walk	1	572000	96f491ff
+loadmap	maps/test_bigbox.bsp	map	e5686f3b	1	1	1	8	0
+movement	450	400	0	walk	1	572000	6be36c91
+movement	451	400	1	walk	1	572000	99b35d3c
+movement	452	400	2	walk	1	572000	cdcf1f02

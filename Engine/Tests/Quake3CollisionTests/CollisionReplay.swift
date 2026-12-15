@@ -217,41 +217,9 @@ struct CollisionReplay: ~Copyable {
                 ? [queries.worldTrace(shape: shape)] : try queries.modelTraces(against: target, shape: shape)
             for var query in traces {
                 query.curves = curves
-                rows.append(Self.row(map.trace(query, using: &workspace)))
+                rows.append(map.trace(query, using: &workspace).captureRow)
             }
         }
         return rows
     }
-
-    /// Returns a trace's result as id's code writes it.
-    ///
-    /// - Parameter result: The result.
-    /// - Returns: The row.
-    private static func row(_ result: TraceResult) -> [String] {
-        let plane = (result.plane?.normal ?? .zero).bits + (result.plane?.distance ?? 0).bits
-        return [
-            "trace", (result.startsInSolid ? "1" : "0") + (result.isAllSolid ? "1" : "0"), result.fraction.bits,
-            result.endPosition.bits, plane, result.surfaceFlags.digits, result.contents.digits,
-        ]
-    }
-}
-
-extension Float {
-    /// The number's bits as eight hexadecimal digits.
-    fileprivate var bits: String { bitPattern.eightHexadecimalDigits }
-}
-
-extension Vector3 {
-    /// The bits of the three components, one after the other.
-    fileprivate var bits: String { x.bits + y.bits + z.bits }
-}
-
-extension ContentFlags {
-    /// The flags as a hexadecimal number.
-    fileprivate var digits: String { String(rawValue, radix: 16) }
-}
-
-extension SurfaceFlags {
-    /// The flags as a hexadecimal number.
-    fileprivate var digits: String { String(rawValue, radix: 16) }
 }

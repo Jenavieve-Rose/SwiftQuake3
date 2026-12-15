@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-import Quake3Assets
-import Quake3Collision
-import Quake3Foundation
+public import Quake3Assets
+public import Quake3Collision
+public import Quake3Foundation
 
 /// The queries of a collision trace, drawn from id's own random numbers.
 ///
@@ -12,9 +12,9 @@ import Quake3Foundation
 /// var queries = CollisionQueries(map: map, seed: 1)
 /// let query = queries.worldTrace(shape: .box)
 /// ```
-struct CollisionQueries: ~Copyable {
+public struct CollisionQueries: ~Copyable {
     /// What the moving box or the target of a trace is.
-    enum Target: String {
+    public enum Target: String {
         /// The whole map.
         case world
 
@@ -38,7 +38,7 @@ struct CollisionQueries: ~Copyable {
     private static let reaches: [Float] = [16, 128, 1024, 8192]
 
     /// The map the queries are for.
-    let map: CollisionMap
+    public let map: CollisionMap
 
     /// The source of every draw.
     private var random: QuakeRandom
@@ -48,7 +48,7 @@ struct CollisionQueries: ~Copyable {
     /// - Parameters:
     ///   - map: The map.
     ///   - seed: The step's seed.
-    init(map: CollisionMap, seed: Int) {
+    public init(map: CollisionMap, seed: Int) {
         self.map = map
         random = QuakeRandom(seed: Int32(seed))
     }
@@ -57,7 +57,7 @@ struct CollisionQueries: ~Copyable {
     ///
     /// - Parameter count: The number of choices.
     /// - Returns: A number from 0 up to, but not including, `count`.
-    private mutating func choice(of count: Int) -> Int { Int((random.next() >> 16) & 0xFFFF) % count }
+    public mutating func choice(of count: Int) -> Int { Int((random.next() >> 16) & 0xFFFF) % count }
 
     /// Draws a point in a box (`PointIn`).
     ///
@@ -65,7 +65,7 @@ struct CollisionQueries: ~Copyable {
     ///   - box: The box.
     ///   - margin: How far outside the box the point may be, in world units.
     /// - Returns: The point.
-    mutating func point(in box: Bounds, margin: Float = 0) -> Vector3 {
+    public mutating func point(in box: Bounds, margin: Float = 0) -> Vector3 {
         var point = Vector3.zero
         for axis in 0..<3 {
             let low = box.minimum[axis] - margin
@@ -78,7 +78,7 @@ struct CollisionQueries: ~Copyable {
     /// Draws points until one isn't in a wall, 32 times at most (`OpenPoint`).
     ///
     /// - Returns: The last point.
-    private mutating func openPoint() -> Vector3 {
+    public mutating func openPoint() -> Vector3 {
         var point = Vector3.zero
         for _ in 0..<32 {
             point = self.point(in: map.bounds(of: .world))
@@ -91,7 +91,7 @@ struct CollisionQueries: ~Copyable {
     /// Draws a box about the origin: a point, a player, or any size (`RandomBox`).
     ///
     /// - Returns: The box.
-    mutating func box() -> Bounds {
+    public mutating func box() -> Bounds {
         let shape = choice(of: 6)
         var box = Bounds(minimum: .zero, maximum: .zero)
         if shape == 1 || shape == 2 {
@@ -109,7 +109,7 @@ struct CollisionQueries: ~Copyable {
     ///
     /// - Parameter start: Where the trace starts.
     /// - Returns: The end.
-    private mutating func end(from start: Vector3) -> Vector3 {
+    public mutating func end(from start: Vector3) -> Vector3 {
         let reach = Self.reaches[choice(of: 4)]
         let shape = choice(of: 8)
         var end = start
@@ -121,7 +121,7 @@ struct CollisionQueries: ~Copyable {
     /// Draws where a model is: in its place, moved, or moved and turned (`RandomPlacement`).
     ///
     /// - Returns: The placement.
-    mutating func placement() -> ModelPlacement {
+    public mutating func placement() -> ModelPlacement {
         let shape = choice(of: 4)
         var origin = Vector3.zero
         var angles = Angles(pitch: 0, yaw: 0, roll: 0)
@@ -139,15 +139,26 @@ struct CollisionQueries: ~Copyable {
     ///
     /// - Returns: The part.
     /// - Throws: `EngineError.drop(_:)` when the map has none.
-    mutating func submodel() throws -> ClipModel {
+    public mutating func submodel() throws -> ClipModel {
         try map.model(at: 1 + choice(of: max(map.modelCount - 1, 1)))
     }
+
+    /// Draws an angle, or another number with a sign (`Q_crandom`).
+    ///
+    /// - Parameter reach: The largest size of the number.
+    /// - Returns: The number.
+    public mutating func signed(upTo reach: Float) -> Float { random.nextSigned() * reach }
+
+    /// Draws the contents that stop a trace (`RandomMask`).
+    ///
+    /// - Returns: The contents.
+    public mutating func mask() -> ContentFlags { Self.masks[choice(of: 5)] }
 
     /// Draws a trace against the whole map (`TraceWorld`).
     ///
     /// - Parameter shape: What moves.
     /// - Returns: The trace.
-    mutating func worldTrace(shape: TraceQuery.Shape) -> TraceQuery {
+    public mutating func worldTrace(shape: TraceQuery.Shape) -> TraceQuery {
         let start = openPoint()
         let end = end(from: start)
         let box = box()
@@ -161,7 +172,7 @@ struct CollisionQueries: ~Copyable {
     ///   - shape: What moves.
     /// - Returns: Both traces.
     /// - Throws: `EngineError.drop(_:)` when the map has no parts that move.
-    mutating func modelTraces(against target: Target, shape: TraceQuery.Shape) throws -> [TraceQuery] {
+    public mutating func modelTraces(against target: Target, shape: TraceQuery.Shape) throws -> [TraceQuery] {
         let model: ClipModel =
             switch target {
             case .world: .world

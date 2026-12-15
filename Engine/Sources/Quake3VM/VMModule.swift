@@ -39,7 +39,10 @@ public enum VMModule: String, CaseIterable, Sendable {
 /// VMExecution(variableValue: 2)  // .translated
 /// ```
 public enum VMExecution: Sendable {
-    /// As the engine's own Swift, which the phases that port each module add. Until then it is ``translated``.
+    /// As the engine's own Swift, which the phases that port each module add.
+    ///
+    /// The game module's is `NativeGame`, which the server runs from Phase 7 on (complete with step 7.7f); a
+    /// module whose port hasn't come yet runs ``translated``.
     case native
 
     /// As bytecode, one instruction at a time.

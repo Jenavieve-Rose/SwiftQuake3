@@ -4,7 +4,7 @@ public import Quake3Foundation
 /// Entities in messages.
 extension MessageWriter {
     /// The number of bits of an entity's number (`GENTITYNUM_BITS`, `q_shared.h`).
-    static let entityNumberWidth = 10
+    public static let entityNumberWidth = 10
 
     /// Writes what changed in an entity since a state the other side has (`MSG_WriteDeltaEntity`, `msg.c`).
     ///

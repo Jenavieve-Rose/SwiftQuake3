@@ -49,9 +49,16 @@ let engineModules: [EngineModule] = [
     // Game
     EngineModule(name: "Quake3BotLibrary", dependencies: ["Quake3FileSystem", "Quake3Foundation"]),
     EngineModule(
+        name: "Quake3Game",
+        dependencies: [
+            "Quake3Networking", "Quake3Collision", "Quake3Assets", "Quake3FileSystem", "Quake3Commands",
+            "Quake3Foundation",
+        ]
+    ),
+    EngineModule(
         name: "Quake3Server",
         dependencies: [
-            "Quake3BotLibrary", "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets",
+            "Quake3BotLibrary", "Quake3Game", "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets",
             "Quake3FileSystem", "Quake3Commands", "Quake3Foundation",
         ]
     ),
@@ -90,7 +97,7 @@ let translationTargets = ["TranslatedVM", "TranslatedTestPrograms"]
 /// A phase adds its module here with its first test (audit A0.2).
 let testedModules = [
     "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3VM",
-    "Quake3Networking", "Quake3Host",
+    "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Host",
 ]
 
 /// The names of the tested modules whose test folder has a `Fixtures` folder.
@@ -125,7 +132,9 @@ let package = Package(
             ),
             .target(
                 name: "Quake3TestSupport",
-                dependencies: ["Quake3FileSystem", "Quake3Commands", "Quake3Foundation"],
+                dependencies: [
+                    "Quake3Collision", "Quake3Assets", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation",
+                ],
                 path: "Tests/Quake3TestSupport",
                 swiftSettings: strictSwiftSettings
             ),

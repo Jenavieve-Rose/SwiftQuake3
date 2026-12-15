@@ -13,13 +13,15 @@ tests ran against the owner's data.
 
 **The gate was closed by the owner, not by a green run of `verify.sh`.** The last whole run passed every step up to the
 app's tests, where one networking test failed (F-7). After the fix the module's 44 tests pass and lint is clean. The owner
-closed the gate while `verify.sh` was running again, so the other steps haven't been seen to pass since that fix.
+closed the gate while `verify.sh` was running again.
+
+**Afterwards:** a run of `verify.sh` on a fresh clone of the commit, `0e719f0`, passed every step the same day.
 
 ## Standard audit
 
 | Id | Result | Evidence |
 | --- | --- | --- |
-| S1 | Closed by the owner | Debug and release builds from an empty folder have no warning. `Scripts/verify.sh` itself ended with F-7; see above |
+| S1 | Pass, after the gate | `Scripts/verify.sh` exits 0 on a fresh clone of the commit, without a build warning; see above |
 | S2 | Pass | The lint step of `verify.sh` prints nothing |
 | S3 | Pass | A search of `Quake3Networking` finds no `try!`, `as!`, `fatalError`, `precondition`, `@unchecked Sendable`, `nonisolated(unsafe)` or `unsafe` expression |
 | S4 | Pass | Review against 5.3. Protocols, ends, outcomes, refusals, kinds of message, addresses and connectionless packets are enums |

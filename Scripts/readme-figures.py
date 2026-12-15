@@ -42,6 +42,9 @@ def capture_rows():
                 'Collision': ['collision.txt', 'retail-collision.tsv'],
                 'Virtual machine': ['virtual-machine.txt', 'retail-virtual-machine.txt'],
                 'Network messages': ['network.txt', 'protocol-71.txt', 'retail-game-state.txt'],
+                'Server': ['world.txt', 'retail-server.txt', 'server-game-state.txt', 'retail-clients.txt',
+                           'retail-snapshots.txt', 'retail-commands.txt'],
+                'Movement': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
                 'Build identity': ['reference-identity.tsv']}
     files = {file.name: file for file in [*ROOT.glob('Engine/Tests/*/Fixtures/*'), *ROOT.glob('Reference/Fixtures/*')]
              if file.suffix in ('.txt', '.tsv')}

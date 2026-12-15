@@ -70,6 +70,18 @@ public struct ConsoleVariables: Sendable {
         position(of: name).flatMap { slots[$0] }
     }
 
+    /// Returns the handle of the variable with a name in any case.
+    ///
+    /// ```swift
+    /// if let handle = variables.handle(of: "sv_maxclients"), variables.takeModification(of: handle) { resize() }
+    /// ```
+    ///
+    /// - Parameter name: The name.
+    /// - Returns: The handle, or `nil` when there is no such variable.
+    public func handle(of name: String) -> ConsoleVariableHandle? {
+        position(of: name).map { ConsoleVariableHandle(rawValue: $0) }
+    }
+
     /// The variable a handle stands for, or `nil` when it was removed or never existed.
     ///
     /// - Parameter handle: The handle from registration.

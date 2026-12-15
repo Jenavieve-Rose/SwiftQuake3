@@ -25,6 +25,12 @@ public struct BSPFile: Equatable, Sendable {
     /// What the map's author placed in it, the world first.
     public let entities: [MapEntity]
 
+    /// The entity lump as it is in the file, which the game module reads a word at a time (`CM_EntityString`,
+    /// `cm_load.c`).
+    ///
+    /// ``entities`` has the same text read. The game ends it at its first zero byte, as id's does.
+    public let entityText: [UInt8]
+
     /// The materials that ``brushes``, ``brushSides`` and ``surfaces`` refer to.
     public let materials: [MapMaterial]
 
@@ -103,6 +109,7 @@ public struct BSPFile: Equatable, Sendable {
     ) throws(MalformedDataError) {
         self.checksum = checksum
         entities = light.entities
+        entityText = light.entityText
         materials = solids.materials
         planes = solids.planes
         nodes = tree.nodes

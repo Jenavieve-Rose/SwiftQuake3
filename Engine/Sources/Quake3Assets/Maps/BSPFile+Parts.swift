@@ -133,6 +133,9 @@ struct LightPart: Sendable {
     /// What the map's author placed in it.
     let entities: [MapEntity]
 
+    /// The entity lump as it is in the file.
+    let entityText: [UInt8]
+
     /// The light on the surfaces.
     let lightmaps: [Lightmap]
 
@@ -148,6 +151,8 @@ struct LightPart: Sendable {
     /// - Throws: `MalformedDataError` when the entities' text or the visibility is bad.
     init(of directory: BSPDirectory) throws(MalformedDataError) {
         entities = try MapEntity.list(reading: directory.reader(of: .entities))
+        var text = directory.reader(of: .entities)
+        entityText = try text.readBytes(text.remaining)
         lightmaps = try directory.records(of: .lightmaps) { reader throws(MalformedDataError) in
             try Lightmap(reading: &reader)
         }

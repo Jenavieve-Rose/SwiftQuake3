@@ -35,6 +35,22 @@ extension VMMemory {
         return body(bytes.span.bytes.extracting(start..<(start + count)))
     }
 
+    /// Returns a copy of some bytes.
+    ///
+    /// ```swift
+    /// let contents = try machine.memory.readBytes(at: buffer, count: length)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - address: The first byte.
+    ///   - count: The number of bytes.
+    /// - Returns: The bytes.
+    /// - Throws: ``VMError/Reason/invalidAddress(_:)`` when the range isn't inside.
+    public func readBytes(at address: VMAddress, count: Int) throws(VMError.Reason) -> [UInt8] {
+        let start = try start(of: address, count: count)
+        return (start..<(start + count)).map { bytes[$0] }
+    }
+
     /// Writes bytes.
     ///
     /// ```swift

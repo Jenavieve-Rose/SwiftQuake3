@@ -16,7 +16,7 @@
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
   <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
   <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-7%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 7 of 18 phases closed"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-8%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 8 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -42,15 +42,15 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 7 of 18 | 288 | 36,855 | 0 |
+| 8 of 18 | 351 | 55,282 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
 ## Current state
 
 > [!IMPORTANT]
-> **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data, collision and the
-> machine that runs the game's bytecode are done. There is no picture and no sound so far.
+> **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data, collision, the
+> machine that runs the game's bytecode, network messages and the server are done. There is no picture and no sound so far.
 
 **Working today**
 
@@ -66,16 +66,20 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   you build, which makes it two to five times as fast.
 - Network messages: every byte that a Quake III server and client send each other is written and read as id's code does
   it, and so are the packets and IPv6 addresses of today's servers. Nothing is sent over a network yet.
+- The server: it loads a map, runs the game, lets players join over the loopback and sends them snapshots, with
+  the operator's commands. Its packets are id's, byte for byte, and it builds each player's snapshot on its own core.
+- The game's rules in Swift: movement, players, combat, items, doors and triggers, and team games, beside the
+  bytecode. Fed the same moves, both write the same lines and the same state, frame after frame.
 
 **Not yet**
 
-- A server, which is Phase 7 and next, and a client. Without them the bytecode has nothing to talk to.
+- A client, which is Phase 8 and next, and a second player over the network.
 - Drawing, sound, the game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 6 are closed, and the other eleven are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 7 are closed, and the other ten are still to do.">
 </picture>
 
 <details>
@@ -90,7 +94,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 4 | Collision | 16 of 16 | Closed |
 | 5 | QVM | 23 of 23 | Closed |
 | 6 | Network messages | 20 of 20 | Closed |
-| 7 | Server | 0 of 27 | To do |
+| 7 | Server | 25 of 27 | Closed; two tests wait for Phase 15 |
 | 8 | Client and demos | 0 of 18 | To do |
 | 9 | Renderer I: Metal 4, materials, 2D | 0 of 17 | To do |
 | 10 | Renderer II: the world | 0 of 20 | To do |
@@ -422,7 +426,7 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="36,855 lines of reference captures. 11,174 are maths. The others cover the virtual machine, collision, network messages, game data, commands and variables, keys and editing, the file system, the frame clock, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="55,282 lines of reference captures. 11,174 are maths. Of the others the server has the most, 17,813; then come the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
@@ -466,7 +470,7 @@ They aren't planned for version 1.0.
 | Folder | What is in it |
 | --- | --- |
 | [`App`](App) | The Mac app |
-| [`Engine/Sources`](Engine/Sources) | The thirteen engine modules, and `q3tool` |
+| [`Engine/Sources`](Engine/Sources) | The fourteen engine modules, and `q3tool` |
 | [`Engine/Tests`](Engine/Tests) | The tests, with the pinned captures beside them |
 | [`Reference`](Reference/README.md) | The programs that record what the original code does |
 | [`Docs`](Docs) | The design document's snapshot and the phase audits |

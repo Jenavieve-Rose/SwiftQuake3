@@ -23,20 +23,3 @@ struct CollisionTraceTests {
         }
     }
 }
-
-/// The maps made for the collision trace, which carries them whole.
-///
-/// `Reference/collision.py` describes them.
-enum TestMaps {
-    /// Returns a map that a trace carries.
-    ///
-    /// - Parameters:
-    ///   - path: The map's path.
-    ///   - trace: The trace.
-    /// - Returns: The map.
-    /// - Throws: The decoder's error, or an expectation's when the trace has no such map.
-    static func file(_ path: String, in trace: ReferenceTrace) throws -> BSPFile {
-        let step = try #require(trace.steps.first { $0.verb == "loose" && $0.field(0).hasSuffix(path) })
-        return try BSPFile(contents: Array(step.field(1).gameBytes.dropFirst()), file: path)
-    }
-}
