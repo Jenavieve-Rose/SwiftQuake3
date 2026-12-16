@@ -66,9 +66,11 @@ struct WorldLifetimeTests {
         #expect(!storage.contains(0))
         // The heap is the whole process's, and other tests allocate while this runs, so the frames are measured
         // in rounds and the quietest must be flat. Before each frame drained its autorelease pool, Metal's
-        // autoreleased objects grew every round, by 0.5 KB a frame serially and 1.5 KB in parallel.
+        // autoreleased objects grew every round, by 0.5 KB a frame serially and 1.5 KB in parallel: at least 25 KB a
+        // round. Under the Xcode scheme, where more suites run at once, the quietest of 8 rounds once still grew by
+        // 12 KB of other tests' allocations, so there are 16 rounds and the limit is 16 KB.
         var rounds: [Int] = []
-        for _ in 0..<8 {
+        for _ in 0..<16 {
             let before = Self.heapInUse()
             for _ in 0..<50 { try Self.drawLitFrame(probe) }
             rounds.append(Self.heapInUse() - before)
@@ -76,7 +78,7 @@ struct WorldLifetimeTests {
         #expect(
             Self.listStorage(of: probe.scene) == storage,
             "a per-frame list was made anew: \(storage) then \(Self.listStorage(of: probe.scene))")
-        #expect((rounds.min() ?? .max) < 8 * 1_024, "the heap grew by \(rounds) bytes in each round")
+        #expect((rounds.min() ?? .max) < 16 * 1_024, "the heap grew by \(rounds) bytes in each round")
     }
 
     @Test("A map change lets go of the old world's lightmaps and draws the new one")

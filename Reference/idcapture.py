@@ -37,6 +37,7 @@ import movement
 import network
 import qvmfloat
 import render
+import roq
 import server
 import virtualmachine
 import world
@@ -50,7 +51,7 @@ INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_mo
                   'renderer/tr_font.c', 'renderer/tr_noise.c', 'renderer/tr_shade_calc.c', 'renderer/tr_shade.c',
                   'renderer/tr_bsp.c', 'renderer/tr_curve.c', 'renderer/tr_world.c', 'renderer/tr_light.c', 'renderer/tr_mesh.c',
                   'renderer/tr_shadows.c', 'renderer/tr_sky.c', 'renderer/tr_marks.c', 'renderer/tr_flares.c',
-                  'renderer/tr_main.c', 'renderer/tr_scene.c', 'client/snd_mem.c', 'client/snd_dma.c']
+                  'renderer/tr_main.c', 'renderer/tr_scene.c', 'client/snd_mem.c', 'client/snd_dma.c', 'client/cl_cin.c']
 # The decoding half of the Independent JPEG Group's library, as id changed it.
 JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
     'jcomapi', 'jdapimin', 'jdapistd', 'jdatasrc', 'jdcoefct', 'jdcolor', 'jddctmgr', 'jdhuff', 'jdinput', 'jdmainct',
@@ -90,6 +91,14 @@ EDITS = {
         ('void CL_AddKeyUpCommands( int key, char *kb ) {', 'void CL_AddKeyUpCommands( int key, char *kb, unsigned time ) {'),
         ('CL_AddKeyUpCommands( key, kb );', 'CL_AddKeyUpCommands( key, kb, time );'),
         ('qboolean\tanykeydown;', 'int\t\t\tanykeydown;'),
+    ],
+    # A motion offset is an unsigned int added to a pointer: on id's 32-bit machines a negative one wrapped, on arm64
+    # it is 4 GB away.
+    'client/cl_cin.c': [
+        ('move8_32( status[index] + cin.mcomp[(*data)], status[index], spl );',
+         'move8_32( status[index] + (int)cin.mcomp[(*data)], status[index], spl );'),
+        ('move4_32( status[index] + cin.mcomp[(*data)], status[index], spl );',
+         'move4_32( status[index] + (int)cin.mcomp[(*data)], status[index], spl );'),
     ],
     'qcommon/files.c': [
         # The size of a pointer, which was 4 bytes.
@@ -384,7 +393,7 @@ def capture(program, work):
                          ('network', network.script), ('world', world.script),
                          ('server-game-state', server.game_state_script), ('movement', movement.script),
                          ('movement-library', library.script),
-                         ('assets-world', render.script)):
+                         ('assets-world', render.script), ('assets-roq', roq.script)):
         made.append(work / f'{name}.script')
         made[-1].write_text(script())
     runs = [('math.txt', ['math'])]
@@ -509,6 +518,27 @@ def capture_retail_textures(program, archives, work):
                 blocks.append(step + b'\n' + without_messages(rows))
         summary.append(digest_row(kind, blocks))
     return trace, b'\n'.join(summary) + b'\n'
+
+
+def capture_retail_films(program, archives, work):
+    """Decodes every film in the owner's archives with id's cl_cin.c (roq.py).
+
+    Returns the whole trace, which is never pinned, and its summary (`roq.retail_summary`), which is.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    names = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            names |= {entry.filename for entry in contents.infolist()
+                      if entry.file_size and entry.filename.lower().endswith('.roq')}
+    script, output = work / 'retail.script', work / 'retail-roq.txt'
+    script.write_text('\n'.join(roq.retail_steps(sorted(names, key=str.lower))) + '\n')
+    subprocess.run([program.with_name('idcapture-assets'), 'script', script, output], check=True, timeout=1200,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    return trace, roq.retail_summary(trace)
 
 
 # The cvars of each pass over the retail materials: id's defaults, vertex lighting, then the fast paths with detail

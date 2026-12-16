@@ -97,6 +97,28 @@ struct MetalSceneRendererTests {
         #expect(stack.scene.takeError() == nil)
     }
 
+    @Test("Pipelined (r_smp 1), frames draw on the render actor the same pictures, and a sync brings each out")
+    func pipelinedFrames() throws {
+        let stack = try Stack()
+        stack.scene.isPipelined = true
+        _ = stack.scene.beginRegistration()
+        let solid = stack.scene.registerShader("2d/solid", hasMipmaps: false)
+        let colours: [SIMD4<Float>] = [[1, 0, 0, 1], [0, 1, 0, 1], [0, 0, 1, 1]]
+        for colour in colours {
+            stack.drawFrame(solid, colour: colour)
+            stack.scene.syncBackEnd()
+            let expected = SIMD4<UInt8>(colour * 255)
+            #expect(try stack.pixels().allSatisfy { $0 == expected })
+        }
+        for _ in 0..<20 { stack.drawFrame(solid, colour: nil) }
+        stack.scene.syncBackEnd()
+        #expect(stack.scene.renderer.statistics.framesDrawn == 23)
+        #expect(try stack.pixels().allSatisfy { $0 == [255, 255, 255, 255] })
+        stack.scene.shutdown(destroyingWindow: false)
+        #expect(!stack.scene.isBackEndBusy)
+        #expect(stack.scene.takeError() == nil)
+    }
+
     @Test("A handle out of range draws the default material and says so, as R_GetShaderByHandle")
     func handleOutOfRange() throws {
         let stack = try Stack()

@@ -113,14 +113,17 @@ extension GameClient {
         }
     }
 
-    /// Does what an edit asks: pastes the clipboard, which the client doesn't have, or toggles overstriking.
+    /// Does what an edit asks: pastes the clipboard's first line (`Field_Paste`), or toggles overstriking.
     ///
     /// - Parameters:
     ///   - request: The edit's request, if it made one.
     ///   - field: The field that was edited.
     private func applyEdit(_ request: EditField.Request?, to field: inout EditField) {
         switch request {
-        case .paste: field.paste("", isOverstriking: isOverstriking)
+        case .paste:
+            // Sys_GetClipboardData (win_main.c): the first piece between line breaks and backspaces.
+            let text = readClipboard().split { "\n\r\u{8}".contains($0) }.first.map(String.init) ?? ""
+            field.paste(text, isOverstriking: isOverstriking)
         case .toggleOverstrike: isOverstriking.toggle()
         case nil: break
         }

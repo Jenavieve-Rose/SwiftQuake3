@@ -72,8 +72,8 @@ let engineModules: [EngineModule] = [
     EngineModule(
         name: "Quake3Host",
         dependencies: [
-            "Quake3Client", "Quake3Server", "Quake3Networking", "Quake3FileSystem", "Quake3Commands",
-            "Quake3Foundation",
+            "Quake3Client", "Quake3Server", "Quake3Game", "Quake3VM", "Quake3Networking", "Quake3FileSystem",
+            "Quake3Commands", "Quake3Foundation",
         ]
     ),
     // Backends
@@ -105,6 +105,12 @@ let testedModules = [
     "Quake3Audio",
 ]
 
+/// Modules a test target uses besides its own module and `Quake3TestSupport`, by tested module.
+///
+/// The host's tests run whole sessions on the Metal renderer, to compare the pipelined back end with the plain
+/// one (T13.7).
+let extraTestDependencies: [String: [String]] = ["Quake3Host": ["Quake3MetalRenderer"]]
+
 /// The names of the tested modules whose test folder has a `Fixtures` folder.
 ///
 /// Tests read fixtures from the source tree, so the folder is kept out of the target instead of copied into it.
@@ -116,6 +122,8 @@ let package = Package(
     platforms: [.macOS(.v27)],
     products: engineModules.map { .library(name: $0.name, targets: [$0.name]) } + [
         .executable(name: "q3tool", targets: ["q3tool"]),
+        // The app runs the retail bytecode translated to Swift when it was translated before the build (D-16).
+        .library(name: "TranslatedVM", targets: ["TranslatedVM"]),
         // Test-only: lets the app test target share retail-data discovery and tags.
         .library(name: "Quake3TestSupport", targets: ["Quake3TestSupport"]),
     ],
@@ -156,7 +164,8 @@ let package = Package(
             .testTarget(
                 name: "\(name)Tests",
                 dependencies: [.byName(name: name), "Quake3TestSupport"]
-                    + (name == "Quake3VM" ? translationTargets.map { .byName(name: $0) } : []),
+                    + (name == "Quake3VM" ? translationTargets.map { .byName(name: $0) } : [])
+                    + (extraTestDependencies[name] ?? []).map { .byName(name: $0) },
                 exclude: modulesWithFixtures.contains(name) ? ["Fixtures"] : [],
                 swiftSettings: strictSwiftSettings
             )

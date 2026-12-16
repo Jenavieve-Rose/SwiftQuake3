@@ -26,6 +26,10 @@ public struct MeshModel: Sendable {
     /// For each level, the level whose file it was read from: itself, or the coarser level it repeats.
     public let sources: [Int]
 
+    /// The bytes id's renderer kept for the model: the sum of each file read's size as its header gives it
+    /// (`dataSize`, the `ofsEnd` of each level `R_LoadMD3` read), which `modellist` prints.
+    public let dataSize: Int
+
     /// Creates a model from levels already read.
     ///
     /// - Parameters:
@@ -33,11 +37,21 @@ public struct MeshModel: Sendable {
     ///   - levels: The levels, finest first.
     ///   - materials: Each level's surfaces' materials.
     ///   - sources: For each level, the level whose file it repeats, or itself.
-    public init(name: String, levels: [MD3Model], materials: [[[MaterialHandle]]], sources: [Int]) {
+    ///   - dataSize: The size of the files read, in bytes, or 0 when it isn't known.
+    public init(
+        name: String, levels: [MD3Model], materials: [[[MaterialHandle]]], sources: [Int], dataSize: Int = 0
+    ) {
         self.name = name
         self.levels = levels
         self.materials = materials
         self.sources = sources
+        self.dataSize = dataSize
+    }
+
+    /// The number of different levels, as `modellist` counts them: 1, and 1 more for each level that isn't the
+    /// one before it again (`R_Modellist_f`, `tr_model.c`).
+    public var distinctLevelCount: Int {
+        1 + sources.indices.dropFirst().filter { sources[$0] != sources[$0 - 1] }.count
     }
 
     /// The finest level, which tags, bounds and frame checks read (`md3[0]`).

@@ -94,6 +94,7 @@ A script trace repeats each step after `> `, then lists what the step did: `prin
 | `server-game-state.txt` | Game states and their fragments, byte for byte, for two made-up levels, one with 64 slots, every configstring and every baseline | T7.3 |
 | `retail-game-state.txt` | The game state that `demos/four.dm_68` starts with: sizes and checksums of its strings and baselines | T6.7 |
 | `assets-world.txt` | `render.py`'s map loaded lightmapped and vertex lit: its lightmaps, fogs, surfaces, patches after stitching, nodes and light grid; patches tessellated from near and far; 60 views with entities, sprites, lights, polygons and area masks, and one past the 32-light and 1,023-entity limits, each with its cluster, far plane, visible leaves and sorted draw surfaces; 200 light-grid samples | T10.1, T10.3, T10.4, T10.7 |
+| `assets-roq.txt` | id's `cl_cin.c` on `roq.py`'s films (every chunk kind and code, packets, a 64 KB chunk, stereo and mono sound, films cut short and files that aren't films): each frame's checksum and each sound chunk; then films played on a clock as the modules and the console play them, two at once, looping, holding, drawn, uploaded, stopped and closed, with the `cinematic` command and `nextmap` | T13.5 |
 
 `retail-collision.tsv` covers the 36 retail maps (T4.3, T4.6). It has a row for each step: its size and its CRC-32, with
 the maps' checksums as they are. q3dm1, q3dm6 and q3dm17 have 10,000 traces of a box and 10,000 of a capsule each.
@@ -104,6 +105,8 @@ the size of their part of the trace and its CRC-32. The trace itself has names f
 in `captures/retail-assets.txt`.
 
 `retail-world.tsv` covers `q3dm1`, `q3dm6` and `q3dm17` drawn by id's renderer code (T10.2, T10.4, T10.7): a row for each step, with the size and CRC-32 of its rows: 50 views from the maps' entities and 1,000 light-grid samples for each map. The trace, which has names from the game's files, stays in `captures/retail-world.txt`.
+
+`retail-roq.tsv` covers the eleven films of the nine archives decoded by id's `cl_cin.c` (T13.5): for each, in name order, the number of frames and sound chunks and the size and CRC-32 of its rows. The trace stays in `captures/retail-roq.txt`.
 
 `deflate.tsv` has a row for each stream: name, size, period of the generated data, CRC-32 and the stream in
 base 64. T2.4 reads it.

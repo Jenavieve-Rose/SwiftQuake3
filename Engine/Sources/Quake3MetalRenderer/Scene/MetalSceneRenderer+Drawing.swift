@@ -143,6 +143,7 @@ extension MetalSceneRenderer {
             pendingError = .fatal("RE_BeginFrame: Stereo is disabled, but stereoFrame was \(stereoFrame)")
             return
         }
+        readFrameVariables()
         // RE_BeginFrame: a changed r_gamma remakes the colour mappings' ramp.
         if rampGamma != textureSettings.gamma { setDisplayRamp(ColorMappings(settings: textureSettings)) }
         commands.add(.drawBuffer)
@@ -153,6 +154,9 @@ extension MetalSceneRenderer {
     /// A screenshot the frame took is written to its file. The frame drains its own autorelease pool, which
     /// catches the encoders and descriptors Metal autoreleases: a game thread, an actor's included, drains none,
     /// and without it every frame would keep them (A10.1).
+    ///
+    /// With ``isPipelined`` set the frame's plan is made here and its encoding runs on the ``RenderActor`` after
+    /// this returns; the next frame's end waits for it first, so at most one frame is in the back end.
     public func endFrame() {
         guard isRegistered else { return }
         autoreleasepool { finishFrame() }
@@ -185,12 +189,15 @@ extension MetalSceneRenderer {
             planner.polygons = []
             self.planner = planner
             if worldSettings.speeds == 1 { lastImageBytes = Self.imageBytes(of: plan, registry: materials.textures) }
-            if let shot = try renderer.drawFrame(
-                plan, encoder: encoder, textures: cache, registry: materials.textures)
-            {
-                let mappings = materials.textures.mappings
-                let file = try shot.file(gammaTable: mappings.gammaTable, overbrightBits: mappings.overbrightBits)
-                assets.files.save(file, to: shot.request.path)
+            let frame = unsafe BackEndFrame(
+                renderer: renderer, encoder: encoder, cache: cache, plan: plan, registry: materials.textures,
+                files: assets.files)
+            if isPipelined {
+                // R_IssueRenderCommands with r_smp: the render thread draws while the game goes on.
+                unsafe backEnd.start(frame)
+                isBackEndBusy = true
+            } else {
+                try unsafe frame.draw()
             }
         } catch {
             _ = commands.takeCommands()

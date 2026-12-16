@@ -56,6 +56,8 @@ extension RenderModels {
         }
         // The level number, finest first, of each file read.
         var loaded: [Int: (MD3Model, [[MaterialHandle]])] = [:]
+        // R_LoadMD3 adds each level's `ofsEnd` to the model's `dataSize`.
+        var dataSize = 0
         for level in stride(from: ModelLevels.maximumCount - 1, through: 0, by: -1) {
             let path = ModelLevels.path(ofLevel: level, of: name)
             let contents: [UInt8]?
@@ -93,6 +95,7 @@ extension RenderModels {
                 handles.append(surfaceHandles)
             }
             loaded[level] = (model, handles)
+            dataSize += Self.declaredSize(of: contents)
         }
         guard let coarsest = loaded.keys.max() else { return addBad(name) }
         var levels: [MD3Model] = []
@@ -107,7 +110,8 @@ extension RenderModels {
             handles.append(surfaces)
             sources.append(source)
         }
-        meshes.append(MeshModel(name: name, levels: levels, materials: handles, sources: sources))
+        meshes.append(
+            MeshModel(name: name, levels: levels, materials: handles, sources: sources, dataSize: dataSize))
         models.append((name, .mesh(meshes.count - 1)))
         return Int32(models.count - 1)
     }
@@ -137,6 +141,17 @@ extension RenderModels {
             notices.append(ConsoleNotice("R_LoadMD3: \(name): \(error)\n"))
             return nil
         }
+    }
+
+    /// Returns the size a mesh file's header gives for the whole file (`ofsEnd`, the header's last field, at byte
+    /// 104 of `md3Header_t`), or 0 when the header is cut short.
+    ///
+    /// - Parameter contents: The file's bytes.
+    /// - Returns: The size in bytes.
+    static func declaredSize(of contents: [UInt8]) -> Int {
+        let offset = 104
+        guard contents.count >= offset + 4 else { return 0 }
+        return Int(Int32(littleEndianBytes: contents[offset..<(offset + 4)]))
     }
 
     /// Keeps a name that failed with the bad model's kind, so that it isn't read again, and returns 0.

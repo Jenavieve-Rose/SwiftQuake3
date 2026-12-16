@@ -83,6 +83,10 @@ final class GameBridge: SystemCallHandler {
     /// scrambles their moves (`sv.checksumFeed`).
     var checksumFeed: Int32 = 0
 
+    /// The ``serverID`` of the level when ``checksumFeed`` was chosen, which a `map_restart` keeps; a client's
+    /// proof of archives for an earlier level is ignored (`sv.checksumFeedServerId`).
+    var checksumFeedServerID: Int32 = 0
+
     /// The server time, in milliseconds, of the next heartbeat to the master servers (`svs.nextHeartbeatTime`).
     ///
     /// A client joining an empty server, filling it or leaving it last sets it far in the past, so that the next

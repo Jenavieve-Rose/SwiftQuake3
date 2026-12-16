@@ -117,7 +117,7 @@ step "Every retail asset, map and module, optimised"
 # Without optimisation com_parallel 0 takes minutes, so the debug runs compare only a sample (T3.8), and one map of 36 (T4.3).
 retail_log="$build_root/retail-tests.log"
 swift test --package-path Engine --configuration release --arch arm64 --scratch-path "$build_root/swiftpm-release-tests" \
-    -Xswiftc -enable-testing --filter "Retail(Asset|Collision|Material|Texture)Tests|MachineTraceTests|TranslatedModuleTests" 2>&1 | tee "$retail_log"
+    -Xswiftc -enable-testing --filter "Retail(Asset|Cinematic|Collision|Material|Texture)Tests|MachineTraceTests|TranslatedModuleTests" 2>&1 | tee "$retail_log"
 
 step "App and package tests through the SwiftQuake3 scheme"
 rm -rf "$build_root/app-tests.xcresult"

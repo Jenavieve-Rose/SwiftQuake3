@@ -19,6 +19,30 @@ extension GameClient {
         self.arguments = arguments
         defer { self.arguments = previous }
         if clientGame != nil, try callClientGame(.consoleCommand) != 0 { return }
+        if routesCommandsToHost, isServerRunning {
+            // Cmd_ExecuteString offers the line to the local server's game (SV_GameCommand) before the UI: the
+            // game is on the host's server, so the buffer stops here and the host goes on with it.
+            hostRequest = .gameCommand(arguments)
+            return
+        }
+        try forwardPastGame(arguments)
+    }
+
+    /// Offers a line to the user interface and then sends it to the server, the steps of `Cmd_ExecuteString`
+    /// (`cmd.c`) that follow the local game's.
+    ///
+    /// The host calls this for a ``HostRequest/gameCommand(_:)`` that the game module did not take.
+    ///
+    /// ```swift
+    /// if try !server.runGameCommand(arguments) { try client.forwardPastGame(arguments) }
+    /// ```
+    ///
+    /// - Parameter arguments: The line's words.
+    /// - Throws: `EngineError` when the user interface fails or the reliable commands overflow.
+    public func forwardPastGame(_ arguments: CommandArguments) throws(EngineError) {
+        let previous = self.arguments
+        self.arguments = arguments
+        defer { self.arguments = previous }
         if userInterface != nil, try callUserInterface(.consoleCommand, realTime) != 0 { return }
         try forwardCommandToServer(arguments)
     }
@@ -89,7 +113,10 @@ extension GameClient {
         isClientGameStarted = false
         isSoundRegistered = false
         try setVariable("cl_paused", to: "0")
-        if !isServerRunning { print("Hunk_Clear: reset the hunk ok\n") }
+        if !isServerRunning {
+            try closeAllCinematics()
+            print("Hunk_Clear: reset the hunk ok\n")
+        }
         print("----- Initializing Renderer ----\n-------------------------------\n")
         try setVariable("cl_paused", to: "0")
         try startHunkUsers()

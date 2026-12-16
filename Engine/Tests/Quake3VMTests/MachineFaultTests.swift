@@ -218,7 +218,7 @@ struct MachineFaultTests {
         #expect(fault.engineError == .drop("ui, instruction 12: division by zero"))
     }
 
-    @Test("A budget counts every instruction, those of a nested call among them")
+    @Test("A budget counts every instruction, those of a nested call among them, and faults once")
     func budget() throws {
         var assembler = QVMAssembler()
         assembler.add(3, 8)
@@ -229,7 +229,7 @@ struct MachineFaultTests {
         #expect(try machine.call(0) == 5)
         #expect(machine.instructionBudget == 2)
         #expect(Self.fault(of: &machine) == VMError(module: "test", programCounter: 2, reason: .budgetExhausted))
-        machine.instructionBudget = nil
+        #expect(machine.instructionBudget == nil)
         #expect(Self.fault(of: &machine) == nil)
     }
 }

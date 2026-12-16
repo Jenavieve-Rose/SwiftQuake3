@@ -5,6 +5,9 @@ import Testing
 
 /// Replays id's client captures through the port's client, with the bytecode cgame and the native one (T8.3,
 /// T8.5 to T8.7).
+///
+/// A demo never predicts, so the native cgame's prediction is compared in the host's tests, where a server and a
+/// client play together (`NativePredictionTests`, ledger L-4).
 @Suite("Client against id's", .tags(.parity))
 struct ClientTraceTests {
     @Test(
@@ -40,16 +43,6 @@ struct ClientTraceTests {
         .tags(.retailData), .enabled(if: RetailData.isAvailable), arguments: ["retail-demo.txt", "retail-timedemo.txt"])
     func nativeClientGameMatchesBytecode(_ name: String) throws {
         try Self.replay(name, isNativeClientGame: true)
-    }
-
-    @Test(
-        "The native cgame predicts a connected player to the bytecode's render and sound calls (T8.7, 8.8b)",
-        .tags(.retailData),
-        .disabled("Needs Phase 13: a local game, the port's server and client over the loopback (13.1, ledger L-4)"))
-    func nativePredictionMatchesBytecode() throws {
-        // A demo never predicts: `CG_PredictPlayerState` only interpolates during playback. This test plays one
-        // scripted session on `q3dm1` through Phase 13's host with each cgame and compares the two call streams.
-        Issue.record("Written with Phase 13's host, which runs a server and a client together")
     }
 
     /// Plays a capture through a fresh client and checks every step's rows.

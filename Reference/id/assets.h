@@ -28,6 +28,7 @@ int RunFlareStep( int count, char **field );
 int RunStageStep( int count, char **field );
 int RunRenderWorldStep( int count, char **field );
 int RunViewStep( int count, char **field );
+int RunRoQStep( int count, char **field );
 
 /* id's R_FindImageFile, which assets_materials.c replaces for the material captures. */
 image_t *Id_FindImageFile( const char *name, qboolean mipmap, qboolean allowPicmip, int glWrapClampMode );

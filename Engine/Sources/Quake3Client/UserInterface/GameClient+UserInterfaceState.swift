@@ -92,7 +92,7 @@ extension GameClient {
     ///
     /// - Returns: Whether the second half of the key is the mod's.
     /// - Throws: `EngineError` when the user interface fails.
-    private func usesOwnCDKey() throws(EngineError) -> Bool {
+    func usesOwnCDKey() throws(EngineError) -> Bool {
         try variables.register("fs_game", defaultValue: "", flags: [.initialisation, .systemInfo])
         return try callUserInterface(.hasUniqueCDKey) == 1 && !variables.string("fs_game").isEmpty
     }

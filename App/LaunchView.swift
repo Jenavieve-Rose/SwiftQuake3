@@ -6,8 +6,8 @@ import UniformTypeIdentifiers
 /// The first window's content, which says what the app is and gets the player's own game data selected.
 ///
 /// It shows the engine's name and banner, the state of ``dataSelection``, and a button that opens a folder
-/// picker and hands the result to ``GameDataSelection/choose(_:)``. The game view replaces this once the
-/// engine can run a map (design doc, Phase 13).
+/// picker and hands the result to ``GameDataSelection/choose(_:)``. Once the folder is complete, the window shows
+/// ``GameView`` instead.
 ///
 /// ```swift
 /// WindowGroup {

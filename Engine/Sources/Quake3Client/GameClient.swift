@@ -126,7 +126,18 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
     public internal(set) var console = GameConsole()
 
     /// The line typed on the console.
-    var consoleField = EditField(visibleWidth: GameConsole.lineWidth)
+    public internal(set) var consoleField = EditField(visibleWidth: GameConsole.lineWidth)
+
+    /// Reads the system clipboard's text, which a paste into the console or the chat line types
+    /// (`Sys_GetClipboardData`).
+    ///
+    /// The app gives one that reads the general pasteboard; the default has nothing to paste. Only the text before
+    /// the first line break or backspace is typed, as in id's ports.
+    ///
+    /// ```swift
+    /// client.readClipboard = { "connect localhost" }
+    /// ```
+    public var readClipboard: @Sendable () -> String = { "" }
 
     /// The time of the frame's events, which the commands' button times are measured against (`com_frameTime`).
     ///
@@ -170,7 +181,7 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
     var clientGame: LoadedClientGame?
 
     /// The user interface, while it is loaded and not running.
-    var userInterface: VirtualMachine?
+    var userInterface: LoadedUserInterface?
 
     /// What answers the cgame's system calls.
     lazy var clientGameBridge = ClientGameBridge(client: self)
@@ -180,6 +191,9 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
 
     /// The collision map the cgame loaded.
     var world = ClientWorld()
+
+    /// The films: the sixteen slots, their shared memory, and the console's full-screen film (`cl_cin.c`).
+    var cinematics = CinematicTable()
 
     /// The arguments of the command that runs, which the modules read.
     var arguments = CommandArguments(tokenizing: "")
@@ -192,6 +206,17 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
 
     /// A Boolean value that indicates whether a server runs in this process (`com_sv_running`).
     public var isServerRunning = false
+
+    /// A Boolean value that indicates whether server and game commands stop the command buffer and wait for the
+    /// host, which runs them on its server.
+    ///
+    /// The host sets it once it has registered the server's commands with ``registerServerCommands(_:)``. Without
+    /// a host, as in tests of the client alone, a line no command took goes to the user interface and then to the
+    /// connected server.
+    public var routesCommandsToHost = false
+
+    /// The command that stopped the command buffer for the host, until the host takes it.
+    var hostRequest: HostRequest?
 
     /// The packets to send, for the host.
     private var outgoingPackets: [(packet: [UInt8], address: NetworkAddress)] = []
@@ -247,18 +272,6 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
         return output
     }
 
-    /// The game's files, which `exec` reads and `path` lists.
-    public var fileSystem: GameFileSystem { files }
-
-    /// The client itself, for the methods of the command protocols that are marked `mutating`.
-    ///
-    /// Those protocols suit structures as well as this class; a class's `self` can't be passed to a mutating
-    /// method, but this property, whose setter does nothing, can. The object is the same either way.
-    var shell: GameClient {
-        get { self }
-        set {}
-    }
-
     /// Queues a packet for the host to send.
     ///
     /// - Parameters:
@@ -273,27 +286,4 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
         defer { outgoingPackets = [] }
         return outgoingPackets
     }
-
-    /// Returns the profile of the module being profiled; the client profiles none.
-    ///
-    /// - Returns: `nil`.
-    public func takeMachineProfile() -> VMProfile? { nil }
-}
-
-/// The clocks the client reads.
-///
-/// ```swift
-/// let client = GameClient(files: files, renderer: renderer, sound: sound, environment: .stopped)
-/// ```
-public struct ClientEnvironment: Sendable {
-    /// The milliseconds since the process started (`Sys_Milliseconds`), which `timedemo` times itself with.
-    public var milliseconds: @Sendable () -> Int32
-
-    /// Creates an environment.
-    ///
-    /// - Parameter milliseconds: The clock.
-    public init(milliseconds: @escaping @Sendable () -> Int32) { self.milliseconds = milliseconds }
-
-    /// A clock that stands at zero, as the comparison captures' does.
-    public static let stopped = ClientEnvironment(milliseconds: { 0 })
 }

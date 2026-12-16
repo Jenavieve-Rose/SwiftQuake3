@@ -272,13 +272,18 @@ private enum Unmetered: InstructionMeter {
 private enum Metered: InstructionMeter {
     /// Takes one from the budget and counts the instruction in the profile, whichever the machine has.
     ///
+    /// A budget that runs out faults once and is then taken away, so that the module can still be shut down.
+    ///
     /// - Parameters:
     ///   - instruction: The instruction's number.
     ///   - machine: The machine that runs it.
     /// - Throws: ``VMError`` when nothing is left of the budget.
     static func count(_ instruction: Int, in machine: inout VirtualMachine) throws(VMError) {
         if let budget = machine.instructionBudget {
-            guard budget > 0 else { throw machine.fault(.budgetExhausted, at: Int32(instruction)) }
+            guard budget > 0 else {
+                machine.instructionBudget = nil
+                throw machine.fault(.budgetExhausted, at: Int32(instruction))
+            }
             machine.instructionBudget = budget - 1
         }
         machine.instructionCounts?[instruction] += 1

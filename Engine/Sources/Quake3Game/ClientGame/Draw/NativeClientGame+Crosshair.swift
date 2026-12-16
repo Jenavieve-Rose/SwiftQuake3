@@ -12,8 +12,8 @@ extension NativeClientGame {
         if style == 0 { return }
         if view.snapshot?.player[.team] == Team.spectator.rawValue { return }
         if view.isRenderingThirdPerson { return }
-        if variable(.crosshairHealth).integer != 0 {
-            let player = view.predictedPlayerState
+        // CG_ColorForHealth reads the snapshot's state, not the predicted one.
+        if variable(.crosshairHealth).integer != 0, let player = view.snapshot?.player {
             services.setColour(Self.healthColour(health: player[.health], armour: player[.armour]))
         } else {
             services.setColour(nil)

@@ -47,7 +47,9 @@ extension NativeClientGame {
         if start == 0 { return nil }
         let elapsed = view.time - start
         if elapsed >= total { return nil }
-        let alpha: Float = total - elapsed < Self.fadeTime ? Float(total - elapsed) * Float(1.0 / 200.0) : 1
+        // `(totalMsec - t) * 1.0/FADE_TIME` multiplies by 1 and then divides: 160 / 200 is 0.8 exactly, where
+        // 160 times 0.005 is not.
+        let alpha: Float = total - elapsed < Self.fadeTime ? Float(total - elapsed) / Float(Self.fadeTime) : 1
         return [1, 1, 1, alpha]
     }
 

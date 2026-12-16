@@ -137,6 +137,16 @@ public struct RawSampleBuffer: Sendable {
     /// Forgets the samples, as stopping the music did (`s_rawend = 0`).
     public mutating func reset() { end = 0 }
 
+    /// Makes the next samples start at `soundTime`, as a film does when it starts (`s_rawend = s_soundtime`,
+    /// `cl_cin.c`).
+    ///
+    /// ```swift
+    /// raw.restart(at: director.clock.soundTime)
+    /// ```
+    ///
+    /// - Parameter soundTime: The card's sound time (`s_soundtime`).
+    public mutating func restart(at soundTime: Int32) { end = soundTime }
+
     /// Returns the chunks added since the last time, in order, and forgets them.
     ///
     /// - Returns: The chunks.

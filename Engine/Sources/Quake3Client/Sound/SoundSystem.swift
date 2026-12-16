@@ -140,6 +140,12 @@ public protocol SoundSystem: AnyObject {
 
     /// Tells the sound system that the map is gone, so its walls go too.
     func unloadWorld()
+
+    /// Starts the streamed samples again from the sound system's present time (`s_rawend = s_soundtime`).
+    ///
+    /// A film does this when it starts, and before its first stereo sound (`cl_cin.c`), so that its sound plays from
+    /// now rather than after what was queued before.
+    func restartRawSamples()
 }
 
 extension SoundSystem {
@@ -155,4 +161,7 @@ extension SoundSystem {
 
     /// Does nothing: a sound system without walls needs no map.
     public func unloadWorld() {}
+
+    /// Does nothing: a sound system that streams nothing has no time to start from.
+    public func restartRawSamples() {}
 }

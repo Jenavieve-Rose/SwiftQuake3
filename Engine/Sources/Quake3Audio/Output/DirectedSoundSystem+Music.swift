@@ -36,4 +36,7 @@ extension DirectedSoundSystem {
             count: count, rate: rate, width: width, channels: channels, data: data, volume: volume,
             stream: .cinematic, soundTime: director.clock.soundTime)
     }
+
+    /// Makes a film's next samples start at the mixer's present time (`s_rawend = s_soundtime`, `cl_cin.c`).
+    public func restartRawSamples() { raw.restart(at: director.clock.soundTime) }
 }

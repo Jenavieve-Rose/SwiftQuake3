@@ -3,6 +3,7 @@ public import Quake3Assets
 public import Quake3Client
 public import Quake3Commands
 public import Quake3Foundation
+import Synchronization
 
 /// The client's renderer on Metal: what id's `refexport_t` did (`tr_public.h`), built from this module's parts.
 ///
@@ -67,15 +68,16 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// Starts the film a material's video stage names and returns its number, or `nil` when it can't
     /// (`ri.CIN_PlayCinematic`).
     ///
-    /// The client sets it when it can play films (chunk 13.5); materials registered after take it. Until then no
-    /// film starts, and video stages show their texture as it is.
-    public var startCinematic: @Sendable (String) -> Int? = { _ in nil }
+    /// ``attach(to:)`` sets it to the client's films; materials registered after take it. Without a client no film
+    /// starts, and video stages show their texture as it is.
+    public var startCinematic: (String) -> Int? = { _ in nil }
 
     /// Advances a film and returns its current frame, or `nil` when it has none (`ri.CIN_RunCinematic` and
     /// `ri.CIN_UploadCinematic`).
     ///
-    /// The planner made at the next registration calls it whenever it draws a video stage.
-    public var runCinematic: @Sendable (Int) -> CinematicFrame? = { _ in nil }
+    /// The planner made at the next registration calls it whenever it draws a video stage, during
+    /// ``endFrame()`` on the client's actor.
+    public var runCinematic: (Int) -> CinematicFrame? = { _ in nil }
 
     /// The frame's commands.
     var commands = RenderCommandList()
@@ -102,6 +104,28 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// A change to a loading setting takes effect at the next map; the others at the next view.
     public var worldSettings = WorldSettings()
 
+    /// A Boolean value that indicates whether a frame's back half runs on the ``RenderActor`` while the client
+    /// builds the next frame (`r_smp 1`), rather than before ``endFrame()`` returns.
+    ///
+    /// Both give the same pictures; the pipeline shows each one a frame later and overlaps the game with the
+    /// GPU's encoding (design doc 13.8, D-11).
+    ///
+    /// Once ``attach(to:)`` is called, each registration reads it from `r_smp`, which is latched as in id.
+    public var isPipelined = false
+
+    /// The back end that runs frames when ``isPipelined`` is set.
+    let backEnd = RenderBackEnd()
+
+    /// A Boolean value that indicates whether a frame was handed to ``backEnd`` and not yet waited for.
+    var isBackEndBusy = false
+
+    /// The size the window asks the next registration to draw at, or `nil` when the app doesn't resize.
+    ///
+    /// The app keeps the same request and sets it when its view changes size, then asks for a `vid_restart`;
+    /// the restart's registration resizes the surface, so the cgame and the menus learn the new size from the
+    /// configuration it returns, as id's new mode did.
+    public var sizeRequest: SurfaceSizeRequest?
+
     /// The loaded map's renderer data, or `nil` before `loadWorld` (`tr.world`).
     var world: RenderWorld?
 
@@ -119,6 +143,15 @@ public final class MetalSceneRenderer: SceneRenderer {
 
     /// The texels the last frame's textures hold, which `r_speeds 1` prints as `mtex`.
     var lastImageBytes = 0
+
+    /// The client whose console variables set the renderer, once ``attach(to:)`` is called.
+    ///
+    /// The client keeps the renderer, so the renderer keeps only a weak reference back.
+    weak var client: GameClient?
+
+    /// The value of `r_textureMode` last applied, or `nil` before the first frame after ``attach(to:)``
+    /// (`r_textureMode->modified` in `RE_BeginFrame`).
+    var appliedTextureMode: String?
 
     /// Makes the renderer's lasting parts: the texture cache, the pipelines and the frame encoder.
     ///
@@ -145,7 +178,17 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// - Returns: The configuration.
     public func beginRegistration() -> RendererConfiguration {
         _ = stand.beginRegistration()
+        // R_Init calls R_Register, whose Cvar_Get calls apply what the console latched.
+        readRegistrationVariables()
         if isRegistered { release() }
+        syncBackEnd()
+        if let requested = sizeRequest?.size.withLock({ $0 }) {
+            do {
+                try renderer.resize(to: requested)
+            } catch {
+                pendingError = error
+            }
+        }
         let size = renderer.targets.size
         do {
             let textures = try TextureRegistry(settings: textureSettings, assets: assets)
@@ -167,6 +210,14 @@ public final class MetalSceneRenderer: SceneRenderer {
             .stretchPicture(
                 StretchPicture(
                     material: MaterialHandle(rawValue: 0), rectangle: .zero, textureCoordinates: [0, 0, 1, 1])))
+        return configuration(size: size)
+    }
+
+    /// Returns what the renderer tells the modules about the display (`glConfig`), which `gfxinfo` also prints.
+    ///
+    /// - Parameter size: The surface's size in pixels.
+    /// - Returns: The configuration.
+    func configuration(size: PixelSize) -> RendererConfiguration {
         var configuration = RendererConfiguration()
         configuration.rendererName = "SwiftQuake3 Metal renderer"
         configuration.vendorName = "Apple"
@@ -203,6 +254,7 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// Lets go of the registration's resources once the GPU has finished with them (`R_ShutdownCommandBuffers`,
     /// `R_DeleteTextures`).
     func release() {
+        syncBackEnd()
         do {
             try renderer.waitUntilIdle()
         } catch {
@@ -218,31 +270,6 @@ public final class MetalSceneRenderer: SceneRenderer {
         fonts.removeAll()
         _ = commands.takeCommands()
         isRegistered = false
-    }
-
-    /// Sets the final pass's ramp from colour mappings (`R_SetColorMappings`, `GLimp_SetGamma`).
-    ///
-    /// Without a device ramp (`deviceSupportsGamma` off) the frame is shown as it is, as id left the display
-    /// alone then.
-    ///
-    /// - Parameter mappings: The mappings, whose gamma table includes the overbright shift.
-    func setDisplayRamp(_ mappings: ColorMappings) {
-        renderer.displayRamp = textureSettings.deviceSupportsGamma ? mappings.gammaTable : Array(0...255)
-        rampGamma = textureSettings.gamma
-    }
-
-    /// Sends what registrations made since the last call to the GPU: new textures, and pipelines for new keys.
-    ///
-    /// - Throws: `EngineError.fatal` when Metal can't make them.
-    func sendToGPU() throws(EngineError) {
-        guard var materials else { return }
-        let uploads = materials.takePendingUploads()
-        let keys = materials.takePendingPipelineKeys()
-        notices += materials.textures.takeNotices() + materials.takeNotices()
-        self.materials = materials
-        planner?.registry = materials
-        try cache.upload(uploads)
-        try pipelines.prepare(keys)
     }
 
     /// Returns the error that stopped a call since the last time, and forgets it.

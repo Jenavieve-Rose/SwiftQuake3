@@ -97,7 +97,8 @@ extension GameClient {
         case .addGlobalDefine, .loadSource, .freeSource, .readToken, .sourceFileAndLine:
             return try performScriptCall(call, arguments, in: &memory)
         case .playCinematic, .stopCinematic, .runCinematic, .drawCinematic, .setCinematicExtents:
-            return performCinematicCall(call, arguments, in: memory)
+            let first = ClientGameImport.playCinematic.rawValue
+            return try performCinematicCall(Int(call.rawValue - first), fromUserInterface: false, arguments, in: memory)
         }
     }
 
@@ -210,18 +211,5 @@ extension GameClient {
         _ call: ClientGameImport, _ arguments: SystemCallArguments, in memory: inout VMMemory
     ) throws -> Int32 {
         throw EngineError.drop("The script parser comes with the bot library in Phase 14: cgame call \(call)")
-    }
-
-    /// Answers the cgame's calls of cinematics, which arrive in Phase 12; until then there is none to play.
-    ///
-    /// - Parameters:
-    ///   - call: The call.
-    ///   - arguments: Its arguments.
-    ///   - memory: The cgame's memory.
-    /// - Returns: -1 for a cinematic that can't start, 0 otherwise.
-    private func performCinematicCall(
-        _ call: ClientGameImport, _ arguments: SystemCallArguments, in memory: borrowing VMMemory
-    ) -> Int32 {
-        call == .playCinematic ? -1 : 0
     }
 }

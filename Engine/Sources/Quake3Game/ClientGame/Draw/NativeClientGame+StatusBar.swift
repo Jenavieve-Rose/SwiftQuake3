@@ -55,7 +55,8 @@ extension NativeClientGame {
             services.setColour(Self.statusColours[1])
         }
         drawField(x: 185, y: 432, width: 3, value: health)
-        services.setColour(Self.healthColour(health: predicted[.health], armour: predicted[.armour]))
+        // CG_ColorForHealth reads the snapshot's state, not the predicted one.
+        services.setColour(Self.healthColour(health: player[.health], armour: player[.armour]))
         let armour = player[.armour]
         if armour > 0 {
             services.setColour(Self.statusColours[0])

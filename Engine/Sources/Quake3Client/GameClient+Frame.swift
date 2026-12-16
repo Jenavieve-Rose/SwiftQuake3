@@ -44,6 +44,7 @@ extension GameClient {
         try setClientGameTime()
         try updateScreen()
         sound.update()
+        try runScreenCinematic()
         console.run(
             isOpen: keyCatchers.contains(.console), speed: variables.number("scr_conspeed"), frameTime: realFrameTime)
         frameCount += 1

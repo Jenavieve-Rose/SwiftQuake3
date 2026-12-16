@@ -93,7 +93,9 @@ extension GameClient {
         shell.addCommand("disconnect") { _, client throws(EngineError) in try client.disconnectCommand() }
         shell.addCommand("record") { arguments, client throws(EngineError) in try client.record(arguments) }
         shell.addCommand("demo") { arguments, client throws(EngineError) in try client.playDemo(arguments) }
-        shell.addCommand("cinematic") { _, _ in }
+        shell.addCommand("cinematic") { arguments, client throws(EngineError) in
+            try client.playCinematicCommand(arguments)
+        }
         shell.addCommand("stoprecord") { _, client throws(EngineError) in try client.stopRecording() }
         shell.addCommand("connect") { arguments, client throws(EngineError) in try client.connect(arguments) }
         shell.addCommand("reconnect") { _, client throws(EngineError) in try client.reconnect() }
@@ -163,6 +165,7 @@ extension GameClient {
     func flushMemory() throws(EngineError) {
         try shutdownAll()
         if !isServerRunning {
+            try closeAllCinematics()
             print("Hunk_Clear: reset the hunk ok\n")
             world.clear()
         }

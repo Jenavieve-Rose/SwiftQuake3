@@ -45,8 +45,9 @@ extension GameClient {
         case .addGlobalDefine, .loadSource, .freeSource, .readToken, .sourceFileAndLine:
             throw EngineError.drop("The script parser comes with the bot library in Phase 14: UI call \(call)")
         case .playCinematic, .stopCinematic, .runCinematic, .drawCinematic, .setCinematicExtents:
-            if call == .playCinematic { printDeveloper("UI_CIN_PlayCinematic\n") }
-            return call == .playCinematic ? -1 : 0
+            let first = UserInterfaceImport.playCinematic.rawValue
+            return try performCinematicCall(
+                Int(call.rawValue - first), fromUserInterface: true, arguments, in: memory)
         }
     }
 

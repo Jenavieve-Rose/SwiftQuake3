@@ -40,9 +40,9 @@ extension GameClient {
             if clientGame == nil { clientGame = consume game }
             return try result.get()
         case .userInterface:
-            guard var machine = userInterface.take() else { return 0 }
-            let result = Self.call(&machine, command, arguments)
-            if userInterface == nil { userInterface = consume machine }
+            guard var menus = userInterface.take() else { return 0 }
+            let result = LoadedUserInterface.call(&menus, command, arguments)
+            if userInterface == nil { userInterface = consume menus }
             return try result.get()
         default: return 0
         }
@@ -100,16 +100,23 @@ extension GameClient {
 
     /// Loads the user interface and starts it for the state the client is in (`CL_InitUI`, `cl_ui.c`).
     ///
+    /// `vm_ui 0` runs the native port of `q3_ui` (``LoadedUserInterface/native(_:)``), otherwise the bytecode.
+    ///
     /// - Throws: `EngineError.fatal(_:)` when the module can't be loaded; `EngineError.drop(_:)` for a module of
     ///   another version.
     func startUserInterface() throws(EngineError) {
-        let bridge = userInterfaceBridge
-        guard
-            let machine = try VirtualMachine.load(
-                .userInterface, from: files, handler: bridge, execution: moduleExecution(.userInterface),
-                translations: translations, print: { [weak self] in self?.print($0) })
-        else { throw .fatal("VM_Create on UI failed") }
-        userInterface = consume machine
+        let execution = moduleExecution(.userInterface)
+        if execution == .native {
+            userInterface = .native(NativeUserInterface(services: NativeUserInterfaceServices(client: self)))
+        } else {
+            let bridge = userInterfaceBridge
+            guard
+                let machine = try VirtualMachine.load(
+                    .userInterface, from: files, handler: bridge, execution: execution, translations: translations,
+                    print: { [weak self] in self?.print($0) })
+            else { throw .fatal("VM_Create on UI failed") }
+            userInterface = .bytecode(machine)
+        }
         let version = try callUserInterface(.getVersion)
         guard version == Self.oldUserInterfaceVersion || version == Self.userInterfaceVersion else {
             throw .drop("User Interface is version \(version), expected \(Self.userInterfaceVersion)")

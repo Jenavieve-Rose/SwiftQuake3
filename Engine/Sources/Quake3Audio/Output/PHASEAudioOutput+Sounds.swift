@@ -59,15 +59,31 @@ extension PHASEAudioOutput {
         return sampler
     }
 
-    /// Returns a sound's samples as the bytes of 16-bit little-endian integers, the channels interleaved.
+    /// The magnitude of a 16-bit sample that becomes 1 in PHASE: 32,768.
+    static let sampleFullScale: Float = 32_768
+
+    /// Returns a sound's samples as the bytes of 32-bit little-endian floats from -1 to 1, one channel after the
+    /// other.
     ///
-    /// - Parameter sample: The sound's samples.
+    /// This is the standard format PHASE's sound assets take, as its push streams do (``streamFormat``). PHASE took
+    /// 16-bit integers without scaling them, so every sound played at full scale, a square wave; floats are scaled
+    /// here, each sample divided by ``sampleFullScale``. The channels are not interleaved: all of the first channel's frames come
+    /// first.
+    ///
+    /// ```swift
+    /// let data = PHASEAudioOutput.bytes(of: sample)  // 4 bytes for each sample
+    /// ```
+    ///
+    /// - Parameter sample: The sound's samples, 16-bit and interleaved.
     /// - Returns: The bytes PHASE is given.
     static func bytes(of sample: SoundSample) -> Data {
-        var bytes = Data(capacity: sample.samples.count * 2)
-        for value in sample.samples {
-            bytes.append(UInt8(truncatingIfNeeded: value))
-            bytes.append(UInt8(truncatingIfNeeded: value >> 8))
+        let channels = max(1, sample.channelCount)
+        var bytes = Data(capacity: sample.samples.count * 4)
+        for channel in 0..<channels {
+            for index in stride(from: channel, to: sample.samples.count, by: channels) {
+                let bits = (Float(sample.samples[index]) / Self.sampleFullScale).bitPattern
+                for shift in stride(from: 0, to: 32, by: 8) { bytes.append(UInt8(truncatingIfNeeded: bits >> shift)) }
+            }
         }
         return bytes
     }
@@ -91,8 +107,8 @@ extension PHASEAudioOutput {
         let sample = sound.sample
         guard
             let format = AVAudioFormat(
-                commonFormat: .pcmFormatInt16, sampleRate: Double(sample.sampleRate),
-                channels: AVAudioChannelCount(sample.channelCount), interleaved: true)
+                standardFormatWithSampleRate: Double(sample.sampleRate),
+                channels: AVAudioChannelCount(sample.channelCount))
         else { return }
         let registry = engine.assetRegistry
         let identifier = Self.assetIdentifier(for: sound.handle)

@@ -59,6 +59,20 @@ targets:
         product: Quake3Foundation
       - package: SwiftQuake3Engine
         product: Quake3FileSystem
+      - package: SwiftQuake3Engine
+        product: Quake3Commands
+      - package: SwiftQuake3Engine
+        product: Quake3Assets
+      - package: SwiftQuake3Engine
+        product: Quake3Client
+      - package: SwiftQuake3Engine
+        product: Quake3Host
+      - package: SwiftQuake3Engine
+        product: Quake3MetalRenderer
+      - package: SwiftQuake3Engine
+        product: Quake3Audio
+      - package: SwiftQuake3Engine
+        product: TranslatedVM
   SwiftQuake3Tests:
     type: bundle.unit-test
     platform: macOS

@@ -51,7 +51,8 @@ FIXTURE_FOLDERS = {
         'world.txt', 'retail-server.txt', 'server-game-state.txt', 'retail-clients.txt', 'retail-snapshots.txt',
         'retail-commands.txt'],
     ENGINE_TESTS / 'Quake3ClientTests/Fixtures': [
-        'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt'],
+        'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt', 'assets-roq.txt',
+        'retail-roq.tsv'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
     ENGINE_TESTS / 'Quake3AudioTests/Fixtures': ['retail-director.txt', 'director-script.txt'],
     ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
@@ -182,6 +183,9 @@ def capture_retail():
         worlds, world_summary = idcapture.capture_retail_world(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        films, film_summary = idcapture.capture_retail_films(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         movements, movement_summary = idcapture.capture_retail_movement(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     client_traces = {}
@@ -215,12 +219,14 @@ def capture_retail():
     (CAPTURES / 'retail-textures.txt').write_bytes(textures)
     (CAPTURES / 'retail-materials.txt').write_bytes(materials)
     (CAPTURES / 'retail-world.txt').write_bytes(worlds)
+    (CAPTURES / 'retail-roq.txt').write_bytes(films)
     return {'retail-assets.tsv': summary, 'retail-collision.tsv': collision_summary,
             'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state,
             'retail-server.txt': server_summary, 'retail-clients.txt': client_summary,
             'retail-snapshots.txt': snapshot_summary, 'retail-commands.txt': command_summary,
             'retail-movement.tsv': movement_summary, 'retail-textures.tsv': texture_summary,
             'retail-materials.tsv': material_summary, 'retail-world.tsv': world_summary,
+            'retail-roq.tsv': film_summary,
             'retail-director.txt': client.director_rows(director),
             'director-script.txt': client.director_rows(director_script)} | {name: summary for name, (_, summary) in client_traces.items()}
 

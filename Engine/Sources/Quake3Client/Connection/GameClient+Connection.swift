@@ -168,6 +168,7 @@ extension GameClient {
         try setVariable("cl_downloadName", to: "")
         if let demo = connection.demo { files.close(demo.handle) }
         if isShowingMainMenu { try callUserInterface(.setActiveMenu, UserInterfaceMenu.none.rawValue) }
+        try stopScreenCinematic()
         sound.clearBuffer()
         if state >= .connected {
             try addReliableCommand("disconnect")
@@ -184,6 +185,7 @@ extension GameClient {
     ///
     /// - Throws: `EngineError.disconnect(_:)` while connected or playing a demo.
     func disconnectCommand() throws(EngineError) {
+        try stopScreenCinematic()
         try setVariable("ui_singlePlayerActive", to: "0")
         if state != .disconnected, state != .cinematic { throw .disconnect("Disconnected from server") }
     }
@@ -200,6 +202,22 @@ extension GameClient {
     /// - Parameter error: The error.
     /// - Throws: The error again when it is fatal; `EngineError` when the user interface can't be started again.
     public func recover(from error: EngineError) throws(EngineError) {
+        try report(error)
+        try resetAfterError()
+    }
+
+    /// Reports an error that stopped the level: prints it and keeps its message (the first part of `Com_Error`,
+    /// `common.c`).
+    ///
+    /// The host calls this, shuts its server down, then calls ``resetAfterError()``, in id's order.
+    ///
+    /// ```swift
+    /// try client.report(error)
+    /// ```
+    ///
+    /// - Parameter error: The error.
+    /// - Throws: The error again when it is fatal.
+    public func report(_ error: EngineError) throws(EngineError) {
         try? files.allowOnlyArchives(withChecksums: "")
         switch error {
         case .fatal: throw error
@@ -209,6 +227,17 @@ extension GameClient {
             print("********************\nERROR: \(text)\n********************\n")
         case .disconnect(let text): print("********************\nERROR: \(text)\n********************\n")
         }
+    }
+
+    /// Disconnects and starts the user interface again after an error (`CL_Disconnect( qtrue )` and
+    /// `CL_FlushMemory`, as `Com_Error` calls them).
+    ///
+    /// ```swift
+    /// try client.resetAfterError()
+    /// ```
+    ///
+    /// - Throws: `EngineError` when the user interface can't be started again.
+    public func resetAfterError() throws(EngineError) {
         try disconnect(showingMainMenu: true)
         try flushMemory()
     }

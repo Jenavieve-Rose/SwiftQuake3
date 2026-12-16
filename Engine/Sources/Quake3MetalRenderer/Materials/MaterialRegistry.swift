@@ -36,7 +36,7 @@ public struct MaterialRegistry {
     ///
     /// The number picks one of the built-in scratch textures, which the film draws into. Until the client sets
     /// this, no film plays.
-    public var startCinematic: @Sendable (String) -> Int? = { _ in nil }
+    public var startCinematic: (String) -> Int? = { _ in nil }
 
     /// The materials, by handle.
     var materials: [Material] = []

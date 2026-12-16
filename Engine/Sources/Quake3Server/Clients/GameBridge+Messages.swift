@@ -147,8 +147,9 @@ extension GameBridge {
         case .downloadDone:
             printDeveloper("clientDownload: \(clients[client].name) Done\n")
             try sendGameState(to: client, in: &game)
-        case .pureChecksums, .download, .nextBlock, .stopDownload:
-            // Phase 15 checks pure clients and sends files (15.4); no client is downloading until then.
+        case .pureChecksums: try verifyArchives(of: client, in: &game)
+        case .download, .nextBlock, .stopDownload:
+            // Phase 15 sends files (15.4); no client is downloading until then.
             break
         }
     }

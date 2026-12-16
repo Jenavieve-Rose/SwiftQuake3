@@ -25,8 +25,11 @@ public struct GameServer: ~Copyable {
     /// The running game module, or `nil` before the first level.
     var game: LoadedGame?
 
-    /// How the module's bytecode is run.
-    let execution: VMExecution
+    /// How the next level's game module runs: native, or bytecode interpreted or translated.
+    ///
+    /// It is read when a level starts, as `VM_Create` read `vm_game` (`vm.c`); the host sets it from `vm_game`
+    /// before each `map` command.
+    public var execution: VMExecution
 
     /// The modules translated to Swift, for ``execution`` `.translated`.
     let translations: [any TranslatedModule.Type]

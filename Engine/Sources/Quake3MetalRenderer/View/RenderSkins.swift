@@ -60,6 +60,11 @@ public struct RenderSkins: Sendable {
     /// - Returns: The name.
     public func name(of handle: Int32) -> String { skins[Int(handle)].name }
 
+    /// Every skin's name and surfaces by handle, the default skin first (`tr.skins`), which `skinlist` prints.
+    ///
+    /// A skin whose file named no surfaces, or couldn't be read, has none.
+    var listing: [(name: String, surfaces: [Surface])] { skins }
+
     /// Returns the handle of a skin, reading or making it the first time its name is asked for
     /// (`RE_RegisterSkin`, `tr_image.c`).
     ///

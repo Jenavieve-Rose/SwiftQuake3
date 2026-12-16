@@ -46,6 +46,7 @@ extension GameServer {
         try variables.set("sv_mapChecksum", to: "\(checksum)")
         serverID = frameTime
         bridge.restartedServerID = frameTime
+        bridge.checksumFeedServerID = frameTime
         try variables.set("sv_serverid", to: "\(serverID)")
         bridge.world = ServerWorld(map: map)
         bridge.levelEntityText = ScriptTokenizer(bytes: entityText)

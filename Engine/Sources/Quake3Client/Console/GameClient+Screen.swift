@@ -66,7 +66,7 @@ extension GameClient {
         let connectScreen = UserInterfaceExport.drawConnectScreen.rawValue
         if try call(.userInterface, UserInterfaceExport.isFullscreen.rawValue, []) == 0 {
             switch state {
-            case .cinematic: break
+            case .cinematic: drawScreenCinematic()
             case .disconnected:
                 sound.stopAllSounds()
                 _ = try call(

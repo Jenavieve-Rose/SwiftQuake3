@@ -42,7 +42,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 12 of 18 | 514 | 250,174 | 0 |
+| 12 of 18 | 552 | 250,921 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
@@ -101,7 +101,7 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 12 are closed, though two tests of Phase 7 and one of Phase 8 wait for later phases, and the other six are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 13 are closed, though two tests of Phase 7 and two checks of Phase 13 wait for later phases, and the other four are still to do.">
 </picture>
 
 <details>
@@ -117,12 +117,12 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 5 | QVM | 23 of 23 | Closed |
 | 6 | Network messages | 20 of 20 | Closed |
 | 7 | Server | 25 of 27 | Closed; two tests wait for Phase 15 |
-| 8 | Client and demos | 23 of 23 | Closed; one deferred test waits for Phase 13 |
+| 8 | Client and demos | 23 of 23 | Closed |
 | 9 | Renderer I: Metal 4, materials, 2D | 17 of 17 | Closed; one test re-runs on the whole screen at Phase 11 |
 | 10 | Renderer II: the world | 20 of 20 | Closed |
 | 11 | Renderer III: models and effects | 17 of 17 | Closed |
 | 12 | Audio on PHASE | 23 of 23 | Closed |
-| 13 | Playable game | 0 of 20 | To do |
+| 13 | Playable game | 23 of 25 | Closed; its Thread Sanitizer and parity runs wait for Phase 14 |
 | 14 | Bots and single player | 0 of 20 | To do |
 | 15 | Multiplayer | 0 of 25 | To do |
 | 16 | Player experience | 0 of 15 | To do |
@@ -453,7 +453,7 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="250,174 lines of reference captures. 11,174 are maths. Of the others the renderer has the most, 102,889; then come sound, 65,704, the server, 17,813, the client and demos, 13,774, the world renderer, the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="250,921 lines of reference captures. 11,174 are maths. Of the others the renderer has the most, 102,889; then come sound, 65,704, the server, 17,813, the client and demos, 13,774, the world renderer, the virtual machine, network messages, collision, game data, keys and editing, the file system, films, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
@@ -475,7 +475,8 @@ before version 1.0.
 ## FAQ
 
 **Can I play it?**
-Not yet. Phase 13 is the first playable game.
+Yes, by yourself: build the app, choose your game folder, and it plays the intro, the menus and any map. Bots
+arrive with Phase 14 and multiplayer with Phase 15.
 
 **Does it come with Quake III?**
 No. You need your own copy. No game data is in this repository, and none ever will be.

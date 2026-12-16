@@ -63,8 +63,10 @@ public struct VirtualMachine: ~Copyable {
 
     /// How many instructions the module may still run before a call fails, or `nil` for no limit.
     ///
-    /// It is for tests, so that a program that never ends fails instead. The module is interpreted while it is set,
-    /// and slower.
+    /// It is for tests, so that a program that never ends fails instead, and so that a module can be made to fault
+    /// mid-game (T13.6). The module is interpreted while it is set, and slower. When it runs out the call faults
+    /// with `budgetExhausted` and the limit is taken away, as a real fault happens once: the engine's recovery
+    /// can still shut the module down.
     public var instructionBudget: Int?
 
     /// How often each instruction ran since ``startProfiling()``, or `nil` when nothing is counted.
