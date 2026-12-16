@@ -55,6 +55,7 @@ extension GameClient {
         case .stopBackgroundTrack: sound.stopBackgroundTrack()
         default: break
         }
+        if let error = sound.takeError() { throw error }
         return 0
     }
 }

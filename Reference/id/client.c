@@ -7,6 +7,13 @@ the sound system are the recording ones of client_renderer.c and client_sound.c,
 its commands and packets can be seen.
 
     clientinit                 CL_Init and CL_StartHunkUsers, as Com_Init calls them
+    sounddirector              hands every sound call to id's own rules as well, and writes their channels as
+                               `director` rows (client_director.c)
+    soundclock <msec>          sets the client's time (cls.realtime), which the director reads as its clock
+    soundcall <call> <fields>  makes one sound call, written as the recording sound system writes it: start (none or
+                               an origin, entity, channel, sound), startlocal, register, beginregistration,
+                               respatialize, entityposition, addloop, addrealloop, stoploop, clearloops, update,
+                               stopall, clearbuffer or disable; vectors as the bits of their floats
     clientcommand <text>       adds text to the command buffer
     clientframe <msec> [count] Cbuf_Execute and CL_Frame, as Com_Frame calls them, count times
     clientkey <key> <down> <time>  a key event (CL_KeyEvent)
@@ -32,6 +39,71 @@ extern void CL_MouseEvent( int dx, int dy, int time );
 extern void CL_JoystickEvent( int axis, int value, int time );
 extern void CL_SendCmd( void );
 extern void CL_SetUserCmdValue( int userCmdValue, float sensitivityScale );
+extern void StartDirector( void );
+
+/* Reads three fields of float bits as a vector. */
+static void ReadVector( char **field, vec3_t vector ) {
+	unsigned word;
+	int index;
+
+	for ( index = 0; index < 3; index++ ) {
+		word = (unsigned)strtoul( field[index], NULL, 16 );
+		memcpy( &vector[index], &word, sizeof( word ) );
+	}
+}
+
+/* Makes one sound call of a `soundcall` step, through the recording sound system (client_sound.c). */
+static void SoundCall( int count, char **field ) {
+	vec3_t origin, velocity, axis[3];
+	const char *call = field[1];
+
+	if ( !strcmp( call, "start" ) ) {
+		if ( !strcmp( field[2], "none" ) ) {
+			S_StartSound( NULL, atoi( field[3] ), atoi( field[4] ), atoi( field[5] ) );
+		} else {
+			ReadVector( field + 2, origin );
+			S_StartSound( origin, atoi( field[5] ), atoi( field[6] ), atoi( field[7] ) );
+		}
+	} else if ( !strcmp( call, "startlocal" ) ) {
+		S_StartLocalSound( atoi( field[2] ), atoi( field[3] ) );
+	} else if ( !strcmp( call, "register" ) ) {
+		S_RegisterSound( field[2], qfalse );
+	} else if ( !strcmp( call, "beginregistration" ) ) {
+		S_BeginRegistration();
+	} else if ( !strcmp( call, "respatialize" ) ) {
+		ReadVector( field + 3, origin );
+		ReadVector( field + 6, axis[0] );
+		ReadVector( field + 9, axis[1] );
+		ReadVector( field + 12, axis[2] );
+		S_Respatialize( atoi( field[2] ), origin, axis, 0 );
+	} else if ( !strcmp( call, "entityposition" ) ) {
+		ReadVector( field + 3, origin );
+		S_UpdateEntityPosition( atoi( field[2] ), origin );
+	} else if ( !strcmp( call, "addloop" ) || !strcmp( call, "addrealloop" ) ) {
+		ReadVector( field + 3, origin );
+		ReadVector( field + 6, velocity );
+		if ( !strcmp( call, "addloop" ) ) {
+			S_AddLoopingSound( atoi( field[2] ), origin, velocity, atoi( field[9] ) );
+		} else {
+			S_AddRealLoopingSound( atoi( field[2] ), origin, velocity, atoi( field[9] ) );
+		}
+	} else if ( !strcmp( call, "stoploop" ) ) {
+		S_StopLoopingSound( atoi( field[2] ) );
+	} else if ( !strcmp( call, "clearloops" ) ) {
+		S_ClearLoopingSounds( atoi( field[2] ) );
+	} else if ( !strcmp( call, "update" ) ) {
+		S_Update();
+		cls.framecount++;
+	} else if ( !strcmp( call, "stopall" ) ) {
+		S_StopAllSounds();
+	} else if ( !strcmp( call, "clearbuffer" ) ) {
+		S_ClearSoundBuffer();
+	} else if ( !strcmp( call, "disable" ) ) {
+		S_DisableSounds();
+	} else {
+		Com_Error( ERR_FATAL, "soundcall: unknown call %s", call );
+	}
+}
 
 static char callLine[1 << 16];
 static int callLength;
@@ -243,6 +315,12 @@ int RunGameClientStep( int count, char **field ) {
 		CL_Init();
 		CL_StartHunkUsers();
 		WriteSnapshots( 0 );
+	} else if ( !strcmp( field[0], "sounddirector" ) ) {
+		StartDirector();
+	} else if ( !strcmp( field[0], "soundclock" ) ) {
+		cls.realtime = atoi( field[1] );
+	} else if ( !strcmp( field[0], "soundcall" ) ) {
+		SoundCall( count, field );
 	} else if ( !strcmp( field[0], "clientcommand" ) ) {
 		Cbuf_AddText( field[1] );
 		Cbuf_AddText( "\n" );

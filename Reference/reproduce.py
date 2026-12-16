@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 
+import audio
 import build
 import client
 import deflate
@@ -52,6 +53,7 @@ FIXTURE_FOLDERS = {
     ENGINE_TESTS / 'Quake3ClientTests/Fixtures': [
         'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
+    ENGINE_TESTS / 'Quake3AudioTests/Fixtures': ['retail-director.txt', 'director-script.txt'],
     ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
     ENGINE_TESTS / 'Quake3MetalRendererTests/Fixtures': ['assets-deforms.txt', 'assets-sky.txt', 'assets-fog.txt', 'assets-portal.txt', 'assets-flares.txt', 'assets-shaders.txt', 'assets-stages.txt', 'assets-textures.txt', 'assets-world.txt', 'retail-materials.tsv',
                                                          'retail-textures.tsv', 'retail-world.tsv'],
@@ -191,6 +193,14 @@ def capture_retail():
             client_traces[fixture] = idcapture.capture_retail_client(
                 HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work), steps, damaged,
                 calls)
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        director, _ = idcapture.capture_retail_client(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            client.director_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        director_script, _ = idcapture.capture_retail_client(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            client.director_script_steps())
     # The whole traces come from the game's files, so they stay in the ignored folder, for finding a difference.
     CAPTURES.mkdir(exist_ok=True)
     (CAPTURES / 'retail-assets.txt').write_bytes(trace)
@@ -210,7 +220,9 @@ def capture_retail():
             'retail-server.txt': server_summary, 'retail-clients.txt': client_summary,
             'retail-snapshots.txt': snapshot_summary, 'retail-commands.txt': command_summary,
             'retail-movement.tsv': movement_summary, 'retail-textures.tsv': texture_summary,
-            'retail-materials.tsv': material_summary, 'retail-world.tsv': world_summary} | {name: summary for name, (_, summary) in client_traces.items()}
+            'retail-materials.tsv': material_summary, 'retail-world.tsv': world_summary,
+            'retail-director.txt': client.director_rows(director),
+            'director-script.txt': client.director_rows(director_script)} | {name: summary for name, (_, summary) in client_traces.items()}
 
 
 def capture_ioquake3(use_built_binaries):
@@ -232,6 +244,12 @@ def capture_ioquake3(use_built_binaries):
     # And T11.5's probes of the sky, fog, mirrors, portals and rails.
     (CAPTURES / 'probes.log').write_text(
         screen.capture_probes(binaries['ioquake3'], base_game, ID_ARCHIVES, CAPTURES))
+    # The OpenAL reference (T12.9) is a second build of the client, with ioquake3's OpenAL back end; its run is not
+    # repeatable as a whole, so it stays in Reference/captures too.
+    openal = HERE / 'build/openal/cmake/Release/ioquake3'
+    if not use_built_binaries:
+        openal = build.build(HERE / 'build/openal', openal=True)['ioquake3']
+    (CAPTURES / 'openal.log').write_text(audio.capture_openal(openal, base_game, ID_ARCHIVES, CAPTURES))
     return capture(binaries['ioq3ded'], base_game) | capture_network(binaries['ioquake3'], base_game)
 
 

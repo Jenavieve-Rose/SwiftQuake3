@@ -102,5 +102,6 @@ schemes:
         - package: SwiftQuake3Engine/Quake3ClientTests
         - package: SwiftQuake3Engine/Quake3HostTests
         - package: SwiftQuake3Engine/Quake3MetalRendererTests
+        - package: SwiftQuake3Engine/Quake3AudioTests
     archive:
       config: Release

@@ -6,6 +6,8 @@ Nothing in this file is part of the Swift port.
 #ifndef SQ3_CAPTURE_H
 #define SQ3_CAPTURE_H
 
+#include <stdio.h>
+
 /* Seeds rand() from SQ3_SEED and returns 1; returns 0 when the variable is unset. */
 int SQ3_SeedRandom( void );
 
@@ -24,5 +26,17 @@ void SQ3_RegisterNetworkCommand( void );
 
 /* Registers sq3_realtime, which only the client has. */
 void SQ3_RegisterScreenCommand( void );
+
+/* Registers sq3_openal, the OpenAL reference (sq3_openal.c). */
+void SQ3_RegisterOpenALCommand( void );
+
+/* The open sq3_openal file, or NULL. */
+FILE *SQ3_AudioTrace( void );
+
+/* Writes one row to the sq3_openal file, after a clock row when the time changed; does nothing without one. */
+void SQ3_AudioCall( const char *format, ... );
+
+/* A vector as three tab-separated fields, or "-" three times for NULL; four calls may share a row. */
+const char *SQ3_AudioVector( const float *vector );
 
 #endif

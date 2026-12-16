@@ -22,7 +22,10 @@ extension GameClient {
         _ call: ClientGameImport, _ arguments: SystemCallArguments, in memory: inout VMMemory
     ) throws -> Int32 {
         switch call {
-        case .loadMap: try world.load(try arguments.string(0, in: memory), from: files)
+        case .loadMap:
+            let path = try arguments.string(0, in: memory)
+            try world.load(path, from: files)
+            sound.loadWorld(path)
         case .inlineModelCount: return Int32(world.map?.modelCount ?? 0)
         case .inlineModel:
             let number = arguments.integer(0, in: memory)

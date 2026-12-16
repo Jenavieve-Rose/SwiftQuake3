@@ -102,14 +102,20 @@ def assert_no_fused_multiply_add(binary):
         sys.exit(f'{binary.name} contains {len(fused)} fused multiply-add instructions, e.g.\n  {fused[0]}')
 
 
-def build(destination=HERE / 'build'):
-    """Builds the reference and returns the paths of its server and client."""
+# The OpenAL variant (sq3_openal, design doc 12.9) differs only in its sound back end: ioquake3's own default,
+# loading the Mac's OpenAL framework at run time. It builds into its own folder so the other captures keep theirs.
+OPENAL_OPTIONS = {'USE_OPENAL': 'ON', 'USE_OPENAL_DLOPEN': 'ON'}
+
+
+def build(destination=HERE / 'build', openal=False):
+    """Builds the reference and returns the paths of its server and client; with `openal`, the OpenAL variant."""
     source = ioquake3_source()
     check_source(source)
     staged, tree = destination / 'source', destination / 'cmake'
     stage_source(source, staged)
     shutil.rmtree(tree, ignore_errors=True)
-    options = [f'-D{name}={value}' for name, value in CMAKE_OPTIONS.items()]
+    chosen = {**CMAKE_OPTIONS, **(OPENAL_OPTIONS if openal else {})}
+    options = [f'-D{name}={value}' for name, value in chosen.items()]
     subprocess.run(['cmake', '-S', staged, '-B', tree, *options],
                    check=True, stdout=subprocess.DEVNULL)
     subprocess.run(['cmake', '--build', tree, '--parallel'], check=True, stdout=subprocess.DEVNULL)

@@ -9,6 +9,7 @@ import Quake3Foundation
 ///
 /// ```
 /// q3tool vm info ui.qvm
+/// q3tool listen --data ../Game3 four
 /// ```
 @main
 enum Q3Tool {
@@ -20,8 +21,11 @@ enum Q3Tool {
             return
         }
         do {
-            guard command == "vm" else { throw ToolError("unknown command \(command)\n\(VMTool.usage)") }
-            try VMTool(arguments: Array(arguments.dropFirst())).run()
+            switch command {
+            case "vm": try VMTool(arguments: Array(arguments.dropFirst())).run()
+            case "listen": try ListenTool(arguments: Array(arguments.dropFirst())).run()
+            default: throw ToolError("unknown command \(command)\n\(VMTool.usage)\n\(ListenTool.usage)")
+            }
         } catch {
             FileHandle.standardError.write(Data("q3tool: \(error)\n".utf8))
             exit(1)

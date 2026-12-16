@@ -120,4 +120,39 @@ public protocol SoundSystem: AnyObject {
     ///
     /// - Returns: The text.
     func takeOutput() -> String
+
+    /// Returns the error that stopped a call since the last time, and forgets it.
+    ///
+    /// id's sound system stopped the level from inside a call (`Com_Error( ERR_DROP, ... )` in `S_StartSound` and
+    /// `S_UpdateEntityPosition`). The calls here don't throw, so a sound system keeps the error and the client raises
+    /// it as soon as the call returns.
+    ///
+    /// - Returns: The error, or `nil` when every call went through.
+    func takeError() -> EngineError?
+
+    /// Tells the sound system the map the client loaded, whose walls may block sound.
+    ///
+    /// id's sound knew nothing of the map; the port's PHASE output turns its solid brushes into occluders
+    /// (design doc 12.7). The client calls this after the cgame loads the map for collision.
+    ///
+    /// - Parameter path: The map's path, such as `maps/q3dm1.bsp`.
+    func loadWorld(_ path: String)
+
+    /// Tells the sound system that the map is gone, so its walls go too.
+    func unloadWorld()
+}
+
+extension SoundSystem {
+    /// Returns `nil`: a sound system that never fails has no error to give.
+    ///
+    /// - Returns: `nil`.
+    public func takeError() -> EngineError? { nil }
+
+    /// Does nothing: a sound system without walls needs no map.
+    ///
+    /// - Parameter path: The map's path.
+    public func loadWorld(_ path: String) {}
+
+    /// Does nothing: a sound system without walls needs no map.
+    public func unloadWorld() {}
 }

@@ -15,6 +15,31 @@ void WriteCall( const char *format, ... );
 void WriteCallWords( const void *data, int size );
 void EndCall( void );
 
+/* id's own rules, which client_director.c compiles under these names, and its rows. */
+extern int directorEnabled;
+void WriteDirector( const char *call, int loops );
+void Director_S_StartSound( vec3_t origin, int entity, int channel, sfxHandle_t sound );
+void Director_S_StartLocalSound( sfxHandle_t sound, int channel );
+void Director_S_StopAllSounds( void );
+void Director_S_ClearLoopingSounds( qboolean killAll );
+void Director_S_AddLoopingSound( int entity, const vec3_t origin, const vec3_t velocity, sfxHandle_t sound );
+void Director_S_AddRealLoopingSound( int entity, const vec3_t origin, const vec3_t velocity, sfxHandle_t sound );
+void Director_S_StopLoopingSound( int entity );
+void Director_S_Respatialize( int entity, const vec3_t origin, vec3_t axis[3], int inWater );
+void Director_S_UpdateEntityPosition( int entity, const vec3_t origin );
+void Director_S_Update( void );
+void Director_S_DisableSounds( void );
+void Director_S_ClearSoundBuffer( void );
+void Director_S_BeginRegistration( void );
+sfxHandle_t Director_S_RegisterSound( const char *name, qboolean compressed );
+
+/* Hands a call to id's rules when they are on, and writes the channels that changed. */
+#define DIRECT( call, label, loops ) \
+	if ( directorEnabled ) { \
+		call; \
+		WriteDirector( label, loops ); \
+	}
+
 static char sounds[MAX_SOUNDS][MAX_QPATH];
 static int soundCount;
 
@@ -41,11 +66,13 @@ void S_StartSound( vec3_t origin, int entity, int channel, sfxHandle_t sound ) {
 	WriteOrigin( origin );
 	WriteCall( "\t%d\t%d\t%d", entity, channel, sound );
 	EndCall();
+	DIRECT( Director_S_StartSound( origin, entity, channel, sound ), "start", 0 )
 }
 
 void S_StartLocalSound( sfxHandle_t sound, int channel ) {
 	WriteCall( "sound\tstartlocal\t%d\t%d", sound, channel );
 	EndCall();
+	DIRECT( Director_S_StartLocalSound( sound, channel ), "startlocal", 0 )
 }
 
 void S_StartBackgroundTrack( const char *intro, const char *loop ) {
@@ -67,11 +94,13 @@ void S_RawSamples( int samples, int rate, int width, int channels, const byte *d
 void S_StopAllSounds( void ) {
 	WriteCall( "sound\tstopall" );
 	EndCall();
+	DIRECT( Director_S_StopAllSounds(), "stopall", 0 )
 }
 
 void S_ClearLoopingSounds( qboolean killAll ) {
 	WriteCall( "sound\tclearloops\t%d", killAll );
 	EndCall();
+	DIRECT( Director_S_ClearLoopingSounds( killAll ), "clearloops", 0 )
 }
 
 static void AddLoop( const char *label, int entity, const vec3_t origin, const vec3_t velocity, sfxHandle_t sound ) {
@@ -84,15 +113,18 @@ static void AddLoop( const char *label, int entity, const vec3_t origin, const v
 
 void S_AddLoopingSound( int entity, const vec3_t origin, const vec3_t velocity, sfxHandle_t sound ) {
 	AddLoop( "addloop", entity, origin, velocity, sound );
+	DIRECT( Director_S_AddLoopingSound( entity, origin, velocity, sound ), "addloop", 0 )
 }
 
 void S_AddRealLoopingSound( int entity, const vec3_t origin, const vec3_t velocity, sfxHandle_t sound ) {
 	AddLoop( "addrealloop", entity, origin, velocity, sound );
+	DIRECT( Director_S_AddRealLoopingSound( entity, origin, velocity, sound ), "addrealloop", 0 )
 }
 
 void S_StopLoopingSound( int entity ) {
 	WriteCall( "sound\tstoploop\t%d", entity );
 	EndCall();
+	DIRECT( Director_S_StopLoopingSound( entity ), "stoploop", 0 )
 }
 
 void S_Respatialize( int entity, const vec3_t origin, vec3_t axis[3], int inWater ) {
@@ -101,27 +133,32 @@ void S_Respatialize( int entity, const vec3_t origin, vec3_t axis[3], int inWate
 	WriteCallWords( axis, 3 * sizeof( vec3_t ) );
 	WriteCall( "\t%d", inWater );
 	EndCall();
+	DIRECT( Director_S_Respatialize( entity, origin, axis, inWater ), "respatialize", 1 )
 }
 
 void S_UpdateEntityPosition( int entity, const vec3_t origin ) {
 	WriteCall( "sound\tentityposition\t%d", entity );
 	WriteCallWords( origin, sizeof( vec3_t ) );
 	EndCall();
+	DIRECT( Director_S_UpdateEntityPosition( entity, origin ), "entityposition", 0 )
 }
 
 void S_Update( void ) {
 	WriteCall( "sound\tupdate" );
 	EndCall();
+	DIRECT( Director_S_Update(), "update", 0 )
 }
 
 void S_DisableSounds( void ) {
 	WriteCall( "sound\tdisable" );
 	EndCall();
+	DIRECT( Director_S_DisableSounds(), "disable", 0 )
 }
 
 void S_ClearSoundBuffer( void ) {
 	WriteCall( "sound\tclearbuffer" );
 	EndCall();
+	DIRECT( Director_S_ClearSoundBuffer(), "clearbuffer", 0 )
 }
 
 static char found[MAX_SOUNDS];
@@ -149,6 +186,7 @@ void S_BeginRegistration( void ) {
 	if ( !soundCount ) {
 		Register( "sound/feedback/hit.wav" );
 	}
+	DIRECT( Director_S_BeginRegistration(), "beginregistration", 0 )
 }
 
 /* S_RegisterSound. */
@@ -157,6 +195,7 @@ sfxHandle_t S_RegisterSound( const char *name, qboolean compressed ) {
 
 	WriteCall( "sound\tregister\t%s\t%d", name, compressed );
 	EndCall();
+	DIRECT( Director_S_RegisterSound( name, compressed ), "register", 0 )
 	if ( strlen( name ) >= MAX_QPATH ) {
 		Com_Printf( "Sound name exceeds MAX_QPATH\n" );
 		return 0;

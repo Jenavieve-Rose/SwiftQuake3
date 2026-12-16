@@ -165,6 +165,7 @@ extension GameClient {
     func shutdownClientGame() throws(EngineError) {
         keyCatchers.remove(.game)
         isClientGameStarted = false
+        sound.unloadWorld()
         guard clientGame != nil else { return }
         defer { clientGame = nil }
         try callClientGame(.shutdown)

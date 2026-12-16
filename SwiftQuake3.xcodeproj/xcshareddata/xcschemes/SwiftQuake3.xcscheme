@@ -194,6 +194,17 @@
                ReferencedContainer = "container:Engine">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "Quake3AudioTests"
+               BuildableName = "Quake3AudioTests"
+               BlueprintName = "Quake3AudioTests"
+               ReferencedContainer = "container:Engine">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

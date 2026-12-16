@@ -76,6 +76,24 @@ the client and server. Protocol 71 and IPv6 don't exist there, so `protocol-71.t
 | Overflow of a message (`msg.c`) | Refuses the last four bytes; so does the port in both protocols, as readers can't tell | Counts the bits |
 | Address text (`net_chan.c`) | `NET_AdrToString` has the port | Two functions, with and without; IPv6 in square brackets when it has a port |
 
+### Phase 12 code: the OpenAL reference
+
+ioquake3's OpenAL back end is the reference for spatial sound only, for comparison (D-12): `audio.py` plays
+`four.dm_68` through it and T12.9 compares where the port places each sound, how fast it moves and how loud it is,
+frame by frame (`OpenALPlacementTests.swift`). Everything else about sound is id's. What T12.9 found:
+
+| Area | ioquake3's OpenAL back end (`snd_openal.c`) | The port in spatial mode |
+| --- | --- | --- |
+| Copies of one sound (`S_StartSound`, `snd_dma.c`) | No limit: every call that finds a free source plays | id's limits stay: no copy from the same entity within 50 milliseconds, no more than 4 at once (8 for the listener's entity); the director's rules are id's in both modes (T12.2). 24 of the recording's new sources are refused this way |
+| How many sounds at once | 64 OpenAL sources on a Mac (`MAX_SRC`), shared with loops, music and streams; a new one takes the oldest of a lower priority | id's 96 channels, and a source of its own for each entity's loop |
+| A sound that follows the listener's entity in a third-person view | Placed at the entity when it is far enough from the listener (`S_AL_HearingThroughEntity`'s `THIRD_PERSON_THRESHOLD_SQ`) | Played at the listener, as id did; no ioquake3 value is taken but the six named distance and Doppler constants (audit A12.4) |
+| A sound the listener's entity makes at a fixed point | Placed at the point; only a sound that follows the listener's entity is heard from the head (`S_AL_HearingThroughEntity`) | The same (`SoundPlacement.listenerFixed`). Classic mode plays it at the listener at full volume, as id's `S_Respatialize` does every sound of the listener's entity |
+| Fading beyond `s_alMaxDistance` (`S_AL_ScaleGain`) | Worked out when a sound starts, and again each frame only for a sound that follows its entity or a loop: a sound at a fixed point keeps the gain it started with as the listener moves | Every sound's whole fade each frame, as id recomputed its volumes at each respatialisation |
+| A loop's first frame (`S_AL_SrcUpdate`, `S_AL_SrcSetup`) | `S_AL_SrcSetup` puts the new source back at the world's origin, standing still, after `S_AL_SrcLoop` placed it: the loop sounds from (0, 0, 0) until the next frame | Placed at its entity from the first frame |
+| A real loop's volume | `s_alGain` × `s_volume`, as every source | id's 90 out of 127 for a real loop (`S_AddLoopSounds`), times `s_volume` |
+| When a sound ends | When OpenAL says the source stopped, on the audio device's clock | When id's mixer has painted it (the director's release); PHASE lets the sound finish. Which sounds are alive in a frame differs, so T12.9 compares only the sources both have, and requires every new one |
+| `Invalid operation` warnings | Apple's OpenAL reports some at run time, between 15 and 18 in the recording, with or without the capture | No OpenAL |
+
 ## Where the port departs from id on purpose
 
 Each is a fault or undefined behaviour in id's code, and each has a test or a comment where it is made.
@@ -231,6 +249,28 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | Volume shadows (`RB_ShadowTessEnd`, `RB_ShadowFinish`, `tr_shadows.c`) | OpenGL's stencil with `GL_INCR`/`GL_DECR`, colour writes off, two passes with `GL_BACK` then `GL_FRONT` culled | The depth target's 8-bit stencil (D-18) with clamped increment and decrement, a pipeline that writes no colour, and the same two passes. The darkening quad is drawn where the stencil is not 0, as id's |
 | Debug views (`DrawTris`, `DrawNormals`, `tr_shade.c`) | OpenGL's line modes over `tess` after each batch, at depth range 0 to 0 | Metal's line fill mode over the batch's points and a line list of the normals, at the nearest depth. Lines are one pixel wide in both, but which pixels a line covers is the GPU's rule, so the outlines are not compared pixel for pixel |
 | Video stages (`R_BindAnimatedImage`, `tr_shade.c`) | `ri.CIN_RunCinematic` and `ri.CIN_UploadCinematic` each time a video stage is bound | The planner calls the scene renderer's `runCinematic` for the stage's film and copies a new frame before the stage's pass. The client plays no films until chunk 13.5, so until then video stages show their scratch texture |
+| Free channels (`S_ChannelMalloc`, `S_ChannelFree`, `snd_dma.c`) | The free list is threaded through each free channel's first field, overwriting its allocation time | The free list is an array of channel numbers, taken from the end as id takes its head; a free channel's time is never read |
+| Reads past the playing channels (`S_StartSound`) | Its copy check indexes `ch[i]` while moving `ch`, so it reads every second channel and then into `loop_channels`; when no channel can be stolen it reads `loop_channels[0]` and walks the loop channels | Kept on purpose: the director reads the loop channels as if they followed the playing ones, in declaration order (`slot`), so copies and steals come out as id's (T12.2 `director-script.txt`) |
+| Loops for entities out of range (`S_AddLoopingSound`, `S_AddRealLoopingSound`, `S_StopLoopingSound`) | Write `loopSounds[entityNum]` without a check | Ignored; an entity's position out of range reads as the origin |
+| `S_StartSound: handle %i out of range` and the loops' warnings | `Com_Printf( S_COLOR_YELLOW, ... )` passes the colour as the format, so only `^3` is printed | Kept: the director's notice is `^3` |
+| Distance falloff (`S_SpatializeOrigin`) | Each respatialisation scales a channel's volumes by its distance: full within 80 units, then 0.0008 less a unit | Each frame the PHASE output sets every placed source's gain to its mode's curve for its distance from the listener: id's line in classic mode, ioquake3's OpenAL curve in spatial mode (D-12). The design doc planned an envelope distance model instead, but PHASE takes at most 16 envelope segments and none of its curve shapes follows an inverse distance, so the spatial curve can't be held within T12.3's 0.001 that way; the mixers' envelopes are flat |
+| A channel freed by the mixer (`S_ScanChannelStarts`) | Freed once all its samples are painted, which on the Mac is up to 8,192 samples before they are heard; the painted samples play out from the buffer | The director releases the channel at the same time, and the output lets the channel's PHASE event play to its end; only replacing the channel or stopping everything cuts it, as id's overwrite and cleared buffer did |
+| Looping sounds (`S_AddLoopSounds`) | Loops of the same sound are merged into one stereo loop channel each frame, their volumes added and capped at 255 | Each entity's loop is its own PHASE looping event on its own source, so PHASE places it; volumes are not capped. The director still makes id's loop channels, and T12.2 compares them |
+| Loop Doppler (`S_AddLoopingSound`, `snd_mix.c`) | The mixer steps through a loop at its Doppler scale, the squared distance a second later over 100 times the squared distance now, used only above 1, so in practice almost never | Classic mode plays id's scale as the loop's rate. Spatial mode uses OpenAL's formula with ioquake3's factor 1 and speed 9,000 units a second, the listener at rest as ioquake3 kept it (D-12) |
+| Music file (`S_StartBackgroundTrack`) | Opened and streamed from disk as it plays | Read whole from the game's files when it starts, then handed out in id's pieces of at most 30,000 bytes, so the samples, their mixer times and the messages are id's |
+| Music volume (`S_UpdateBackgroundTrack`) | Baked into the samples as they are read, up to 16,384 samples (0.74 s) before they are heard | The samples go in at full volume and the smoothed volume is the music group's gain, so a change of `s_musicvolume` is heard at once (doc 12.6) |
+| Music in an unusual format | A WAV that isn't 8- or 16-bit mono or stereo makes the update loop forever, since the mixer adds none of its samples | Refused when it starts, with a warning |
+| Streamed samples (`s_rawsamples`) | Music and cinematic sound share one ring of 16,384 samples | Each plays on its own PHASE push stream, the music in its own group; their times still follow id's `s_rawend` |
+| Sound variables (`S_Init`) | `s_separation`, `s_khz`, `s_mixahead`, `s_mixPreStep`, `s_show` and `s_testsound` set the software mixer | Made with id's defaults and flags so scripts still set them, but unused: PHASE mixes. The port adds `s_spatialMode` (latched, applied at `snd_restart`), `s_occlusion`, `s_reverbLevel` and `s_reverbPreset` (D-12) |
+| `s_volume` | Scales each channel's volumes as it is mixed | The effects group's gain; music and streamed samples ignore it, as id's mixer did |
+| `s_list` (`S_SoundList_f`) | Lists each sound's length, compression and residency, then the sound memory free | Every sound shows as 16-bit and resident, which they are; the free-memory line is left out, since PHASE holds the samples. The command keeps id's name, `s_list` |
+| `s_info` (`S_SoundInfo_f`) | Prints the DMA buffer's address | Prints the output's mode instead |
+| Losing the focus | DirectSound and the Mac's back end kept playing | The game is silent while it hasn't the focus (doc 12.6) |
+| Output device changes | The sound card was chosen at start | PHASE plays to the current device; if its engine stops rendering, the output starts it again, at most once a second |
+| Walls (design doc 12.7) | Sound passed through walls | In spatial mode with `s_occlusion 1` the world's solid brushes (the first model's, `CONTENTS_SOLID`) block sound: each becomes a closed mesh, and all of them one concrete PHASE shape in one occluder. Doors and platforms don't block |
+| Reverb (design doc 12.8) | None | Spatial mode sends placed sounds to PHASE's early reflections and late reverb, at `s_reverbLevel` (0 to 1), in the room `s_reverbPreset` names (medium room by default). Sounds at the listener, music and streamed samples stay dry |
+| Pan in classic mode (`S_SpatializeOrigin`) | Each channel's left and right volumes: the listener's right vector against the sound's direction, `s_separation` aside | PHASE has no per-source left and right volume, so classic mode uses its channel-based panner instead of binaural sound: plain speaker panning by direction, with id's falloff on each source's gain, no reverb and no walls |
+| Mixing (`S_PaintChannels`, `snd_mix.c`) | id mixes channels into the DMA buffer each update | The director keeps id's channel book-keeping and its painted time and sends `AudioCommand`s to PHASE, which mixes (doc D-12) |
 
 ## Harness-only changes
 
@@ -259,6 +299,8 @@ Each is a fault or undefined behaviour in id's code, and each has a test or a co
 | `SV_SendClientSnapshot` (`sv_snapshot.c`) starts with a zeroed buffer | A snapshot that ends on a whole byte carries one byte more that nothing wrote, which id fills from its stack; the port and the copy send zero, scrambled. The client never reads it |
 | The capture sets `net_qport` before each channel | id reads it once for a process, and the capture runs many clients |
 | `server_clients.c` plays the players with id's client channel code (`cl_net_chan.c`), which registers `sv_pure` a second time | The capture's own warning; the port's client test compares that step without its printed lines |
+| `client_director.c` compiles `snd_dma.c` behind the client capture's recording sound system, with the Mac's DMA (`macosx_snddma.m`: 65,536 samples, chunks of 8,192) played at the client's time, `Com_Milliseconds` the client's time, painting that only moves the painted time, no music stream, and `s_channels` and `loop_channels` held in one structure in declaration order | T12.2 needs id's channel decisions for the calls a demo makes; where the two arrays land in memory is up to the compiler, so the copy fixes them in declaration order, the order the port reads them in |
+| The client capture's `snd_mem.c` reads the client's time as `Com_Milliseconds` | `S_LoadSound` stamps each sound with the clock, which without a started client is not there |
 | The players' messages start from a zeroed buffer | A message that ends on a whole byte carries one byte more that nothing wrote; id's client sends what its stack held there. The server never reads it |
 | `rand` is `Q_rand` from 1999 in the server program, and `Com_Milliseconds` is 0 | The level's checksum feed, which keys the moves, is then known |
 | The bot library answers only whether a map for bots is loaded, with no | The game asks as a player joins, even with bots off. The port answers the same until Phase 14 |
@@ -294,6 +336,8 @@ These are ours, made by `patches/` and the build options, and are not difference
 | `renderergl1` linked into the client, `renderergl2` not built | The classic renderer is the one that descends from 1.32b's |
 | No game libraries, no QVM compiler | The reference runs the retail `qagame`, `cgame` and `ui` bytecode from `pak8.pk3`, as the port does |
 | OpenAL, HTTP download, Ogg codecs, VoIP and Mumble off | Not in 1.32b |
+| A second client in `build/openal` with OpenAL on, loaded from the Mac's framework at run time | T12.9's reference for spatial sound (D-12); the other captures keep the build without it |
+| `sq3_openal` writes every sound call, and after each update the listener and every source as OpenAL holds them (`patches/03-openal-capture.patch`, `capture/sq3_openal.c`) | T12.9 compares them with the port's placement; `audio.py` runs it on `four.dm_68` as a timedemo |
 | Client links the installed SDL2, not ioquake3's bundled binary | macOS refuses to load the bundled, unsigned library |
 | Version string `1.36_sq3-reference` | A patched build must not pass for stock ioquake3 |
 | Injected clock, injected seed, `sq3_*` commands | Repeatable captures |

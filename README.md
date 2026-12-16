@@ -16,7 +16,7 @@
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
   <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
   <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-11%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 11 of 18 phases closed"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-12%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 12 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -37,12 +37,12 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 
 - **Faithful to the original.** id's released source decides what is right. The port is compared with that
   code's real output, step by step, down to its quirks.
-- **Made for the Mac.** Metal 4 will draw, PHASE will play the sound and Network.framework will carry the
+- **Made for the Mac.** Metal 4 draws, PHASE plays the sound and Network.framework will carry the
   packets. There are no third-party libraries, and no C in the app.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 11 of 18 | 471 | 184,470 | 0 |
+| 12 of 18 | 514 | 250,174 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
@@ -50,8 +50,8 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 
 > [!IMPORTANT]
 > **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data, collision, the
-> machine that runs the game's bytecode, network messages, the server, the client and the drawing of menus and maps are
-> done. Models, effects and sound are still to come.
+> machine that runs the game's bytecode, network messages, the server, the client, the renderer and the sound are done.
+> The game itself, which puts them together in the app, comes next.
 
 **Working today**
 
@@ -87,16 +87,21 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   the GPU, checked against a bit-exact Swift copy), the sky, fog, mirrors and portals, marks, flares and shadows, each
   checked against id's own code or screenshots of id's renderer. A whole retail demo plays through the Metal renderer
   with Apple's validation layers on and not one message.
+- Sound on PHASE: id's own rules choose which sound plays on which channel, call for call with id's code over a
+  whole retail demo. PHASE places each sound in 3D as ioquake3's OpenAL sound did, source for source against a
+  recording of it, with Doppler, the room's reverb and the map's walls blocking sound; `s_spatialMode classic` is
+  the dry 1.32b original. Music runs from its introduction into its loop without a gap. Until the game is
+  playable, `q3tool listen --data <folder> four` plays a retail demo's sound in real time.
 
 **Not yet**
 
 - A second player over the network.
-- Sound, the game itself, bots and multiplayer.
+- The game itself, bots and multiplayer.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 11 are closed, though two tests of Phase 7 and one of Phase 8 wait for later phases and Phase 11's standard audit waits for the next full verification, and the other six are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 12 are closed, though two tests of Phase 7 and one of Phase 8 wait for later phases, and the other six are still to do.">
 </picture>
 
 <details>
@@ -115,8 +120,8 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 8 | Client and demos | 23 of 23 | Closed; one deferred test waits for Phase 13 |
 | 9 | Renderer I: Metal 4, materials, 2D | 17 of 17 | Closed; one test re-runs on the whole screen at Phase 11 |
 | 10 | Renderer II: the world | 20 of 20 | Closed |
-| 11 | Renderer III: models and effects | 16 of 17 | Closed; its standard audit waits for the next full `verify.sh` run |
-| 12 | Audio on PHASE | 0 of 23 | To do |
+| 11 | Renderer III: models and effects | 17 of 17 | Closed |
+| 12 | Audio on PHASE | 23 of 23 | Closed |
 | 13 | Playable game | 0 of 20 | To do |
 | 14 | Bots and single player | 0 of 20 | To do |
 | 15 | Multiplayer | 0 of 25 | To do |
@@ -130,7 +135,7 @@ There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit reco
 [0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md), [3](Docs/audit-phase3.md),
 [4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md), [6](Docs/audit-phase6.md), [7](Docs/audit-phase7.md),
 [8](Docs/audit-phase8.md), [9](Docs/audit-phase9.md), [10](Docs/audit-phase10.md),
-[11](Docs/audit-phase11.md).
+[11](Docs/audit-phase11.md), [12](Docs/audit-phase12.md).
 
 ## The app today
 
@@ -175,6 +180,7 @@ swift test --package-path Engine
 | `Scripts/parity.sh` | Rebuilds the reference programs and checks every pinned capture. Also needs `cmake` and SDL2; see [Reference](Reference/README.md) |
 | `Scripts/translate-qvms.sh` | Turns the bytecode in your copy of the game into Swift for the next build. An optimised build then takes some minutes longer |
 | `Scripts/translate-test-programs.sh` | Does the same for the made-up programs that a test compares |
+| `swift run --package-path Engine q3tool listen --data <folder> four` | Plays the sound of the retail demo `four` through PHASE in real time; `--set s_spatialMode classic` gives 1.32b's dry sound |
 | `Scripts/readme-figures.py` | Redraws the charts on this page |
 | `xcodegen generate` | Rebuilds the Xcode project from `project.yml` |
 
@@ -447,7 +453,7 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="184,470 lines of reference captures. 11,174 are maths. Of the others the renderer has the most, 102,889; then come the server, 17,813, the client and demos, 13,774, the world renderer, the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="250,174 lines of reference captures. 11,174 are maths. Of the others the renderer has the most, 102,889; then come sound, 65,704, the server, 17,813, the client and demos, 13,774, the world renderer, the virtual machine, network messages, collision, game data, keys and editing, the file system, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.

@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+import AVFAudio
+import Foundation
+import PHASE
+import Quake3Assets
+
+extension PHASEAudioOutput {
+    /// Returns the identifier of a sound's samples in PHASE's asset registry.
+    ///
+    /// - Parameter sound: The sound.
+    /// - Returns: The identifier, such as `sound-12`.
+    static func assetIdentifier(for sound: SoundHandle) -> String { "sound-\(sound.rawValue)" }
+
+    /// The identifier of a looping event's meta-parameter for its playback rate.
+    static let rateParameter = "rate"
+
+    /// The identifier of a looping event's meta-parameter for its gain.
+    static let gainParameter = "gain"
+
+    /// The four events each sound has: at a source or at the listener, once or looping.
+    static let eventKinds: [(isLocal: Bool, isLooping: Bool)] = [
+        (false, false), (true, false), (false, true), (true, true),
+    ]
+
+    /// Returns the identifier of one of a sound's four events.
+    ///
+    /// - Parameters:
+    ///   - sound: The sound.
+    ///   - isLocal: Whether the event plays at the listener rather than at a source.
+    ///   - isLooping: Whether the event loops, for a looping sound, rather than playing once.
+    /// - Returns: The identifier, such as `sound-12-spatial` or `sound-12-local-loop`.
+    static func eventIdentifier(for sound: SoundHandle, isLocal: Bool, isLooping: Bool = false) -> String {
+        let mixer = isLocal ? localMixerIdentifier : spatialMixerIdentifier
+        return "\(assetIdentifier(for: sound))-\(mixer)\(isLooping ? "-loop" : "")"
+    }
+
+    /// Returns the definition of one of a sound's events: a sampler of its samples on one of the two mixers.
+    ///
+    /// A looping event has two meta-parameters, set each frame: its rate, for Doppler, and its gain, for a real
+    /// loop's lower volume.
+    ///
+    /// - Parameters:
+    ///   - identifier: The identifier of the sound's samples.
+    ///   - isLocal: Whether the event plays at the listener.
+    ///   - isLooping: Whether it loops.
+    /// - Returns: The sampler node, the event's root.
+    func sampler(of identifier: String, isLocal: Bool, isLooping: Bool) -> PHASESamplerNodeDefinition {
+        let mixer: PHASEMixerDefinition = isLocal ? localMixer : spatialMixer
+        let sampler = PHASESamplerNodeDefinition(soundAssetIdentifier: identifier, mixerDefinition: mixer)
+        sampler.playbackMode = isLooping ? .looping : .oneShot
+        sampler.cullOption = .sleepWakeAtRealtimeOffset
+        sampler.group = effects
+        if isLooping {
+            sampler.rateMetaParameterDefinition = PHASENumberMetaParameterDefinition(
+                value: 1, minimum: 0.125, maximum: 8, identifier: Self.rateParameter)
+            sampler.gainMetaParameterDefinition = PHASENumberMetaParameterDefinition(
+                value: 1, minimum: 0, maximum: 1, identifier: Self.gainParameter)
+        }
+        return sampler
+    }
+
+    /// Returns a sound's samples as the bytes of 16-bit little-endian integers, the channels interleaved.
+    ///
+    /// - Parameter sample: The sound's samples.
+    /// - Returns: The bytes PHASE is given.
+    static func bytes(of sample: SoundSample) -> Data {
+        var bytes = Data(capacity: sample.samples.count * 2)
+        for value in sample.samples {
+            bytes.append(UInt8(truncatingIfNeeded: value))
+            bytes.append(UInt8(truncatingIfNeeded: value >> 8))
+        }
+        return bytes
+    }
+
+    /// Loads sounds into PHASE, each with its four events.
+    ///
+    /// - Parameter sounds: The sounds, in registration order.
+    public func load(_ sounds: [AudioFrame.NewSound]) {
+        for sound in sounds { load(sound) }
+    }
+
+    /// Registers a sound's samples and its four events with PHASE, replacing what an earlier registration left under
+    /// the same number.
+    ///
+    /// The samples keep their own rate and PHASE resamples them, with no normalisation, so quiet sounds stay quiet
+    /// (design doc 6.5). A sound PHASE refuses is left out, and its channels stay silent.
+    ///
+    /// - Parameter sound: The sound and its samples.
+    func load(_ sound: AudioFrame.NewSound) {
+        if loadedSounds.contains(sound.handle) { unload(sound.handle) }
+        let sample = sound.sample
+        guard
+            let format = AVAudioFormat(
+                commonFormat: .pcmFormatInt16, sampleRate: Double(sample.sampleRate),
+                channels: AVAudioChannelCount(sample.channelCount), interleaved: true)
+        else { return }
+        let registry = engine.assetRegistry
+        let identifier = Self.assetIdentifier(for: sound.handle)
+        do {
+            _ = try registry.registerSoundAsset(
+                data: Self.bytes(of: sample), identifier: identifier, format: format, normalizationMode: .none)
+            for kind in Self.eventKinds {
+                _ = try registry.registerSoundEventAsset(
+                    rootNode: sampler(of: identifier, isLocal: kind.isLocal, isLooping: kind.isLooping),
+                    identifier: Self.eventIdentifier(
+                        for: sound.handle, isLocal: kind.isLocal, isLooping: kind.isLooping))
+            }
+            loadedSounds.insert(sound.handle)
+        } catch {
+            unregister(sound.handle)
+        }
+    }
+
+    /// Removes a sound's samples and events from PHASE.
+    ///
+    /// - Parameter sound: The sound.
+    func unload(_ sound: SoundHandle) {
+        unregister(sound)
+        loadedSounds.remove(sound)
+    }
+
+    /// Unregisters whatever of a sound's events and samples PHASE holds.
+    ///
+    /// - Parameter sound: The sound.
+    func unregister(_ sound: SoundHandle) {
+        let registry = engine.assetRegistry
+        for kind in Self.eventKinds {
+            let identifier = Self.eventIdentifier(for: sound, isLocal: kind.isLocal, isLooping: kind.isLooping)
+            if registry.asset(forIdentifier: identifier) != nil {
+                registry.unregisterAsset(identifier: identifier, completion: nil)
+            }
+        }
+        if registry.asset(forIdentifier: Self.assetIdentifier(for: sound)) != nil {
+            registry.unregisterAsset(identifier: Self.assetIdentifier(for: sound), completion: nil)
+        }
+    }
+
+    /// Removes every sound from PHASE.
+    func unloadAllSounds() {
+        for sound in loadedSounds { unload(sound) }
+    }
+}

@@ -41,6 +41,8 @@ extension GameClient {
         renderer.endFrame()
         screenDepth = 0
         if let error = renderer.takeError() { throw error }
+        // A native cgame's sound calls don't throw: an entity out of range stops the level here.
+        if let error = sound.takeError() { throw error }
     }
 
     /// Draws the screen's contents for the state the client is in (`SCR_DrawScreenField`).

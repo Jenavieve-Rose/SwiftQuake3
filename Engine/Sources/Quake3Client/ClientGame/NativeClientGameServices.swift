@@ -184,7 +184,10 @@ final class NativeClientGameServices: ClientGameServices {
     ///
     /// - Parameter path: The map's path.
     /// - Throws: `EngineError` when the map can't be read.
-    func loadMap(_ path: String) throws(EngineError) { try client.world.load(path, from: client.files) }
+    func loadMap(_ path: String) throws(EngineError) {
+        try client.world.load(path, from: client.files)
+        client.sound.loadWorld(path)
+    }
 
     /// Returns how many models the map has, the world included (`trap_CM_NumInlineModels`).
     ///

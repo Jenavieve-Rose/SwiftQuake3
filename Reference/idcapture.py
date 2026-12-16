@@ -50,7 +50,7 @@ INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_mo
                   'renderer/tr_font.c', 'renderer/tr_noise.c', 'renderer/tr_shade_calc.c', 'renderer/tr_shade.c',
                   'renderer/tr_bsp.c', 'renderer/tr_curve.c', 'renderer/tr_world.c', 'renderer/tr_light.c', 'renderer/tr_mesh.c',
                   'renderer/tr_shadows.c', 'renderer/tr_sky.c', 'renderer/tr_marks.c', 'renderer/tr_flares.c',
-                  'renderer/tr_main.c', 'renderer/tr_scene.c', 'client/snd_mem.c']
+                  'renderer/tr_main.c', 'renderer/tr_scene.c', 'client/snd_mem.c', 'client/snd_dma.c']
 # The decoding half of the Independent JPEG Group's library, as id changed it.
 JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
     'jcomapi', 'jdapimin', 'jdapistd', 'jdatasrc', 'jdcoefct', 'jdcolor', 'jddctmgr', 'jdhuff', 'jdinput', 'jdmainct',
@@ -98,6 +98,17 @@ EDITS = {
         ('static void FS_SetRestrictions( void ) {\n\tsearchpath_t\t*path;',
          'static void FS_SetRestrictions( void ) {\n\tsearchpath_t\t*path;\n\treturn;'),
     ],
+    # Two of id's loops read past the 96 playing channels (S_StartSound). Where they land is up to the compiler; the
+    # copy keeps the loop channels right after the playing ones, in the order the file declares them, which is what
+    # the port reads there.
+    'client/snd_dma.c': [('channel_t   s_channels[MAX_CHANNELS];\nchannel_t   loop_channels[MAX_CHANNELS];',
+                          'struct { channel_t playing[MAX_CHANNELS]; channel_t looping[MAX_CHANNELS]; } sq3Channels;\n'
+                          '#define s_channels sq3Channels.playing\n#define loop_channels sq3Channels.looping'),
+                         # Two functions name a parameter s_channels.
+                         ('void S_ByteSwapRawSamples( int samples', '#undef s_channels\nvoid S_ByteSwapRawSamples( int samples'),
+                         ('void S_UpdateEntityPosition( int entityNum, const vec3_t origin ) {',
+                          '#define s_channels sq3Channels.playing\n'
+                          'void S_UpdateEntityPosition( int entityNum, const vec3_t origin ) {')],
     'unix/unix_shared.c': [
         # The capture's own clock (host.c) is linked instead.
         ('int Sys_Milliseconds (void)', 'int Sq3_UnixMilliseconds (void)'),
@@ -273,7 +284,8 @@ def build(destination=HERE / 'build/id'):
     files = engine + [staged / name for name in FILE_SYSTEM_FILES]
     decoders = sorted((HERE / 'id').glob('assets*.c'))
     own = ('collision.c', 'virtualmachine.c', 'network.c', 'network_connection.c', 'world.c', 'server.c',
-           'server_clients.c', 'movement.c', 'library.c', 'client.c', 'client_renderer.c', 'client_sound.c')
+           'server_clients.c', 'movement.c', 'library.c', 'client.c', 'client_renderer.c', 'client_sound.c',
+           'client_director.c')
     verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders and file.name not in own]
     program = destination / 'idcapture'
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
@@ -302,9 +314,13 @@ def build(destination=HERE / 'build/id'):
     link_movement(destination, staged, files + verbs)
     messages = ['qcommon/msg.c', 'qcommon/huffman.c', 'qcommon/net_chan.c']
     link(destination / 'idcapture-client',
-         files + verbs + [HERE / 'id/client.c', HERE / 'id/client_renderer.c', HERE / 'id/client_sound.c']
-         + [staged / name for name in COLLISION_FILES + VIRTUAL_MACHINE_FILES + messages + CLIENT_FILES],
-         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_CLIENT')
+         files + verbs + [HERE / 'id/client.c', HERE / 'id/client_renderer.c', HERE / 'id/client_sound.c',
+                            HERE / 'id/client_director.c']
+         + [staged / name for name in COLLISION_FILES + VIRTUAL_MACHINE_FILES + messages + CLIENT_FILES
+            + ['client/snd_mem.c']],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_CLIENT',
+         # S_LoadSound stamps a sound with the engine's clock, which is the client's here (client_director.c).
+         special={staged / 'client/snd_mem.c': ['-DCom_Milliseconds=DirectorMilliseconds']})
     return program
 
 

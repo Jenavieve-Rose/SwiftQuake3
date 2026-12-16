@@ -265,6 +265,135 @@ def summary(trace, calls=True):
     return b''.join(row + b'\n' for row in rows)
 
 
+def director_steps():
+    """Plays the retail recording with id's own sound rules as well (id/client_director.c)."""
+    return ['sounddirector', *demo_steps()]
+
+
+# Sounds the director script registers: short and long effects, then fillers for running out of channels.
+DIRECTOR_SOUNDS = ['sound/feedback/one.wav', 'sound/feedback/fight.wav', 'sound/items/flight.wav',
+                   'sound/items/haste.wav', 'sound/items/regen.wav', 'sound/feedback/missing.wav',
+                   *[f'sound/feedback/{name}.wav' for name in
+                     ['1_frag', '1_minute', '2_frags', '3_frags', '5_minute', 'assist', 'defense', 'denied',
+                      'excellent', 'humiliation', 'impressive', 'lostlead', 'prepare', 'sudden_death', 'takenlead',
+                      'three', 'tiedlead', 'two']],
+                   *[f'sound/items/{name}.wav' for name in
+                     ['airout', 'damage2', 'damage3', 'holdable', 'invisibility', 'l_health', 'm_health',
+                      'n_health', 'poweruprespawn', 'protect', 'protect3', 'quaddamage', 'regeneration', 'respawn1',
+                      's_health', 'use_medkit']]]
+
+
+def director_script_steps():
+    """Drives id's sound rules through what the recording never reaches (T12.2): starts too soon after the same
+    sound, too many copies, handles out of range, fixed origins, sounds ending, running out of channels with
+    stealing from the same entity and from others, a listener's channels everywhere (id's read past the end) and
+    a sound dropped, loops merged with and without Doppler, and muting."""
+    def words(*values):
+        return [f'{struct.unpack("<I", struct.pack("<f", value))[0]:08x}' for value in values]
+
+    steps = ['sounddirector']
+    time = 0
+
+    def call(*fields):
+        steps.append('\t'.join(['soundcall', *map(str, fields)]))
+
+    def clock(milliseconds):
+        nonlocal time
+        time = milliseconds
+        steps.append(f'soundclock\t{time}')
+
+    def listen(entity, origin=(0, 0, 0), axis=((1, 0, 0), (0, 1, 0), (0, 0, 1))):
+        call('respatialize', entity, *words(*origin), *[word for row in axis for word in words(*row)])
+
+    call('beginregistration')
+    for name in DIRECTOR_SOUNDS:
+        call('register', name)
+    one, fight, flight, haste, regen, missing = range(1, 7)
+    fillers = list(range(7, len(DIRECTOR_SOUNDS) + 1))
+    listen(0)
+    # The same sound again within 50 milliseconds, then copies up to the limit and past it.
+    for milliseconds in [1000, 1010, 1060, 1120, 1180, 1240, 1300, 1360, 1420]:
+        clock(milliseconds)
+        call('start', 'none', 5, 1, one)
+    for milliseconds in range(1500, 2200, 60):
+        clock(milliseconds)
+        call('startlocal', one, 6)
+    # Handles out of range, a fixed origin, an entity's own position, the missing (default) sound.
+    clock(2300)
+    call('start', 'none', 5, 1, 999)
+    call('startlocal', -1, 6)
+    call('start', *words(100, 200, 0), 7, 2, fight)
+    call('entityposition', 8, *words(-500, 30, 10))
+    call('start', 'none', 8, 3, fight)
+    call('start', *words(3000, -40, 0), 1024, 0, missing)
+    listen(0, (10, 20, 30), ((0.6, 0.8, 0), (-0.8, 0.6, 0), (0, 0, 1)))
+    # The card moves on and short sounds end.
+    for milliseconds in [2400, 2500, 3000, 4500, 6000]:
+        clock(milliseconds)
+        call('update')
+    # More sounds than channels: other entities' oldest first, then the same entity's own.
+    for index in range(120):
+        clock(7000 + index)
+        call('start', 'none', 10 + index, 7 if index % 9 == 0 else 1, fillers[index % len(fillers)])
+    clock(7200)
+    call('start', 'none', 10, 1, one)
+    call('start', 'none', 129, 1, fight)
+    listen(0, (50, 50, 0))
+    # Every channel the listener's: id reads past the end and finds the loop channels, whose entity is 0.
+    call('stopall')
+    for index in range(150):
+        clock(8000 + index)
+        call('startlocal', fillers[index % len(fillers)], index % 8)
+    clock(8200)
+    call('start', 'none', 50, 1, fight)
+    # The listener is entity 3 now, so the loop channels don't match and the sound is dropped.
+    listen(3)
+    call('stopall')
+    for index in range(150):
+        clock(8300 + index)
+        call('start', 'none', 3, index % 8, fillers[index % len(fillers)])
+    clock(8500)
+    call('start', 'none', 50, 1, fight)
+    # Loops: two of a sound merged, Doppler from movement, a real loop, frames and clearing.
+    call('stopall')
+    listen(0)
+    for frame in range(4):
+        clock(9000 + 50 * frame)
+        call('clearloops', 0)
+        call('addloop', 20, *words(200 + 30 * frame, 0, 0), *words(600, 0, 0), flight)
+        call('addloop', 21, *words(-300, 100, 0), *words(0, 0, 0), flight)
+        call('addloop', 23, *words(900, 0, 0), *words(-900, 0, 0), haste)
+        call('addrealloop', 22, *words(0, 150, 0), *words(0, 0, 0), regen)
+        call('entityposition', 0, *words(0, 0, 0))
+        listen(0)
+        call('startlocal', flight, 2)
+        call('update')
+    call('stoploop', 22)
+    listen(0)
+    call('clearloops', 1)
+    listen(0)
+    # Muted until the next registration.
+    call('disable')
+    call('start', 'none', 5, 1, one)
+    call('beginregistration')
+    clock(9500)
+    call('start', 'none', 5, 1, one)
+    call('update')
+    return steps
+
+
+def director_rows(trace):
+    """Returns what T12.2 replays and compares, one row to a line with its tabs restored: each sound call (`call`),
+    the client's time when it moved (`clock`, after the call it holds for), and the channels id's sound rules changed
+    after the call (`director`)."""
+    rows = [line.replace(b'\\x09', b'\t') for line in trace.split(b'\n')
+            if line.startswith((b'call\tsound', b'clock\t', b'director\t'))]
+    # The calls before the director started (mounting) have no rows of their own.
+    first = next(index for index, row in enumerate(rows) if row.startswith(b'clock\t')) - 1
+    rows = rows[first:]
+    return b'\n'.join(rows) + b'\n'
+
+
 def errors(trace):
     """The fatal rows of a trace, which mean id's client stopped."""
     return re.findall(rb'^fatal\t.*', trace, re.MULTILINE)

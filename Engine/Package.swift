@@ -102,6 +102,7 @@ let translationTargets = ["TranslatedVM", "TranslatedTestPrograms"]
 let testedModules = [
     "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3VM",
     "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Client", "Quake3Host", "Quake3MetalRenderer",
+    "Quake3Audio",
 ]
 
 /// The names of the tested modules whose test folder has a `Fixtures` folder.
@@ -131,7 +132,10 @@ let package = Package(
         } + [
             .executableTarget(
                 name: "q3tool",
-                dependencies: ["Quake3VM", "TranslatedVM", "Quake3FileSystem", "Quake3Commands", "Quake3Foundation"],
+                dependencies: [
+                    "Quake3VM", "TranslatedVM", "Quake3Audio", "Quake3Client", "Quake3FileSystem", "Quake3Commands",
+                    "Quake3Foundation",
+                ],
                 swiftSettings: strictSwiftSettings
             ),
             .target(

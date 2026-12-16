@@ -1,0 +1,204 @@
+--- a/cmake/shared_sources.cmake
++++ b/cmake/shared_sources.cmake
+@@ -33,6 +33,7 @@
+     ${SOURCE_DIR}/qcommon/sq3_capture.c
+     ${SOURCE_DIR}/qcommon/sq3_network.c
+     ${SOURCE_DIR}/qcommon/sq3_screen.c
++    ${SOURCE_DIR}/qcommon/sq3_openal.c
+ )
+ 
+ disable_warnings(
+--- a/code/client/snd_main.c
++++ b/code/client/snd_main.c
+@@ -25,6 +25,7 @@
+ #include "snd_codec.h"
+ #include "snd_local.h"
+ #include "snd_public.h"
++#include "../qcommon/sq3_capture.h"
+ 
+ cvar_t *s_volume;
+ cvar_t *s_muted;
+@@ -82,6 +83,7 @@
+ */
+ void S_StartSound( vec3_t origin, int entnum, int entchannel, sfxHandle_t sfx )
+ {
++	SQ3_AudioCall( "start\t%d\t%d\t%d\t%s", entnum, entchannel, sfx, SQ3_AudioVector( origin ) );
+ 	if( si.StartSound ) {
+ 		si.StartSound( origin, entnum, entchannel, sfx );
+ 	}
+@@ -94,6 +96,7 @@
+ */
+ void S_StartLocalSound( sfxHandle_t sfx, int channelNum )
+ {
++	SQ3_AudioCall( "local\t%d\t%d", sfx, channelNum );
+ 	if( si.StartLocalSound ) {
+ 		si.StartLocalSound( sfx, channelNum );
+ 	}
+@@ -142,6 +145,7 @@
+ */
+ void S_StopAllSounds( void )
+ {
++	SQ3_AudioCall( "stopall" );
+ 	if( si.StopAllSounds ) {
+ 		si.StopAllSounds( );
+ 	}
+@@ -154,6 +158,7 @@
+ */
+ void S_ClearLoopingSounds( qboolean killall )
+ {
++	SQ3_AudioCall( "clear\t%d", killall );
+ 	if( si.ClearLoopingSounds ) {
+ 		si.ClearLoopingSounds( killall );
+ 	}
+@@ -167,6 +172,7 @@
+ void S_AddLoopingSound( int entityNum, const vec3_t origin,
+ 		const vec3_t velocity, sfxHandle_t sfx )
+ {
++	SQ3_AudioCall( "loop\t%d\t%d\t%s\t%s", entityNum, sfx, SQ3_AudioVector( origin ), SQ3_AudioVector( velocity ) );
+ 	if( si.AddLoopingSound ) {
+ 		si.AddLoopingSound( entityNum, origin, velocity, sfx );
+ 	}
+@@ -180,6 +186,7 @@
+ void S_AddRealLoopingSound( int entityNum, const vec3_t origin,
+ 		const vec3_t velocity, sfxHandle_t sfx )
+ {
++	SQ3_AudioCall( "realloop\t%d\t%d\t%s\t%s", entityNum, sfx, SQ3_AudioVector( origin ), SQ3_AudioVector( velocity ) );
+ 	if( si.AddRealLoopingSound ) {
+ 		si.AddRealLoopingSound( entityNum, origin, velocity, sfx );
+ 	}
+@@ -192,6 +199,7 @@
+ */
+ void S_StopLoopingSound( int entityNum )
+ {
++	SQ3_AudioCall( "stoploop\t%d", entityNum );
+ 	if( si.StopLoopingSound ) {
+ 		si.StopLoopingSound( entityNum );
+ 	}
+@@ -205,6 +213,8 @@
+ void S_Respatialize( int entityNum, const vec3_t origin,
+ 		vec3_t axis[3], int inwater )
+ {
++	SQ3_AudioCall( "respatialize\t%d\t%s\t%s\t%s\t%s\t%d", entityNum, SQ3_AudioVector( origin ),
++		SQ3_AudioVector( axis[0] ), SQ3_AudioVector( axis[1] ), SQ3_AudioVector( axis[2] ), inwater );
+ 	if( si.Respatialize ) {
+ 		si.Respatialize( entityNum, origin, axis, inwater );
+ 	}
+@@ -217,6 +227,7 @@
+ */
+ void S_UpdateEntityPosition( int entityNum, const vec3_t origin )
+ {
++	SQ3_AudioCall( "position\t%d\t%s", entityNum, SQ3_AudioVector( origin ) );
+ 	if( si.UpdateEntityPosition ) {
+ 		si.UpdateEntityPosition( entityNum, origin );
+ 	}
+@@ -248,6 +259,7 @@
+ 		}
+ 	}
+ 	
++	SQ3_AudioCall( "update" );
+ 	if( si.Update ) {
+ 		si.Update( );
+ 	}
+@@ -260,6 +272,7 @@
+ */
+ void S_DisableSounds( void )
+ {
++	SQ3_AudioCall( "disable" );
+ 	if( si.DisableSounds ) {
+ 		si.DisableSounds( );
+ 	}
+@@ -272,6 +285,7 @@
+ */
+ void S_BeginRegistration( void )
+ {
++	SQ3_AudioCall( "beginregistration" );
+ 	if( si.BeginRegistration ) {
+ 		si.BeginRegistration( );
+ 	}
+@@ -285,7 +299,9 @@
+ sfxHandle_t	S_RegisterSound( const char *sample, qboolean compressed )
+ {
+ 	if( si.RegisterSound ) {
+-		return si.RegisterSound( sample, compressed );
++		sfxHandle_t handle = si.RegisterSound( sample, compressed );
++		SQ3_AudioCall( "register\t%s\t%d", sample, handle );
++		return handle;
+ 	} else {
+ 		return 0;
+ 	}
+@@ -298,6 +314,7 @@
+ */
+ void S_ClearSoundBuffer( void )
+ {
++	SQ3_AudioCall( "clearbuffer" );
+ 	if( si.ClearSoundBuffer ) {
+ 		si.ClearSoundBuffer( );
+ 	}
+--- a/code/client/snd_openal.c
++++ b/code/client/snd_openal.c
+@@ -23,6 +23,7 @@
+ 
+ #include "snd_local.h"
+ #include "snd_codec.h"
++#include "../qcommon/sq3_capture.h"
+ #include "client.h"
+ 
+ #ifdef USE_OPENAL
+@@ -2266,6 +2267,48 @@
+ 
+ /*
+ =================
++SQ3_WriteOpenALFrame
++
++SwiftQuake3 reference (sq3_openal): the listener and every active effect source as they were handed to OpenAL,
++read back from it, after the distance settings the run used.
++=================
++*/
++static void SQ3_WriteOpenALFrame( void )
++{
++	FILE *trace = SQ3_AudioTrace();
++	ALfloat position[3], velocity[3], orientation[6], gain, rolloff, reference;
++	ALint relative, state, looping;
++	int i;
++
++	if( !trace )
++		return;
++	qalGetListenerfv( AL_POSITION, position );
++	qalGetListenerfv( AL_ORIENTATION, orientation );
++	fprintf( trace, "listener\t%s\t%s\t%s\n", SQ3_AudioVector( position ), SQ3_AudioVector( orientation ),
++		SQ3_AudioVector( orientation + 3 ) );
++	for( i = 0; i < srcCount; i++ )
++	{
++		src_t *source = &srcList[i];
++		// Locked sources are the music's and the streams'.
++		if( !source->isActive || source->isLocked || source->isStream )
++			continue;
++		qalGetSourcei( source->alSource, AL_SOURCE_STATE, &state );
++		qalGetSourcei( source->alSource, AL_SOURCE_RELATIVE, &relative );
++		qalGetSourcei( source->alSource, AL_LOOPING, &looping );
++		qalGetSourcefv( source->alSource, AL_POSITION, position );
++		qalGetSourcefv( source->alSource, AL_VELOCITY, velocity );
++		qalGetSourcef( source->alSource, AL_GAIN, &gain );
++		qalGetSourcef( source->alSource, AL_ROLLOFF_FACTOR, &rolloff );
++		qalGetSourcef( source->alSource, AL_REFERENCE_DISTANCE, &reference );
++		fprintf( trace, "source\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%s\t%.9g\t%d\t%.9g\t%.9g\t%.9g\n", i,
++			source->sfx, source->entity, source->channel, source->isLooping, source->local, state == AL_PLAYING,
++			looping, SQ3_AudioVector( position ), SQ3_AudioVector( velocity ), gain, relative, rolloff, reference,
++			source->curGain );
++	}
++}
++
++/*
++=================
+ S_AL_Update
+ =================
+ */
+@@ -2315,6 +2358,8 @@
+ 		qalSpeedOfSound(s_alDopplerSpeed->value);
+ 		s_alDopplerSpeed->modified = qfalse;
+ 	}
++
++	SQ3_WriteOpenALFrame();
+ 
+ 	// Clear the modified flags on the other cvars
+ 	s_alGain->modified = qfalse;

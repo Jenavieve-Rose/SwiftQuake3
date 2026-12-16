@@ -1,0 +1,1936 @@
+call	sound	beginregistration
+clock	0
+call	sound	register	sound/feedback/one.wav	0
+call	sound	register	sound/feedback/fight.wav	0
+call	sound	register	sound/items/flight.wav	0
+call	sound	register	sound/items/haste.wav	0
+call	sound	register	sound/items/regen.wav	0
+call	sound	register	sound/feedback/missing.wav	0
+call	sound	register	sound/feedback/1_frag.wav	0
+call	sound	register	sound/feedback/1_minute.wav	0
+call	sound	register	sound/feedback/2_frags.wav	0
+call	sound	register	sound/feedback/3_frags.wav	0
+call	sound	register	sound/feedback/5_minute.wav	0
+call	sound	register	sound/feedback/assist.wav	0
+call	sound	register	sound/feedback/defense.wav	0
+call	sound	register	sound/feedback/denied.wav	0
+call	sound	register	sound/feedback/excellent.wav	0
+call	sound	register	sound/feedback/humiliation.wav	0
+call	sound	register	sound/feedback/impressive.wav	0
+call	sound	register	sound/feedback/lostlead.wav	0
+call	sound	register	sound/feedback/prepare.wav	0
+call	sound	register	sound/feedback/sudden_death.wav	0
+call	sound	register	sound/feedback/takenlead.wav	0
+call	sound	register	sound/feedback/three.wav	0
+call	sound	register	sound/feedback/tiedlead.wav	0
+call	sound	register	sound/feedback/two.wav	0
+call	sound	register	sound/items/airout.wav	0
+call	sound	register	sound/items/damage2.wav	0
+call	sound	register	sound/items/damage3.wav	0
+call	sound	register	sound/items/holdable.wav	0
+call	sound	register	sound/items/invisibility.wav	0
+call	sound	register	sound/items/l_health.wav	0
+call	sound	register	sound/items/m_health.wav	0
+call	sound	register	sound/items/n_health.wav	0
+call	sound	register	sound/items/poweruprespawn.wav	0
+call	sound	register	sound/items/protect.wav	0
+call	sound	register	sound/items/protect3.wav	0
+call	sound	register	sound/items/quaddamage.wav	0
+call	sound	register	sound/items/regeneration.wav	0
+call	sound	register	sound/items/respawn1.wav	0
+call	sound	register	sound/items/s_health.wav	0
+call	sound	register	sound/items/use_medkit.wav	0
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	0
+call	sound	start	none	5	1	1
+clock	1000
+director	start	95	1	5	1	1000	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1010
+director	start	94	1	5	1	1010	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1060
+director	start	93	1	5	1	1060	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1120
+director	start	92	1	5	1	1120	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1180
+director	start	91	1	5	1	1180	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1240
+director	start	90	1	5	1	1240	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1300
+director	start	89	1	5	1	1300	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1360
+director	start	88	1	5	1	1360	2147483647	127	127	0
+call	sound	start	none	5	1	1
+clock	1420
+director	start	87	1	5	1	1420	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1500
+director	startlocal	86	1	0	6	1500	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1560
+director	startlocal	85	1	0	6	1560	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1620
+director	startlocal	84	1	0	6	1620	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1680
+director	startlocal	83	1	0	6	1680	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1740
+director	startlocal	82	1	0	6	1740	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1800
+director	startlocal	81	1	0	6	1800	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1860
+director	startlocal	80	1	0	6	1860	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1920
+director	startlocal	79	1	0	6	1920	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	1980
+director	startlocal	78	1	0	6	1980	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	2040
+director	startlocal	77	1	0	6	2040	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	2100
+director	startlocal	76	1	0	6	2100	2147483647	127	127	0
+call	sound	startlocal	1	6
+clock	2160
+director	startlocal	75	1	0	6	2160	2147483647	127	127	0
+call	sound	start	none	5	1	999
+clock	2300
+call	sound	startlocal	-1	6
+call	sound	start	42c80000	43480000	00000000	7	2	2
+director	start	74	2	7	2	2300	2147483647	127	127	1
+call	sound	entityposition	8	c3fa0000	41f00000	41200000
+call	sound	start	none	8	3	2
+director	start	73	2	8	3	2300	2147483647	127	127	0
+call	sound	start	453b8000	c2200000	00000000	1024	0	6
+director	start	72	6	1024	0	2300	2147483647	127	127	1
+call	sound	respatialize	0	41200000	41a00000	41f00000	3f19999a	3f4ccccd	00000000	bf4ccccd	3f19999a	00000000	00000000	00000000	3f800000	0
+director	respatialize	72	6	1024	0	2300	2147483647	0	0	1
+director	respatialize	73	2	8	3	2300	2147483647	75	7	0
+director	respatialize	74	2	7	2	2300	2147483647	67	47	1
+director	respatialize	87	1	5	1	1420	2147483647	56	70	0
+director	respatialize	88	1	5	1	1360	2147483647	56	70	0
+director	respatialize	89	1	5	1	1300	2147483647	56	70	0
+director	respatialize	90	1	5	1	1240	2147483647	56	70	0
+director	respatialize	91	1	5	1	1180	2147483647	56	70	0
+director	respatialize	92	1	5	1	1120	2147483647	56	70	0
+director	respatialize	93	1	5	1	1060	2147483647	56	70	0
+director	respatialize	94	1	5	1	1010	2147483647	56	70	0
+director	respatialize	95	1	5	1	1000	2147483647	56	70	0
+director	respatialize	loops	0
+call	sound	update
+clock	2400
+director	update	72	6	1024	0	2300	57344	0	0	1
+director	update	73	2	8	3	2300	57344	75	7	0
+director	update	74	2	7	2	2300	57344	67	47	1
+director	update	75	1	0	6	2160	57344	127	127	0
+director	update	76	1	0	6	2100	57344	127	127	0
+director	update	77	1	0	6	2040	57344	127	127	0
+director	update	78	1	0	6	1980	57344	127	127	0
+director	update	79	1	0	6	1920	57344	127	127	0
+director	update	80	1	0	6	1860	57344	127	127	0
+director	update	81	1	0	6	1800	57344	127	127	0
+director	update	82	1	0	6	1740	57344	127	127	0
+director	update	83	1	0	6	1680	57344	127	127	0
+director	update	84	1	0	6	1620	57344	127	127	0
+director	update	85	1	0	6	1560	57344	127	127	0
+director	update	86	1	0	6	1500	57344	127	127	0
+director	update	87	1	5	1	1420	57344	56	70	0
+director	update	88	1	5	1	1360	57344	56	70	0
+director	update	89	1	5	1	1300	57344	56	70	0
+director	update	90	1	5	1	1240	57344	56	70	0
+director	update	91	1	5	1	1180	57344	56	70	0
+director	update	92	1	5	1	1120	57344	56	70	0
+director	update	93	1	5	1	1060	57344	56	70	0
+director	update	94	1	5	1	1010	57344	56	70	0
+director	update	95	1	5	1	1000	57344	56	70	0
+call	sound	update
+clock	2500
+director	update	72	free
+call	sound	update
+clock	3000
+call	sound	update
+clock	4500
+director	update	73	free
+director	update	74	free
+director	update	75	free
+director	update	76	free
+director	update	77	free
+director	update	78	free
+director	update	79	free
+director	update	80	free
+director	update	81	free
+director	update	82	free
+director	update	83	free
+director	update	84	free
+director	update	85	free
+director	update	86	free
+director	update	87	free
+director	update	88	free
+director	update	89	free
+director	update	90	free
+director	update	91	free
+director	update	92	free
+director	update	93	free
+director	update	94	free
+director	update	95	free
+call	sound	update
+clock	6000
+call	sound	start	none	10	7	7
+clock	7000
+director	start	95	7	10	7	7000	2147483647	127	127	0
+call	sound	start	none	11	1	8
+clock	7001
+director	start	94	8	11	1	7001	2147483647	127	127	0
+call	sound	start	none	12	1	9
+clock	7002
+director	start	93	9	12	1	7002	2147483647	127	127	0
+call	sound	start	none	13	1	10
+clock	7003
+director	start	92	10	13	1	7003	2147483647	127	127	0
+call	sound	start	none	14	1	11
+clock	7004
+director	start	91	11	14	1	7004	2147483647	127	127	0
+call	sound	start	none	15	1	12
+clock	7005
+director	start	90	12	15	1	7005	2147483647	127	127	0
+call	sound	start	none	16	1	13
+clock	7006
+director	start	89	13	16	1	7006	2147483647	127	127	0
+call	sound	start	none	17	1	14
+clock	7007
+director	start	88	14	17	1	7007	2147483647	127	127	0
+call	sound	start	none	18	1	15
+clock	7008
+director	start	87	15	18	1	7008	2147483647	127	127	0
+call	sound	start	none	19	7	16
+clock	7009
+director	start	86	16	19	7	7009	2147483647	127	127	0
+call	sound	start	none	20	1	17
+clock	7010
+director	start	85	17	20	1	7010	2147483647	127	127	0
+call	sound	start	none	21	1	18
+clock	7011
+director	start	84	18	21	1	7011	2147483647	127	127	0
+call	sound	start	none	22	1	19
+clock	7012
+director	start	83	19	22	1	7012	2147483647	127	127	0
+call	sound	start	none	23	1	20
+clock	7013
+director	start	82	20	23	1	7013	2147483647	127	127	0
+call	sound	start	none	24	1	21
+clock	7014
+director	start	81	21	24	1	7014	2147483647	127	127	0
+call	sound	start	none	25	1	22
+clock	7015
+director	start	80	22	25	1	7015	2147483647	127	127	0
+call	sound	start	none	26	1	23
+clock	7016
+director	start	79	23	26	1	7016	2147483647	127	127	0
+call	sound	start	none	27	1	24
+clock	7017
+director	start	78	24	27	1	7017	2147483647	127	127	0
+call	sound	start	none	28	7	25
+clock	7018
+director	start	77	25	28	7	7018	2147483647	127	127	0
+call	sound	start	none	29	1	26
+clock	7019
+director	start	76	26	29	1	7019	2147483647	127	127	0
+call	sound	start	none	30	1	27
+clock	7020
+director	start	75	27	30	1	7020	2147483647	127	127	0
+call	sound	start	none	31	1	28
+clock	7021
+director	start	74	28	31	1	7021	2147483647	127	127	0
+call	sound	start	none	32	1	29
+clock	7022
+director	start	73	29	32	1	7022	2147483647	127	127	0
+call	sound	start	none	33	1	30
+clock	7023
+director	start	72	30	33	1	7023	2147483647	127	127	0
+call	sound	start	none	34	1	31
+clock	7024
+director	start	71	31	34	1	7024	2147483647	127	127	0
+call	sound	start	none	35	1	32
+clock	7025
+director	start	70	32	35	1	7025	2147483647	127	127	0
+call	sound	start	none	36	1	33
+clock	7026
+director	start	69	33	36	1	7026	2147483647	127	127	0
+call	sound	start	none	37	7	34
+clock	7027
+director	start	68	34	37	7	7027	2147483647	127	127	0
+call	sound	start	none	38	1	35
+clock	7028
+director	start	67	35	38	1	7028	2147483647	127	127	0
+call	sound	start	none	39	1	36
+clock	7029
+director	start	66	36	39	1	7029	2147483647	127	127	0
+call	sound	start	none	40	1	37
+clock	7030
+director	start	65	37	40	1	7030	2147483647	127	127	0
+call	sound	start	none	41	1	38
+clock	7031
+director	start	64	38	41	1	7031	2147483647	127	127	0
+call	sound	start	none	42	1	39
+clock	7032
+director	start	63	39	42	1	7032	2147483647	127	127	0
+call	sound	start	none	43	1	40
+clock	7033
+director	start	62	40	43	1	7033	2147483647	127	127	0
+call	sound	start	none	44	1	7
+clock	7034
+director	start	61	7	44	1	7034	2147483647	127	127	0
+call	sound	start	none	45	1	8
+clock	7035
+director	start	60	8	45	1	7035	2147483647	127	127	0
+call	sound	start	none	46	7	9
+clock	7036
+director	start	59	9	46	7	7036	2147483647	127	127	0
+call	sound	start	none	47	1	10
+clock	7037
+director	start	58	10	47	1	7037	2147483647	127	127	0
+call	sound	start	none	48	1	11
+clock	7038
+director	start	57	11	48	1	7038	2147483647	127	127	0
+call	sound	start	none	49	1	12
+clock	7039
+director	start	56	12	49	1	7039	2147483647	127	127	0
+call	sound	start	none	50	1	13
+clock	7040
+director	start	55	13	50	1	7040	2147483647	127	127	0
+call	sound	start	none	51	1	14
+clock	7041
+director	start	54	14	51	1	7041	2147483647	127	127	0
+call	sound	start	none	52	1	15
+clock	7042
+director	start	53	15	52	1	7042	2147483647	127	127	0
+call	sound	start	none	53	1	16
+clock	7043
+director	start	52	16	53	1	7043	2147483647	127	127	0
+call	sound	start	none	54	1	17
+clock	7044
+director	start	51	17	54	1	7044	2147483647	127	127	0
+call	sound	start	none	55	7	18
+clock	7045
+director	start	50	18	55	7	7045	2147483647	127	127	0
+call	sound	start	none	56	1	19
+clock	7046
+director	start	49	19	56	1	7046	2147483647	127	127	0
+call	sound	start	none	57	1	20
+clock	7047
+director	start	48	20	57	1	7047	2147483647	127	127	0
+call	sound	start	none	58	1	21
+clock	7048
+director	start	47	21	58	1	7048	2147483647	127	127	0
+call	sound	start	none	59	1	22
+clock	7049
+director	start	46	22	59	1	7049	2147483647	127	127	0
+call	sound	start	none	60	1	23
+clock	7050
+director	start	45	23	60	1	7050	2147483647	127	127	0
+call	sound	start	none	61	1	24
+clock	7051
+director	start	44	24	61	1	7051	2147483647	127	127	0
+call	sound	start	none	62	1	25
+clock	7052
+director	start	43	25	62	1	7052	2147483647	127	127	0
+call	sound	start	none	63	1	26
+clock	7053
+director	start	42	26	63	1	7053	2147483647	127	127	0
+call	sound	start	none	64	7	27
+clock	7054
+director	start	41	27	64	7	7054	2147483647	127	127	0
+call	sound	start	none	65	1	28
+clock	7055
+director	start	40	28	65	1	7055	2147483647	127	127	0
+call	sound	start	none	66	1	29
+clock	7056
+director	start	39	29	66	1	7056	2147483647	127	127	0
+call	sound	start	none	67	1	30
+clock	7057
+director	start	38	30	67	1	7057	2147483647	127	127	0
+call	sound	start	none	68	1	31
+clock	7058
+director	start	37	31	68	1	7058	2147483647	127	127	0
+call	sound	start	none	69	1	32
+clock	7059
+director	start	36	32	69	1	7059	2147483647	127	127	0
+call	sound	start	none	70	1	33
+clock	7060
+director	start	35	33	70	1	7060	2147483647	127	127	0
+call	sound	start	none	71	1	34
+clock	7061
+director	start	34	34	71	1	7061	2147483647	127	127	0
+call	sound	start	none	72	1	35
+clock	7062
+director	start	33	35	72	1	7062	2147483647	127	127	0
+call	sound	start	none	73	7	36
+clock	7063
+director	start	32	36	73	7	7063	2147483647	127	127	0
+call	sound	start	none	74	1	37
+clock	7064
+director	start	31	37	74	1	7064	2147483647	127	127	0
+call	sound	start	none	75	1	38
+clock	7065
+director	start	30	38	75	1	7065	2147483647	127	127	0
+call	sound	start	none	76	1	39
+clock	7066
+director	start	29	39	76	1	7066	2147483647	127	127	0
+call	sound	start	none	77	1	40
+clock	7067
+director	start	28	40	77	1	7067	2147483647	127	127	0
+call	sound	start	none	78	1	7
+clock	7068
+director	start	27	7	78	1	7068	2147483647	127	127	0
+call	sound	start	none	79	1	8
+clock	7069
+director	start	26	8	79	1	7069	2147483647	127	127	0
+call	sound	start	none	80	1	9
+clock	7070
+director	start	25	9	80	1	7070	2147483647	127	127	0
+call	sound	start	none	81	1	10
+clock	7071
+director	start	24	10	81	1	7071	2147483647	127	127	0
+call	sound	start	none	82	7	11
+clock	7072
+director	start	23	11	82	7	7072	2147483647	127	127	0
+call	sound	start	none	83	1	12
+clock	7073
+director	start	22	12	83	1	7073	2147483647	127	127	0
+call	sound	start	none	84	1	13
+clock	7074
+director	start	21	13	84	1	7074	2147483647	127	127	0
+call	sound	start	none	85	1	14
+clock	7075
+director	start	20	14	85	1	7075	2147483647	127	127	0
+call	sound	start	none	86	1	15
+clock	7076
+director	start	19	15	86	1	7076	2147483647	127	127	0
+call	sound	start	none	87	1	16
+clock	7077
+director	start	18	16	87	1	7077	2147483647	127	127	0
+call	sound	start	none	88	1	17
+clock	7078
+director	start	17	17	88	1	7078	2147483647	127	127	0
+call	sound	start	none	89	1	18
+clock	7079
+director	start	16	18	89	1	7079	2147483647	127	127	0
+call	sound	start	none	90	1	19
+clock	7080
+director	start	15	19	90	1	7080	2147483647	127	127	0
+call	sound	start	none	91	7	20
+clock	7081
+director	start	14	20	91	7	7081	2147483647	127	127	0
+call	sound	start	none	92	1	21
+clock	7082
+director	start	13	21	92	1	7082	2147483647	127	127	0
+call	sound	start	none	93	1	22
+clock	7083
+director	start	12	22	93	1	7083	2147483647	127	127	0
+call	sound	start	none	94	1	23
+clock	7084
+director	start	11	23	94	1	7084	2147483647	127	127	0
+call	sound	start	none	95	1	24
+clock	7085
+director	start	10	24	95	1	7085	2147483647	127	127	0
+call	sound	start	none	96	1	25
+clock	7086
+director	start	9	25	96	1	7086	2147483647	127	127	0
+call	sound	start	none	97	1	26
+clock	7087
+director	start	8	26	97	1	7087	2147483647	127	127	0
+call	sound	start	none	98	1	27
+clock	7088
+director	start	7	27	98	1	7088	2147483647	127	127	0
+call	sound	start	none	99	1	28
+clock	7089
+director	start	6	28	99	1	7089	2147483647	127	127	0
+call	sound	start	none	100	7	29
+clock	7090
+director	start	5	29	100	7	7090	2147483647	127	127	0
+call	sound	start	none	101	1	30
+clock	7091
+director	start	4	30	101	1	7091	2147483647	127	127	0
+call	sound	start	none	102	1	31
+clock	7092
+director	start	3	31	102	1	7092	2147483647	127	127	0
+call	sound	start	none	103	1	32
+clock	7093
+director	start	2	32	103	1	7093	2147483647	127	127	0
+call	sound	start	none	104	1	33
+clock	7094
+director	start	1	33	104	1	7094	2147483647	127	127	0
+call	sound	start	none	105	1	34
+clock	7095
+director	start	0	34	105	1	7095	2147483647	127	127	0
+call	sound	start	none	106	1	35
+clock	7096
+director	start	94	35	106	1	7096	2147483647	127	127	0
+call	sound	start	none	107	1	36
+clock	7097
+director	start	93	36	107	1	7097	2147483647	127	127	0
+call	sound	start	none	108	1	37
+clock	7098
+director	start	92	37	108	1	7098	2147483647	127	127	0
+call	sound	start	none	109	7	38
+clock	7099
+director	start	91	38	109	7	7099	2147483647	127	127	0
+call	sound	start	none	110	1	39
+clock	7100
+director	start	90	39	110	1	7100	2147483647	127	127	0
+call	sound	start	none	111	1	40
+clock	7101
+director	start	89	40	111	1	7101	2147483647	127	127	0
+call	sound	start	none	112	1	7
+clock	7102
+director	start	88	7	112	1	7102	2147483647	127	127	0
+call	sound	start	none	113	1	8
+clock	7103
+director	start	87	8	113	1	7103	2147483647	127	127	0
+call	sound	start	none	114	1	9
+clock	7104
+director	start	85	9	114	1	7104	2147483647	127	127	0
+call	sound	start	none	115	1	10
+clock	7105
+director	start	84	10	115	1	7105	2147483647	127	127	0
+call	sound	start	none	116	1	11
+clock	7106
+director	start	83	11	116	1	7106	2147483647	127	127	0
+call	sound	start	none	117	1	12
+clock	7107
+director	start	82	12	117	1	7107	2147483647	127	127	0
+call	sound	start	none	118	7	13
+clock	7108
+director	start	81	13	118	7	7108	2147483647	127	127	0
+call	sound	start	none	119	1	14
+clock	7109
+director	start	80	14	119	1	7109	2147483647	127	127	0
+call	sound	start	none	120	1	15
+clock	7110
+director	start	79	15	120	1	7110	2147483647	127	127	0
+call	sound	start	none	121	1	16
+clock	7111
+director	start	78	16	121	1	7111	2147483647	127	127	0
+call	sound	start	none	122	1	17
+clock	7112
+director	start	76	17	122	1	7112	2147483647	127	127	0
+call	sound	start	none	123	1	18
+clock	7113
+director	start	75	18	123	1	7113	2147483647	127	127	0
+call	sound	start	none	124	1	19
+clock	7114
+director	start	74	19	124	1	7114	2147483647	127	127	0
+call	sound	start	none	125	1	20
+clock	7115
+director	start	73	20	125	1	7115	2147483647	127	127	0
+call	sound	start	none	126	1	21
+clock	7116
+director	start	72	21	126	1	7116	2147483647	127	127	0
+call	sound	start	none	127	7	22
+clock	7117
+director	start	71	22	127	7	7117	2147483647	127	127	0
+call	sound	start	none	128	1	23
+clock	7118
+director	start	70	23	128	1	7118	2147483647	127	127	0
+call	sound	start	none	129	1	24
+clock	7119
+director	start	69	24	129	1	7119	2147483647	127	127	0
+call	sound	start	none	10	1	1
+clock	7200
+director	start	67	1	10	1	7200	2147483647	127	127	0
+call	sound	start	none	129	1	2
+director	start	69	2	129	1	7200	2147483647	127	127	0
+call	sound	respatialize	0	42480000	42480000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	0	34	105	1	7095	2147483647	18	108	0
+director	respatialize	1	33	104	1	7094	2147483647	18	108	0
+director	respatialize	2	32	103	1	7093	2147483647	18	108	0
+director	respatialize	3	31	102	1	7092	2147483647	18	108	0
+director	respatialize	4	30	101	1	7091	2147483647	18	108	0
+director	respatialize	5	29	100	7	7090	2147483647	18	108	0
+director	respatialize	6	28	99	1	7089	2147483647	18	108	0
+director	respatialize	7	27	98	1	7088	2147483647	18	108	0
+director	respatialize	8	26	97	1	7087	2147483647	18	108	0
+director	respatialize	9	25	96	1	7086	2147483647	18	108	0
+director	respatialize	10	24	95	1	7085	2147483647	18	108	0
+director	respatialize	11	23	94	1	7084	2147483647	18	108	0
+director	respatialize	12	22	93	1	7083	2147483647	18	108	0
+director	respatialize	13	21	92	1	7082	2147483647	18	108	0
+director	respatialize	14	20	91	7	7081	2147483647	18	108	0
+director	respatialize	15	19	90	1	7080	2147483647	18	108	0
+director	respatialize	16	18	89	1	7079	2147483647	18	108	0
+director	respatialize	17	17	88	1	7078	2147483647	18	108	0
+director	respatialize	18	16	87	1	7077	2147483647	18	108	0
+director	respatialize	19	15	86	1	7076	2147483647	18	108	0
+director	respatialize	20	14	85	1	7075	2147483647	18	108	0
+director	respatialize	21	13	84	1	7074	2147483647	18	108	0
+director	respatialize	22	12	83	1	7073	2147483647	18	108	0
+director	respatialize	23	11	82	7	7072	2147483647	18	108	0
+director	respatialize	24	10	81	1	7071	2147483647	18	108	0
+director	respatialize	25	9	80	1	7070	2147483647	18	108	0
+director	respatialize	26	8	79	1	7069	2147483647	18	108	0
+director	respatialize	27	7	78	1	7068	2147483647	18	108	0
+director	respatialize	28	40	77	1	7067	2147483647	18	108	0
+director	respatialize	29	39	76	1	7066	2147483647	18	108	0
+director	respatialize	30	38	75	1	7065	2147483647	18	108	0
+director	respatialize	31	37	74	1	7064	2147483647	18	108	0
+director	respatialize	32	36	73	7	7063	2147483647	18	108	0
+director	respatialize	33	35	72	1	7062	2147483647	18	108	0
+director	respatialize	34	34	71	1	7061	2147483647	18	108	0
+director	respatialize	35	33	70	1	7060	2147483647	18	108	0
+director	respatialize	36	32	69	1	7059	2147483647	18	108	0
+director	respatialize	37	31	68	1	7058	2147483647	18	108	0
+director	respatialize	38	30	67	1	7057	2147483647	18	108	0
+director	respatialize	39	29	66	1	7056	2147483647	18	108	0
+director	respatialize	40	28	65	1	7055	2147483647	18	108	0
+director	respatialize	41	27	64	7	7054	2147483647	18	108	0
+director	respatialize	42	26	63	1	7053	2147483647	18	108	0
+director	respatialize	43	25	62	1	7052	2147483647	18	108	0
+director	respatialize	44	24	61	1	7051	2147483647	18	108	0
+director	respatialize	45	23	60	1	7050	2147483647	18	108	0
+director	respatialize	46	22	59	1	7049	2147483647	18	108	0
+director	respatialize	47	21	58	1	7048	2147483647	18	108	0
+director	respatialize	48	20	57	1	7047	2147483647	18	108	0
+director	respatialize	49	19	56	1	7046	2147483647	18	108	0
+director	respatialize	50	18	55	7	7045	2147483647	18	108	0
+director	respatialize	51	17	54	1	7044	2147483647	18	108	0
+director	respatialize	52	16	53	1	7043	2147483647	18	108	0
+director	respatialize	53	15	52	1	7042	2147483647	18	108	0
+director	respatialize	54	14	51	1	7041	2147483647	18	108	0
+director	respatialize	55	13	50	1	7040	2147483647	18	108	0
+director	respatialize	56	12	49	1	7039	2147483647	18	108	0
+director	respatialize	57	11	48	1	7038	2147483647	18	108	0
+director	respatialize	58	10	47	1	7037	2147483647	18	108	0
+director	respatialize	59	9	46	7	7036	2147483647	18	108	0
+director	respatialize	60	8	45	1	7035	2147483647	18	108	0
+director	respatialize	61	7	44	1	7034	2147483647	18	108	0
+director	respatialize	62	40	43	1	7033	2147483647	18	108	0
+director	respatialize	63	39	42	1	7032	2147483647	18	108	0
+director	respatialize	64	38	41	1	7031	2147483647	18	108	0
+director	respatialize	65	37	40	1	7030	2147483647	18	108	0
+director	respatialize	66	36	39	1	7029	2147483647	18	108	0
+director	respatialize	67	1	10	1	7200	2147483647	18	108	0
+director	respatialize	68	34	37	7	7027	2147483647	18	108	0
+director	respatialize	69	2	129	1	7200	2147483647	18	108	0
+director	respatialize	70	23	128	1	7118	2147483647	18	108	0
+director	respatialize	71	22	127	7	7117	2147483647	18	108	0
+director	respatialize	72	21	126	1	7116	2147483647	18	108	0
+director	respatialize	73	20	125	1	7115	2147483647	18	108	0
+director	respatialize	74	19	124	1	7114	2147483647	18	108	0
+director	respatialize	75	18	123	1	7113	2147483647	18	108	0
+director	respatialize	76	17	122	1	7112	2147483647	18	108	0
+director	respatialize	77	25	28	7	7018	2147483647	18	108	0
+director	respatialize	78	16	121	1	7111	2147483647	18	108	0
+director	respatialize	79	15	120	1	7110	2147483647	18	108	0
+director	respatialize	80	14	119	1	7109	2147483647	18	108	0
+director	respatialize	81	13	118	7	7108	2147483647	18	108	0
+director	respatialize	82	12	117	1	7107	2147483647	18	108	0
+director	respatialize	83	11	116	1	7106	2147483647	18	108	0
+director	respatialize	84	10	115	1	7105	2147483647	18	108	0
+director	respatialize	85	9	114	1	7104	2147483647	18	108	0
+director	respatialize	86	16	19	7	7009	2147483647	18	108	0
+director	respatialize	87	8	113	1	7103	2147483647	18	108	0
+director	respatialize	88	7	112	1	7102	2147483647	18	108	0
+director	respatialize	89	40	111	1	7101	2147483647	18	108	0
+director	respatialize	90	39	110	1	7100	2147483647	18	108	0
+director	respatialize	91	38	109	7	7099	2147483647	18	108	0
+director	respatialize	92	37	108	1	7098	2147483647	18	108	0
+director	respatialize	93	36	107	1	7097	2147483647	18	108	0
+director	respatialize	94	35	106	1	7096	2147483647	18	108	0
+director	respatialize	95	7	10	7	7000	2147483647	18	108	0
+director	respatialize	loops	0
+call	sound	stopall
+director	stopall	0	free
+director	stopall	1	free
+director	stopall	2	free
+director	stopall	3	free
+director	stopall	4	free
+director	stopall	5	free
+director	stopall	6	free
+director	stopall	7	free
+director	stopall	8	free
+director	stopall	9	free
+director	stopall	10	free
+director	stopall	11	free
+director	stopall	12	free
+director	stopall	13	free
+director	stopall	14	free
+director	stopall	15	free
+director	stopall	16	free
+director	stopall	17	free
+director	stopall	18	free
+director	stopall	19	free
+director	stopall	20	free
+director	stopall	21	free
+director	stopall	22	free
+director	stopall	23	free
+director	stopall	24	free
+director	stopall	25	free
+director	stopall	26	free
+director	stopall	27	free
+director	stopall	28	free
+director	stopall	29	free
+director	stopall	30	free
+director	stopall	31	free
+director	stopall	32	free
+director	stopall	33	free
+director	stopall	34	free
+director	stopall	35	free
+director	stopall	36	free
+director	stopall	37	free
+director	stopall	38	free
+director	stopall	39	free
+director	stopall	40	free
+director	stopall	41	free
+director	stopall	42	free
+director	stopall	43	free
+director	stopall	44	free
+director	stopall	45	free
+director	stopall	46	free
+director	stopall	47	free
+director	stopall	48	free
+director	stopall	49	free
+director	stopall	50	free
+director	stopall	51	free
+director	stopall	52	free
+director	stopall	53	free
+director	stopall	54	free
+director	stopall	55	free
+director	stopall	56	free
+director	stopall	57	free
+director	stopall	58	free
+director	stopall	59	free
+director	stopall	60	free
+director	stopall	61	free
+director	stopall	62	free
+director	stopall	63	free
+director	stopall	64	free
+director	stopall	65	free
+director	stopall	66	free
+director	stopall	67	free
+director	stopall	68	free
+director	stopall	69	free
+director	stopall	70	free
+director	stopall	71	free
+director	stopall	72	free
+director	stopall	73	free
+director	stopall	74	free
+director	stopall	75	free
+director	stopall	76	free
+director	stopall	77	free
+director	stopall	78	free
+director	stopall	79	free
+director	stopall	80	free
+director	stopall	81	free
+director	stopall	82	free
+director	stopall	83	free
+director	stopall	84	free
+director	stopall	85	free
+director	stopall	86	free
+director	stopall	87	free
+director	stopall	88	free
+director	stopall	89	free
+director	stopall	90	free
+director	stopall	91	free
+director	stopall	92	free
+director	stopall	93	free
+director	stopall	94	free
+director	stopall	95	free
+call	sound	startlocal	7	0
+clock	8000
+director	startlocal	95	7	0	0	8000	2147483647	127	127	0
+call	sound	startlocal	8	1
+clock	8001
+director	startlocal	94	8	0	1	8001	2147483647	127	127	0
+call	sound	startlocal	9	2
+clock	8002
+director	startlocal	93	9	0	2	8002	2147483647	127	127	0
+call	sound	startlocal	10	3
+clock	8003
+director	startlocal	92	10	0	3	8003	2147483647	127	127	0
+call	sound	startlocal	11	4
+clock	8004
+director	startlocal	91	11	0	4	8004	2147483647	127	127	0
+call	sound	startlocal	12	5
+clock	8005
+director	startlocal	90	12	0	5	8005	2147483647	127	127	0
+call	sound	startlocal	13	6
+clock	8006
+director	startlocal	89	13	0	6	8006	2147483647	127	127	0
+call	sound	startlocal	14	7
+clock	8007
+director	startlocal	88	14	0	7	8007	2147483647	127	127	0
+call	sound	startlocal	15	0
+clock	8008
+director	startlocal	87	15	0	0	8008	2147483647	127	127	0
+call	sound	startlocal	16	1
+clock	8009
+director	startlocal	86	16	0	1	8009	2147483647	127	127	0
+call	sound	startlocal	17	2
+clock	8010
+director	startlocal	85	17	0	2	8010	2147483647	127	127	0
+call	sound	startlocal	18	3
+clock	8011
+director	startlocal	84	18	0	3	8011	2147483647	127	127	0
+call	sound	startlocal	19	4
+clock	8012
+director	startlocal	83	19	0	4	8012	2147483647	127	127	0
+call	sound	startlocal	20	5
+clock	8013
+director	startlocal	82	20	0	5	8013	2147483647	127	127	0
+call	sound	startlocal	21	6
+clock	8014
+director	startlocal	81	21	0	6	8014	2147483647	127	127	0
+call	sound	startlocal	22	7
+clock	8015
+director	startlocal	80	22	0	7	8015	2147483647	127	127	0
+call	sound	startlocal	23	0
+clock	8016
+director	startlocal	79	23	0	0	8016	2147483647	127	127	0
+call	sound	startlocal	24	1
+clock	8017
+director	startlocal	78	24	0	1	8017	2147483647	127	127	0
+call	sound	startlocal	25	2
+clock	8018
+director	startlocal	77	25	0	2	8018	2147483647	127	127	0
+call	sound	startlocal	26	3
+clock	8019
+director	startlocal	76	26	0	3	8019	2147483647	127	127	0
+call	sound	startlocal	27	4
+clock	8020
+director	startlocal	75	27	0	4	8020	2147483647	127	127	0
+call	sound	startlocal	28	5
+clock	8021
+director	startlocal	74	28	0	5	8021	2147483647	127	127	0
+call	sound	startlocal	29	6
+clock	8022
+director	startlocal	73	29	0	6	8022	2147483647	127	127	0
+call	sound	startlocal	30	7
+clock	8023
+director	startlocal	72	30	0	7	8023	2147483647	127	127	0
+call	sound	startlocal	31	0
+clock	8024
+director	startlocal	71	31	0	0	8024	2147483647	127	127	0
+call	sound	startlocal	32	1
+clock	8025
+director	startlocal	70	32	0	1	8025	2147483647	127	127	0
+call	sound	startlocal	33	2
+clock	8026
+director	startlocal	69	33	0	2	8026	2147483647	127	127	0
+call	sound	startlocal	34	3
+clock	8027
+director	startlocal	68	34	0	3	8027	2147483647	127	127	0
+call	sound	startlocal	35	4
+clock	8028
+director	startlocal	67	35	0	4	8028	2147483647	127	127	0
+call	sound	startlocal	36	5
+clock	8029
+director	startlocal	66	36	0	5	8029	2147483647	127	127	0
+call	sound	startlocal	37	6
+clock	8030
+director	startlocal	65	37	0	6	8030	2147483647	127	127	0
+call	sound	startlocal	38	7
+clock	8031
+director	startlocal	64	38	0	7	8031	2147483647	127	127	0
+call	sound	startlocal	39	0
+clock	8032
+director	startlocal	63	39	0	0	8032	2147483647	127	127	0
+call	sound	startlocal	40	1
+clock	8033
+director	startlocal	62	40	0	1	8033	2147483647	127	127	0
+call	sound	startlocal	7	2
+clock	8034
+director	startlocal	61	7	0	2	8034	2147483647	127	127	0
+call	sound	startlocal	8	3
+clock	8035
+call	sound	startlocal	9	4
+clock	8036
+director	startlocal	60	9	0	4	8036	2147483647	127	127	0
+call	sound	startlocal	10	5
+clock	8037
+call	sound	startlocal	11	6
+clock	8038
+director	startlocal	59	11	0	6	8038	2147483647	127	127	0
+call	sound	startlocal	12	7
+clock	8039
+call	sound	startlocal	13	0
+clock	8040
+director	startlocal	58	13	0	0	8040	2147483647	127	127	0
+call	sound	startlocal	14	1
+clock	8041
+call	sound	startlocal	15	2
+clock	8042
+director	startlocal	57	15	0	2	8042	2147483647	127	127	0
+call	sound	startlocal	16	3
+clock	8043
+call	sound	startlocal	17	4
+clock	8044
+director	startlocal	56	17	0	4	8044	2147483647	127	127	0
+call	sound	startlocal	18	5
+clock	8045
+call	sound	startlocal	19	6
+clock	8046
+director	startlocal	55	19	0	6	8046	2147483647	127	127	0
+call	sound	startlocal	20	7
+clock	8047
+call	sound	startlocal	21	0
+clock	8048
+director	startlocal	54	21	0	0	8048	2147483647	127	127	0
+call	sound	startlocal	22	1
+clock	8049
+call	sound	startlocal	23	2
+clock	8050
+director	startlocal	53	23	0	2	8050	2147483647	127	127	0
+call	sound	startlocal	24	3
+clock	8051
+call	sound	startlocal	25	4
+clock	8052
+director	startlocal	52	25	0	4	8052	2147483647	127	127	0
+call	sound	startlocal	26	5
+clock	8053
+call	sound	startlocal	27	6
+clock	8054
+director	startlocal	51	27	0	6	8054	2147483647	127	127	0
+call	sound	startlocal	28	7
+clock	8055
+call	sound	startlocal	29	0
+clock	8056
+director	startlocal	50	29	0	0	8056	2147483647	127	127	0
+call	sound	startlocal	30	1
+clock	8057
+call	sound	startlocal	31	2
+clock	8058
+director	startlocal	49	31	0	2	8058	2147483647	127	127	0
+call	sound	startlocal	32	3
+clock	8059
+call	sound	startlocal	33	4
+clock	8060
+director	startlocal	48	33	0	4	8060	2147483647	127	127	0
+call	sound	startlocal	34	5
+clock	8061
+call	sound	startlocal	35	6
+clock	8062
+director	startlocal	47	35	0	6	8062	2147483647	127	127	0
+call	sound	startlocal	36	7
+clock	8063
+call	sound	startlocal	37	0
+clock	8064
+director	startlocal	46	37	0	0	8064	2147483647	127	127	0
+call	sound	startlocal	38	1
+clock	8065
+call	sound	startlocal	39	2
+clock	8066
+director	startlocal	45	39	0	2	8066	2147483647	127	127	0
+call	sound	startlocal	40	3
+clock	8067
+call	sound	startlocal	7	4
+clock	8068
+director	startlocal	44	7	0	4	8068	2147483647	127	127	0
+call	sound	startlocal	8	5
+clock	8069
+director	startlocal	43	8	0	5	8069	2147483647	127	127	0
+call	sound	startlocal	9	6
+clock	8070
+call	sound	startlocal	10	7
+clock	8071
+director	startlocal	42	10	0	7	8071	2147483647	127	127	0
+call	sound	startlocal	11	0
+clock	8072
+director	startlocal	41	11	0	0	8072	2147483647	127	127	0
+call	sound	startlocal	12	1
+clock	8073
+director	startlocal	40	12	0	1	8073	2147483647	127	127	0
+call	sound	startlocal	13	2
+clock	8074
+call	sound	startlocal	14	3
+clock	8075
+director	startlocal	39	14	0	3	8075	2147483647	127	127	0
+call	sound	startlocal	15	4
+clock	8076
+director	startlocal	38	15	0	4	8076	2147483647	127	127	0
+call	sound	startlocal	16	5
+clock	8077
+director	startlocal	37	16	0	5	8077	2147483647	127	127	0
+call	sound	startlocal	17	6
+clock	8078
+call	sound	startlocal	18	7
+clock	8079
+director	startlocal	36	18	0	7	8079	2147483647	127	127	0
+call	sound	startlocal	19	0
+clock	8080
+director	startlocal	35	19	0	0	8080	2147483647	127	127	0
+call	sound	startlocal	20	1
+clock	8081
+director	startlocal	34	20	0	1	8081	2147483647	127	127	0
+call	sound	startlocal	21	2
+clock	8082
+call	sound	startlocal	22	3
+clock	8083
+director	startlocal	33	22	0	3	8083	2147483647	127	127	0
+call	sound	startlocal	23	4
+clock	8084
+director	startlocal	32	23	0	4	8084	2147483647	127	127	0
+call	sound	startlocal	24	5
+clock	8085
+director	startlocal	31	24	0	5	8085	2147483647	127	127	0
+call	sound	startlocal	25	6
+clock	8086
+call	sound	startlocal	26	7
+clock	8087
+director	startlocal	30	26	0	7	8087	2147483647	127	127	0
+call	sound	startlocal	27	0
+clock	8088
+director	startlocal	29	27	0	0	8088	2147483647	127	127	0
+call	sound	startlocal	28	1
+clock	8089
+director	startlocal	28	28	0	1	8089	2147483647	127	127	0
+call	sound	startlocal	29	2
+clock	8090
+call	sound	startlocal	30	3
+clock	8091
+director	startlocal	27	30	0	3	8091	2147483647	127	127	0
+call	sound	startlocal	31	4
+clock	8092
+director	startlocal	26	31	0	4	8092	2147483647	127	127	0
+call	sound	startlocal	32	5
+clock	8093
+director	startlocal	25	32	0	5	8093	2147483647	127	127	0
+call	sound	startlocal	33	6
+clock	8094
+call	sound	startlocal	34	7
+clock	8095
+director	startlocal	24	34	0	7	8095	2147483647	127	127	0
+call	sound	startlocal	35	0
+clock	8096
+director	startlocal	23	35	0	0	8096	2147483647	127	127	0
+call	sound	startlocal	36	1
+clock	8097
+director	startlocal	22	36	0	1	8097	2147483647	127	127	0
+call	sound	startlocal	37	2
+clock	8098
+call	sound	startlocal	38	3
+clock	8099
+director	startlocal	21	38	0	3	8099	2147483647	127	127	0
+call	sound	startlocal	39	4
+clock	8100
+director	startlocal	20	39	0	4	8100	2147483647	127	127	0
+call	sound	startlocal	40	5
+clock	8101
+director	startlocal	19	40	0	5	8101	2147483647	127	127	0
+call	sound	startlocal	7	6
+clock	8102
+call	sound	startlocal	8	7
+clock	8103
+director	startlocal	18	8	0	7	8103	2147483647	127	127	0
+call	sound	startlocal	9	0
+clock	8104
+director	startlocal	17	9	0	0	8104	2147483647	127	127	0
+call	sound	startlocal	10	1
+clock	8105
+call	sound	startlocal	11	2
+clock	8106
+director	startlocal	16	11	0	2	8106	2147483647	127	127	0
+call	sound	startlocal	12	3
+clock	8107
+call	sound	startlocal	13	4
+clock	8108
+director	startlocal	15	13	0	4	8108	2147483647	127	127	0
+call	sound	startlocal	14	5
+clock	8109
+director	startlocal	14	14	0	5	8109	2147483647	127	127	0
+call	sound	startlocal	15	6
+clock	8110
+call	sound	startlocal	16	7
+clock	8111
+director	startlocal	13	16	0	7	8111	2147483647	127	127	0
+call	sound	startlocal	17	0
+clock	8112
+director	startlocal	12	17	0	0	8112	2147483647	127	127	0
+call	sound	startlocal	18	1
+clock	8113
+call	sound	startlocal	19	2
+clock	8114
+director	startlocal	11	19	0	2	8114	2147483647	127	127	0
+call	sound	startlocal	20	3
+clock	8115
+call	sound	startlocal	21	4
+clock	8116
+director	startlocal	10	21	0	4	8116	2147483647	127	127	0
+call	sound	startlocal	22	5
+clock	8117
+director	startlocal	9	22	0	5	8117	2147483647	127	127	0
+call	sound	startlocal	23	6
+clock	8118
+call	sound	startlocal	24	7
+clock	8119
+director	startlocal	8	24	0	7	8119	2147483647	127	127	0
+call	sound	startlocal	25	0
+clock	8120
+director	startlocal	7	25	0	0	8120	2147483647	127	127	0
+call	sound	startlocal	26	1
+clock	8121
+call	sound	startlocal	27	2
+clock	8122
+director	startlocal	6	27	0	2	8122	2147483647	127	127	0
+call	sound	startlocal	28	3
+clock	8123
+call	sound	startlocal	29	4
+clock	8124
+director	startlocal	5	29	0	4	8124	2147483647	127	127	0
+call	sound	startlocal	30	5
+clock	8125
+director	startlocal	4	30	0	5	8125	2147483647	127	127	0
+call	sound	startlocal	31	6
+clock	8126
+call	sound	startlocal	32	7
+clock	8127
+director	startlocal	3	32	0	7	8127	2147483647	127	127	0
+call	sound	startlocal	33	0
+clock	8128
+director	startlocal	2	33	0	0	8128	2147483647	127	127	0
+call	sound	startlocal	34	1
+clock	8129
+call	sound	startlocal	35	2
+clock	8130
+director	startlocal	1	35	0	2	8130	2147483647	127	127	0
+call	sound	startlocal	36	3
+clock	8131
+call	sound	startlocal	37	4
+clock	8132
+director	startlocal	0	37	0	4	8132	2147483647	127	127	0
+call	sound	startlocal	38	5
+clock	8133
+director	startlocal	0	38	0	5	8133	2147483647	127	127	0
+call	sound	startlocal	39	6
+clock	8134
+call	sound	startlocal	40	7
+clock	8135
+director	startlocal	0	40	0	7	8135	2147483647	127	127	0
+call	sound	startlocal	7	0
+clock	8136
+director	startlocal	0	7	0	0	8136	2147483647	127	127	0
+call	sound	startlocal	8	1
+clock	8137
+call	sound	startlocal	9	2
+clock	8138
+director	startlocal	0	9	0	2	8138	2147483647	127	127	0
+call	sound	startlocal	10	3
+clock	8139
+director	startlocal	0	10	0	3	8139	2147483647	127	127	0
+call	sound	startlocal	11	4
+clock	8140
+call	sound	startlocal	12	5
+clock	8141
+director	startlocal	0	12	0	5	8141	2147483647	127	127	0
+call	sound	startlocal	13	6
+clock	8142
+director	startlocal	0	13	0	6	8142	2147483647	127	127	0
+call	sound	startlocal	14	7
+clock	8143
+call	sound	startlocal	15	0
+clock	8144
+director	startlocal	0	15	0	0	8144	2147483647	127	127	0
+call	sound	startlocal	16	1
+clock	8145
+director	startlocal	0	16	0	1	8145	2147483647	127	127	0
+call	sound	startlocal	17	2
+clock	8146
+call	sound	startlocal	18	3
+clock	8147
+director	startlocal	0	18	0	3	8147	2147483647	127	127	0
+call	sound	startlocal	19	4
+clock	8148
+director	startlocal	0	19	0	4	8148	2147483647	127	127	0
+call	sound	startlocal	20	5
+clock	8149
+director	startlocal	0	20	0	5	8149	2147483647	127	127	0
+call	sound	start	none	50	1	2
+clock	8200
+director	start	0	2	50	1	8200	2147483647	127	127	0
+call	sound	respatialize	3	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	0	2	50	1	8200	2147483647	63	63	0
+director	respatialize	1	35	0	2	8130	2147483647	63	63	0
+director	respatialize	2	33	0	0	8128	2147483647	63	63	0
+director	respatialize	3	32	0	7	8127	2147483647	63	63	0
+director	respatialize	4	30	0	5	8125	2147483647	63	63	0
+director	respatialize	5	29	0	4	8124	2147483647	63	63	0
+director	respatialize	6	27	0	2	8122	2147483647	63	63	0
+director	respatialize	7	25	0	0	8120	2147483647	63	63	0
+director	respatialize	8	24	0	7	8119	2147483647	63	63	0
+director	respatialize	9	22	0	5	8117	2147483647	63	63	0
+director	respatialize	10	21	0	4	8116	2147483647	63	63	0
+director	respatialize	11	19	0	2	8114	2147483647	63	63	0
+director	respatialize	12	17	0	0	8112	2147483647	63	63	0
+director	respatialize	13	16	0	7	8111	2147483647	63	63	0
+director	respatialize	14	14	0	5	8109	2147483647	63	63	0
+director	respatialize	15	13	0	4	8108	2147483647	63	63	0
+director	respatialize	16	11	0	2	8106	2147483647	63	63	0
+director	respatialize	17	9	0	0	8104	2147483647	63	63	0
+director	respatialize	18	8	0	7	8103	2147483647	63	63	0
+director	respatialize	19	40	0	5	8101	2147483647	63	63	0
+director	respatialize	20	39	0	4	8100	2147483647	63	63	0
+director	respatialize	21	38	0	3	8099	2147483647	63	63	0
+director	respatialize	22	36	0	1	8097	2147483647	63	63	0
+director	respatialize	23	35	0	0	8096	2147483647	63	63	0
+director	respatialize	24	34	0	7	8095	2147483647	63	63	0
+director	respatialize	25	32	0	5	8093	2147483647	63	63	0
+director	respatialize	26	31	0	4	8092	2147483647	63	63	0
+director	respatialize	27	30	0	3	8091	2147483647	63	63	0
+director	respatialize	28	28	0	1	8089	2147483647	63	63	0
+director	respatialize	29	27	0	0	8088	2147483647	63	63	0
+director	respatialize	30	26	0	7	8087	2147483647	63	63	0
+director	respatialize	31	24	0	5	8085	2147483647	63	63	0
+director	respatialize	32	23	0	4	8084	2147483647	63	63	0
+director	respatialize	33	22	0	3	8083	2147483647	63	63	0
+director	respatialize	34	20	0	1	8081	2147483647	63	63	0
+director	respatialize	35	19	0	0	8080	2147483647	63	63	0
+director	respatialize	36	18	0	7	8079	2147483647	63	63	0
+director	respatialize	37	16	0	5	8077	2147483647	63	63	0
+director	respatialize	38	15	0	4	8076	2147483647	63	63	0
+director	respatialize	39	14	0	3	8075	2147483647	63	63	0
+director	respatialize	40	12	0	1	8073	2147483647	63	63	0
+director	respatialize	41	11	0	0	8072	2147483647	63	63	0
+director	respatialize	42	10	0	7	8071	2147483647	63	63	0
+director	respatialize	43	8	0	5	8069	2147483647	63	63	0
+director	respatialize	44	7	0	4	8068	2147483647	63	63	0
+director	respatialize	45	39	0	2	8066	2147483647	63	63	0
+director	respatialize	46	37	0	0	8064	2147483647	63	63	0
+director	respatialize	47	35	0	6	8062	2147483647	63	63	0
+director	respatialize	48	33	0	4	8060	2147483647	63	63	0
+director	respatialize	49	31	0	2	8058	2147483647	63	63	0
+director	respatialize	50	29	0	0	8056	2147483647	63	63	0
+director	respatialize	51	27	0	6	8054	2147483647	63	63	0
+director	respatialize	52	25	0	4	8052	2147483647	63	63	0
+director	respatialize	53	23	0	2	8050	2147483647	63	63	0
+director	respatialize	54	21	0	0	8048	2147483647	63	63	0
+director	respatialize	55	19	0	6	8046	2147483647	63	63	0
+director	respatialize	56	17	0	4	8044	2147483647	63	63	0
+director	respatialize	57	15	0	2	8042	2147483647	63	63	0
+director	respatialize	58	13	0	0	8040	2147483647	63	63	0
+director	respatialize	59	11	0	6	8038	2147483647	63	63	0
+director	respatialize	60	9	0	4	8036	2147483647	63	63	0
+director	respatialize	61	7	0	2	8034	2147483647	63	63	0
+director	respatialize	62	40	0	1	8033	2147483647	63	63	0
+director	respatialize	63	39	0	0	8032	2147483647	63	63	0
+director	respatialize	64	38	0	7	8031	2147483647	63	63	0
+director	respatialize	65	37	0	6	8030	2147483647	63	63	0
+director	respatialize	66	36	0	5	8029	2147483647	63	63	0
+director	respatialize	67	35	0	4	8028	2147483647	63	63	0
+director	respatialize	68	34	0	3	8027	2147483647	63	63	0
+director	respatialize	69	33	0	2	8026	2147483647	63	63	0
+director	respatialize	70	32	0	1	8025	2147483647	63	63	0
+director	respatialize	71	31	0	0	8024	2147483647	63	63	0
+director	respatialize	72	30	0	7	8023	2147483647	63	63	0
+director	respatialize	73	29	0	6	8022	2147483647	63	63	0
+director	respatialize	74	28	0	5	8021	2147483647	63	63	0
+director	respatialize	75	27	0	4	8020	2147483647	63	63	0
+director	respatialize	76	26	0	3	8019	2147483647	63	63	0
+director	respatialize	77	25	0	2	8018	2147483647	63	63	0
+director	respatialize	78	24	0	1	8017	2147483647	63	63	0
+director	respatialize	79	23	0	0	8016	2147483647	63	63	0
+director	respatialize	80	22	0	7	8015	2147483647	63	63	0
+director	respatialize	81	21	0	6	8014	2147483647	63	63	0
+director	respatialize	82	20	0	5	8013	2147483647	63	63	0
+director	respatialize	83	19	0	4	8012	2147483647	63	63	0
+director	respatialize	84	18	0	3	8011	2147483647	63	63	0
+director	respatialize	85	17	0	2	8010	2147483647	63	63	0
+director	respatialize	86	16	0	1	8009	2147483647	63	63	0
+director	respatialize	87	15	0	0	8008	2147483647	63	63	0
+director	respatialize	88	14	0	7	8007	2147483647	63	63	0
+director	respatialize	89	13	0	6	8006	2147483647	63	63	0
+director	respatialize	90	12	0	5	8005	2147483647	63	63	0
+director	respatialize	91	11	0	4	8004	2147483647	63	63	0
+director	respatialize	92	10	0	3	8003	2147483647	63	63	0
+director	respatialize	93	9	0	2	8002	2147483647	63	63	0
+director	respatialize	94	8	0	1	8001	2147483647	63	63	0
+director	respatialize	95	7	0	0	8000	2147483647	63	63	0
+director	respatialize	loops	0
+call	sound	stopall
+director	stopall	0	free
+director	stopall	1	free
+director	stopall	2	free
+director	stopall	3	free
+director	stopall	4	free
+director	stopall	5	free
+director	stopall	6	free
+director	stopall	7	free
+director	stopall	8	free
+director	stopall	9	free
+director	stopall	10	free
+director	stopall	11	free
+director	stopall	12	free
+director	stopall	13	free
+director	stopall	14	free
+director	stopall	15	free
+director	stopall	16	free
+director	stopall	17	free
+director	stopall	18	free
+director	stopall	19	free
+director	stopall	20	free
+director	stopall	21	free
+director	stopall	22	free
+director	stopall	23	free
+director	stopall	24	free
+director	stopall	25	free
+director	stopall	26	free
+director	stopall	27	free
+director	stopall	28	free
+director	stopall	29	free
+director	stopall	30	free
+director	stopall	31	free
+director	stopall	32	free
+director	stopall	33	free
+director	stopall	34	free
+director	stopall	35	free
+director	stopall	36	free
+director	stopall	37	free
+director	stopall	38	free
+director	stopall	39	free
+director	stopall	40	free
+director	stopall	41	free
+director	stopall	42	free
+director	stopall	43	free
+director	stopall	44	free
+director	stopall	45	free
+director	stopall	46	free
+director	stopall	47	free
+director	stopall	48	free
+director	stopall	49	free
+director	stopall	50	free
+director	stopall	51	free
+director	stopall	52	free
+director	stopall	53	free
+director	stopall	54	free
+director	stopall	55	free
+director	stopall	56	free
+director	stopall	57	free
+director	stopall	58	free
+director	stopall	59	free
+director	stopall	60	free
+director	stopall	61	free
+director	stopall	62	free
+director	stopall	63	free
+director	stopall	64	free
+director	stopall	65	free
+director	stopall	66	free
+director	stopall	67	free
+director	stopall	68	free
+director	stopall	69	free
+director	stopall	70	free
+director	stopall	71	free
+director	stopall	72	free
+director	stopall	73	free
+director	stopall	74	free
+director	stopall	75	free
+director	stopall	76	free
+director	stopall	77	free
+director	stopall	78	free
+director	stopall	79	free
+director	stopall	80	free
+director	stopall	81	free
+director	stopall	82	free
+director	stopall	83	free
+director	stopall	84	free
+director	stopall	85	free
+director	stopall	86	free
+director	stopall	87	free
+director	stopall	88	free
+director	stopall	89	free
+director	stopall	90	free
+director	stopall	91	free
+director	stopall	92	free
+director	stopall	93	free
+director	stopall	94	free
+director	stopall	95	free
+call	sound	start	none	3	0	7
+clock	8300
+director	start	95	7	3	0	8300	2147483647	127	127	0
+call	sound	start	none	3	1	8
+clock	8301
+director	start	94	8	3	1	8301	2147483647	127	127	0
+call	sound	start	none	3	2	9
+clock	8302
+director	start	93	9	3	2	8302	2147483647	127	127	0
+call	sound	start	none	3	3	10
+clock	8303
+director	start	92	10	3	3	8303	2147483647	127	127	0
+call	sound	start	none	3	4	11
+clock	8304
+director	start	91	11	3	4	8304	2147483647	127	127	0
+call	sound	start	none	3	5	12
+clock	8305
+director	start	90	12	3	5	8305	2147483647	127	127	0
+call	sound	start	none	3	6	13
+clock	8306
+director	start	89	13	3	6	8306	2147483647	127	127	0
+call	sound	start	none	3	7	14
+clock	8307
+director	start	88	14	3	7	8307	2147483647	127	127	0
+call	sound	start	none	3	0	15
+clock	8308
+director	start	87	15	3	0	8308	2147483647	127	127	0
+call	sound	start	none	3	1	16
+clock	8309
+director	start	86	16	3	1	8309	2147483647	127	127	0
+call	sound	start	none	3	2	17
+clock	8310
+director	start	85	17	3	2	8310	2147483647	127	127	0
+call	sound	start	none	3	3	18
+clock	8311
+director	start	84	18	3	3	8311	2147483647	127	127	0
+call	sound	start	none	3	4	19
+clock	8312
+director	start	83	19	3	4	8312	2147483647	127	127	0
+call	sound	start	none	3	5	20
+clock	8313
+director	start	82	20	3	5	8313	2147483647	127	127	0
+call	sound	start	none	3	6	21
+clock	8314
+director	start	81	21	3	6	8314	2147483647	127	127	0
+call	sound	start	none	3	7	22
+clock	8315
+director	start	80	22	3	7	8315	2147483647	127	127	0
+call	sound	start	none	3	0	23
+clock	8316
+director	start	79	23	3	0	8316	2147483647	127	127	0
+call	sound	start	none	3	1	24
+clock	8317
+director	start	78	24	3	1	8317	2147483647	127	127	0
+call	sound	start	none	3	2	25
+clock	8318
+director	start	77	25	3	2	8318	2147483647	127	127	0
+call	sound	start	none	3	3	26
+clock	8319
+director	start	76	26	3	3	8319	2147483647	127	127	0
+call	sound	start	none	3	4	27
+clock	8320
+director	start	75	27	3	4	8320	2147483647	127	127	0
+call	sound	start	none	3	5	28
+clock	8321
+director	start	74	28	3	5	8321	2147483647	127	127	0
+call	sound	start	none	3	6	29
+clock	8322
+director	start	73	29	3	6	8322	2147483647	127	127	0
+call	sound	start	none	3	7	30
+clock	8323
+director	start	72	30	3	7	8323	2147483647	127	127	0
+call	sound	start	none	3	0	31
+clock	8324
+director	start	71	31	3	0	8324	2147483647	127	127	0
+call	sound	start	none	3	1	32
+clock	8325
+director	start	70	32	3	1	8325	2147483647	127	127	0
+call	sound	start	none	3	2	33
+clock	8326
+director	start	69	33	3	2	8326	2147483647	127	127	0
+call	sound	start	none	3	3	34
+clock	8327
+director	start	68	34	3	3	8327	2147483647	127	127	0
+call	sound	start	none	3	4	35
+clock	8328
+director	start	67	35	3	4	8328	2147483647	127	127	0
+call	sound	start	none	3	5	36
+clock	8329
+director	start	66	36	3	5	8329	2147483647	127	127	0
+call	sound	start	none	3	6	37
+clock	8330
+director	start	65	37	3	6	8330	2147483647	127	127	0
+call	sound	start	none	3	7	38
+clock	8331
+director	start	64	38	3	7	8331	2147483647	127	127	0
+call	sound	start	none	3	0	39
+clock	8332
+director	start	63	39	3	0	8332	2147483647	127	127	0
+call	sound	start	none	3	1	40
+clock	8333
+director	start	62	40	3	1	8333	2147483647	127	127	0
+call	sound	start	none	3	2	7
+clock	8334
+director	start	61	7	3	2	8334	2147483647	127	127	0
+call	sound	start	none	3	3	8
+clock	8335
+call	sound	start	none	3	4	9
+clock	8336
+director	start	60	9	3	4	8336	2147483647	127	127	0
+call	sound	start	none	3	5	10
+clock	8337
+call	sound	start	none	3	6	11
+clock	8338
+director	start	59	11	3	6	8338	2147483647	127	127	0
+call	sound	start	none	3	7	12
+clock	8339
+call	sound	start	none	3	0	13
+clock	8340
+director	start	58	13	3	0	8340	2147483647	127	127	0
+call	sound	start	none	3	1	14
+clock	8341
+call	sound	start	none	3	2	15
+clock	8342
+director	start	57	15	3	2	8342	2147483647	127	127	0
+call	sound	start	none	3	3	16
+clock	8343
+call	sound	start	none	3	4	17
+clock	8344
+director	start	56	17	3	4	8344	2147483647	127	127	0
+call	sound	start	none	3	5	18
+clock	8345
+call	sound	start	none	3	6	19
+clock	8346
+director	start	55	19	3	6	8346	2147483647	127	127	0
+call	sound	start	none	3	7	20
+clock	8347
+call	sound	start	none	3	0	21
+clock	8348
+director	start	54	21	3	0	8348	2147483647	127	127	0
+call	sound	start	none	3	1	22
+clock	8349
+call	sound	start	none	3	2	23
+clock	8350
+director	start	53	23	3	2	8350	2147483647	127	127	0
+call	sound	start	none	3	3	24
+clock	8351
+call	sound	start	none	3	4	25
+clock	8352
+director	start	52	25	3	4	8352	2147483647	127	127	0
+call	sound	start	none	3	5	26
+clock	8353
+call	sound	start	none	3	6	27
+clock	8354
+director	start	51	27	3	6	8354	2147483647	127	127	0
+call	sound	start	none	3	7	28
+clock	8355
+call	sound	start	none	3	0	29
+clock	8356
+director	start	50	29	3	0	8356	2147483647	127	127	0
+call	sound	start	none	3	1	30
+clock	8357
+call	sound	start	none	3	2	31
+clock	8358
+director	start	49	31	3	2	8358	2147483647	127	127	0
+call	sound	start	none	3	3	32
+clock	8359
+call	sound	start	none	3	4	33
+clock	8360
+director	start	48	33	3	4	8360	2147483647	127	127	0
+call	sound	start	none	3	5	34
+clock	8361
+call	sound	start	none	3	6	35
+clock	8362
+director	start	47	35	3	6	8362	2147483647	127	127	0
+call	sound	start	none	3	7	36
+clock	8363
+call	sound	start	none	3	0	37
+clock	8364
+director	start	46	37	3	0	8364	2147483647	127	127	0
+call	sound	start	none	3	1	38
+clock	8365
+call	sound	start	none	3	2	39
+clock	8366
+director	start	45	39	3	2	8366	2147483647	127	127	0
+call	sound	start	none	3	3	40
+clock	8367
+call	sound	start	none	3	4	7
+clock	8368
+director	start	44	7	3	4	8368	2147483647	127	127	0
+call	sound	start	none	3	5	8
+clock	8369
+director	start	43	8	3	5	8369	2147483647	127	127	0
+call	sound	start	none	3	6	9
+clock	8370
+call	sound	start	none	3	7	10
+clock	8371
+director	start	42	10	3	7	8371	2147483647	127	127	0
+call	sound	start	none	3	0	11
+clock	8372
+director	start	41	11	3	0	8372	2147483647	127	127	0
+call	sound	start	none	3	1	12
+clock	8373
+director	start	40	12	3	1	8373	2147483647	127	127	0
+call	sound	start	none	3	2	13
+clock	8374
+call	sound	start	none	3	3	14
+clock	8375
+director	start	39	14	3	3	8375	2147483647	127	127	0
+call	sound	start	none	3	4	15
+clock	8376
+director	start	38	15	3	4	8376	2147483647	127	127	0
+call	sound	start	none	3	5	16
+clock	8377
+director	start	37	16	3	5	8377	2147483647	127	127	0
+call	sound	start	none	3	6	17
+clock	8378
+call	sound	start	none	3	7	18
+clock	8379
+director	start	36	18	3	7	8379	2147483647	127	127	0
+call	sound	start	none	3	0	19
+clock	8380
+director	start	35	19	3	0	8380	2147483647	127	127	0
+call	sound	start	none	3	1	20
+clock	8381
+director	start	34	20	3	1	8381	2147483647	127	127	0
+call	sound	start	none	3	2	21
+clock	8382
+call	sound	start	none	3	3	22
+clock	8383
+director	start	33	22	3	3	8383	2147483647	127	127	0
+call	sound	start	none	3	4	23
+clock	8384
+director	start	32	23	3	4	8384	2147483647	127	127	0
+call	sound	start	none	3	5	24
+clock	8385
+director	start	31	24	3	5	8385	2147483647	127	127	0
+call	sound	start	none	3	6	25
+clock	8386
+call	sound	start	none	3	7	26
+clock	8387
+director	start	30	26	3	7	8387	2147483647	127	127	0
+call	sound	start	none	3	0	27
+clock	8388
+director	start	29	27	3	0	8388	2147483647	127	127	0
+call	sound	start	none	3	1	28
+clock	8389
+director	start	28	28	3	1	8389	2147483647	127	127	0
+call	sound	start	none	3	2	29
+clock	8390
+call	sound	start	none	3	3	30
+clock	8391
+director	start	27	30	3	3	8391	2147483647	127	127	0
+call	sound	start	none	3	4	31
+clock	8392
+director	start	26	31	3	4	8392	2147483647	127	127	0
+call	sound	start	none	3	5	32
+clock	8393
+director	start	25	32	3	5	8393	2147483647	127	127	0
+call	sound	start	none	3	6	33
+clock	8394
+call	sound	start	none	3	7	34
+clock	8395
+director	start	24	34	3	7	8395	2147483647	127	127	0
+call	sound	start	none	3	0	35
+clock	8396
+director	start	23	35	3	0	8396	2147483647	127	127	0
+call	sound	start	none	3	1	36
+clock	8397
+director	start	22	36	3	1	8397	2147483647	127	127	0
+call	sound	start	none	3	2	37
+clock	8398
+call	sound	start	none	3	3	38
+clock	8399
+director	start	21	38	3	3	8399	2147483647	127	127	0
+call	sound	start	none	3	4	39
+clock	8400
+director	start	20	39	3	4	8400	2147483647	127	127	0
+call	sound	start	none	3	5	40
+clock	8401
+director	start	19	40	3	5	8401	2147483647	127	127	0
+call	sound	start	none	3	6	7
+clock	8402
+call	sound	start	none	3	7	8
+clock	8403
+director	start	18	8	3	7	8403	2147483647	127	127	0
+call	sound	start	none	3	0	9
+clock	8404
+director	start	17	9	3	0	8404	2147483647	127	127	0
+call	sound	start	none	3	1	10
+clock	8405
+call	sound	start	none	3	2	11
+clock	8406
+director	start	16	11	3	2	8406	2147483647	127	127	0
+call	sound	start	none	3	3	12
+clock	8407
+call	sound	start	none	3	4	13
+clock	8408
+director	start	15	13	3	4	8408	2147483647	127	127	0
+call	sound	start	none	3	5	14
+clock	8409
+director	start	14	14	3	5	8409	2147483647	127	127	0
+call	sound	start	none	3	6	15
+clock	8410
+call	sound	start	none	3	7	16
+clock	8411
+director	start	13	16	3	7	8411	2147483647	127	127	0
+call	sound	start	none	3	0	17
+clock	8412
+director	start	12	17	3	0	8412	2147483647	127	127	0
+call	sound	start	none	3	1	18
+clock	8413
+call	sound	start	none	3	2	19
+clock	8414
+director	start	11	19	3	2	8414	2147483647	127	127	0
+call	sound	start	none	3	3	20
+clock	8415
+call	sound	start	none	3	4	21
+clock	8416
+director	start	10	21	3	4	8416	2147483647	127	127	0
+call	sound	start	none	3	5	22
+clock	8417
+director	start	9	22	3	5	8417	2147483647	127	127	0
+call	sound	start	none	3	6	23
+clock	8418
+call	sound	start	none	3	7	24
+clock	8419
+director	start	8	24	3	7	8419	2147483647	127	127	0
+call	sound	start	none	3	0	25
+clock	8420
+director	start	7	25	3	0	8420	2147483647	127	127	0
+call	sound	start	none	3	1	26
+clock	8421
+call	sound	start	none	3	2	27
+clock	8422
+director	start	6	27	3	2	8422	2147483647	127	127	0
+call	sound	start	none	3	3	28
+clock	8423
+call	sound	start	none	3	4	29
+clock	8424
+director	start	5	29	3	4	8424	2147483647	127	127	0
+call	sound	start	none	3	5	30
+clock	8425
+director	start	4	30	3	5	8425	2147483647	127	127	0
+call	sound	start	none	3	6	31
+clock	8426
+call	sound	start	none	3	7	32
+clock	8427
+director	start	3	32	3	7	8427	2147483647	127	127	0
+call	sound	start	none	3	0	33
+clock	8428
+director	start	2	33	3	0	8428	2147483647	127	127	0
+call	sound	start	none	3	1	34
+clock	8429
+call	sound	start	none	3	2	35
+clock	8430
+director	start	1	35	3	2	8430	2147483647	127	127	0
+call	sound	start	none	3	3	36
+clock	8431
+call	sound	start	none	3	4	37
+clock	8432
+director	start	0	37	3	4	8432	2147483647	127	127	0
+call	sound	start	none	3	5	38
+clock	8433
+call	sound	start	none	3	6	39
+clock	8434
+call	sound	start	none	3	7	40
+clock	8435
+call	sound	start	none	3	0	7
+clock	8436
+call	sound	start	none	3	1	8
+clock	8437
+call	sound	start	none	3	2	9
+clock	8438
+call	sound	start	none	3	3	10
+clock	8439
+call	sound	start	none	3	4	11
+clock	8440
+call	sound	start	none	3	5	12
+clock	8441
+call	sound	start	none	3	6	13
+clock	8442
+call	sound	start	none	3	7	14
+clock	8443
+call	sound	start	none	3	0	15
+clock	8444
+call	sound	start	none	3	1	16
+clock	8445
+call	sound	start	none	3	2	17
+clock	8446
+call	sound	start	none	3	3	18
+clock	8447
+call	sound	start	none	3	4	19
+clock	8448
+call	sound	start	none	3	5	20
+clock	8449
+call	sound	start	none	50	1	2
+clock	8500
+call	sound	stopall
+director	stopall	0	free
+director	stopall	1	free
+director	stopall	2	free
+director	stopall	3	free
+director	stopall	4	free
+director	stopall	5	free
+director	stopall	6	free
+director	stopall	7	free
+director	stopall	8	free
+director	stopall	9	free
+director	stopall	10	free
+director	stopall	11	free
+director	stopall	12	free
+director	stopall	13	free
+director	stopall	14	free
+director	stopall	15	free
+director	stopall	16	free
+director	stopall	17	free
+director	stopall	18	free
+director	stopall	19	free
+director	stopall	20	free
+director	stopall	21	free
+director	stopall	22	free
+director	stopall	23	free
+director	stopall	24	free
+director	stopall	25	free
+director	stopall	26	free
+director	stopall	27	free
+director	stopall	28	free
+director	stopall	29	free
+director	stopall	30	free
+director	stopall	31	free
+director	stopall	32	free
+director	stopall	33	free
+director	stopall	34	free
+director	stopall	35	free
+director	stopall	36	free
+director	stopall	37	free
+director	stopall	38	free
+director	stopall	39	free
+director	stopall	40	free
+director	stopall	41	free
+director	stopall	42	free
+director	stopall	43	free
+director	stopall	44	free
+director	stopall	45	free
+director	stopall	46	free
+director	stopall	47	free
+director	stopall	48	free
+director	stopall	49	free
+director	stopall	50	free
+director	stopall	51	free
+director	stopall	52	free
+director	stopall	53	free
+director	stopall	54	free
+director	stopall	55	free
+director	stopall	56	free
+director	stopall	57	free
+director	stopall	58	free
+director	stopall	59	free
+director	stopall	60	free
+director	stopall	61	free
+director	stopall	62	free
+director	stopall	63	free
+director	stopall	64	free
+director	stopall	65	free
+director	stopall	66	free
+director	stopall	67	free
+director	stopall	68	free
+director	stopall	69	free
+director	stopall	70	free
+director	stopall	71	free
+director	stopall	72	free
+director	stopall	73	free
+director	stopall	74	free
+director	stopall	75	free
+director	stopall	76	free
+director	stopall	77	free
+director	stopall	78	free
+director	stopall	79	free
+director	stopall	80	free
+director	stopall	81	free
+director	stopall	82	free
+director	stopall	83	free
+director	stopall	84	free
+director	stopall	85	free
+director	stopall	86	free
+director	stopall	87	free
+director	stopall	88	free
+director	stopall	89	free
+director	stopall	90	free
+director	stopall	91	free
+director	stopall	92	free
+director	stopall	93	free
+director	stopall	94	free
+director	stopall	95	free
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	0
+call	sound	clearloops	0
+clock	9000
+call	sound	addloop	20	43480000	00000000	00000000	44160000	00000000	00000000	3
+call	sound	addloop	21	c3960000	42c80000	00000000	00000000	00000000	00000000	3
+call	sound	addloop	23	44610000	00000000	00000000	c4610000	00000000	00000000	4
+call	sound	addrealloop	22	00000000	43160000	00000000	00000000	00000000	00000000	5
+call	sound	entityposition	0	00000000	00000000	00000000
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	3
+director	respatialize	loop	0	3	124	92	0	3e23d70a	3f800000
+director	respatialize	loop	1	5	84	0	0	00000000	00000000
+director	respatialize	loop	2	4	21	21	0	00000000	3f800000
+call	sound	startlocal	3	2
+director	startlocal	95	3	0	2	9000	2147483647	127	127	0
+call	sound	update
+director	update	95	3	0	2	9000	204800	127	127	0
+call	sound	clearloops	0
+clock	9050
+call	sound	addloop	20	43660000	00000000	00000000	44160000	00000000	00000000	3
+call	sound	addloop	21	c3960000	42c80000	00000000	00000000	00000000	00000000	3
+call	sound	addloop	23	44610000	00000000	00000000	c4610000	00000000	00000000	4
+call	sound	addrealloop	22	00000000	43160000	00000000	00000000	00000000	00000000	5
+call	sound	entityposition	0	00000000	00000000	00000000
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	3
+director	respatialize	loop	0	3	122	90	0	3e055a30	3f800000
+director	respatialize	loop	1	5	84	0	0	00000000	00000000
+director	respatialize	loop	2	4	21	21	0	00000000	3f800000
+call	sound	startlocal	3	2
+director	startlocal	94	3	0	2	9050	2147483647	127	127	0
+call	sound	update
+call	sound	clearloops	0
+clock	9100
+call	sound	addloop	20	43820000	00000000	00000000	44160000	00000000	00000000	3
+call	sound	addloop	21	c3960000	42c80000	00000000	00000000	00000000	00000000	3
+call	sound	addloop	23	44610000	00000000	00000000	c4610000	00000000	00000000	4
+call	sound	addrealloop	22	00000000	43160000	00000000	00000000	00000000	00000000	5
+call	sound	entityposition	0	00000000	00000000	00000000
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	3
+director	respatialize	loop	0	3	121	89	0	3de01173	3f800000
+director	respatialize	loop	1	5	84	0	0	00000000	00000000
+director	respatialize	loop	2	4	21	21	0	00000000	3f800000
+call	sound	startlocal	3	2
+director	startlocal	93	3	0	2	9100	2147483647	127	127	0
+call	sound	update
+call	sound	clearloops	0
+clock	9150
+call	sound	addloop	20	43910000	00000000	00000000	44160000	00000000	00000000	3
+call	sound	addloop	21	c3960000	42c80000	00000000	00000000	00000000	00000000	3
+call	sound	addloop	23	44610000	00000000	00000000	c4610000	00000000	00000000	4
+call	sound	addrealloop	22	00000000	43160000	00000000	00000000	00000000	00000000	5
+call	sound	entityposition	0	00000000	00000000	00000000
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	3
+director	respatialize	loop	0	3	119	87	0	3dc0e453	3f800000
+director	respatialize	loop	1	5	84	0	0	00000000	00000000
+director	respatialize	loop	2	4	21	21	0	00000000	3f800000
+call	sound	startlocal	3	2
+director	startlocal	92	3	0	2	9150	2147483647	127	127	0
+call	sound	update
+director	update	92	3	0	2	9150	208896	127	127	0
+director	update	93	3	0	2	9100	208896	127	127	0
+director	update	94	3	0	2	9050	208896	127	127	0
+call	sound	stoploop	22
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	2
+director	respatialize	loop	0	3	119	87	0	3dc0e453	3f800000
+director	respatialize	loop	1	4	21	21	0	00000000	3f800000
+call	sound	clearloops	1
+call	sound	respatialize	0	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	00000000	00000000	00000000	3f800000	0
+director	respatialize	loops	0
+call	sound	disable
+director	disable	92	free
+director	disable	93	free
+director	disable	94	free
+director	disable	95	free
+call	sound	start	none	5	1	1
+call	sound	beginregistration
+call	sound	start	none	5	1	1
+clock	9500
+director	start	95	1	5	1	9500	2147483647	127	127	0
+call	sound	update
+director	update	95	1	5	1	9500	217088	127	127	0

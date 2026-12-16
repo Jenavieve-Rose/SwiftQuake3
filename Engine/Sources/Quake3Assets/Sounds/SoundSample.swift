@@ -22,8 +22,25 @@ public struct SoundSample: Equatable, Sendable {
     /// With two channels, left and right take turns.
     public let samples: [Int16]
 
+    /// The bytes of each sample in the file, 1 or 2; 8-bit samples are widened to 16 when decoded.
+    public let fileSampleWidth: Int
+
     /// The number of samples of each channel.
     public var frameCount: Int { samples.count / channelCount }
+
+    /// Creates a sound from samples already decoded.
+    ///
+    /// - Parameters:
+    ///   - sampleRate: The samples of each channel in a second.
+    ///   - channelCount: The channels, 1 or 2.
+    ///   - samples: The samples, channels taking turns.
+    ///   - fileSampleWidth: The bytes of each sample in the file they came from, 2 unless it was 8-bit.
+    public init(sampleRate: Int, channelCount: Int, samples: [Int16], fileSampleWidth: Int = 2) {
+        self.sampleRate = sampleRate
+        self.channelCount = channelCount
+        self.samples = samples
+        self.fileSampleWidth = fileSampleWidth
+    }
 
     /// Decodes a sound.
     ///
@@ -54,6 +71,7 @@ public struct SoundSample: Equatable, Sendable {
         let bytes = try data.readBytes(data.remaining / (width * channelCount) * width * channelCount)
         self.sampleRate = sampleRate
         self.channelCount = channelCount
+        fileSampleWidth = width
         samples =
             width == 1
             ? bytes.map { (Int16($0) - 128) << 8 }

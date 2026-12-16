@@ -50,6 +50,7 @@ def capture_rows():
                 'Renderer': ['assets-textures.txt', 'assets-shaders.txt', 'assets-stages.txt', 'assets-deforms.txt', 'assets-sky.txt', 'assets-fog.txt', 'assets-portal.txt', 'assets-flares.txt', 'retail-textures.tsv',
                              'retail-materials.tsv'],
                 'World renderer': ['assets-world.txt', 'retail-world.tsv'],
+                'Sound': ['retail-director.txt', 'director-script.txt'],
                 'Build identity': ['reference-identity.tsv']}
     files = {file.name: file for file in [*ROOT.glob('Engine/Tests/*/Fixtures/*'), *ROOT.glob('Reference/Fixtures/*')]
              if file.suffix in ('.txt', '.tsv')}
