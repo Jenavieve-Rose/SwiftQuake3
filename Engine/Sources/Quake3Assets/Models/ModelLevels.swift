@@ -28,7 +28,7 @@ public struct ModelLevels: Equatable, Sendable {
     ///   - level: The level, 0 for the full model.
     ///   - path: The full model's path.
     /// - Returns: The path, which for a level above 0 always ends in `.md3`.
-    static func path(ofLevel level: Int, of path: String) -> String {
+    public static func path(ofLevel level: Int, of path: String) -> String {
         guard level > 0 else { return path }
         let bytes = path.gameBytes
         let stem = bytes.lastIndex(of: UInt8(ascii: ".")).map { bytes[..<$0] } ?? bytes[...]

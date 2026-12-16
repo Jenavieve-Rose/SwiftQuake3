@@ -3,6 +3,30 @@ import Metal
 public import Quake3Foundation
 
 extension MetalRenderer {
+    /// Returns what the GPU found for the last frame's flare tests, waiting for that frame to finish (doc D-17).
+    ///
+    /// The planner makes the tests only with `r_flares` on, so only then does the next frame wait for the GPU, as
+    /// id's `glReadPixels` waited for the frame it read.
+    ///
+    /// ```swift
+    /// planner.flareResults = try renderer.flareResults(count: planner.pendingFlareTests, encoder: encoder)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - count: The number of tests the last frame's plan made.
+    ///   - encoder: The encoder that drew it, whose slot holds the answers.
+    /// - Returns: One value per test, in order: `true` where the flare's pixel passed; empty when `count` is 0 or
+    ///   no frame has been drawn.
+    /// - Throws: `EngineError.fatal` when the GPU doesn't finish the frame, or reported a fault.
+    public func flareResults(count: Int, encoder: FrameEncoder) throws(EngineError) -> [Bool] {
+        guard count > 0, frameNumber > 0 else { return [] }
+        guard frameEvent.wait(untilSignaledValue: frameNumber, timeoutMS: Self.gpuTimeout) else {
+            throw EngineError.fatal("The GPU didn't finish the frame whose flares were tested")
+        }
+        try faults.check()
+        return encoder.buffers[Int(frameNumber % UInt64(Self.framesInFlight))].flareResults(count: count)
+    }
+
     /// Draws a frame's plan and, when the plan ends with `RC_SWAP_BUFFERS`, shows it (`RB_ExecuteRenderCommands`,
     /// `tr_backend.c`).
     ///

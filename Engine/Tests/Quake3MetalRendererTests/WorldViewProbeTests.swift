@@ -112,7 +112,8 @@ struct WorldViewCapture {
     }
 }
 
-/// The Metal renderer with `q3dm1` loaded, drawing one view a frame into an offscreen surface.
+/// The Metal renderer with a map loaded, `q3dm1` unless told otherwise, drawing one view a frame into an
+/// offscreen surface.
 ///
 /// ```swift
 /// let probe = try WorldViewProbe(width: 640, height: 480)
@@ -131,11 +132,16 @@ struct WorldViewProbe {
     /// Creates the renderer at the reference's settings and loads the map.
     ///
     /// - Parameters:
+    ///   - map: The map's path in the game's files.
     ///   - width: The screen's width in pixels.
     ///   - height: The screen's height in pixels.
+    ///   - usesFastSky: `false` to draw the sky instead of clearing to black (`r_fastsky 0`).
     ///   - packsLightmaps: `false` to give each lightmap a texture of its own instead of an atlas cell.
     /// - Throws: Whatever setting up the GPU, the files or the map throws.
-    init(width: Int, height: Int, packsLightmaps: Bool = true) throws {
+    init(
+        map: String = "maps/q3dm1.bsp", width: Int, height: Int, usesFastSky: Bool = true,
+        packsLightmaps: Bool = true
+    ) throws {
         workspace = try TemporaryWorkspace()
         let files = try GameFileSystem(folders: try workspace.linkRetailArchives())
         let device = try #require(GPUSupport.device)
@@ -146,23 +152,26 @@ struct WorldViewProbe {
         // r_ignorehwgamma 1 in a window: no overbright bits, no display gamma.
         scene.textureSettings.overBrightBits = 0
         scene.textureSettings.deviceSupportsGamma = false
-        scene.worldSettings.usesFastSky = true
+        scene.worldSettings.usesFastSky = usesFastSky
         scene.cache.packsLightmaps = packsLightmaps
         _ = scene.beginRegistration()
-        try scene.loadWorld("maps/q3dm1.bsp")
+        try scene.loadWorld(map)
         scene.endRegistration()
         if let error = scene.takeError() { throw error }
     }
 
-    /// Draws one frame holding the world alone, as `sq3_view` does, and returns its pixels.
+    /// Draws one frame holding the world and any entities, as `sq3_view` does, and returns its pixels.
     ///
     /// - Parameters:
     ///   - view: The viewpoint.
     ///   - fieldOfView: The horizontal and vertical fields of view in degrees.
     ///   - time: The scene's time in milliseconds.
+    ///   - entities: The entities `sq3_entity` queued for the view.
     /// - Returns: The frame's pixels, red, green, blue and alpha, top row first.
     /// - Throws: An error the renderer kept from the frame.
-    func draw(_ view: WorldViewCapture.View, fieldOfView: SIMD2<Float>, time: Int32) throws -> [UInt8] {
+    func draw(
+        _ view: WorldViewCapture.View, fieldOfView: SIMD2<Float>, time: Int32, entities: [RenderEntity] = []
+    ) throws -> [UInt8] {
         var refdef = RenderView()
         refdef.width = Int32(surface.size.width)
         refdef.height = Int32(surface.size.height)
@@ -173,6 +182,7 @@ struct WorldViewProbe {
         refdef.time = time
         scene.beginFrame(stereoFrame: 0)
         scene.clearScene()
+        for entity in entities { scene.addEntity(entity) }
         scene.renderScene(refdef)
         scene.endFrame()
         if let error = scene.takeError() { throw error }

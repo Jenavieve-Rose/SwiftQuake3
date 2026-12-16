@@ -1,0 +1,775 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's fog (RB_CalcFogTexCoords, R_FogFactor, the fading of ComputeColors): points in and out of three fog
+# volumes, seen from inside and outside each, in the world and on moved and turned entities.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/i/a.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+loose	data/baseq3/scripts/fog.shader	=f/add\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc add\x0a\x09\x09rgbGen vertex\x0a\x09\x09alphaGen vertex\x0a\x09}\x0a}\x0af/blend\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc blend\x0a\x09\x09rgbGen vertex\x0a\x09\x09alphaGen vertex\x0a\x09}\x0a}\x0af/premultiplied\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc GL_ONE GL_ONE_MINUS_SRC_ALPHA\x0a\x09\x09rgbGen vertex\x0a\x09\x09alphaGen vertex\x0a\x09}\x0a}\x0af/filter\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09blendFunc filter\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a}\x0af/opaque\x0a{\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09\x09rgbGen vertex\x0a\x09}\x0a}\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+initshaders	1
+stagelight	0
+fog	1	128	64	32	255	200	1	0	0	1	128
+fog	2	10	20	30	255	512	0	0	0	0	0
+fog	3	200	200	255	255	1000	1	0.6	0	0.8	-50
+fog	4	0	0	0	255	0.5	1	0	0	1	-16
+vertex	-443.0131	800.67	-306.0759	0	0	1	0.5	0.5	0	0	234	38	52	98
+vertex	586.7969	-327.6836	471.4457	0	0	1	0.5	0.5	0	0	101	222	71	54
+vertex	-207.2673	891.1697	-108.1494	0	0	1	0.5	0.5	0	0	206	212	114	88
+vertex	-566.8186	-519.5571	-106.5324	0	0	1	0.5	0.5	0	0	120	158	192	174
+vertex	-707.9753	-744.538	-70.4144	0	0	1	0.5	0.5	0	0	222	179	3	144
+vertex	-403.1643	-99.9664	247.5482	0	0	1	0.5	0.5	0	0	140	225	130	221
+vertex	-732.9375	-411.518	-266.6379	0	0	1	0.5	0.5	0	0	109	227	32	66
+vertex	-488.1415	569.8109	398.7518	0	0	1	0.5	0.5	0	0	88	0	38	25
+vertex	472.8253	-858.0171	452.2549	0	0	1	0.5	0.5	0	0	189	1	63	226
+vertex	-642.3485	362.5431	-197.6039	0	0	1	0.5	0.5	0	0	151	106	224	233
+vertex	-759.9968	-585.7282	-379.1993	0	0	1	0.5	0.5	0	0	163	52	98	231
+vertex	226.0907	-627.479	-265.9716	0	0	1	0.5	0.5	0	0	121	127	246	120
+vertex	33.5682	-436.4939	139.4658	0	0	1	0.5	0.5	0	0	173	34	192	172
+vertex	569.8636	82.4821	-26.8358	0	0	1	0.5	0.5	0	0	163	130	85	252
+vertex	567.5695	120.0565	314.278	0	0	1	0.5	0.5	0	0	35	236	118	107
+vertex	81.1985	549.2577	-388.7818	0	0	1	0.5	0.5	0	0	250	5	19	41
+vertex	794.1073	-266.3622	356.2095	0	0	1	0.5	0.5	0	0	131	241	211	81
+vertex	-742.4397	778.2688	217.7437	0	0	1	0.5	0.5	0	0	106	121	125	162
+vertex	719.9769	-59.4144	-286.38	0	0	1	0.5	0.5	0	0	145	150	179	116
+vertex	-511.8893	-85.9568	-89.3834	0	0	1	0.5	0.5	0	0	176	159	15	9
+vertex	10	20	128.5	0	0	1	0.5	0.5	0	0	34	168	179	80
+vertex	10	20	127.5	0	0	1	0.5	0.5	0	0	187	115	136	172
+vertex	10	20	127	0	0	1	0.5	0.5	0	0	157	80	72	19
+vertex	-40	5	126.9	0	0	1	0.5	0.5	0	0	66	184	0	11
+vertex	0	0	-16.5	0	0	1	0.5	0.5	0	0	78	76	254	101
+vertex	0	0	-17.25	0	0	1	0.5	0.5	0	0	57	56	27	134
+vertex	300	0	-287.5	0	0	1	0.5	0.5	0	0	216	103	195	15
+vertex	0	0	0	0	0	1	0.5	0.5	0	0	235	202	215	191
+fogview	0	0	64	1	0	0	0	1	0	0	0	1
+fogentity	world
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	0	0	0	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	64	-32	200	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	-128	256	16	0.6964	0.6964	-0.1736	-0.551	0.6738	0.4924	0.4599	-0.2472	0.8529
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	500	0	-300	-1	0	0	0	0	1	0	1	0
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogview	100	-50	300	0.8138	0.4698	-0.342	-0.5	0.866	0	0.2962	0.171	0.9397
+fogentity	world
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	0	0	0	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	64	-32	200	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	-128	256	16	0.6964	0.6964	-0.1736	-0.551	0.6738	0.4924	0.4599	-0.2472	0.8529
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	500	0	-300	-1	0	0	0	0	1	0	1	0
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogview	-200	400	-100	-0.7698	-0.2802	0.5736	0.4304	-0.8914	0.1422	0.4714	0.3564	0.8067
+fogentity	world
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	0	0	0	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	64	-32	200	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	-128	256	16	0.6964	0.6964	-0.1736	-0.551	0.6738	0.4924	0.4599	-0.2472	0.8529
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	500	0	-300	-1	0	0	0	0	1	0	1	0
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogview	0	0	127.5	0	0.0175	-0.9998	-1	0	0	0	0.9998	0.0175
+fogentity	world
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	0	0	0	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	64	-32	200	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	-128	256	16	0.6964	0.6964	-0.1736	-0.551	0.6738	0.4924	0.4599	-0.2472	0.8529
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	500	0	-300	-1	0	0	0	0	1	0	1	0
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogview	5	5	140	0.9848	0	0.1736	-0.1228	0.7071	0.6964	-0.1228	-0.7071	0.6964
+fogentity	world
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	0	0	0	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	64	-32	200	1	0	0	0	1	0	0	0	1
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	-128	256	16	0.6964	0.6964	-0.1736	-0.551	0.6738	0.4924	0.4599	-0.2472	0.8529
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fogentity	500	0	-300	-1	0	0	0	0	1	0	1	0
+fognum	1
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	2
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	3
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	4
+fogcoords
+stage	f/add	-1	0	0
+stage	f/blend	-1	0	0
+stage	f/premultiplied	-1	0	0
+stage	f/filter	-1	0	0
+stage	f/opaque	-1	0	0
+fognum	0
+stage	f/add	-1	0	0

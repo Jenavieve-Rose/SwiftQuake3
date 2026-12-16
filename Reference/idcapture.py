@@ -48,7 +48,8 @@ FILE_SYSTEM_FILES = ['qcommon/files.c', 'qcommon/unzip.c', 'unix/unix_shared.c']
 # The capture program's own files include these, because what they need of them is static.
 INCLUDED_FILES = ['renderer/tr_shader.c', 'renderer/tr_image.c', 'renderer/tr_model.c', 'renderer/tr_surface.c',
                   'renderer/tr_font.c', 'renderer/tr_noise.c', 'renderer/tr_shade_calc.c', 'renderer/tr_shade.c',
-                  'renderer/tr_bsp.c', 'renderer/tr_curve.c', 'renderer/tr_world.c', 'renderer/tr_light.c',
+                  'renderer/tr_bsp.c', 'renderer/tr_curve.c', 'renderer/tr_world.c', 'renderer/tr_light.c', 'renderer/tr_mesh.c',
+                  'renderer/tr_shadows.c', 'renderer/tr_sky.c', 'renderer/tr_marks.c', 'renderer/tr_flares.c',
                   'renderer/tr_main.c', 'renderer/tr_scene.c', 'client/snd_mem.c']
 # The decoding half of the Independent JPEG Group's library, as id changed it.
 JPEG_FILES = [f'jpeg-6/{name}.c' for name in (
@@ -67,6 +68,10 @@ HEADER_FOLDERS = ['server', 'qcommon', 'game', 'client', 'renderer', 'cgame', 'u
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
 EDITS = {
+    # A fog without a visible side leaves fogDepthVector unset and then reads it: id meant every point to be
+    # inside ("non-surface fog always has eye inside"), which a zero vector gives.
+    'renderer/tr_shade_calc.c': [('vec4_t\t\tfogDistanceVector, fogDepthVector;',
+                                  'vec4_t\t\tfogDistanceVector, fogDepthVector = { 0, 0, 0, 0 };')],
     # `long` was 32 bits on every machine id shipped for; on arm64 it is 64.
     'qcommon/md4.c': [('typedef unsigned long int UINT4;', 'typedef unsigned int UINT4;')],
     'game/q_math.c': [('\tlong i;', '\tint i;'), ('* ( long * ) &y', '* ( int * ) &y')],

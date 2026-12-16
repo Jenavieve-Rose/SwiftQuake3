@@ -1,29 +1,59 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Quake3Assets
 import Quake3Client
+import Quake3FileSystem
 public import Quake3Foundation
 public import Quake3Game
 
-/// The world, models and the scene: the world and the scene are drawn by the Metal renderer (Phase 10), while
-/// model files, skins, tags and marks are answered by the stand-in until Phase 11.
+/// The world, models and the scene: the world, models and skins are the Metal renderer's own; the stand-in still
+/// answers entity tokens and visibility, which only it reads.
 extension MetalSceneRenderer {
-    /// Returns a model's handle, as id's `RE_RegisterModel` numbers them.
+    /// Returns a model's handle, reading it the first time (`RE_RegisterModel`, `tr_model.c`).
     ///
-    /// The stand-in reads the file; the renderer keeps the same handles for drawing.
+    /// The model's materials are found as it loads, and their images and pipelines go to the GPU before this
+    /// returns.
     ///
     /// - Parameter name: The model's path, or `*n` for the map's nth inline model.
-    /// - Returns: The handle, or 0 when it can't be loaded.
+    /// - Returns: The handle, or 0 when it can't be loaded or the renderer isn't registered.
     public func registerModel(_ name: String) -> Int32 {
-        let handle = stand.registerModel(name)
-        let drawn = models.register(name, exists: handle != 0)
-        return isRegistered ? drawn : handle
+        guard isRegistered, var materials else { return 0 }
+        let files = assets.files
+        do {
+            let handle = try models.register(
+                name, loading: { path throws(MalformedDataError) in try files.contents(of: path) },
+                materials: &materials, notices: &notices)
+            self.materials = materials
+            planner?.models = models
+            try sendToGPU()
+            return handle
+        } catch {
+            self.materials = materials
+            pendingError = error
+            return 0
+        }
     }
 
-    /// Returns a skin's handle (`RE_RegisterSkin`).
+    /// Returns a skin's handle, reading it the first time (`RE_RegisterSkin`, `tr_image.c`).
     ///
-    /// - Parameter name: The skin file's path.
+    /// - Parameter name: The skin file's path, or a material's name.
     /// - Returns: The handle, or 0.
-    public func registerSkin(_ name: String) -> Int32 { stand.registerSkin(name) }
+    public func registerSkin(_ name: String) -> Int32 {
+        guard isRegistered, var materials else { return 0 }
+        let files = assets.files
+        do {
+            let handle = try models.skins.register(
+                name, loading: { path throws(MalformedDataError) in try files.contents(of: path) },
+                materials: &materials, notices: &notices)
+            self.materials = materials
+            planner?.models = models
+            try sendToGPU()
+            return handle
+        } catch {
+            self.materials = materials
+            pendingError = error
+            return 0
+        }
+    }
 
     /// Loads a map: its entities, inline models and visibility, and everything that draws it (`RE_LoadWorldMap`).
     ///
@@ -48,6 +78,7 @@ extension MetalSceneRenderer {
         notices += loaded.notices
         world = loaded
         models.addBrushModels(count: loaded.submodels.count)
+        planner?.models = models
         frontEnd.settings = worldSettings
         frontEnd.load(loaded)
         try sendToGPU()
@@ -143,6 +174,8 @@ extension MetalSceneRenderer {
 
     /// Returns the pieces of the world's surfaces a mark falls on (`R_MarkFragments`).
     ///
+    /// Without a world there are none. See ``MarkProjector``.
+    ///
     /// - Parameters:
     ///   - points: The mark's corners.
     ///   - projection: The direction and depth it is projected in.
@@ -152,8 +185,11 @@ extension MetalSceneRenderer {
     public func markFragments(
         points: [Vector3], projection: Vector3, maximumPoints: Int32, maximumFragments: Int32
     ) -> (points: [Vector3], fragments: [MarkFragment]) {
-        stand.markFragments(
-            points: points, projection: projection, maximumPoints: maximumPoints, maximumFragments: maximumFragments)
+        guard let world, let materials else { return ([], []) }
+        var projector = MarkProjector(world: world, materials: materials)
+        return projector.fragments(
+            of: points, projection: projection, maximumPoints: Int(maximumPoints),
+            maximumFragments: Int(maximumFragments))
     }
 
     /// Returns a tag of a model between two frames (`R_LerpTag`).
@@ -168,14 +204,26 @@ extension MetalSceneRenderer {
     public func interpolateTag(
         of model: Int32, from startFrame: Int32, to endFrame: Int32, fraction: Float, named name: String
     ) -> (orientation: TagOrientation, isFound: Bool) {
-        stand.interpolateTag(of: model, from: startFrame, to: endFrame, fraction: fraction, named: name)
+        var orientation = TagOrientation.none
+        guard let mesh = models.mesh(model) else { return (orientation, false) }
+        let tag = mesh.interpolatedTag(name, from: Int(startFrame), to: Int(endFrame), fraction: fraction)
+        orientation.origin = tag.origin
+        orientation.axis = tag.axis
+        return (orientation, tag.isFound)
     }
 
-    /// Returns the box round a model (`R_ModelBounds`).
+    /// Returns the box round a model: a brush model's, or the first frame of a mesh's finest level; zeros for a
+    /// bad handle (`R_ModelBounds`).
     ///
     /// - Parameter model: The model's handle.
     /// - Returns: The box.
-    public func bounds(ofModel model: Int32) -> Bounds { stand.bounds(ofModel: model) }
+    public func bounds(ofModel model: Int32) -> Bounds {
+        switch models[model] {
+        case .brush(let index): world?.submodels[index].bounds ?? Bounds(minimum: .zero, maximum: .zero)
+        case .mesh(let index): models.meshes[index].finest.frames[0].bounds
+        case .bad: Bounds(minimum: .zero, maximum: .zero)
+        }
+    }
 
     /// Returns the next word of the map's entity text (`R_GetEntityToken`).
     ///

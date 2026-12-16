@@ -94,6 +94,13 @@ public struct ViewParameters: Equatable, Sendable {
     /// A Boolean value that indicates whether the view looks through a portal or mirror.
     public var isPortal = false
 
+    /// A Boolean value that indicates whether the view is reflected in a mirror, which turns its faces round.
+    public var isMirror = false
+
+    /// The plane of the portal a portal view looks through, facing into what it shows; points behind it are cut
+    /// away (`portalPlane`). `nil` for a view that isn't a portal's.
+    public var portalPlane: Plane?
+
     /// The four planes that bound the view: right, left, bottom and top, facing in.
     public private(set) var frustum: [Plane] = []
 

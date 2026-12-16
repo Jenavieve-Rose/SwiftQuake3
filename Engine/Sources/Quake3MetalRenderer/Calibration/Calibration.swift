@@ -38,11 +38,20 @@ public enum Calibration {
         /// of walls it pokes into (`RB_RenderDrawSurfList`, `tr_backend.c`).
         case weapon
 
+        /// The far end alone, where the sky is drawn so that everything else is in front of it
+        /// (`RB_StageIteratorSky`, `tr_sky.c`).
+        case sky
+
+        /// The near end alone, where `r_showsky` draws the sky in front of everything.
+        case nearest
+
         /// The nearest and farthest depth, as the viewport's `znear` and `zfar`.
         public var bounds: (near: Double, far: Double) {
             switch self {
             case .full: (0, 1)
             case .weapon: (0, 0.3)
+            case .sky: (1, 1)
+            case .nearest: (0, 0)
             }
         }
     }

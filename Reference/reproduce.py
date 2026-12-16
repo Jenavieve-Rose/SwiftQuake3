@@ -53,7 +53,7 @@ FIXTURE_FOLDERS = {
         'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
     ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
-    ENGINE_TESTS / 'Quake3MetalRendererTests/Fixtures': ['assets-shaders.txt', 'assets-stages.txt', 'assets-textures.txt', 'assets-world.txt', 'retail-materials.tsv',
+    ENGINE_TESTS / 'Quake3MetalRendererTests/Fixtures': ['assets-deforms.txt', 'assets-sky.txt', 'assets-fog.txt', 'assets-portal.txt', 'assets-flares.txt', 'assets-shaders.txt', 'assets-stages.txt', 'assets-textures.txt', 'assets-world.txt', 'retail-materials.tsv',
                                                          'retail-textures.tsv', 'retail-world.tsv'],
 }
 FIXTURES = {name: folder / name for folder, names in FIXTURE_FOLDERS.items() for name in names}
@@ -229,6 +229,9 @@ def capture_ioquake3(use_built_binaries):
     # So are q3dm1's views (T10.5).
     (CAPTURES / 'views.log').write_text(
         screen.capture_views(binaries['ioquake3'], base_game, ID_ARCHIVES, CAPTURES))
+    # And T11.5's probes of the sky, fog, mirrors, portals and rails.
+    (CAPTURES / 'probes.log').write_text(
+        screen.capture_probes(binaries['ioquake3'], base_game, ID_ARCHIVES, CAPTURES))
     return capture(binaries['ioq3ded'], base_game) | capture_network(binaries['ioquake3'], base_game)
 
 

@@ -28,6 +28,9 @@ public final class MaterialPipelines {
     /// The depth-stencil states, by ``depthStateIndex(writesDepth:test:)``.
     private let depthStates: [any MTLDepthStencilState]
 
+    /// The depth-stencil states of volume shadows' passes, by their use of the stencil.
+    private let stencilStates: [StencilUse: any MTLDepthStencilState]
+
     /// Makes the depth-stencil states; no pipeline yet.
     ///
     /// - Parameter renderer: The renderer to draw with.
@@ -45,6 +48,15 @@ public final class MaterialPipelines {
             }
         }
         depthStates = states
+        var stencils: [StencilUse: any MTLDepthStencilState] = [:]
+        for use in [StencilUse.increment, .decrement, .shadowed] {
+            let descriptor = Self.stencilDescriptor(use)
+            guard let state = renderer.device.makeDepthStencilState(descriptor: descriptor) else {
+                throw EngineError.fatal("Couldn't make the depth state \(descriptor.label ?? "")")
+            }
+            stencils[use] = state
+        }
+        stencilStates = stencils
     }
 
     /// The number of pipelines compiled.
@@ -63,6 +75,54 @@ public final class MaterialPipelines {
     /// - Returns: The state, made at setup.
     public func depthState(writesDepth: Bool, test: DepthTest) -> any MTLDepthStencilState {
         depthStates[Self.depthStateIndex(writesDepth: writesDepth, test: test)]
+    }
+
+    /// Returns the depth-stencil state for a pass that may use the stencil.
+    ///
+    /// A pass that leaves the stencil alone gets ``depthState(writesDepth:test:)``'s; a volume shadow's pass
+    /// gets its own, whose depth settings are fixed as id's were.
+    ///
+    /// - Parameters:
+    ///   - writesDepth: `true` when the pass writes depth.
+    ///   - test: How the pass tests depth.
+    ///   - stencil: What the pass does with the stencil.
+    /// - Returns: The state, made at setup.
+    func depthState(writesDepth: Bool, test: DepthTest, stencil: StencilUse) -> any MTLDepthStencilState {
+        stencilStates[stencil] ?? depthState(writesDepth: writesDepth, test: test)
+    }
+
+    /// Returns the description of a volume shadow pass's depth-stencil state (`RB_ShadowTessEnd`,
+    /// `RB_ShadowFinish`).
+    ///
+    /// Every one tests depth at or in front. The volume's passes write no depth and add or take one where the
+    /// depth test passes, as `GL_INCR` and `GL_DECR` do, stopping at 0 and 255. The darkening pass writes depth
+    /// and draws where the stencil is not zero; the encoder's stencil reference stays 0.
+    ///
+    /// - Parameter use: The pass's use of the stencil; not ``StencilUse/none``.
+    /// - Returns: The description.
+    static func stencilDescriptor(_ use: StencilUse) -> MTLDepthStencilDescriptor {
+        let stencil = MTLStencilDescriptor()
+        stencil.readMask = 0xFF
+        stencil.writeMask = 0xFF
+        stencil.stencilFailureOperation = .keep
+        stencil.depthFailureOperation = .keep
+        stencil.depthStencilPassOperation = .keep
+        stencil.stencilCompareFunction = .always
+        let descriptor = MTLDepthStencilDescriptor()
+        descriptor.depthCompareFunction = Calibration.depthCompare
+        descriptor.isDepthWriteEnabled = false
+        switch use {
+        case .none: break
+        case .increment: stencil.depthStencilPassOperation = .incrementClamp
+        case .decrement: stencil.depthStencilPassOperation = .decrementClamp
+        case .shadowed:
+            stencil.stencilCompareFunction = .notEqual
+            descriptor.isDepthWriteEnabled = true
+        }
+        descriptor.frontFaceStencil = stencil
+        descriptor.backFaceStencil = stencil
+        descriptor.label = "Stencil \(use)"
+        return descriptor
     }
 
     /// Compiles the pipelines of keys that have none yet.

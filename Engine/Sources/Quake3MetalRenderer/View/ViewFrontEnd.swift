@@ -21,11 +21,20 @@ public struct RenderedView: Equatable, Sendable {
     /// The lights the view draws: the scene's, or none when dynamic lights are off.
     public var lights: [DynamicLight]
 
-    /// The scene's entities, in the order their numbers in the sort keys count.
+    /// The scene's entities, in the order their numbers in the sort keys count, with mesh models' frames as the
+    /// front end checked them.
     public var entities: [RenderEntity]
+
+    /// The light of each entity the front end lit, by entity number, `nil` for the others; empty when entities
+    /// weren't drawn.
+    public var entityLights: [EntityLight?]
 
     /// Where the view's sorted surfaces are in ``ViewFrontEnd/drawSurfaces``.
     public var draws: Range<Int>
+
+    /// The view through the portal or mirror it sees, drawn before it; at most one, and never one inside a portal
+    /// view (`R_MirrorViewBySurface`, `tr_main.c`).
+    public var portalViews: [RenderedView] = []
 }
 
 /// The renderer's front end: it walks the world and the scene for a view and sorts what it finds (`tr_main.c`,
@@ -106,6 +115,13 @@ public struct ViewFrontEnd: Sendable {
 
     /// The surfaces the walk found and culling has yet to judge, kept between views for their storage.
     var candidates: [SurfaceCandidate] = []
+
+    /// The view's entities as the back end draws them: the scene's, with mesh models' frames checked.
+    var viewEntities: [RenderEntity] = []
+
+    /// The light of each entity in ``viewEntities`` that was lit this view, `nil` for the others
+    /// (`ambientLight`, `directedLight` and `lightDir` of `trRefEntity_t`).
+    var entityLights: [EntityLight?] = []
 
     /// Creates a front end with an empty ring of draw surfaces.
     ///
@@ -199,6 +215,12 @@ public struct FrontEndSpeeds: Equatable, Sendable {
 
     /// Patches whose box was then inside, clipped and outside the frustum (`c_box_cull_patch_*`).
     public var patchBoxCulls = SIMD3<Int>.zero
+
+    /// Models whose frames' spheres were inside, clipped and outside the frustum (`c_sphere_cull_md3_*`).
+    public var modelSphereCulls = SIMD3<Int>.zero
+
+    /// Models whose frames' box was then inside, clipped and outside the frustum (`c_box_cull_md3_*`).
+    public var modelBoxCulls = SIMD3<Int>.zero
 
     /// Surfaces a dynamic light reached (`c_dlightSurfaces`).
     public var dynamicLightSurfaces = 0

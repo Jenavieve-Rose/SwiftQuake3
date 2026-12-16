@@ -38,6 +38,10 @@ struct MaterialVertex {
 struct MaterialUniforms {
     /// The matrix from world space to clip space.
     metal::float4x4 clipFromWorld;
+
+    /// The plane a portal view cuts along, in the draw's own space: a vertex is kept where dot(xyz, position)
+    /// + w is not negative. (0, 0, 0, 1) keeps everything.
+    metal::float4 clipPlane;
 };
 
 /// Where a texture lies in the texture it is drawn from, and the coordinates it keeps to there.
@@ -124,10 +128,12 @@ struct StageBundle {
 
 /// Everything the stage kernel needs for one stage of one draw: the stage's generators and the scene.
 ///
-/// 512 bytes. Colour kinds: 0 identity, 1 identity lighting, 2 diffuse lighting, 3 exact vertex, 4 constant,
+/// 576 bytes. Colour kinds: 0 identity, 1 identity lighting, 2 diffuse lighting, 3 exact vertex, 4 constant,
 /// 5 vertex, 6 one minus vertex, 7 wave, 8 noise, 9 entity, 10 one minus entity. Alpha kinds: 0 keep the colour's
 /// alpha, 1 opaque, 2 constant, 3 wave, 4 specular, 5 entity, 6 one minus entity, 7 vertex, 8 one minus vertex,
-/// 9 portal. `StageProgram` in Swift has the same layout and makes the numbers from a compiled stage.
+/// 9 portal. Fog kinds: 0 none, 1 fade the colour, 2 fade colour and alpha, 3 fade the alpha, 4 the fog pass
+/// (the fog's colour, and fog coordinates in the first texture). `StageProgram` in Swift has the same layout and
+/// makes the numbers from a compiled stage.
 struct StageProgram {
     /// The colour wave's base, amplitude, phase and frequency.
     metal::float4 colourWave;
@@ -185,6 +191,73 @@ struct StageProgram {
 
     /// The two textures' coordinates.
     StageBundle bundles[2];
+
+    /// The fog's distance vector: a point's dot product with xyz, plus w, is its fog s.
+    metal::float4 fogDistance;
+
+    /// The fog's depth vector: a point's dot product with xyz, plus w, is its depth under the fog's surface.
+    metal::float4 fogDepth;
+
+    /// The fog's colour.
+    metal::uchar4 fogColour;
+
+    /// The viewer's depth under the fog's surface; negative when the viewer is outside the fog.
+    float fogEyeDepth;
+
+    /// What fog does to the stage, as listed above.
+    uint fogKind;
+};
+
+/// The most vertex deforms a material holds (`MAX_SHADER_DEFORMS`, `tr_local.h`).
+#define DEFORM_MAX_STEPS 3
+
+/// One deform that moves each vertex on its own, with its batch-wide values worked out on the CPU
+/// (`VertexDeform` in Swift).
+///
+/// 48 bytes. `kind` is 0 nothing, 1 push, 2 wave, 3 normals, 4 bulge, 5 move or 6 planar shadow; what `values`
+/// and `more` hold depends on it:
+/// - 1, push: the distance along the normal in `values.x`.
+/// - 2, wave: the wave's base, amplitude, phase and frequency in `values`, the spread in `more.x` and the
+///   material's time in `more.y`, with `table` its wave table.
+/// - 3, normals: the amplitude in `values.x` and the noise's time in `values.y`.
+/// - 4, bulge: the width, height and travel so far in `values.xyz`.
+/// - 5, move: the offset in `values.xyz`.
+/// - 6, planar shadow: the ground's direction in `values.xyz`, its distance in `values.w`, the scaled light in
+///   `more.xyz`.
+/// `DeformStep` in Swift has the same layout.
+struct DeformStep {
+    /// The deform's first four numbers, by kind.
+    metal::float4 values;
+
+    /// The deform's other numbers, by kind.
+    metal::float4 more;
+
+    /// The kind, 0 to 6.
+    uint kind;
+
+    /// A wave's table: 0 sine to 4 inverse sawtooth.
+    uint table;
+
+    /// Unused, to keep the size a multiple of 16.
+    metal::uint2 padding;
+};
+
+/// A batch's vertex deforms, in id's order, for the `deformVertices` kernel (Deform.metal).
+///
+/// 160 bytes: three steps, then the number of steps and of vertices. `DeformProgram` in Swift has the same
+/// layout.
+struct DeformProgram {
+    /// The deforms; those from `stepCount` on are unused.
+    DeformStep steps[DEFORM_MAX_STEPS];
+
+    /// The number of deforms, 1 to 3.
+    uint stepCount;
+
+    /// The number of vertices; threads past it do nothing.
+    uint vertexCount;
+
+    /// Unused, to keep the size a multiple of 16.
+    metal::uint2 padding;
 };
 
 /// What the final pass reads besides the frame (`Screen.metal`): the display's ramp, which replaces 1.32b's hardware

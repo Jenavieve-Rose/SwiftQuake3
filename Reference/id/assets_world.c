@@ -2,7 +2,7 @@
 /*
 SwiftQuake3 comparison harness: the world. It includes id's world loading (tr_bsp.c, tr_curve.c), visibility and
 culling (tr_world.c), the view and its sorted list of surfaces (tr_main.c, tr_scene.c) and the light grid
-(tr_light.c), and writes what they made. assets_view.c has the verbs for views, entities and lights.
+(tr_light.c), and the marks' fragments (tr_marks.c), and writes what they made. assets_view.c has the verbs for views, entities and lights.
 
 Verbs:
   worldinit                      the default model and an empty scene, after `initshaders 0` (assets_shaders.c)
@@ -23,8 +23,10 @@ shader_t *Id_FindShader( const char *name, int lightmapIndex, qboolean mipRawIma
 #include "renderer/tr_light.c"
 #include "renderer/tr_main.c"
 #include "renderer/tr_scene.c"
+#include "renderer/tr_marks.c"
 
 void R_ModelInit( void );
+void R_InitSkins( void );
 
 /* The cvars these files read, with tr_init.c's defaults unless a step `force`d another value first. */
 cvar_t *r_ambientScale;
@@ -103,6 +105,7 @@ static void PrepareWorld( void ) {
 	r_showtris = Cvar_Get( "r_showtris", "0", CVAR_CHEAT );
 	r_shownormals = Cvar_Get( "r_shownormals", "0", CVAR_CHEAT );
 	ri.Milliseconds = Milliseconds;
+	PrepareMeshes();
 	backEndData[0]->polys = scenePolys;
 	backEndData[0]->polyVerts = scenePolyVerts;
 }
@@ -112,6 +115,7 @@ static void InitWorld( void ) {
 	glConfig.vidWidth = 640;
 	glConfig.vidHeight = 480;
 	R_ModelInit();
+	R_InitSkins();
 	tr.registered = qtrue;
 	tr.worldMapLoaded = qfalse;
 	tr.world = NULL;

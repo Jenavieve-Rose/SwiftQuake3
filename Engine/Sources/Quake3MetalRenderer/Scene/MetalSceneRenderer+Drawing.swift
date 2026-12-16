@@ -171,6 +171,7 @@ extension MetalSceneRenderer {
             }
             if let report = speedsReport(imageBytes: lastImageBytes) { notices.append(report) }
             guard var planner, let materials else { return }
+            planner.flareResults = try renderer.flareResults(count: planner.pendingFlareTests, encoder: encoder)
             planner.drawSurfaces = frontEnd.drawSurfaces
             planner.polygons = scene.polygons
             planner.world = world
@@ -179,6 +180,7 @@ extension MetalSceneRenderer {
             encoder.polygonOffset = (worldSettings.offsetFactor, worldSettings.offsetUnits)
             encoder.isParallel = worldSettings.isParallel
             let plan = try planner.plan(commands.takeCommands())
+            notices += plan.notices
             planner.drawSurfaces = []
             planner.polygons = []
             self.planner = planner

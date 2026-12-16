@@ -81,6 +81,10 @@ public enum DrawSource: Equatable, Sendable {
 
     /// A polygon added to the scene, by its index among the frame's polygons.
     case polygon(Int)
+
+    /// A surface of a mesh model, drawn for the entity its key names: the model's handle, the level of detail and
+    /// the surface's index in that level.
+    case mesh(model: Int, level: Int, surface: Int)
 }
 
 /// One thing a view draws, with the key that orders it (`drawSurf_t`, `tr_local.h`).

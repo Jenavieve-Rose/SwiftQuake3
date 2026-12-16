@@ -63,9 +63,10 @@
 <path d="M380 383h326.0a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-326.0z" fill="#d9480f"/>
 <text x="720.0" y="395.0" font-size="13" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">closed</text>
 <text x="50.0" y="422.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">11</text>
-<text x="62.0" y="422.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer III: models and effects</text>
+<text x="62.0" y="422.0" font-size="14" font-weight="600" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Renderer III: models and effects</text>
 <path d="M380 410h276.5a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-276.5z" fill="#e9e4dd"/>
-<text x="670.5" y="422.0" font-size="13" font-weight="400" text-anchor="start" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">17</text>
+<path d="M380 410h260.0a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-260.0z" fill="#d9480f"/>
+<text x="670.5" y="422.0" font-size="13" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">17</text>
 <text x="50.0" y="449.0" font-size="13" font-weight="400" text-anchor="end" fill="#625d57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">12</text>
 <text x="62.0" y="449.0" font-size="14" font-weight="400" text-anchor="start" fill="#1d1b19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">Audio on PHASE</text>
 <path d="M380 437h375.5a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-375.5z" fill="#e9e4dd"/>

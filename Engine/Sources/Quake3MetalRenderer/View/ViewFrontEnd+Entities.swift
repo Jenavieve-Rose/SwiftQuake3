@@ -19,10 +19,10 @@ extension ViewFrontEnd {
     private static let wholeKinds: ClosedRange<Int32> = 2...6
 
     /// The model kind (`RT_MODEL`).
-    private static let modelKind: Int32 = 0
+    static let modelKind: Int32 = 0
 
     /// The portal kind, which draws nothing (`RT_PORTALSURFACE`).
-    private static let portalKind: Int32 = 7
+    static let portalKind: Int32 = 7
 
     /// The flag of entities drawn only in other views (`RF_THIRD_PERSON`).
     private static let thirdPerson: Int32 = 2
@@ -32,7 +32,8 @@ extension ViewFrontEnd {
 
     /// Adds the scene's entities (`R_AddEntitySurfaces`, `tr_main.c`).
     ///
-    /// Mesh models come in Phase 11; until then they add nothing.
+    /// The entities are copied into ``viewEntities`` first, because adding a mesh model checks its frames and
+    /// writes them back, and ``entityLights`` is emptied for the lights worked out along the way.
     ///
     /// - Parameters:
     ///   - entities: The scene's entities.
@@ -43,7 +44,10 @@ extension ViewFrontEnd {
     mutating func addEntities(
         _ entities: ArraySlice<RenderEntity>, world: RenderWorld?, materials: MaterialRegistry, models: RenderModels
     ) throws(EngineError) {
-        for (number, entity) in zip(0..., entities) {
+        viewEntities = Array(entities)
+        entityLights = Array(repeating: nil, count: entities.count)
+        let context = EntityContext(world: world, materials: materials, models: models)
+        for (number, entity) in zip(0..., viewEntities) {
             currentEntity = number
             if entity.effects & Self.firstPerson != 0 && parameters.isPortal { continue }
             switch entity.type {
@@ -62,8 +66,8 @@ extension ViewFrontEnd {
                     addDraw(.entity(number), material: materials[materials.defaultMaterial], fog: 0, dynamicLight: 0)
                 case .brush(let index):
                     if let world { addBrushModel(world.submodels[index], world: world, materials: materials) }
-                case .mesh:
-                    break
+                case .mesh(let index):
+                    addMesh(models.meshes[index], handle: entity.model, entity: number, context: context)
                 }
             default:
                 throw .drop("R_AddEntitySurfaces: Bad reType")

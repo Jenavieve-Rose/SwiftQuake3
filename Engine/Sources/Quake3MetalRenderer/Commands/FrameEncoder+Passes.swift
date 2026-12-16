@@ -43,14 +43,19 @@ extension FrameEncoder {
             resolved.append(
                 ResolvedDraw(
                     pipeline: pipeline,
-                    depthState: pipelines.depthState(writesDepth: draw.writesDepth, test: draw.depthTest),
+                    depthState: pipelines.depthState(
+                        writesDepth: draw.writesDepth, test: draw.depthTest, stencil: draw.stencil),
                     textures: (first.texture, second.texture), samplers: (first.sampler, second.sampler),
                     windows: (first.window, second.window),
                     outputs: frame.outputAddress(output),
                     uniforms: draw.transform.map(frame.transformAddress) ?? uniforms,
                     indices: frame.indexAddress(draw.indices.lowerBound), indexCount: draw.indices.count,
-                    cullMode: Calibration.cullMode(for: draw.culling, isMirror: false),
-                    hasPolygonOffset: draw.hasPolygonOffset, view: draw.view))
+                    cullMode: Calibration.cullMode(
+                        for: draw.culling, isMirror: draw.view.map { plan.views[$0].isMirror } ?? false),
+                    hasPolygonOffset: draw.hasPolygonOffset, view: draw.view,
+                    depthRange: draw.depthRange,
+                    visibilityOffset: draw.visibilityQuery.map { $0 * MemoryLayout<UInt64>.stride },
+                    primitive: draw.primitive))
             output += draw.vertices.count
         }
     }
@@ -85,11 +90,12 @@ extension FrameEncoder {
     /// - Parameters:
     ///   - run: The run.
     ///   - frame: The frame texture.
-    ///   - depth: The depth texture.
+    ///   - depth: The depth texture, whose stencil volume shadows use.
+    ///   - visibility: The buffer the flares' depth tests count into, or `nil` for a pass without them.
     /// - Returns: The descriptor.
-    static func passDescriptor(for run: PassRun, frame: (any MTLTexture)?, depth: (any MTLTexture)?)
-        -> MTL4RenderPassDescriptor
-    {
+    static func passDescriptor(
+        for run: PassRun, frame: (any MTLTexture)?, depth: (any MTLTexture)?, visibility: (any MTLBuffer)? = nil
+    ) -> MTL4RenderPassDescriptor {
         let pass = MTL4RenderPassDescriptor()
         pass.colorAttachments[0].texture = frame
         pass.colorAttachments[0].loadAction = .load
@@ -98,6 +104,15 @@ extension FrameEncoder {
         pass.depthAttachment.loadAction = run.isFirst ? .clear : .load
         pass.depthAttachment.storeAction = run.isLast ? .dontCare : .store
         pass.depthAttachment.clearDepth = Calibration.clearDepth
+        // The stencil shares the depth texture; volume shadows count in it.
+        pass.stencilAttachment.texture = depth
+        pass.stencilAttachment.loadAction = run.isFirst ? .clear : .load
+        pass.stencilAttachment.storeAction = run.isLast ? .dontCare : .store
+        pass.stencilAttachment.clearStencil = 0
+        // Flares' tests record into the frame slot's results, which the planner zeroed; several passes and
+        // pieces add to them.
+        pass.visibilityResultBuffer = visibility
+        pass.visibilityResultType = .accumulate
         return pass
     }
 
@@ -107,9 +122,14 @@ extension FrameEncoder {
     ///   - run: The run.
     ///   - layout: What the run's passes share.
     ///   - commandBuffer: The frame's command buffer.
+    ///   - slot: The frame's slot, whose buffer takes the flares' depth tests.
     /// - Throws: `EngineError.fatal` when the encoder can't be made.
-    func recordRun(_ run: PassRun, layout: PassLayout, into commandBuffer: any MTL4CommandBuffer) throws(EngineError) {
-        let pass = Self.passDescriptor(for: run, frame: renderer.targets.frame, depth: renderer.targets.depth)
+    func recordRun(
+        _ run: PassRun, layout: PassLayout, into commandBuffer: any MTL4CommandBuffer, slot: Int
+    ) throws(EngineError) {
+        let pass = Self.passDescriptor(
+            for: run, frame: renderer.targets.frame, depth: renderer.targets.depth,
+            visibility: buffers[slot].visibility)
         guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else {
             throw EngineError.fatal("Couldn't begin the frame's passes")
         }
@@ -152,7 +172,9 @@ extension FrameEncoder {
                 : run.views.first { layout.views[$0].firstDraw >= piece.lowerBound } ?? run.views.upperBound
             return lower..<max(lower, upper)
         }
-        let pass = Self.passDescriptor(for: run, frame: renderer.targets.frame, depth: renderer.targets.depth)
+        let pass = Self.passDescriptor(
+            for: run, frame: renderer.targets.frame, depth: renderer.targets.depth,
+            visibility: buffers[slot].visibility)
         // Metal stitches the pieces only when the first command buffer committed holds the first, suspending,
         // piece: that is the frame's own, after its stage maths; the lanes hold the rest.
         var encoders: [any MTL4RenderCommandEncoder] = []

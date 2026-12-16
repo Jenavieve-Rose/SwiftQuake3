@@ -4,9 +4,10 @@ import Quake3Foundation
 
 @testable import Quake3MetalRenderer
 
-/// Runs the stage kernel over a few vertices and reads its outputs back, and runs the layout report.
+/// Runs the stage kernel or the deform kernel over a few vertices and reads its outputs back, and runs the layout
+/// report.
 ///
-/// Everything is made once: the kernel, shared buffers for the vertices, the program, the outputs and the layout
+/// Everything is made once: the kernels, shared buffers for the vertices, the programs, the outputs and the layout
 /// report, an argument table, a residency set and one command buffer. Each run records one compute pass, commits
 /// it and waits.
 ///
@@ -19,13 +20,16 @@ final class StageKernelHarness {
     static let vertexCapacity = 64
 
     /// The number of values `shaderLayouts` writes.
-    static let layoutCount = 57
+    static let layoutCount = 74
 
     /// The renderer whose queue runs the kernel.
     let renderer: MetalRenderer
 
     /// The kernel under test.
     let kernel: StageKernel
+
+    /// The deform kernel under test, which reads the stage kernel's tables.
+    let deforms: DeformKernel
 
     /// The pipeline of `shaderLayouts`.
     private let layoutPipeline: any MTLComputePipelineState
@@ -35,6 +39,9 @@ final class StageKernelHarness {
 
     /// The stage's program.
     private let program: any MTLBuffer
+
+    /// The deforms' program.
+    private let deformProgram: any MTLBuffer
 
     /// The kernel's outputs.
     private let outputs: any MTLBuffer
@@ -68,6 +75,7 @@ final class StageKernelHarness {
         self.renderer = renderer
         let device = renderer.device
         kernel = try StageKernel(renderer: renderer)
+        deforms = try DeformKernel(renderer: renderer)
         let function = MTL4LibraryFunctionDescriptor()
         function.name = "shaderLayouts"
         function.library = renderer.library
@@ -82,6 +90,7 @@ final class StageKernelHarness {
         }
         vertices = try buffer(Self.vertexCapacity * MemoryLayout<SurfaceVertex>.stride)
         program = try buffer(MemoryLayout<StageProgram>.stride)
+        deformProgram = try buffer(MemoryLayout<DeformProgram>.stride)
         outputs = try buffer(Self.vertexCapacity * MemoryLayout<MaterialVertex>.stride)
         layout = try buffer(Self.layoutCount * MemoryLayout<UInt32>.stride)
         guard let finished = device.makeSharedEvent(), let commandBuffer = device.makeCommandBuffer() else {
@@ -95,7 +104,7 @@ final class StageKernelHarness {
         arguments.setAddress(kernel.tables.gpuAddress, index: StageKernel.Binding.tables.rawValue)
         arguments.setAddress(outputs.gpuAddress, index: StageKernel.Binding.outputs.rawValue)
         residency = try device.makeResidencySet(descriptor: MTLResidencySetDescriptor())
-        residency.addAllocations([vertices, program, outputs, layout, kernel.tables])
+        residency.addAllocations([vertices, program, deformProgram, outputs, layout, kernel.tables])
         residency.commit()
         renderer.queue.addResidencySet(residency)
         allocator = try device.makeCommandAllocator(descriptor: MTL4CommandAllocatorDescriptor())
@@ -129,6 +138,32 @@ final class StageKernelHarness {
         }
         let results = unsafe UnsafeBufferPointer(
             start: outputs.contents().assumingMemoryBound(to: MaterialVertex.self), count: surface.count)
+        return unsafe Array(results)
+    }
+
+    /// Runs the deform kernel over vertices and returns them as it left them.
+    ///
+    /// - Parameters:
+    ///   - deform: The deforms' program, whose vertex count is `surface`'s.
+    ///   - surface: The vertices, at most ``vertexCapacity``.
+    /// - Returns: The deformed vertices.
+    /// - Throws: `EngineError.fatal` when the encoder can't be made or the GPU doesn't finish.
+    func run(_ deform: DeformProgram, vertices surface: [SurfaceVertex]) throws -> [SurfaceVertex] {
+        precondition(surface.count <= Self.vertexCapacity)
+        surface.withUnsafeBytes { bytes in
+            if let base = bytes.baseAddress {
+                unsafe vertices.contents().copyMemory(from: base, byteCount: bytes.count)
+            }
+        }
+        unsafe deformProgram.contents().storeBytes(of: deform, as: DeformProgram.self)
+        arguments.setAddress(deformProgram.gpuAddress, index: DeformKernel.Binding.program.rawValue)
+        defer { arguments.setAddress(program.gpuAddress, index: StageKernel.Binding.program.rawValue) }
+        try record { encoder in
+            encoder.setArgumentTable(arguments)
+            deforms.dispatch(encoder, vertexCount: surface.count)
+        }
+        let results = unsafe UnsafeBufferPointer(
+            start: vertices.contents().assumingMemoryBound(to: SurfaceVertex.self), count: surface.count)
         return unsafe Array(results)
     }
 

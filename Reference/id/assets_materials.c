@@ -15,8 +15,6 @@ extern jmp_buf abortframe;
 static image_t whiteImage = { "*white" }, defaultImage = { "*default" }, filmImage = { "*film" };
 static image_t lightmapImage = { "*lightmap" };
 
-void R_InitSkyTexCoords( float cloudHeight ) {}
-
 /* Stands in for tr_image.c's: it answers as that does, but keeps only the name and the flags. The shader steps
    (assets_shaders.c) use id's own. */
 image_t *R_FindImageFile( const char *name, qboolean mipmap, qboolean allowPicmip, int glWrapClampMode ) {

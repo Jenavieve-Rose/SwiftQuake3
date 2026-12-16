@@ -4,6 +4,7 @@ import Quake3Assets
 import Quake3Foundation
 import Quake3TestSupport
 import Testing
+
 @testable import Quake3MetalRenderer
 
 /// The lightmap atlas (10.1): how lightmaps are packed, and that drawing from it gives the pixels of one texture

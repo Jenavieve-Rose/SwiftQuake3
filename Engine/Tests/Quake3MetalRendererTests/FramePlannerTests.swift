@@ -99,4 +99,18 @@ struct FramePlannerTests {
         #expect(pair.key == PipelineKey())
         #expect(pair.texture0 == scene.registry[scene.pair].stages[0].bundle.textures[0])
     }
+
+    @Test("A vertex deform goes to the GPU with its batch's points; a sprite runs on the CPU first")
+    func deformsSplit() throws {
+        let scene = try FrameScene()
+        var planner = scene.planner()
+        let moved = try planner.plan([picture(scene.solid), picture(scene.moved), picture(scene.sprite)])
+        #expect(moved.deforms.map(\.vertices) == [4..<8])
+        #expect(moved.deforms.first?.program.stepCount == 1)
+        // The plan keeps the points as they were; the kernel moves them.
+        #expect(moved.vertices[4..<8].map(\.position.x) == [0, 8, 8, 0])
+        // A 2D sprite faces the world's view: its corners are rebuilt around the quad's centre.
+        #expect(moved.vertices[8..<12].map(\.position.x) != [0, 8, 8, 0])
+        #expect(moved.notices.isEmpty)
+    }
 }

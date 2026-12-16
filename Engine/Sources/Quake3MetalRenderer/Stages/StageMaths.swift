@@ -9,7 +9,8 @@ public import Quake3Foundation
 /// same arithmetic on the CPU, kept to prove the kernel and to follow id's code step by step: single precision
 /// where id used `float`, double where its constants made C use `double`, truncation where it converted to
 /// integers. It matches id's own code bit for bit (T9.4), and the kernel matches it within 1/255 and 10⁻⁴.
-/// Fog's colours and coordinates are Phase 11's.
+/// In a fog, a blending stage's colours fade by the fog's density (``FogMaths``), and ``fogPass(_:fog:)`` is the
+/// pass that draws the fog itself.
 ///
 /// ```swift
 /// let outputs = try StageMaths.compute(stage, of: material, vertices: corners, scene: scene)
@@ -29,8 +30,30 @@ public enum StageMaths {
     ) throws(EngineError) -> [StageVertex] {
         var outputs = Array(repeating: StageVertex(), count: vertices.count)
         try computeColours(stage, of: material, vertices: vertices, scene: scene, into: &outputs)
+        if let fog = scene.fog, stage.fogAdjustment != .none {
+            for index in vertices.indices {
+                outputs[index].colour = FogMaths.faded(
+                    outputs[index].colour, by: stage.fogAdjustment, at: fog.coordinates(of: vertices[index].point))
+            }
+        }
         try computeCoordinates(stage, of: material, vertices: vertices, scene: scene, into: &outputs)
         return outputs
+    }
+
+    /// Returns every vertex of the fog pass: the fog's colour, and its fog coordinates in the first texture
+    /// (`RB_FogPass`, `tr_shade.c`).
+    ///
+    /// - Parameters:
+    ///   - vertices: The batch's vertices.
+    ///   - fog: The batch's fog.
+    /// - Returns: One output for each vertex.
+    public static func fogPass(_ vertices: [SurfaceVertex], fog: FogVectors) -> [StageVertex] {
+        vertices.map { vertex in
+            var output = StageVertex()
+            output.colour = fog.colour
+            output.texture0 = fog.coordinates(of: vertex.point)
+            return output
+        }
     }
 
     /// Fills in each vertex's colour and alpha (`ComputeColors`).

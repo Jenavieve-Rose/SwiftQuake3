@@ -19,7 +19,7 @@ struct StageKernelTests {
     ///
     /// - Returns: The harness.
     /// - Throws: `EngineError` when the setup fails.
-    private func makeHarness() throws -> StageKernelHarness {
+    static func makeHarness() throws -> StageKernelHarness {
         let device = try #require(GPUSupport.device)
         let renderer = try MetalRenderer(
             device: device, surface: try OffscreenSurface(device: device, size: PixelSize(width: 1, height: 1)))
@@ -28,7 +28,7 @@ struct StageKernelTests {
 
     @Test("Every stage of the trace, at every fixed time, is the reference's within 1/255 and 1e-4")
     func matchesReference() throws {
-        let harness = try makeHarness()
+        let harness = try Self.makeHarness()
         let trace = try ReferenceTrace(named: "assets-stages.txt")
         var replay = try StageReplay(trace)
         var compared = 0
@@ -67,7 +67,7 @@ struct StageKernelTests {
 
     @Test("The Swift mirrors of the shared shader structures match the shader's layout")
     func structureLayouts() throws {
-        let layout = try makeHarness().shaderLayout()
+        let layout = try Self.makeHarness().shaderLayout()
         let swift: [Int?] =
             [
                 MemoryLayout<MaterialVertex>.stride, MemoryLayout<MaterialVertex>.alignment,
@@ -94,9 +94,10 @@ struct StageKernelTests {
 
     /// Returns the Swift layout of ``StageProgram``: its stride, alignment and every field's offset.
     ///
-    /// Then those of ``ScreenUniforms`` and ``TextureWindow``.
+    /// Then those of ``ScreenUniforms``, ``TextureWindow``, ``DeformStep`` and ``DeformProgram``, and last the
+    /// offsets of ``StageProgram``'s fog fields and ``MaterialUniforms``'s clip plane.
     ///
-    /// - Returns: 28 values, in the order `shaderLayouts` writes them.
+    /// - Returns: 45 values, in the order `shaderLayouts` writes them.
     private static func programLayout() -> [Int?] {
         typealias Layout = MemoryLayout<StageProgram>
         return [
@@ -112,6 +113,19 @@ struct StageKernelTests {
             MemoryLayout<TextureWindow>.stride, MemoryLayout<TextureWindow>.alignment,
             MemoryLayout<TextureWindow>.offset(of: \.transform) ?? -1,
             MemoryLayout<TextureWindow>.offset(of: \.bounds) ?? -1,
+            MemoryLayout<DeformStep>.stride, MemoryLayout<DeformStep>.alignment,
+            MemoryLayout<DeformStep>.offset(of: \.values) ?? -1, MemoryLayout<DeformStep>.offset(of: \.more) ?? -1,
+            MemoryLayout<DeformStep>.offset(of: \.kind) ?? -1, MemoryLayout<DeformStep>.offset(of: \.table) ?? -1,
+            MemoryLayout<DeformProgram>.stride, MemoryLayout<DeformProgram>.alignment,
+            MemoryLayout<DeformProgram>.offset(of: \.steps) ?? -1,
+            MemoryLayout<DeformProgram>.offset(of: \.stepCount) ?? -1,
+            MemoryLayout<DeformProgram>.offset(of: \.vertexCount) ?? -1,
+            MemoryLayout<StageProgram>.offset(of: \.fogDistance) ?? -1,
+            MemoryLayout<StageProgram>.offset(of: \.fogDepth) ?? -1,
+            MemoryLayout<StageProgram>.offset(of: \.fogColour) ?? -1,
+            MemoryLayout<StageProgram>.offset(of: \.fogEyeDepth) ?? -1,
+            MemoryLayout<StageProgram>.offset(of: \.fogKind) ?? -1,
+            MemoryLayout<MaterialUniforms>.offset(of: \.clipPlane) ?? -1,
         ]
     }
 
@@ -119,7 +133,7 @@ struct StageKernelTests {
     ///
     /// - Parameter difference: The difference.
     /// - Returns: Its largest component, without sign.
-    private static func largest<Vector: SIMD>(_ difference: Vector) -> Vector.Scalar
+    static func largest<Vector: SIMD>(_ difference: Vector) -> Vector.Scalar
     where Vector.Scalar: FloatingPoint {
         difference.indices.map { abs(difference[$0]) }.max() ?? 0
     }

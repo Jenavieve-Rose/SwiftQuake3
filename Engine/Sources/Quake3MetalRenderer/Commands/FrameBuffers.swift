@@ -2,7 +2,8 @@
 import Metal
 import Quake3Foundation
 
-/// One frame slot's buffers for its plan: surface vertices, indices, stage programs and the kernel's outputs.
+/// One frame slot's buffers for its plan: surface vertices, indices, deform and stage programs and the kernel's
+/// outputs.
 ///
 /// Shared storage, because the CPU fills the first three each frame; the outputs are only the GPU's, so they are
 /// private. ``FrameEncoder`` makes one for each frame in flight at setup.
@@ -30,6 +31,16 @@ struct FrameBuffers {
     /// The matrices from each batch's space to clip space, in the plan's order.
     let transforms: any MTLBuffer
 
+    /// One ``DeformProgram`` for each deformed batch.
+    let deformPrograms: any MTLBuffer
+
+    /// The flares' depth tests: one 8-byte count per test, non-zero where the test's pixel passed the depth test
+    /// (doc D-17).
+    ///
+    /// The planner gives each test a number (``StageDraw/visibilityQuery``); the GPU adds to the count at eight
+    /// times that number, so ``fill(_:)`` zeroes the counts the plan uses first. The next frame reads them.
+    let visibility: any MTLBuffer
+
     /// Makes the buffers.
     ///
     /// - Parameters:
@@ -54,10 +65,16 @@ struct FrameBuffers {
         cinematics = try make(FrameEncoder.cinematicCapacity, .storageModeShared, "cinematics")
         transforms = try make(
             FrameEncoder.transformCapacity * MemoryLayout<MaterialUniforms>.stride, .storageModeShared, "transforms")
+        deformPrograms = try make(
+            FrameEncoder.drawCapacity * MemoryLayout<DeformProgram>.stride, .storageModeShared, "deforms")
+        visibility = try make(
+            FlareTracker.capacity * MemoryLayout<UInt64>.stride, .storageModeShared, "flare tests")
     }
 
     /// Every buffer, for the renderer's residency set.
-    var allocations: [any MTLAllocation] { [vertices, indices, programs, outputs, cinematics, transforms] }
+    var allocations: [any MTLAllocation] {
+        [vertices, indices, programs, outputs, cinematics, transforms, deformPrograms, visibility]
+    }
 
     /// Copies a plan's vertices, indices and programs into the buffers, which must be large enough.
     ///
@@ -66,7 +83,36 @@ struct FrameBuffers {
         Self.copy(plan.vertices, into: vertices)
         Self.copy(plan.indices, into: indices)
         Self.copy(plan.draws.map(\.program), into: programs)
-        Self.copy(plan.transforms.map { MaterialUniforms(clipFromWorld: $0) }, into: transforms)
+        Self.copy(
+            plan.transforms.indices.map { index in
+                MaterialUniforms(
+                    clipFromWorld: plan.transforms[index],
+                    clipPlane: plan.clipPlanes.indices.contains(index) ? plan.clipPlanes[index] : SIMD4(0, 0, 0, 1))
+            }, into: transforms)
+        Self.copy(plan.deforms.map(\.program), into: deformPrograms)
+        Self.copy([UInt64](repeating: 0, count: plan.flareTests), into: visibility)
+    }
+
+    /// Returns which of the slot's first `count` flare tests passed: `true` where some of the test's pixel was
+    /// nearer than what the frame had drawn there.
+    ///
+    /// Call only after the GPU has finished the slot's frame.
+    ///
+    /// - Parameter count: The number of tests the slot's plan made, at most ``FlareTracker/capacity``.
+    /// - Returns: One value per test, in the order the plan made them.
+    func flareResults(count: Int) -> [Bool] {
+        let count = min(count, FlareTracker.capacity)
+        let counts = unsafe [UInt64](
+            UnsafeBufferPointer(start: visibility.contents().assumingMemoryBound(to: UInt64.self), count: count))
+        return counts.map { $0 != 0 }
+    }
+
+    /// Returns the address of a deformed batch's program.
+    ///
+    /// - Parameter number: The batch's number in ``FramePlan/deforms``.
+    /// - Returns: The address.
+    func deformAddress(_ number: Int) -> MTLGPUAddress {
+        deformPrograms.gpuAddress + UInt64(number * MemoryLayout<DeformProgram>.stride)
     }
 
     /// Returns the address of a pass's program.

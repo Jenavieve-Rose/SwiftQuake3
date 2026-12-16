@@ -35,6 +35,18 @@ struct FrameDrawTests {
         }
     }
 
+    @Test("A vertex deform moves the picture on the GPU before it is drawn")
+    func deformMovesPicture() throws {
+        var stack = try FrameStack()
+        let pixels = try stack.draw([.setColour([0, 1, 0, 1]), picture(stack.scene.moved, [0, 0, 2, 2])])
+        for y in 0..<Self.side {
+            for x in 0..<Self.side {
+                let inside = (3..<5).contains(x) && (0..<2).contains(y)
+                #expect(pixels[y * Self.side + x] == (inside ? [0, 255, 0, 255] : [0, 0, 0, 255]), "pixel \(x), \(y)")
+            }
+        }
+    }
+
     @Test("Vertex alpha blends over what the frame already holds, which carries over to the next frame")
     func blendsOverLastFrame() throws {
         var stack = try FrameStack()

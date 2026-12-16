@@ -4,12 +4,13 @@ import Quake3Foundation
 
 /// Everything the stage kernel needs for one stage of one draw: the stage's generators and the scene.
 ///
-/// The Swift mirror of `StageProgram` in `Shaders/ShaderTypes.h`, 512 bytes; the layout test (T9.5) checks every
+/// The Swift mirror of `StageProgram` in `Shaders/ShaderTypes.h`, 576 bytes; the layout test (T9.5) checks every
 /// offset. The colour kinds are 0 identity, 1 identity lighting (and a stage without one), 2 diffuse lighting,
 /// 3 exact vertex, 4 constant, 5 vertex, 6 one minus vertex, 7 wave, 8 noise, 9 entity and 10 one minus entity.
 /// The alpha kinds are 0 keep the colour's alpha, 1 opaque, 2 constant, 3 wave, 4 specular, 5 entity, 6 one minus
 /// entity, 7 vertex, 8 one minus vertex and 9 portal. id's special cases (which alpha generators leave the colour's
-/// alpha) are settled here, so the kernel only follows the numbers.
+/// alpha) are settled here, so the kernel only follows the numbers. The fog kinds are 0 none, 1 fade the colour,
+/// 2 fade colour and alpha, 3 fade the alpha and 4 the fog pass (``fogPass(fog:scene:vertexCount:)``).
 ///
 /// ```swift
 /// let program = try StageProgram(stage, of: material, scene: scene, vertexCount: vertices.count)
@@ -72,6 +73,21 @@ public struct StageProgram: BitwiseCopyable, Sendable {
     /// The two textures' coordinates.
     var bundles = InlineArray<2, StageBundle>(repeating: StageBundle())
 
+    /// The fog's distance vector (``FogVectors/distance``).
+    var fogDistance: SIMD4<Float> = .zero
+
+    /// The fog's depth vector (``FogVectors/depth``).
+    var fogDepth: SIMD4<Float> = .zero
+
+    /// The fog's colour.
+    var fogColour: SIMD4<UInt8> = .zero
+
+    /// The viewer's depth under the fog's surface (``FogVectors/eyeDepth``).
+    var fogEyeDepth: Float = 1
+
+    /// What fog does to the stage, 0 to 4.
+    var fogKind: UInt32 = 0
+
     /// Packs a stage and its scene.
     ///
     /// - Parameters:
@@ -84,6 +100,68 @@ public struct StageProgram: BitwiseCopyable, Sendable {
     public init(
         _ stage: CompiledStage, of material: Material, scene: StageScene, vertexCount: Int
     ) throws(EngineError) {
+        self.init(scene: scene, vertexCount: vertexCount, portalRange: material.portalRange)
+        try packColour(stage, material: material)
+        try packAlpha(stage, material: material, scene: scene)
+        let first = try StageBundle(stage.bundle, material: material)
+        bundles[0] = first
+        if first.coordinates != 0 { bundles[1] = try StageBundle(stage.secondBundle, material: material) }
+        if let fog = scene.fog {
+            setFog(fog)
+            switch stage.fogAdjustment {
+            case .none: fogKind = 0
+            case .modulateRGB: fogKind = 1
+            case .modulateRGBA: fogKind = 2
+            case .modulateAlpha: fogKind = 3
+            }
+        }
+    }
+
+    /// Packs the fog pass of a batch (`RB_FogPass`): each vertex gets the fog's colour and its fog coordinates.
+    ///
+    /// ```swift
+    /// let program = StageProgram.fogPass(fog: fog, scene: scene, vertexCount: vertices.count)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - fog: The batch's fog.
+    ///   - scene: The scene, for the parts of the program the pass ignores.
+    ///   - vertexCount: The number of vertices.
+    /// - Returns: The program.
+    public static func fogPass(fog: FogVectors, scene: StageScene, vertexCount: Int) -> StageProgram {
+        var program = StageProgram(scene: scene, vertexCount: vertexCount, portalRange: 0)
+        program.setFog(fog)
+        program.fogKind = 4
+        return program
+    }
+
+    /// Packs a pass whose every vertex has one colour, as id drew with `qglColor` and the white image: volume
+    /// shadows, their darkening and flares' tests.
+    ///
+    /// ```swift
+    /// let program = StageProgram.constant(SIMD4(153, 153, 153, 255), scene: scene, vertexCount: 4)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - colour: The colour and alpha, 0 to 255 each.
+    ///   - scene: The scene, for the parts of the program the pass ignores.
+    ///   - vertexCount: The number of vertices.
+    /// - Returns: The program.
+    static func constant(_ colour: SIMD4<UInt8>, scene: StageScene, vertexCount: Int) -> StageProgram {
+        var program = StageProgram(scene: scene, vertexCount: vertexCount, portalRange: 0)
+        program.colourKind = 4
+        program.alphaKind = 2
+        program.constantColour = colour
+        return program
+    }
+
+    /// Creates a program with the scene's numbers and every generator at its default.
+    ///
+    /// - Parameters:
+    ///   - scene: The time, light, viewer and entity.
+    ///   - vertexCount: The number of vertices.
+    ///   - portalRange: The material's portal range.
+    private init(scene: StageScene, vertexCount: Int, portalRange: Float) {
         let entity = scene.entity
         viewOrigin = SIMD4(scene.viewOrigin, 0)
         worldViewOrigin = SIMD4(scene.worldViewOrigin, 0)
@@ -93,14 +171,19 @@ public struct StageProgram: BitwiseCopyable, Sendable {
         entityScroll = entity.textureScroll
         time = scene.time
         identityLight = scene.identityLight
-        portalRange = material.portalRange
+        self.portalRange = portalRange
         entityColour = entity.colour
         self.vertexCount = UInt32(vertexCount)
-        try packColour(stage, material: material)
-        try packAlpha(stage, material: material, scene: scene)
-        let first = try StageBundle(stage.bundle, material: material)
-        bundles[0] = first
-        if first.coordinates != 0 { bundles[1] = try StageBundle(stage.secondBundle, material: material) }
+    }
+
+    /// Copies a fog's vectors and colour into the program.
+    ///
+    /// - Parameter fog: The fog.
+    private mutating func setFog(_ fog: FogVectors) {
+        fogDistance = fog.distance
+        fogDepth = fog.depth
+        fogColour = fog.colour
+        fogEyeDepth = fog.eyeDepth
     }
 
     /// Sets the colour generator's numbers (the `rgbGen` switch of `ComputeColors`).

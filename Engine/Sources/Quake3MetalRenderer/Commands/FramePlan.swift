@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Quake3Assets
+public import Quake3Commands
 public import simd
 
 /// One stage of one batch, ready for the GPU: the stage maths' program, what to draw and how.
@@ -59,6 +60,20 @@ public struct StageDraw: Sendable {
     /// A Boolean value that indicates whether the pass is pulled toward the viewer, for decals
     /// (`polygonOffset`, `r_offsetFactor` and `r_offsetUnits`).
     public var hasPolygonOffset = false
+
+    /// The part of the depth range the pass draws in: all of it, or the near part for an entity with
+    /// `RF_DEPTHHACK`, such as the view weapon (`qglDepthRange (0, 0.3)`, `RB_RenderDrawSurfList`).
+    public var depthRange = Calibration.DepthRange.full
+
+    /// What the pass does with the stencil: nothing, except for volume shadows.
+    public var stencil = StencilUse.none
+
+    /// The slot in the frame's visibility results that records whether any of the pass's pixels passed the
+    /// depth test, or `nil` for none; only flares' tests have one.
+    public var visibilityQuery: Int?
+
+    /// What the pass's indices draw: filled triangles, except for the debug views.
+    public var primitive = DrawPrimitive.triangles
 }
 
 /// Everything one frame draws, worked out on the CPU from its command list.
@@ -77,8 +92,15 @@ public struct FramePlan: Sendable {
     /// The passes, in drawing order.
     public var draws: [StageDraw] = []
 
+    /// The number of flares' depth tests the passes make, each draw that has a ``StageDraw/visibilityQuery``.
+    public var flareTests = 0
+
     /// The matrices from each batch's space to clip space: one for each entity of each 3D view.
     public var transforms: [simd_float4x4] = []
+
+    /// The clip plane of each of ``transforms``, in the same space as its matrix; (0, 0, 0, 1) outside a portal
+    /// view.
+    public var clipPlanes: [SIMD4<Float>] = []
 
     /// The 3D views, in the order their commands came.
     public var views: [PlannedView] = []
@@ -95,6 +117,12 @@ public struct FramePlan: Sendable {
     /// A Boolean value that indicates whether the frame is shown (`RC_SWAP_BUFFERS` came).
     public var isShown = false
 
+    /// The batches whose vertices the deform kernel moves before any stage maths, in order.
+    public var deforms: [DeformDraw] = []
+
+    /// What planning printed: the warnings of sprite batches that aren't whole quads.
+    public var notices: [ConsoleNotice] = []
+
     /// Creates an empty plan.
     public init() {}
 
@@ -104,11 +132,32 @@ public struct FramePlan: Sendable {
         indices.removeAll(keepingCapacity: true)
         draws.removeAll(keepingCapacity: true)
         transforms.removeAll(keepingCapacity: true)
+        clipPlanes.removeAll(keepingCapacity: true)
         views.removeAll(keepingCapacity: true)
         uploads.removeAll(keepingCapacity: true)
+        deforms.removeAll(keepingCapacity: true)
+        notices.removeAll()
         screenshot = nil
         isShown = false
+        flareTests = 0
     }
+}
+
+/// One batch's vertex deforms for the GPU: which of the plan's vertices, and the deforms that move them.
+///
+/// The planner makes one for a batch whose material has deforms that move each vertex after any that rebuild
+/// quads (`RB_DeformTessGeometry`, `tr_shade_calc.c`); the frame runs the deform kernel over those vertices in
+/// place before the stage kernel reads them.
+///
+/// ```swift
+/// for deform in plan.deforms { kernel.dispatch(encoder, vertexCount: deform.vertices.count) }
+/// ```
+public struct DeformDraw: Sendable {
+    /// The batch's vertices in ``FramePlan/vertices``.
+    public var vertices: Range<Int>
+
+    /// The deforms, packed for the kernel.
+    var program: DeformProgram
 }
 
 /// A film's frame to copy into its texture before a pass of the frame.
@@ -147,4 +196,7 @@ public struct PlannedView: Equatable, Sendable {
 
     /// The index in ``FramePlan/draws`` of the view's first pass, which is the count of passes before it.
     public var firstDraw: Int
+
+    /// A Boolean value that indicates whether the view is a mirror's, whose faces are culled the other way round.
+    public var isMirror = false
 }

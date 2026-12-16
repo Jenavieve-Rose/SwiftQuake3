@@ -15,16 +15,15 @@ import Testing
 ///
 /// The screenshot is retail art, so it is never committed: `Scripts/parity.sh` writes it to `Reference/captures`
 /// with the time the reference drew it at (`Reference/screen.py`), and the test is skipped until it is there. The
-/// banner across the top (`banner5.md3`, drawn by `trap_R_RenderScene`) is a model, which chunks 10.6 and 11.1
-/// draw, so its rectangle is left out (owner's call, 15 Dec 2026; the ledger re-runs the test on the whole screen at
-/// Phase 11's gate). The tolerance is the design doc's 7.2: a mean absolute error of at most 2/255, and at least
+/// whole screen is compared, the banner across the top too: a model (`banner5.md3`, drawn by `trap_R_RenderScene`)
+/// that Phase 9 left out until chunk 11.1 could draw it (ledger L-5, closed at Phase 11). The tolerance is the design doc's 7.2: a mean absolute error of at most 2/255, and at least
 /// 99% of pixels within 8/255 in every channel.
 @Suite(
     "T9.6: the retail main menu", .tags(.gpu, .retailData),
     .enabled(if: GPUSupport.device != nil && RetailData.isAvailable, "Needs a Metal 4 GPU and the retail data"),
     .enabled(if: MainMenuCapture.load() != nil, "Needs Reference/captures/main-menu.tga: run Scripts/parity.sh"))
 struct MainMenuProbeTests {
-    @Test("The menu matches the reference within the 7.2 tolerance, the banner's rectangle left out")
+    @Test("The whole menu, its model banner too, matches the reference within the 7.2 tolerance")
     func matchesReference() throws {
         let capture = try #require(MainMenuCapture.load())
         let probe = try MainMenuProbe(width: capture.width, height: capture.height)
@@ -32,7 +31,7 @@ struct MainMenuProbeTests {
         try MainMenuCapture.save(drawn, width: capture.width, height: capture.height)
         let comparison = ScreenComparison(
             drawn: drawn, reference: capture.pixels, width: capture.width,
-            excludedRows: 0..<MainMenuCapture.bannerHeight * capture.height / 480)
+            excludedRows: 0..<0)
         #expect(comparison.meanAbsoluteError <= 2.0 / 255, "\(comparison)")
         #expect(comparison.fractionWithinTolerance >= 0.99, "\(comparison)")
     }
@@ -40,9 +39,6 @@ struct MainMenuProbeTests {
 
 /// The reference screenshot of the main menu, as `Reference/screen.py` captured it, and where to put the port's.
 struct MainMenuCapture {
-    /// The height of the banner's view in the menu's 640 × 480 (`Main_MenuDraw`, `ui_menu.c`), the rows left out.
-    static let bannerHeight = 120
-
     /// The folder the reference's captures are in, `Reference/captures`, which git ignores.
     static let folder = URL(filePath: #filePath).deletingLastPathComponent().appending(
         path: "../../../Reference/captures"

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+import Quake3Commands
 import Quake3Foundation
 import Quake3Game
 import Quake3TestSupport
@@ -24,7 +25,10 @@ extension WorldReplay {
                 scene.beginFrame()
                 frontEnd.beginFrame()
             case "clearscene": scene.clearScene()
-            case "addentity": try scene.add(try entity(step, registry: &registry))
+            case "addentity":
+                var notices: [ConsoleNotice] = []
+                try scene.add(try entity(step, registry: &registry, notices: &notices))
+                frontEnd.notices += notices
             case "sprites": try addSprites(step, registry: &registry)
             case "light":
                 scene.add(
@@ -61,14 +65,15 @@ extension WorldReplay {
     /// - Parameters:
     ///   - step: The step: kind, model, material, origin, angles, flags and radius.
     ///   - registry: The registry.
+    ///   - notices: Where messages from registering its model are added.
     /// - Returns: The entity.
-    /// - Throws: `EngineError` when its material cannot be registered.
-    private mutating func entity(_ step: ReferenceTrace.Step, registry: inout MaterialRegistry) throws(EngineError)
-        -> RenderEntity
-    {
+    /// - Throws: `EngineError` when its model or material cannot be registered.
+    private mutating func entity(
+        _ step: ReferenceTrace.Step, registry: inout MaterialRegistry, notices: inout [ConsoleNotice]
+    ) throws(EngineError) -> RenderEntity {
         var entity = RenderEntity()
         entity.type = Int32(step.number(0))
-        entity.model = step.field(1) == "-" ? 0 : models.register(step.field(1))
+        entity.model = try model(step.field(1), registry: &registry, notices: &notices)
         entity.customShader = try shader(step.field(2), registry: &registry)
         entity.origin = Self.vector(step, at: 3)
         entity.oldOrigin = entity.origin
@@ -165,7 +170,7 @@ extension WorldReplay {
                 view, scene: scene, world: world, materials: registry, models: models, screenHeight: Self.screenHeight)
         else { return [] }
         lastView = rendered
-        return ViewRows.rows(of: rendered, frontEnd: frontEnd, world: world)
+        return ViewRows.rows(of: rendered, frontEnd: frontEnd, world: world, models: models)
     }
 
     /// Returns a point's light from the grid, or `none` without one (`R_LightForPoint`).

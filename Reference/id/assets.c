@@ -101,5 +101,5 @@ int RunAssetStep( int count, char **field ) {
 	PrepareRenderer();
 	return RunMaterialStep( count, field ) || RunImageStep( count, field ) || RunModelStep( count, field )
 		|| RunSoundStep( count, field ) || RunTextureStep( count, field ) || RunShaderStep( count, field )
-		|| RunStageStep( count, field ) || RunRenderWorldStep( count, field );
+		|| RunStageStep( count, field ) || RunDeformStep( count, field ) || RunSkyStep( count, field ) || RunFogStep( count, field ) || RunPortalStep( count, field ) || RunFlareStep( count, field ) || RunRenderWorldStep( count, field );
 }

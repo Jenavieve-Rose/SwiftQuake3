@@ -62,6 +62,15 @@ public struct MaterialRegistry {
     /// The marker of stencil shadows (`tr.shadowShader`).
     public let shadowMaterial = MaterialHandle(rawValue: 1)
 
+    /// The material of planar shadows (`tr.projectionShadowShader`), found third by ``init(settings:textures:library:lightmaps:)``.
+    public let projectionShadowMaterial = MaterialHandle(rawValue: 2)
+
+    /// The material of flares (`tr.flareShader`), found fourth.
+    public let flareMaterial = MaterialHandle(rawValue: 3)
+
+    /// The material of the sun (`tr.sunShader`), found fifth.
+    public let sunMaterial = MaterialHandle(rawValue: 4)
+
     /// Creates the built-in materials and the three the renderer always uses (`R_InitShaders`).
     ///
     /// The default and shadow materials are made by hand; then `projectionShadow`, `flareShader` and `sun` are

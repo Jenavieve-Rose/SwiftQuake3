@@ -1,0 +1,478 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# id's vertex deforms: every kind, alone and chained, over quads seen from the world, a turned and scaled entity and a mirror.
+# Then the surfaces of sprites, rails and lightning bolts (RB_SurfaceEntity) from four views, two of them mirrored.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/i/a.tga	=\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x18\x00\xf5\x8d\x92
+loose	data/baseq3/scripts/deforms.shader	=d/wave\x0a{\x0a\x09deformVertexes wave 100 sin 2 3 0.25 0.5\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/square\x0a{\x0a\x09deformVertexes wave 37.5 square -1 2.5 0 1.75\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/triangle\x0a{\x0a\x09deformVertexes wave 12 triangle 0 4 0.125 3\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/sawtooth\x0a{\x0a\x09deformVertexes wave 250 sawtooth 1 1 0.5 0.3\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/inverse\x0a{\x0a\x09deformVertexes wave 7 inversesawtooth 0.5 -3 0.75 2\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/still\x0a{\x0a\x09deformVertexes wave 64 sin 1 2 0.5 0\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/divzero\x0a{\x0a\x09deformVertexes wave 0 sin 0 2 0 1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/noisewave\x0a{\x0a\x09deformVertexes wave 10 noise 0 1 0 1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/normal\x0a{\x0a\x09deformVertexes normal 0.5 2.25\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/normalfast\x0a{\x0a\x09deformVertexes normal 3 0.125\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/bulge\x0a{\x0a\x09deformVertexes bulge 3 4 2\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/bulgeback\x0a{\x0a\x09deformVertexes bulge 0.5 -6 -1.5\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/move\x0a{\x0a\x09deformVertexes move 0 3 1 sin 0 5 0 0.5\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/movetriangle\x0a{\x0a\x09deformVertexes move -2 0.5 8 triangle 1 2 0.25 1.5\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/shadow\x0a{\x0a\x09deformVertexes projectionShadow\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/sprite\x0a{\x0a\x09deformVertexes autosprite\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/longsprite\x0a{\x0a\x09deformVertexes autosprite2\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/text0\x0a{\x0a\x09deformVertexes text0\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/text1\x0a{\x0a\x09deformVertexes text1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/chain\x0a{\x0a\x09deformVertexes wave 50 sin 0 2 0 1\x0a\x09deformVertexes move 1 1 0 square 0 3 0 2\x0a\x09deformVertexes normal 0.25 1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/spritemove\x0a{\x0a\x09deformVertexes autosprite\x0a\x09deformVertexes move 0 0 4 sin 0 1 0 1\x0a\x09deformVertexes move 4 0 0 triangle 0 1 0.5 1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/longwave\x0a{\x0a\x09deformVertexes autosprite2\x0a\x09deformVertexes wave 30 sin 0 2 0 2\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0ad/four\x0a{\x0a\x09deformVertexes wave 10 sin 0 1 0 1\x0a\x09deformVertexes bulge 1 1 1\x0a\x09deformVertexes move 0 0 1 sin 0 1 0 1\x0a\x09deformVertexes normal 1 1\x0a\x09{\x0a\x09\x09map i/a.tga\x0a\x09}\x0a}\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+initshaders	1
+clearvertices
+clearindexes
+vertex	-6	-20	46	0.19518	-0.9759	0.09759	0	0	0	0	255	128	64	255
+vertex	26	-20	46	0.19518	-0.9759	0.09759	1.125	-0.25	0.5	0	255	128	64	255
+vertex	26	-20	14	0.19518	-0.9759	0.09759	1.25	0.5	0.5	0.5	255	128	64	255
+vertex	-6	-20	14	0.19518	-0.9759	0.09759	0.375	0.25	0	0.5	255	128	64	255
+vertex	-204.5	300.25	-24	0	-1	0	0	0	0	0	10	20	30	40
+vertex	-196.5	300.25	-24	0	-1	0	1.125	-0.25	0.5	0	10	20	30	40
+vertex	-196.5	300.25	-104	0	-1	0	1.25	0.5	0.5	0.5	10	20	30	40
+vertex	-204.5	300.25	-104	0	-1	0	0.375	0.25	0	0.5	10	20	30	40
+vertex	936	-700	520	0.6	-0.8	0	0	0	0	0	0	255	0	128
+vertex	1064	-700	520	0.6	-0.8	0	1.125	-0.25	0.5	0	0	255	0	128
+vertex	1064	-700	504	0.6	-0.8	0	1.25	0.5	0.5	0.5	0	255	0	128
+vertex	936	-700	504	0.6	-0.8	0	0.375	0.25	0	0.5	0	255	0	128
+triangle	0	1	2
+triangle	0	2	3
+triangle	5	6	4
+triangle	6	7	4
+triangle	8	9	10
+triangle	8	10	11
+rendertext	0	FRAG 12
+rendertext	1
+rendertext	2	unused
+deformview	1	0	0	0	1	0	0	0	1	0
+deformentity	world	0	0	0	1	0	0	0	1	0	0	0	1	0	0	0	0	0
+deform	d/wave	0	0
+deform	d/square	0	0
+deform	d/triangle	0	0
+deform	d/sawtooth	0	0
+deform	d/inverse	0	0
+deform	d/still	0	0
+deform	d/divzero	0	0
+deform	d/noisewave	0	0
+deform	d/normal	0	0
+deform	d/normalfast	0	0
+deform	d/bulge	0	0
+deform	d/bulgeback	0	0
+deform	d/move	0	0
+deform	d/movetriangle	0	0
+deform	d/shadow	0	0
+deform	d/sprite	0	0
+deform	d/longsprite	0	0
+deform	d/text0	0	0
+deform	d/text1	0	0
+deform	d/chain	0	0
+deform	d/spritemove	0	0
+deform	d/longwave	0	0
+deform	d/four	0	0
+deform	d/wave	1.25	1250
+deform	d/square	1.25	1250
+deform	d/triangle	1.25	1250
+deform	d/sawtooth	1.25	1250
+deform	d/inverse	1.25	1250
+deform	d/still	1.25	1250
+deform	d/divzero	1.25	1250
+deform	d/noisewave	1.25	1250
+deform	d/normal	1.25	1250
+deform	d/normalfast	1.25	1250
+deform	d/bulge	1.25	1250
+deform	d/bulgeback	1.25	1250
+deform	d/move	1.25	1250
+deform	d/movetriangle	1.25	1250
+deform	d/shadow	1.25	1250
+deform	d/sprite	1.25	1250
+deform	d/longsprite	1.25	1250
+deform	d/text0	1.25	1250
+deform	d/text1	1.25	1250
+deform	d/chain	1.25	1250
+deform	d/spritemove	1.25	1250
+deform	d/longwave	1.25	1250
+deform	d/four	1.25	1250
+deform	d/wave	37.875	98765
+deform	d/square	37.875	98765
+deform	d/triangle	37.875	98765
+deform	d/sawtooth	37.875	98765
+deform	d/inverse	37.875	98765
+deform	d/still	37.875	98765
+deform	d/divzero	37.875	98765
+deform	d/noisewave	37.875	98765
+deform	d/normal	37.875	98765
+deform	d/normalfast	37.875	98765
+deform	d/bulge	37.875	98765
+deform	d/bulgeback	37.875	98765
+deform	d/move	37.875	98765
+deform	d/movetriangle	37.875	98765
+deform	d/shadow	37.875	98765
+deform	d/sprite	37.875	98765
+deform	d/longsprite	37.875	98765
+deform	d/text0	37.875	98765
+deform	d/text1	37.875	98765
+deform	d/chain	37.875	98765
+deform	d/spritemove	37.875	98765
+deform	d/longwave	37.875	98765
+deform	d/four	37.875	98765
+deformview	0.6	0.8	0	-0.8	0.6	0	0	0	1	0
+deformentity	entity	100	-50	40	0	1	0	-1	0	0	0	0	1	0	-24	0.3	0.2	0.9
+deform	d/wave	0	0
+deform	d/square	0	0
+deform	d/triangle	0	0
+deform	d/sawtooth	0	0
+deform	d/inverse	0	0
+deform	d/still	0	0
+deform	d/divzero	0	0
+deform	d/noisewave	0	0
+deform	d/normal	0	0
+deform	d/normalfast	0	0
+deform	d/bulge	0	0
+deform	d/bulgeback	0	0
+deform	d/move	0	0
+deform	d/movetriangle	0	0
+deform	d/shadow	0	0
+deform	d/sprite	0	0
+deform	d/longsprite	0	0
+deform	d/text0	0	0
+deform	d/text1	0	0
+deform	d/chain	0	0
+deform	d/spritemove	0	0
+deform	d/longwave	0	0
+deform	d/four	0	0
+deform	d/wave	1.25	1250
+deform	d/square	1.25	1250
+deform	d/triangle	1.25	1250
+deform	d/sawtooth	1.25	1250
+deform	d/inverse	1.25	1250
+deform	d/still	1.25	1250
+deform	d/divzero	1.25	1250
+deform	d/noisewave	1.25	1250
+deform	d/normal	1.25	1250
+deform	d/normalfast	1.25	1250
+deform	d/bulge	1.25	1250
+deform	d/bulgeback	1.25	1250
+deform	d/move	1.25	1250
+deform	d/movetriangle	1.25	1250
+deform	d/shadow	1.25	1250
+deform	d/sprite	1.25	1250
+deform	d/longsprite	1.25	1250
+deform	d/text0	1.25	1250
+deform	d/text1	1.25	1250
+deform	d/chain	1.25	1250
+deform	d/spritemove	1.25	1250
+deform	d/longwave	1.25	1250
+deform	d/four	1.25	1250
+deform	d/wave	37.875	98765
+deform	d/square	37.875	98765
+deform	d/triangle	37.875	98765
+deform	d/sawtooth	37.875	98765
+deform	d/inverse	37.875	98765
+deform	d/still	37.875	98765
+deform	d/divzero	37.875	98765
+deform	d/noisewave	37.875	98765
+deform	d/normal	37.875	98765
+deform	d/normalfast	37.875	98765
+deform	d/bulge	37.875	98765
+deform	d/bulgeback	37.875	98765
+deform	d/move	37.875	98765
+deform	d/movetriangle	37.875	98765
+deform	d/shadow	37.875	98765
+deform	d/sprite	37.875	98765
+deform	d/longsprite	37.875	98765
+deform	d/text0	37.875	98765
+deform	d/text1	37.875	98765
+deform	d/chain	37.875	98765
+deform	d/spritemove	37.875	98765
+deform	d/longwave	37.875	98765
+deform	d/four	37.875	98765
+deformview	0.6	0.8	0	-0.8	0.6	0	0	0	1	1
+deformentity	entity	-30	20	200	1.5	0	0	0	1.5	0	0	0	1.5	1	150	0	0.1	0.2
+deform	d/wave	0	0
+deform	d/square	0	0
+deform	d/triangle	0	0
+deform	d/sawtooth	0	0
+deform	d/inverse	0	0
+deform	d/still	0	0
+deform	d/divzero	0	0
+deform	d/noisewave	0	0
+deform	d/normal	0	0
+deform	d/normalfast	0	0
+deform	d/bulge	0	0
+deform	d/bulgeback	0	0
+deform	d/move	0	0
+deform	d/movetriangle	0	0
+deform	d/shadow	0	0
+deform	d/sprite	0	0
+deform	d/longsprite	0	0
+deform	d/text0	0	0
+deform	d/text1	0	0
+deform	d/chain	0	0
+deform	d/spritemove	0	0
+deform	d/longwave	0	0
+deform	d/four	0	0
+deform	d/wave	1.25	1250
+deform	d/square	1.25	1250
+deform	d/triangle	1.25	1250
+deform	d/sawtooth	1.25	1250
+deform	d/inverse	1.25	1250
+deform	d/still	1.25	1250
+deform	d/divzero	1.25	1250
+deform	d/noisewave	1.25	1250
+deform	d/normal	1.25	1250
+deform	d/normalfast	1.25	1250
+deform	d/bulge	1.25	1250
+deform	d/bulgeback	1.25	1250
+deform	d/move	1.25	1250
+deform	d/movetriangle	1.25	1250
+deform	d/shadow	1.25	1250
+deform	d/sprite	1.25	1250
+deform	d/longsprite	1.25	1250
+deform	d/text0	1.25	1250
+deform	d/text1	1.25	1250
+deform	d/chain	1.25	1250
+deform	d/spritemove	1.25	1250
+deform	d/longwave	1.25	1250
+deform	d/four	1.25	1250
+deform	d/wave	37.875	98765
+deform	d/square	37.875	98765
+deform	d/triangle	37.875	98765
+deform	d/sawtooth	37.875	98765
+deform	d/inverse	37.875	98765
+deform	d/still	37.875	98765
+deform	d/divzero	37.875	98765
+deform	d/noisewave	37.875	98765
+deform	d/normal	37.875	98765
+deform	d/normalfast	37.875	98765
+deform	d/bulge	37.875	98765
+deform	d/bulgeback	37.875	98765
+deform	d/move	37.875	98765
+deform	d/movetriangle	37.875	98765
+deform	d/shadow	37.875	98765
+deform	d/sprite	37.875	98765
+deform	d/longsprite	37.875	98765
+deform	d/text0	37.875	98765
+deform	d/text1	37.875	98765
+deform	d/chain	37.875	98765
+deform	d/spritemove	37.875	98765
+deform	d/longwave	37.875	98765
+deform	d/four	37.875	98765
+deformview	0.5	-0.5	0.70710677	0.70710677	0.70710677	0	-0.5	0.5	0.70710677	0
+deformentity	entity	0	0	0	0.8	0.6	0	-0.6	0.8	0	0	0	1	0	-8	-0.5	0.5	0.7
+deform	d/wave	0	0
+deform	d/square	0	0
+deform	d/triangle	0	0
+deform	d/sawtooth	0	0
+deform	d/inverse	0	0
+deform	d/still	0	0
+deform	d/divzero	0	0
+deform	d/noisewave	0	0
+deform	d/normal	0	0
+deform	d/normalfast	0	0
+deform	d/bulge	0	0
+deform	d/bulgeback	0	0
+deform	d/move	0	0
+deform	d/movetriangle	0	0
+deform	d/shadow	0	0
+deform	d/sprite	0	0
+deform	d/longsprite	0	0
+deform	d/text0	0	0
+deform	d/text1	0	0
+deform	d/chain	0	0
+deform	d/spritemove	0	0
+deform	d/longwave	0	0
+deform	d/four	0	0
+deform	d/wave	1.25	1250
+deform	d/square	1.25	1250
+deform	d/triangle	1.25	1250
+deform	d/sawtooth	1.25	1250
+deform	d/inverse	1.25	1250
+deform	d/still	1.25	1250
+deform	d/divzero	1.25	1250
+deform	d/noisewave	1.25	1250
+deform	d/normal	1.25	1250
+deform	d/normalfast	1.25	1250
+deform	d/bulge	1.25	1250
+deform	d/bulgeback	1.25	1250
+deform	d/move	1.25	1250
+deform	d/movetriangle	1.25	1250
+deform	d/shadow	1.25	1250
+deform	d/sprite	1.25	1250
+deform	d/longsprite	1.25	1250
+deform	d/text0	1.25	1250
+deform	d/text1	1.25	1250
+deform	d/chain	1.25	1250
+deform	d/spritemove	1.25	1250
+deform	d/longwave	1.25	1250
+deform	d/four	1.25	1250
+deform	d/wave	37.875	98765
+deform	d/square	37.875	98765
+deform	d/triangle	37.875	98765
+deform	d/sawtooth	37.875	98765
+deform	d/inverse	37.875	98765
+deform	d/still	37.875	98765
+deform	d/divzero	37.875	98765
+deform	d/noisewave	37.875	98765
+deform	d/normal	37.875	98765
+deform	d/normalfast	37.875	98765
+deform	d/bulge	37.875	98765
+deform	d/bulgeback	37.875	98765
+deform	d/move	37.875	98765
+deform	d/movetriangle	37.875	98765
+deform	d/shadow	37.875	98765
+deform	d/sprite	37.875	98765
+deform	d/longsprite	37.875	98765
+deform	d/text0	37.875	98765
+deform	d/text1	37.875	98765
+deform	d/chain	37.875	98765
+deform	d/spritemove	37.875	98765
+deform	d/longwave	37.875	98765
+deform	d/four	37.875	98765
+clearvertices
+clearindexes
+vertex	-6	-20	46	0.19518	-0.9759	0.09759	0	0	0	0	255	128	64	255
+vertex	26	-20	46	0.19518	-0.9759	0.09759	1.125	-0.25	0.5	0	255	128	64	255
+vertex	26	-20	14	0.19518	-0.9759	0.09759	1.25	0.5	0.5	0.5	255	128	64	255
+vertex	-6	-20	14	0.19518	-0.9759	0.09759	0.375	0.25	0	0.5	255	128	64	255
+vertex	-204.5	300.25	-24	0	-1	0	0	0	0	0	10	20	30	40
+vertex	-196.5	300.25	-24	0	-1	0	1.125	-0.25	0.5	0	10	20	30	40
+vertex	-196.5	300.25	-104	0	-1	0	1.25	0.5	0.5	0.5	10	20	30	40
+vertex	-204.5	300.25	-104	0	-1	0	0.375	0.25	0	0.5	10	20	30	40
+triangle	0	1	2
+triangle	0	2	3
+triangle	5	6	4
+deformview	1	0	0	0	1	0	0	0	1	0
+deformentity	world	0	0	0	1	0	0	0	1	0	0	0	1	0	0	0	0	0
+deform	d/sprite	1	1000
+deform	d/noisewave	1	1000
+deformview	1	0	0	0	1	0	0	0	1	0
+effectview	0	0	0
+railcvars	16	6	32
+effect	2	48.483	507.17	-388.425	48.483	507.17	-388.425	16.299	0	212	74	8	49
+effect	2	-190.196	130.113	-511.142	-181.7696	132.2123	-511.142	34.687	0	53	82	75	8
+effect	2	-306.677	200.546	-249.395	-39.885	-117.028	315.705	19.972	37.5	173	192	118	2
+effect	2	426.274	-154.318	-435.576	224.057	-245.836	-83.837	29.078	-293.941	204	224	44	149
+effect	4	292.086	-9.859	329.725	292.086	-9.859	329.725	9.898	0	247	198	203	29
+effect	4	-379.611	293.054	-423.384	-394.1875	304.3584	-423.384	34.511	0	225	138	253	10
+effect	4	-312.893	-217.542	396.273	102.075	435.36	346.955	18.524	37.5	185	21	114	23
+effect	4	135.055	-475.901	516.466	160.417	424.947	123.58	19.665	380.631	183	130	3	2
+effect	5	-204.12	148.019	-488.448	-204.12	148.019	-488.448	18.791	0	42	19	25	34
+effect	5	249.969	448.833	-476.899	232.9445	441.6514	-476.899	28.65	0	68	206	32	78
+effect	5	591.08	80.888	-207.849	564.493	408.001	105.067	11.555	37.5	66	112	203	63
+effect	5	-591.449	-13.645	423.237	333.499	49.977	-592.521	13.997	-360.894	104	189	220	173
+effect	6	180.303	-459.07	558.949	180.803	-459.07	558.949	37.251	0	20	218	151	246
+effect	6	50.227	104.219	-466.581	33.5126	110.1822	-466.581	32.554	0	182	148	200	190
+effect	6	-91.529	-177.963	-480.869	-299.735	-328.27	-522.927	15.48	37.5	254	67	202	76
+effect	6	42.33	271.399	-82.899	-264.091	-547.683	400.8	39.097	154.383	135	130	149	238
+railcvars	9	3	17.5
+effect	2	144.799	-397.096	457.684	144.799	-397.096	457.684	5.045	0	188	246	231	119
+effect	2	177.533	364.492	-140.427	193.9653	382.22	-140.427	21.541	0	120	133	234	102
+effect	2	-272.363	104.669	-17.294	394.028	202.329	552.636	24.326	37.5	78	72	149	92
+effect	2	3.579	481.01	17.442	6.044	192.69	321.961	23.105	313.284	180	169	34	52
+effect	4	435.572	-53.169	-181.424	435.572	-53.169	-181.424	5.658	0	127	149	171	105
+effect	4	427.47	-382.818	-48.909	409.6049	-369.242	-48.909	1.157	0	212	23	117	175
+effect	4	117.298	-228.886	-180.619	362.531	458.03	137.869	26.999	37.5	34	250	106	210
+effect	4	41.252	-111.073	-385.866	-529.707	523.562	-71.99	25.447	67.527	252	89	92	56
+effect	5	406.28	406.848	377.871	406.28	406.848	377.871	25.722	0	115	140	219	88
+effect	5	318.897	65.086	505.327	324.0712	58.8143	505.327	22.591	0	165	85	144	239
+effect	5	173.223	-40.827	18.253	-422.72	-318.944	-493.204	8.456	37.5	193	73	222	82
+effect	5	-279.636	188.019	487.049	-421.335	40.109	461.58	15.162	-328.613	195	87	30	85
+effect	6	407.406	579.199	-336.36	407.906	579.199	-336.36	15.362	0	210	78	229	195
+effect	6	-67.638	-599.444	-493.131	-58.2806	-598.3081	-493.131	3.488	0	165	114	31	78
+effect	6	-247.412	-61.564	-74.617	169.801	88.24	410.927	24.953	37.5	23	61	14	122
+effect	6	88.725	-243.171	238.272	394.55	-108.413	544.104	27.878	-2.042	2	142	66	43
+deformview	0.6	0.8	0	-0.8	0.6	0	0	0	1	0
+effectview	-120.5	40.25	64
+railcvars	16	6	32
+effect	2	223.596	-310.608	174.468	223.596	-310.608	174.468	20.63	0	228	107	3	21
+effect	2	583.356	533.664	36.658	593.3512	539.0719	36.658	7.33	0	53	188	254	73
+effect	2	-112.737	-331.025	-107.676	255.822	-565.275	394.582	27.962	37.5	35	90	249	37
+effect	2	-583.388	551.404	-581.237	191.594	494.278	32.261	15.368	337.884	62	238	93	147
+effect	4	-296.546	-160.069	320.889	-296.546	-160.069	320.889	9.567	0	46	97	114	212
+effect	4	-235.154	89.116	121.51	-247.5956	86.4964	121.51	17.476	0	183	43	255	183
+effect	4	61.117	-550.801	470.933	471.572	408.483	6.241	6.578	37.5	141	196	226	102
+effect	4	317.642	366.971	-93.474	-13.569	311.147	349.293	8.236	-4.246	255	210	10	207
+effect	5	-159.335	560.594	-103.526	-159.335	560.594	-103.526	12.714	0	232	161	195	236
+effect	5	-207.411	463.522	-0.522	-221.8741	465.1926	-0.522	8.105	0	12	154	100	182
+effect	5	-217.729	242.375	-411.567	67.506	-64.71	474.783	25.996	37.5	186	58	146	117
+effect	5	199.332	1.773	-212.339	481.709	231.07	353.331	21.2	-256.36	129	183	36	78
+effect	6	294.963	-290.756	504.965	295.463	-290.756	504.965	17.105	0	238	148	195	189
+effect	6	130.224	-43.619	-385.069	123.9568	-61.9021	-385.069	9.775	0	4	7	226	88
+effect	6	51.069	189.582	-409.785	-367.528	-63.954	25.079	31.627	37.5	163	193	132	109
+effect	6	-547.732	-398.778	-203.737	-358.444	373.089	-78.366	37.035	-259.562	146	108	150	23
+railcvars	9	3	17.5
+effect	2	-129.4	193.63	-552.062	-129.4	193.63	-552.062	28.477	0	222	217	187	177
+effect	2	-472.987	-448.33	-506.554	-457.6796	-447.5113	-506.554	20.511	0	188	21	120	214
+effect	2	238.149	-344.226	-291.703	-467.598	518.247	483.617	37.634	37.5	172	80	171	77
+effect	2	385.501	-199.689	410.942	397.165	288.369	-379.645	22.018	-311.696	218	37	88	106
+effect	4	502.999	-176.608	-136.081	502.999	-176.608	-136.081	18.088	0	36	148	108	68
+effect	4	-466.309	-325.621	-569.416	-455.4375	-326.61	-569.416	10.703	0	62	131	11	9
+effect	4	101.458	57.931	370.548	426.941	541.166	319.318	14.924	37.5	242	23	160	85
+effect	4	162.171	-131.394	-243.271	24.322	-242.804	158.2	31.793	-344.591	20	135	19	19
+effect	5	-264.24	181.208	119.629	-264.24	181.208	119.629	23.494	0	84	75	132	134
+effect	5	426.223	-199.096	497.509	435.79	-207.4163	497.509	31.406	0	225	125	151	101
+effect	5	-482.695	405.531	-507.082	-37.672	82.279	-104.143	2.646	37.5	243	7	214	149
+effect	5	440.176	378.735	575.637	-139.749	77.246	-117.619	24.241	-374.741	130	119	233	183
+effect	6	-478.33	-492.873	210.202	-477.83	-492.873	210.202	26.601	0	213	129	30	112
+effect	6	-414.655	-6.408	40.345	-394.7324	-18.1183	40.345	13.72	0	22	114	55	89
+effect	6	-568.855	29.156	-247.46	237.07	401.829	-70.676	23.054	37.5	123	235	134	82
+effect	6	-157.258	-506.327	19.597	-255.075	26.657	87.755	1.332	-29.649	50	146	193	5
+deformview	0.6	0.8	0	-0.8	0.6	0	0	0	1	1
+effectview	300	-200	10
+railcvars	16	6	32
+effect	2	568.378	-558.289	180.888	568.378	-558.289	180.888	37.681	0	82	10	213	208
+effect	2	-22.846	-385.994	-41.654	-14.2759	-394.5706	-41.654	37.902	0	189	122	148	182
+effect	2	289.923	239.093	93.461	400.586	256.451	535.735	35.614	37.5	154	126	6	164
+effect	2	-383.742	-260.197	373.719	-348.78	-404.032	-150.173	38.73	274.002	115	121	135	231
+effect	4	-446.593	130.679	359.537	-446.593	130.679	359.537	23.182	0	159	177	178	182
+effect	4	176.901	-343.629	-497.892	180.7937	-349.3644	-497.892	7.442	0	147	86	252	248
+effect	4	505.9	-96.13	541.236	-378.77	-278.028	470.253	6.708	37.5	156	46	243	124
+effect	4	15.611	325.058	478.724	216.581	-389.398	-546.826	21.505	-303.218	229	119	136	96
+effect	5	-256.349	501.896	-585.83	-256.349	501.896	-585.83	7.928	0	88	194	211	40
+effect	5	72.847	-290.03	447.708	59.6709	-293.1889	447.708	34.422	0	201	223	149	89
+effect	5	-212.076	-273.378	-317.076	-161.045	-502.018	399.168	2.394	37.5	1	26	135	127
+effect	5	577.503	524.615	-461.444	546.671	172.572	-121.961	13.722	198.122	17	118	192	9
+effect	6	193.667	-390.187	291.914	194.167	-390.187	291.914	39.649	0	71	132	109	30
+effect	6	-301.257	-144.609	-509.979	-303.6095	-128.5003	-509.979	10.45	0	66	52	250	149
+effect	6	511.061	-559.045	-455.822	-185.706	418.319	381.682	15.346	37.5	139	255	51	122
+effect	6	-129.989	-291.458	136.378	212.212	-53.991	491.066	8.05	273.302	61	102	127	140
+railcvars	9	3	17.5
+effect	2	123.601	-130.431	125.593	123.601	-130.431	125.593	38.64	0	72	41	53	192
+effect	2	517.247	-71.831	-194.386	505.1131	-85.051	-194.386	26.689	0	53	13	69	133
+effect	2	284.078	-139.275	245	-536.983	577.419	-162.537	22.47	37.5	228	26	211	241
+effect	2	-43.506	-206.106	137.65	308.575	535.074	487.433	32.155	392.505	43	154	92	11
+effect	4	-316.497	543.197	-130.061	-316.497	543.197	-130.061	11.802	0	131	246	2	76
+effect	4	450.714	-459.517	-181.134	443.3648	-449.8364	-181.134	10.957	0	255	129	104	78
+effect	4	-154.928	-512.803	-411.732	-485.234	530.318	-50.992	25.665	37.5	107	15	47	225
+effect	4	259.806	-172.707	-137.93	331.492	-331.688	507.193	32.873	-22.569	114	156	110	195
+effect	5	86.691	-518.881	-583.77	86.691	-518.881	-583.77	10.128	0	9	133	130	5
+effect	5	-204.72	-58.071	-532.047	-216.9798	-43.39	-532.047	37.196	0	176	234	4	114
+effect	5	537.263	-445.826	-72.688	150.494	557.778	-226.444	9.482	37.5	156	195	214	254
+effect	5	433.681	539.407	28.758	-197.763	-147.768	298.037	39.116	325.213	67	164	149	165
+effect	6	-460.517	555.148	553.557	-460.017	555.148	553.557	4.545	0	0	210	103	196
+effect	6	427.526	186.831	-564.341	433.1139	198.2945	-564.341	9.539	0	181	208	118	210
+effect	6	309.868	118.066	-436.362	504.908	-189.307	-349.369	4.25	37.5	243	138	189	169
+effect	6	210.606	-300.883	-30.938	-331.093	-342.831	-544.867	14.628	116.376	130	116	163	255
+deformview	0.5	-0.5	0.70710677	0.70710677	0.70710677	0	-0.5	0.5	0.70710677	1
+effectview	17	23	-31
+railcvars	16	6	32
+effect	2	-38.739	-237.229	-248.654	-38.739	-237.229	-248.654	35.809	0	249	159	152	176
+effect	2	-418.283	-24.584	439.537	-415.0615	-14.4893	439.537	5.511	0	81	129	177	111
+effect	2	109.816	85.983	71.801	-14.036	-530.577	383.712	5.027	37.5	84	32	20	45
+effect	2	-141.14	-319.984	-176.462	-164.64	31.653	160.413	23.88	-306.26	232	111	36	241
+effect	4	30.902	-268.324	-173.068	30.902	-268.324	-173.068	26.758	0	223	132	28	130
+effect	4	138.66	-179.473	-84.043	138.0379	-174.8763	-84.043	2.767	0	19	137	190	79
+effect	4	595.067	-569.158	-253.129	211.078	-598.838	412.019	15.432	37.5	232	241	107	253
+effect	4	-456.386	-213.617	-105.908	-256.376	-579.608	316.707	7.708	-180.44	179	76	165	101
+effect	5	152.364	198.706	528.373	152.364	198.706	528.373	32.707	0	45	252	78	42
+effect	5	-379.648	-328.869	253	-366.2512	-332.2403	253	14.968	0	66	148	26	63
+effect	5	69.773	-201.766	-304.406	-171.148	15.564	-467.205	7.952	37.5	157	174	99	193
+effect	5	195.34	-204.45	166.309	76.643	-369.765	481.088	9.823	-247.186	18	142	243	82
+effect	6	68.758	434.59	-57.477	69.258	434.59	-57.477	4.744	0	234	127	95	145
+effect	6	-368.402	163.146	-577.198	-364.3904	155.6774	-577.198	33.27	0	106	100	51	85
+effect	6	280.155	-485.533	455.366	-571.824	434.421	-535.911	33.06	37.5	235	140	234	82
+effect	6	-5.529	355.233	-106.482	184.715	-225.261	443.383	3.894	-339.787	63	183	229	175
+railcvars	9	3	17.5
+effect	2	-496.025	-85.826	592.495	-496.025	-85.826	592.495	5.758	0	110	228	194	221
+effect	2	511.485	239.795	-219.239	498.0478	239.9804	-219.239	36.08	0	156	64	111	189
+effect	2	454.815	-9.661	185.241	28.031	386.446	284.39	2.845	37.5	198	246	224	11
+effect	2	230.681	-349.266	261.563	300.035	389.151	414.077	30.925	337.167	139	252	57	142
+effect	4	302.039	380.516	483.111	302.039	380.516	483.111	22.066	0	175	221	124	152
+effect	4	359.304	590.809	576.42	342.7627	601.2076	576.42	34.478	0	244	183	64	143
+effect	4	-341.637	-81.354	351.613	106.411	-484.469	59.674	34.223	37.5	69	62	4	166
+effect	4	-575.935	383.339	-50.023	345.944	-472.889	-148.266	5.816	-357.788	253	80	64	36
+effect	5	-242.704	-270.165	559.428	-242.704	-270.165	559.428	11.988	0	22	53	231	88
+effect	5	306.282	-139.241	-316.047	299.6069	-149.7659	-316.047	15.735	0	147	18	241	85
+effect	5	-339.281	47.858	463.957	-558.618	101.075	-496.397	30.487	37.5	168	208	35	52
+effect	5	354.08	332.243	-292.052	-542.027	187.851	-6.082	34.53	-313.629	98	162	179	45
+effect	6	-33.256	-255.548	-157.706	-32.756	-255.548	-157.706	5.162	0	147	63	48	225
+effect	6	-390.421	364.053	-189.603	-399.0793	348.3386	-189.603	31.222	0	156	197	65	136
+effect	6	381.68	-334.548	-398.565	-306.228	561.771	312.287	32.388	37.5	195	16	23	87
+effect	6	482.121	332.178	340.188	31.854	-406.252	-55.888	31.063	-108.195	51	185	122	91

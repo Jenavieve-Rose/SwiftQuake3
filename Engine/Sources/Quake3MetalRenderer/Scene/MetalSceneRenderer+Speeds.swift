@@ -26,11 +26,12 @@ extension MetalSceneRenderer {
                 "\(back.batches)/\(back.surfaces) shaders/surfs \(front.leaves) leafs \(back.vertices) verts "
                     + "\(back.indexes / 3)/\(back.totalIndexes / 3) tris \(megatexels) mtex 0.00 dc\n")
         case 2:
-            let sphere = front.patchSphereCulls
-            let box = front.patchBoxCulls
+            let (sphere, box) = (front.patchSphereCulls, front.patchBoxCulls)
+            let (models, boxes) = (front.modelSphereCulls, front.modelBoxCulls)
             return ConsoleNotice(
                 "(patch) \(sphere.x) sin \(sphere.y) sclip  \(sphere.z) sout \(box.x) bin \(box.y) bclip \(box.z) bout\n"
-                    + "(md3) 0 sin 0 sclip  0 sout 0 bin 0 bclip 0 bout\n")
+                    + "(md3) \(models.x) sin \(models.y) sclip  \(models.z) sout \(boxes.x) bin \(boxes.y) bclip "
+                    + "\(boxes.z) bout\n")
         case 3:
             return ConsoleNotice("viewcluster: \(front.viewCluster)\n")
         case 4:
@@ -41,7 +42,8 @@ extension MetalSceneRenderer {
         case 5:
             return ConsoleNotice("zFar: \(Self.fixed(Double(front.farDistance), digits: 0))\n")
         case 6:
-            return ConsoleNotice("flare adds:0 tests:0 renders:0\n")
+            return ConsoleNotice(
+                "flare adds:\(back.flareAdds) tests:\(back.flareTests) renders:\(back.flareRenders)\n")
         default:
             return nil
         }

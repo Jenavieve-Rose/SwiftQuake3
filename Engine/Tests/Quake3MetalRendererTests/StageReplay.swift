@@ -18,13 +18,13 @@ import Quake3TestSupport
 /// ```
 struct StageReplay {
     /// The replay that holds the files and the material registry.
-    private var materials: MaterialReplay
+    var materials: MaterialReplay
 
     /// The surface's vertices, in the order the steps added them.
     private(set) var vertices: [SurfaceVertex] = []
 
     /// The time, light, viewer and entity, as the steps last set them; the time is each `stage` step's.
-    private(set) var scene = StageScene(time: 0, identityLight: 1, viewOrigin: .zero)
+    var scene = StageScene(time: 0, identityLight: 1, viewOrigin: .zero)
 
     /// The stage and material the last `stage` step worked out, or `nil` when it found none.
     private(set) var lastStage: (stage: CompiledStage, material: Material)?

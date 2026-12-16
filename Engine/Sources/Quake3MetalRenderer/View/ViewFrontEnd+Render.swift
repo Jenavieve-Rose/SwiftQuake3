@@ -44,24 +44,52 @@ extension ViewFrontEnd {
             fieldOfView: SIMD2(view.horizontalFieldOfView, view.verticalFieldOfView),
             viewport: SIMD4(view.x, screenHeight - (view.y + view.height), view.width, view.height))
         guard view.width > 0, view.height > 0 else { return nil }
+        return try renderParameters(
+            view, scene: scene, world: hasWorld ? world : nil, materials: materials, models: models,
+            areaChanged: areaChanged)
+    }
+
+    /// Draws a view whose ``parameters`` are set: walks the world, adds the scene, sorts, and draws the view
+    /// through any portal it sees first (`R_RenderView`, `tr_main.c`).
+    ///
+    /// - Parameters:
+    ///   - view: The client's view.
+    ///   - scene: The frame's scenes.
+    ///   - world: The world, or `nil` for a view without one.
+    ///   - materials: The registry.
+    ///   - models: The models.
+    ///   - areaChanged: Whether the view's area mask changed, which forces the leaves to be marked again.
+    /// - Returns: The view, holding the view through its portal; with `r_portalOnly`, only the portal's view.
+    /// - Throws: `EngineError.drop` when an entity's kind cannot be drawn, or a surface's material has no sort.
+    mutating func renderParameters(
+        _ view: RenderView, scene: SceneLists, world: RenderWorld?, materials: MaterialRegistry,
+        models: RenderModels, areaChanged: Bool
+    ) throws(EngineError) -> RenderedView {
         viewCount += 2
         let first = frameDrawCount
-        orientation = .world(viewOrigin: view.origin)
-        if let world, hasWorld, settings.drawsWorld {
+        orientation = .world(viewOrigin: parameters.origin)
+        if let world, settings.drawsWorld {
             addWorld(world, materials: materials, areaChanged: areaChanged)
         }
         addPolygons(scene.scenePolygons, materials: materials)
-        parameters.fitFarPlane(hasWorld: hasWorld)
+        parameters.fitFarPlane(hasWorld: world != nil)
         speeds.farDistance = parameters.farDistance
         if settings.drawsEntities {
-            try addEntities(scene.sceneEntities, world: hasWorld ? world : nil, materials: materials, models: models)
+            try addEntities(scene.sceneEntities, world: world, materials: materials, models: models)
         }
         let count = min(frameDrawCount - first, Self.maximumDrawSurfaces)
         let range = sortedRange(from: first, count: count)
-        try checkSorts(range, materials: materials)
-        return RenderedView(
+        var rendered = RenderedView(
             view: view, parameters: parameters, cluster: markedCluster, lights: lights,
-            entities: Array(scene.sceneEntities), draws: range)
+            entities: settings.drawsEntities ? viewEntities : Array(scene.sceneEntities),
+            entityLights: settings.drawsEntities ? entityLights : [], draws: range)
+        if let portal = try portalView(
+            of: rendered, scene: scene, world: world, materials: materials, models: models)
+        {
+            if settings.drawsPortalOnly { return portal }
+            rendered.portalViews = [portal]
+        }
+        return rendered
     }
 
     /// Sorts a view's draw surfaces, and returns where they are in the ring.
@@ -83,24 +111,6 @@ extension ViewFrontEnd {
         }
         DrawSorting.sort(&drawSurfaces, in: start..<start + count)
         return start..<start + count
-    }
-
-    /// Checks the sorted surfaces before the first one past the portals, as `R_SortDrawSurfs` does.
-    ///
-    /// Portals and mirrors, which `R_MirrorViewBySurface` would draw first, come in Phase 11.
-    ///
-    /// - Parameters:
-    ///   - range: The view's sorted surfaces.
-    ///   - materials: The registry.
-    /// - Throws: `EngineError.drop` when a material sorts as `SS_BAD`.
-    private func checkSorts(_ range: Range<Int>, materials: MaterialRegistry) throws(EngineError) {
-        for index in range {
-            let key = drawSurfaces[index].key
-            guard key.sortedIndex < materials.sortedHandles.count else { return }
-            let material = materials[materials.sortedHandles[key.sortedIndex]]
-            if material.sort > MaterialSort.portal { return }
-            if material.sort == 0 { throw .drop("Shader '\(material.name)'with sort == SS_BAD") }
-        }
     }
 
     /// Adds the scene's polygons, as the world's (`R_AddPolygonSurfaces`, `tr_scene.c`).

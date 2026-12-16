@@ -13,8 +13,9 @@ using namespace metal;
 /// Compute stage that writes the size, alignment and field offsets of every shared structure, in bytes.
 ///
 /// One thread writes, for each structure in turn (MaterialVertex, MaterialUniforms, SurfaceVertex,
-/// StageModifier, StageBundle, StageProgram, ScreenUniforms, TextureWindow), its size, its alignment and the
-/// offset of each field in declaration order: 57 values in all.
+/// StageModifier, StageBundle, StageProgram, ScreenUniforms, TextureWindow, DeformStep, DeformProgram), its size,
+/// its alignment and the offset of each field in declaration order: 74 values in all, StageProgram's fog fields
+/// and MaterialUniforms' clip plane last.
 ///
 /// - layout: The values, bound at buffer index 0.
 kernel void shaderLayouts(device uint *layout [[buffer(0)]]) {
@@ -75,4 +76,21 @@ kernel void shaderLayouts(device uint *layout [[buffer(0)]]) {
     layout[54] = alignof(TextureWindow);
     layout[55] = __builtin_offsetof(TextureWindow, transform);
     layout[56] = __builtin_offsetof(TextureWindow, bounds);
+    layout[57] = sizeof(DeformStep);
+    layout[58] = alignof(DeformStep);
+    layout[59] = __builtin_offsetof(DeformStep, values);
+    layout[60] = __builtin_offsetof(DeformStep, more);
+    layout[61] = __builtin_offsetof(DeformStep, kind);
+    layout[62] = __builtin_offsetof(DeformStep, table);
+    layout[63] = sizeof(DeformProgram);
+    layout[64] = alignof(DeformProgram);
+    layout[65] = __builtin_offsetof(DeformProgram, steps);
+    layout[66] = __builtin_offsetof(DeformProgram, stepCount);
+    layout[67] = __builtin_offsetof(DeformProgram, vertexCount);
+    layout[68] = __builtin_offsetof(StageProgram, fogDistance);
+    layout[69] = __builtin_offsetof(StageProgram, fogDepth);
+    layout[70] = __builtin_offsetof(StageProgram, fogColour);
+    layout[71] = __builtin_offsetof(StageProgram, fogEyeDepth);
+    layout[72] = __builtin_offsetof(StageProgram, fogKind);
+    layout[73] = __builtin_offsetof(MaterialUniforms, clipPlane);
 }

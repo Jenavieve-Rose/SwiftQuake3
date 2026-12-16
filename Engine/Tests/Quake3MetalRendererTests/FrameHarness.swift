@@ -10,12 +10,14 @@ import Testing
 
 /// A small game folder and the registries over it, for drawing 2D frames in tests.
 ///
-/// The folder holds one script with three materials and one image:
+/// The folder holds one script with five materials and one image:
 ///
 /// - `2d/solid` and `2d/other`: white, coloured and faded by the vertices, blended over what is drawn
 ///   (`GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA`).
 /// - `2d/pair`: the image `gfx/pair.tga`, 2 × 1 texels, red on the left and green on the right, clamped to its
 ///   edge and not blended.
+/// - `2d/moved`: white and coloured by the vertices, moved 3 units along x by a vertex deform.
+/// - `2d/sprite`: white and coloured by the vertices, its quads turned to face the view.
 ///
 /// ```swift
 /// let scene = try FrameScene()
@@ -53,13 +55,39 @@ struct FrameScene {
         \t\trgbGen vertex
         \t}
         }
+        2d/moved
+        {
+        \tnopicmip
+        \tdeformVertexes move 3 0 0 sin 1 0 0 0
+        \t{
+        \t\tmap $whiteimage
+        \t\trgbGen vertex
+        \t}
+        }
+        2d/sprite
+        {
+        \tnopicmip
+        \tdeformVertexes autosprite
+        \t{
+        \t\tmap $whiteimage
+        \t\trgbGen vertex
+        \t}
+        }
+        2d/video
+        {
+        \tnopicmip
+        \t{
+        \t\tvideoMap intro.roq
+        \t\trgbGen vertex
+        \t}
+        }
 
         """
 
     /// The folder, removed when the scene goes.
     let workspace: TemporaryWorkspace
 
-    /// The materials, with `2d/solid`, `2d/other` and `2d/pair` registered.
+    /// The materials, with `2d/solid`, `2d/other`, `2d/pair`, `2d/moved` and `2d/sprite` registered.
     var registry: MaterialRegistry
 
     /// The handle of `2d/solid`.
@@ -70,6 +98,15 @@ struct FrameScene {
 
     /// The handle of `2d/pair`.
     let pair: MaterialHandle
+
+    /// The handle of `2d/moved`, whose deform moves every point 3 units along x on the GPU.
+    let moved: MaterialHandle
+
+    /// The handle of `2d/sprite`, whose deform turns each quad to face the view on the CPU.
+    let sprite: MaterialHandle
+
+    /// `2d/video`: a video stage whose film the registry starts as number 2.
+    let video: MaterialHandle
 
     /// Makes the folder and registers the materials.
     ///
@@ -90,6 +127,10 @@ struct FrameScene {
         solid = try registry.registerWithoutMipmaps("2d/solid")
         other = try registry.registerWithoutMipmaps("2d/other")
         pair = try registry.registerWithoutMipmaps("2d/pair")
+        moved = try registry.registerWithoutMipmaps("2d/moved")
+        sprite = try registry.registerWithoutMipmaps("2d/sprite")
+        registry.startCinematic = { _ in 2 }
+        video = try registry.registerWithoutMipmaps("2d/video")
     }
 
     /// Returns a planner over the registry whose clock always reads `milliseconds`.

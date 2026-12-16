@@ -27,8 +27,20 @@ struct BatchPlacement {
     /// The viewer's origin in the world (`backEnd.viewParms.or.origin`).
     var worldViewOrigin: Vector3
 
+    /// The viewer's axes (`backEnd.viewParms.or.axis`), for fog; the world's in 2D.
+    var viewAxis = Axis.identity
+
     /// What the entity gives its stages: colour, scroll and light.
     var entity: StageEntity
+
+    /// The part of the depth range the entity draws in: the near part for `RF_DEPTHHACK`.
+    var depthRange = Calibration.DepthRange.full
+
+    /// The view's far distance (`viewParms.zFar`), which sizes the sky box; 0 in 2D.
+    var farDistance: Float = 0
+
+    /// What the batch's deforms read: the view, the entity and their texts; 2D has the world's, unturned.
+    var deform = DeformScene(time: 0, viewTime: 0)
 
     /// The placement of 2D batches: the screen, and `backEnd.entity2D`, which id never fills.
     static let twoDimensional = BatchPlacement(
@@ -47,12 +59,12 @@ extension FramePlanner {
     /// entities) the entity changes. Each surface adds its triangles the way `rb_surfaceTable` did; a batch about
     /// to pass id's 1,000 points or 6,000 indexes is drawn first (`RB_CHECKOVERFLOW`).
     ///
-    /// Models, sprites, beams and flares are Phase 11's and add nothing yet.
-    ///
     /// - Parameter rendered: The view, whose ``RenderedView/draws`` name its surfaces in ``drawSurfaces``.
     /// - Throws: `EngineError.drop` for a stage id's back end stopped the game at, or a surface larger than a
     ///   batch.
     mutating func drawSurfaces(_ rendered: RenderedView) throws(EngineError) {
+        // The view through a portal is drawn first, and the view over it.
+        for portal in rendered.portalViews { try drawSurfaces(portal) }
         // Anything left from 2D is drawn first.
         try endBatch()
         batchMaterial = nil
@@ -65,7 +77,7 @@ extension FramePlanner {
                 viewport: SIMD4(
                     Int(viewport.x), screenSize.y - Int(viewport.y + viewport.w), Int(viewport.z), Int(viewport.w)),
                 clearsColour: worldSettings.usesFastSky && rendered.view.flags & ViewFrontEnd.noWorldModel == 0,
-                firstDraw: frame.draws.count))
+                firstDraw: frame.draws.count, isMirror: parameters.isMirror))
         let projection = Calibration.projectionMatrix(
             fieldOfViewX: parameters.fieldOfView.x, fieldOfViewY: parameters.fieldOfView.y,
             zNear: worldSettings.nearDistance, zFar: parameters.farDistance)
@@ -90,6 +102,7 @@ extension FramePlanner {
                     begin(material.handle)
                     oldMaterial = key.sortedIndex
                     oldFog = key.fog
+                    batchFog = key.fog
                     oldLit = key.dynamicLight
                 }
                 if key.entity != oldEntity {
@@ -105,6 +118,9 @@ extension FramePlanner {
         time = originalTime
         batchMaterial = nil
         batchPlacement = nil
+        batchFog = 0
+        finishShadows(parameters, view: viewIndex, clipFromWorld: projection * viewMatrix)
+        try renderFlares(parameters, view: viewIndex, time: rendered.view.time)
     }
 
     /// Moves the draw list to an entity: its time, its space and its lights.
@@ -125,13 +141,23 @@ extension FramePlanner {
         let eye = rendered.parameters.origin
         let orientation: Orientation
         var stageEntity = StageEntity(colour: .zero, lightDirection: .zero)
+        var depthRange = Calibration.DepthRange.full
+        var drawn: RenderEntity?
         if entity != Self.worldEntity, rendered.entities.indices.contains(entity) {
             let model = rendered.entities[entity]
+            drawn = model
             time = originalTime - model.shaderTime
-            orientation = Orientation(entity: model, viewOrigin: eye)
+            // R_RotateForEntity leaves everything but models in the world's space.
+            orientation =
+                model.type == ViewFrontEnd.modelKind
+                ? Orientation(entity: model, viewOrigin: eye) : .world(viewOrigin: eye)
+            // trRefEntity_t's light, which only lit entities set.
+            let light = rendered.entityLights.indices.contains(entity) ? rendered.entityLights[entity] : nil
             stageEntity = StageEntity(
-                colour: model.shaderColour, textureScroll: model.shaderTextureCoordinates, ambientLight: .zero,
-                directedLight: .zero, lightDirection: .zero)
+                colour: model.shaderColour, textureScroll: model.shaderTextureCoordinates,
+                ambientLight: light?.ambient ?? .zero, directedLight: light?.directed ?? .zero,
+                lightDirection: light?.direction ?? .zero)
+            if model.effects & ViewFrontEnd.depthHackFlag != 0 { depthRange = .weapon }
         } else {
             time = originalTime
             orientation = .world(viewOrigin: eye)
@@ -144,9 +170,13 @@ extension FramePlanner {
                 SIMD4(axis.forward, 0), SIMD4(axis.left, 0), SIMD4(axis.up, 0), SIMD4(orientation.origin, 1)
             ))
         frame.transforms.append(projection * viewMatrix * model)
+        frame.clipPlanes.append(Self.clipPlane(rendered.parameters.portalPlane, in: orientation))
         batchPlacement = BatchPlacement(
             transform: frame.transforms.count - 1, view: view, viewOrigin: orientation.viewOrigin,
-            worldViewOrigin: eye, entity: stageEntity)
+            worldViewOrigin: eye, viewAxis: rendered.parameters.axis, entity: stageEntity, depthRange: depthRange,
+            farDistance: rendered.parameters.farDistance,
+            deform: Self.deformScene(
+                rendered, orientation: orientation, entity: drawn, lightDirection: stageEntity.lightDirection))
         // R_TransformDlights.
         viewLights = rendered.lights.map { light in
             var moved = light
@@ -180,7 +210,9 @@ extension FramePlanner {
                 for chunk in grid.tessellated(lodError: error) {
                     try add(chunk.vertices, indexes: chunk.indexes, normal: nil)
                 }
-            case .flare, .skipped:
+            case .flare(let flare):
+                addFlare(flare, surface: index, in: rendered.parameters, time: rendered.view.time)
+            case .skipped:
                 break
             }
         case .polygon(let index):
@@ -198,8 +230,14 @@ extension FramePlanner {
             for fan in 0..<UInt32(corners.count - 2) {
                 batchIndices += [first, first + fan + 1, first + fan + 2]
             }
-        case .entity:
-            break
+        case .mesh(let model, let level, let surfaceIndex):
+            guard let mesh = models.mesh(Int32(model)), rendered.entities.indices.contains(surface.key.entity) else {
+                return
+            }
+            try addMesh(mesh.levels[level].surfaces[surfaceIndex], entity: rendered.entities[surface.key.entity])
+        case .entity(let index):
+            guard rendered.entities.indices.contains(index) else { return }
+            try addEffect(rendered.entities[index], of: rendered)
         }
     }
 
@@ -228,7 +266,7 @@ extension FramePlanner {
     ///   - vertices: The points about to be added.
     ///   - indexes: The indexes about to be added.
     /// - Throws: `EngineError.drop` when they alone pass the limits, as id's `RB_CheckOverflow` did.
-    private mutating func makeRoom(vertices: Int, indexes: Int) throws(EngineError) {
+    mutating func makeRoom(vertices: Int, indexes: Int) throws(EngineError) {
         guard
             batchVertices.count + vertices >= Self.batchVertexCapacity
                 || batchIndices.count + indexes >= Self.batchIndexCapacity

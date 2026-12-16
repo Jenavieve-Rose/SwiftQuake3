@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Foundation
 public import Quake3Assets
+public import Quake3Foundation
 
 /// The tables that stage waves read, and the noise that `noise` waves read (`tr.sinTable` and its neighbours in
 /// `R_Init`, `tr_init.c`; `R_NoiseInit`, `tr_noise.c`).
@@ -92,42 +93,86 @@ public struct WaveTables: Sendable {
         }
     }
 
+    /// Returns a table by its number in the kernel's buffer.
+    ///
+    /// - Parameter number: 0 sine, 1 square, 2 triangle, 3 sawtooth or 4 inverse sawtooth; any other is the sine.
+    /// - Returns: The table.
+    func table(number: UInt32) -> [Float] {
+        switch number {
+        case 1: square
+        case 2: triangle
+        case 3: sawtooth
+        case 4: inverseSawtooth
+        default: sine
+        }
+    }
+
     /// Every table end to end, as the stage kernel reads them: sine, square, triangle, sawtooth, inverse sawtooth,
-    /// the noise values, then the permutation as whole numbers; 5 × 1,024 + 2 × 256 numbers.
+    /// the noise values, the permutation as whole numbers, then the fog's densities (``FogTable/values``);
+    /// 5 × 1,024 + 3 × 256 numbers.
     public var packed: [Float] {
-        sine + square + triangle + sawtooth + inverseSawtooth + noise + permutation.map { Float($0) }
+        sine + square + triangle + sawtooth + inverseSawtooth + noise + permutation.map { Float($0) } + FogTable.values
     }
 
     /// Returns the noise at a time, interpolated between the table's values (`R_NoiseGet4f(0, 0, 0, t)`).
     ///
-    /// id interpolates in four dimensions; at the origin, where waves sample it, only time moves, but the lookups
-    /// still chain through the permutation for every axis.
+    /// Waves sample the noise at the origin, where only time moves.
     ///
     /// - Parameter time: The time, in the wave's cycles.
     /// - Returns: The noise, from −1 to 1.
-    public func noise(at time: Float) -> Float {
-        let whole = CConversion.truncated(time.rounded(.down))
-        let fraction = time - Float(whole)
-        var values: [Float] = []
-        for step in Int32(0)...1 {
-            // With x, y and z all 0 their fractions are 0, so each LERP keeps its first value.
-            let front = noiseValue(time: whole + step, z: 0)
-            let back = noiseValue(time: whole + step, z: 1)
-            values.append(Self.lerp(front, back, 0))
-        }
-        return Self.lerp(values[0], values[1], fraction)
-    }
+    public func noise(at time: Float) -> Float { spatialNoise(at: .zero, time: time) }
 
-    /// Returns one value of the noise table (`GetNoiseValue(0, 0, z, t)`).
+    /// Returns the noise at a point and a time, interpolated in four dimensions (`R_NoiseGet4f`, `tr_noise.c`).
+    ///
+    /// Each coordinate is split into its floor and the fraction above it; the sixteen table values round the point
+    /// are blended along x, then y, then z, then time, each step in single precision as id's `LERP`. The
+    /// `deformVertexes normal` deform samples it at each vertex.
+    ///
+    /// ```swift
+    /// let sway = WaveTables.shared.spatialNoise(at: position * 0.98, time: seconds * frequency)
+    /// ```
     ///
     /// - Parameters:
+    ///   - point: The point.
+    ///   - time: The time, in the wave's cycles.
+    /// - Returns: The noise, from −1 to 1.
+    public func spatialNoise(at point: Vector3, time: Float) -> Float {
+        let whole = SIMD4(
+            CConversion.truncated(point.x.rounded(.down)), CConversion.truncated(point.y.rounded(.down)),
+            CConversion.truncated(point.z.rounded(.down)), CConversion.truncated(time.rounded(.down)))
+        let fraction =
+            SIMD4(point.x, point.y, point.z, time)
+            - SIMD4(Float(whole.x), Float(whole.y), Float(whole.z), Float(whole.w))
+        var values = SIMD2<Float>.zero
+        for step in Int32(0)...1 {
+            func value(_ x: Int32, _ y: Int32, _ z: Int32) -> Float {
+                noiseValue(whole.x &+ x, whole.y &+ y, whole.z &+ z, whole.w &+ step)
+            }
+            let front = Self.lerp(
+                Self.lerp(value(0, 0, 0), value(1, 0, 0), fraction.x),
+                Self.lerp(value(0, 1, 0), value(1, 1, 0), fraction.x), fraction.y)
+            let back = Self.lerp(
+                Self.lerp(value(0, 0, 1), value(1, 0, 1), fraction.x),
+                Self.lerp(value(0, 1, 1), value(1, 1, 1), fraction.x), fraction.y)
+            values[Int(step)] = Self.lerp(front, back, fraction.z)
+        }
+        return Self.lerp(values[0], values[1], fraction.w)
+    }
+
+    /// Returns one value of the noise table (`GetNoiseValue`, `tr_noise.c`).
+    ///
+    /// The four whole coordinates chain through the permutation, time first.
+    ///
+    /// - Parameters:
+    ///   - x: The whole part of x.
+    ///   - y: The whole part of y.
+    ///   - z: The whole part of z.
     ///   - time: The whole part of the time.
-    ///   - z: The third coordinate, 0 or 1.
     /// - Returns: The value.
-    private func noiseValue(time: Int32, z: Int32) -> Float {
+    private func noiseValue(_ x: Int32, _ y: Int32, _ z: Int32, _ time: Int32) -> Float {
         let mask = Int32(Self.noiseSize - 1)
         func value(_ index: Int32) -> Int32 { permutation[Int(index & mask)] }
-        return noise[Int(value(0 &+ value(0 &+ value(z &+ value(time)))))]
+        return noise[Int(value(x &+ value(y &+ value(z &+ value(time)))))]
     }
 
     /// Returns `a` moved towards `b` by `w`, as id's `LERP` in single precision.

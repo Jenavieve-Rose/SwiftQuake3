@@ -15,6 +15,8 @@ Verbs:
   renderview <x y z> <pitch yaw roll> <fov x> <fov y> <width> <height> <time> <area mask in hex>   RE_RenderScene
   lightpoint <x y z>                         R_LightForPoint
   entitylight <x y z> <pitch yaw roll>       R_SetupEntityLighting for an entity, with the last view's lights
+  markfragments <count> <corners> <projection> <max points> <max fragments>   R_MarkFragments: writes `marks` with
+                                             the counts, then a `mark` row of each fragment's points
 A model or shader of `-` is handle 0. Numbers are read with strtof, as the Swift test reads them.
 */
 #include "assets.h"
@@ -30,6 +32,36 @@ void RE_RenderScene( const refdef_t *fd );
 qhandle_t RE_RegisterModel( const char *name );
 int R_LightForPoint( vec3_t point, vec3_t ambientLight, vec3_t directedLight, vec3_t lightDir );
 void R_SetupEntityLighting( const trRefdef_t *refdef, trRefEntity_t *ent );
+int R_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projection, int maxPoints,
+	vec3_t pointBuffer, int maxFragments, markFragment_t *fragmentBuffer );
+
+static void Vector( char **field, vec3_t vector );
+
+/* markfragments: id's client game asks for at most 384 points and 128 fragments (cg_marks.c). */
+static void MarkFragments( char **field ) {
+	vec3_t corners[16], projection, points[384];
+	markFragment_t fragments[128];
+	int count, maxPoints, maxFragments, found, i, j;
+	char text[64 * 384];
+
+	count = atoi( field[0] );
+	for ( i = 0; i < count; i++ ) {
+		Vector( field + 1 + 3 * i, corners[i] );
+	}
+	Vector( field + 1 + 3 * count, projection );
+	maxPoints = atoi( field[4 + 3 * count] );
+	maxFragments = atoi( field[5 + 3 * count] );
+	found = R_MarkFragments( count, corners, projection, maxPoints, points[0], maxFragments, fragments );
+	WriteFormatted( "marks", "%d %d", found, found ? fragments[found - 1].firstPoint + fragments[found - 1].numPoints : 0 );
+	for ( i = 0; i < found; i++ ) {
+		text[0] = 0;
+		for ( j = 0; j < fragments[i].numPoints; j++ ) {
+			float *p = points[fragments[i].firstPoint + j];
+			Q_strcat( text, sizeof( text ), va( " %08x %08x %08x", Bits( p[0] ), Bits( p[1] ), Bits( p[2] ) ) );
+		}
+		WriteFormatted( "mark", "%d %d%s", fragments[i].firstPoint, fragments[i].numPoints, text );
+	}
+}
 
 static float Number( const char *text ) { return strtof( text, NULL ); }
 
@@ -41,13 +73,50 @@ static void Vector( char **field, vec3_t vector ) {
 
 static qhandle_t Shader( const char *name ) { return strcmp( name, "-" ) ? RE_RegisterShader( name ) : 0; }
 
-/* The surface a draw surface points at: a world surface's number, an entity or a polygon's index. */
+/* The last view's sorted list, which `meshpoints` reads. */
+const drawSurf_t *lastDrawSurfs;
+int lastDrawSurfCount;
+
+/* Finds the model, level and surface number of a mesh surface: the first level that holds it, because levels without
+   a file of their own point at a coarser one's. Returns 0 when no model has it. */
+int FindMeshSurface( const surfaceType_t *surface, int *model, int *lod, int *number ) {
+	int index, level, count;
+
+	for ( index = 1; index < tr.numModels; index++ ) {
+		model_t *candidate = tr.models[index];
+
+		if ( candidate->type != MOD_MESH ) {
+			continue;
+		}
+		for ( level = 0; level < candidate->numLods; level++ ) {
+			md3Header_t *header = candidate->md3[level];
+			md3Surface_t *found = (md3Surface_t *)( (byte *)header + header->ofsSurfaces );
+
+			for ( count = 0; count < header->numSurfaces; count++ ) {
+				if ( (const surfaceType_t *)found == surface ) {
+					*model = index;
+					*lod = level;
+					*number = count;
+					return 1;
+				}
+				found = (md3Surface_t *)( (byte *)found + found->ofsEnd );
+			}
+		}
+	}
+	return 0;
+}
+
+/* The surface a draw surface points at: a world surface's number, an entity, a polygon's index or a model's surface. */
 static void WriteDrawSurface( const drawSurf_t *drawSurf ) {
 	const world_t *world = tr.world;
-	int index;
+	int index, model, lod;
 
 	if ( drawSurf->surface == &entitySurface ) {
 		WriteFormatted( "draw", "%08x entity 0", drawSurf->sort );
+		return;
+	}
+	if ( *drawSurf->surface == SF_MD3 && FindMeshSurface( drawSurf->surface, &model, &lod, &index ) ) {
+		WriteFormatted( "draw", "%08x mesh %d %d %d", drawSurf->sort, model, lod, index );
 		return;
 	}
 	if ( *drawSurf->surface == SF_POLY ) {
@@ -85,6 +154,8 @@ void R_AddDrawSurfCmd( drawSurf_t *drawSurfs, int numDrawSurfs ) {
 	for ( index = 0; index < numDrawSurfs; index++ ) {
 		WriteDrawSurface( &drawSurfs[index] );
 	}
+	lastDrawSurfs = drawSurfs;
+	lastDrawSurfCount = numDrawSurfs;
 }
 
 static void AddEntity( char **field ) {
@@ -229,8 +300,10 @@ int RunViewStep( int count, char **field ) {
 		}
 	} else if ( !strcmp( field[0], "entitylight" ) ) {
 		EntityLight( field + 1 );
+	} else if ( !strcmp( field[0], "markfragments" ) ) {
+		MarkFragments( field + 1 );
 	} else {
-		return 0;
+		return RunMeshStep( count, field );
 	}
 	return 1;
 }

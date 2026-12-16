@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Quake3Assets
+import Quake3Commands
 import Quake3Foundation
 
 extension FramePlanner {
@@ -16,18 +17,23 @@ extension FramePlanner {
     /// Only opaque materials that allow it are lit (`RB_StageIteratorGeneric`). Each point gets coordinates in
     /// `*dlight` from its offset to the light, in the entity's space, and a colour that fades with height
     /// above or below the light; triangles whose three points are all off the same side of the light's box are
-    /// left out. The passes test depth for equality, so only what the stages drew is lit.
+    /// left out. The passes test depth for equality, so only what the stages drew is lit. Points the deform
+    /// kernel moves are moved here too, by the reference it equals, because id lit the deformed points.
     ///
     /// - Parameters:
     ///   - material: The batch's material.
     ///   - vertexStart: Where the batch's points start in the plan.
+    ///   - deforms: The deforms the kernel runs over the batch, or `nil` for none.
     /// - Throws: `EngineError.drop` never in practice; the stage program's maths may throw for a bad wave.
-    mutating func addLightPasses(_ material: Material, vertexStart: Int) throws(EngineError) {
+    mutating func addLightPasses(
+        _ material: Material, vertexStart: Int, deforms: DeformProgram? = nil
+    ) throws(EngineError) {
         guard material.sort <= MaterialSort.opaque,
             material.surfaceFlags.isDisjoint(with: [.noDynamicLight, .sky]),
             let placement = batchPlacement
         else { return }
-        let points = frame.vertices[vertexStart..<(vertexStart + batchVertices.count)]
+        let points = try deformedPoints(
+            material, vertices: vertexStart..<(vertexStart + batchVertices.count), deforms: deforms)
         for (number, light) in viewLights.enumerated() where batchLights & (1 << number) != 0 {
             let scale = 1 / light.radius
             let colour = light.colour * 255
@@ -90,7 +96,7 @@ extension FramePlanner {
                     depthTest: .equal, culling: material.culling, texture0: texture, texture1: nil, film: nil,
                     vertices: lightStart..<frame.vertices.count, indices: indexStart..<frame.indices.count,
                     transform: placement.transform, view: placement.view,
-                    hasPolygonOffset: material.hasPolygonOffset))
+                    hasPolygonOffset: material.hasPolygonOffset, depthRange: placement.depthRange))
         }
     }
 }

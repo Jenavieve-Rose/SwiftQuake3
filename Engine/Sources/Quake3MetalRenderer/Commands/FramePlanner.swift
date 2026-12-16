@@ -30,6 +30,14 @@ public struct FramePlanner {
     /// The engine's clock in milliseconds, read when 2D drawing starts (`ri.Milliseconds`).
     public var milliseconds: () -> Int
 
+    /// Advances a film to the engine's time and returns its current frame, or `nil` when it has none
+    /// (`ri.CIN_RunCinematic` then `ri.CIN_UploadCinematic`).
+    ///
+    /// The planner calls it each time it draws a video stage, with the film's number, as `R_BindAnimatedImage` did;
+    /// the frame is copied into the film's texture when it is new or resized. Until the client sets this, video
+    /// stages show their texture as it is.
+    public var runCinematic: (Int) -> CinematicFrame? = { _ in nil }
+
     /// The colour of the next pictures as bytes (`backEnd.color2D`).
     var colour: SIMD4<UInt8> = [255, 255, 255, 255]
 
@@ -60,8 +68,23 @@ public struct FramePlanner {
     /// The space of the entity the draw list is on (`backEnd.or`), for patches' level of detail.
     var batchOrientation = Orientation.world(viewOrigin: .zero)
 
+    /// The fog volume the open batch is in (`tess.fogNum`); 0 for none.
+    var batchFog = 0
+
     /// What the back end counted in the last plan, for `r_speeds` (`backEnd.pc`).
     public internal(set) var speeds = BackEndSpeeds()
+
+    /// The flares of the last frames, kept to fade them (`r_activeFlares`).
+    var flares = FlareTracker()
+
+    /// What the GPU found for the last plan's flare tests, which the next ``plan(_:)`` uses.
+    ///
+    /// One value per test, `true` where the flare was in view. Empty when the plan made none, or the answers
+    /// weren't read.
+    public var flareResults: [Bool] = []
+
+    /// The number of flare tests the last plan made, whose answers ``flareResults`` takes.
+    public var pendingFlareTests: Int { flares.tests.count }
 
     /// The polygons of the frame's scenes, which draw surfaces name by index.
     public var polygons: [ScenePolygon] = []
@@ -75,6 +98,9 @@ public struct FramePlanner {
     /// The world being drawn, if a map is loaded.
     public var world: RenderWorld?
 
+    /// The models and skins that draw surfaces of mesh models name.
+    public var models = RenderModels()
+
     /// How the world is drawn: `r_lodCurveError`, `r_fastsky` and the rest.
     public var worldSettings = WorldSettings()
 
@@ -83,6 +109,9 @@ public struct FramePlanner {
 
     /// The plan being made.
     var frame = FramePlan()
+
+    /// The cloud dome's texture coordinates for each cloud height drawn so far (``SkyMaths/cloudCoordinates(height:)``).
+    var cloudTables: [Float: [[SIMD2<Float>]]] = [:]
 
     /// The size each film's `*scratch` texture has now, by film (`image_t` `width` and `height`); 16 × 16 until a
     /// film gives it frames.
@@ -110,6 +139,8 @@ public struct FramePlanner {
     public mutating func plan(_ commands: [RenderCommand]) throws(EngineError) -> FramePlan {
         frame.removeAll()
         speeds = BackEndSpeeds()
+        flares.beginFrame(results: flareResults)
+        flareResults = []
         for command in commands {
             switch command {
             case .setColour(let rgba):
@@ -125,7 +156,10 @@ public struct FramePlanner {
                 frame.isShown = true
             case .stretchRaw(let rectangle, let picture): try drawRaw(picture, over: rectangle)
             case .uploadCinematic(let picture): try upload(picture)
-            case .drawSurfaces(let view): try drawSurfaces(view)
+            case .drawSurfaces(let view):
+                try drawSurfaces(view)
+                // RE_RenderScene numbers the frame's scenes; a portal's view shares its scene's number.
+                flares.sceneNumber += 1
             case .screenshot(let request):
                 // RB_TakeScreenshotCmd reads the frame without drawing the open batch first.
                 frame.screenshot = (request, frame.draws.count)
@@ -133,43 +167,6 @@ public struct FramePlanner {
         }
         try endBatch()
         return frame
-    }
-
-    /// Adds a picture to the batch, starting a new one for another material (`RB_StretchPic`).
-    ///
-    /// - Parameter picture: The picture.
-    /// - Throws: `EngineError.drop` from drawing a full batch.
-    private mutating func add(_ picture: StretchPicture) throws(EngineError) {
-        if !isTwoDimensional {
-            // RB_SetGL2D.
-            isTwoDimensional = true
-            time = Float(milliseconds()) * 0.001
-        }
-        // id compares with the batch's material after remapping, so a remapped one starts a batch every time.
-        if picture.material != batchMaterial {
-            try endBatch()
-            begin(picture.material)
-        }
-        if batchVertices.count + 4 >= Self.batchVertexCapacity || batchIndices.count + 6 >= Self.batchIndexCapacity {
-            // RB_CHECKOVERFLOW.
-            try endBatch()
-            if let material = batchMaterial { begin(material) }
-        }
-        let first = UInt32(batchVertices.count)
-        batchIndices += [first + 3, first + 0, first + 2, first + 2, first + 0, first + 1]
-        let rectangle = picture.rectangle
-        let st = picture.textureCoordinates
-        let corners: [(SIMD2<Float>, SIMD2<Float>)] = [
-            (SIMD2(rectangle.x, rectangle.y), SIMD2(st.x, st.y)),
-            (SIMD2(rectangle.x + rectangle.z, rectangle.y), SIMD2(st.z, st.y)),
-            (SIMD2(rectangle.x + rectangle.z, rectangle.y + rectangle.w), SIMD2(st.z, st.w)),
-            (SIMD2(rectangle.x, rectangle.y + rectangle.w), SIMD2(st.x, st.w)),
-        ]
-        for (place, coordinates) in corners {
-            batchVertices.append(
-                SurfaceVertex(
-                    position: Vector3(place.x, place.y, 0), normal: .zero, texture: coordinates, colour: colour))
-        }
     }
 
     /// Starts a batch of a material (`RB_BeginSurface`).
@@ -201,20 +198,37 @@ public struct FramePlanner {
         speeds.vertices += batchVertices.count
         speeds.indexes += batchIndices.count
         speeds.totalIndexes += batchIndices.count * material.unfoggedPassCount
-        // The sky draws nothing with r_fastsky, and its own way from Phase 11 (RB_StageIteratorSky).
-        if batchPlacement != nil && material.iterator == .sky { return }
-        let placement = batchPlacement ?? .twoDimensional
-        let scene = StageScene(
+        var placement = batchPlacement ?? .twoDimensional
+        if batchPlacement != nil && material.iterator == .sky {
+            // RB_StageIteratorSky: nothing with r_fastsky, else the box and then the clouds, at the far end.
+            if worldSettings.usesFastSky { return }
+            placement.depthRange = worldSettings.showsSky ? .nearest : .sky
+            try prepareSky(material, placement: placement, depthRange: placement.depthRange)
+        }
+        if handle == registry.shadowMaterial, batchPlacement != nil {
+            addShadowVolume(placement: placement)
+            return
+        }
+        let deforms = try runDeforms(material, placement: placement)
+        // Text can leave nothing to draw.
+        guard !batchIndices.isEmpty else { return }
+        var scene = StageScene(
             time: batchTime, identityLight: identityLight, viewOrigin: placement.viewOrigin,
             worldViewOrigin: placement.worldViewOrigin, entity: placement.entity)
+        scene.fog = batchFogVectors(placement)
         let vertexStart = frame.vertices.count
         let indexStart = frame.indices.count
         frame.vertices += batchVertices
         frame.indices += batchIndices
+        if let deforms {
+            frame.deforms.append(DeformDraw(vertices: vertexStart..<frame.vertices.count, program: deforms))
+        }
         let keys = material.pipelineKeys
         for (number, stage) in material.stages.enumerated() {
             let program = try StageProgram(stage, of: material, scene: scene, vertexCount: batchVertices.count)
             let (texture, film) = boundTexture(stage.bundle)
+            // R_BindAnimatedImage runs a video stage's film and copies its frame before the stage draws.
+            if let film, let picture = runCinematic(film) { try upload(picture) }
             frame.draws.append(
                 StageDraw(
                     material: handle, stage: number, program: program, key: keys[number],
@@ -222,9 +236,20 @@ public struct FramePlanner {
                     texture0: texture, texture1: stage.secondBundle.map { boundTexture($0).texture },
                     film: film, vertices: vertexStart..<frame.vertices.count,
                     indices: indexStart..<frame.indices.count, transform: placement.transform,
-                    view: placement.view, hasPolygonOffset: material.hasPolygonOffset))
+                    view: placement.view, hasPolygonOffset: material.hasPolygonOffset,
+                    depthRange: placement.depthRange))
         }
-        if batchLights != 0, batchPlacement != nil { try addLightPasses(material, vertexStart: vertexStart) }
+        if batchLights != 0, batchPlacement != nil {
+            try addLightPasses(material, vertexStart: vertexStart, deforms: deforms)
+        }
+        if let fog = scene.fog, material.fogPass != .none {
+            addFogPass(
+                material, fog: fog, placement: placement, vertices: vertexStart..<frame.vertices.count,
+                indices: indexStart..<frame.indices.count)
+        }
+        try addDebugViews(
+            material, placement: placement, vertices: vertexStart..<(vertexStart + batchVertices.count),
+            indices: indexStart..<(indexStart + batchIndices.count), deforms: deforms)
     }
 
     /// Returns the texture a bundle shows at the batch's time (`R_BindAnimatedImage`, `tr_shade.c`).
@@ -242,38 +267,4 @@ public struct FramePlanner {
         if index < 0 { index = 0 }
         return (textures[Int(index) % textures.count], nil)
     }
-}
-
-/// What the back end counts for `r_speeds` (`backEndCounters_t`, `tr_local.h`).
-///
-/// ``FramePlanner`` zeroes them as it starts a plan and counts as it batches, so after a plan they describe that
-/// frame. id printed them at the next frame's end, which the scene renderer keeps.
-///
-/// ```swift
-/// let triangles = planner.speeds.indexes / 3
-/// ```
-public struct BackEndSpeeds: Equatable, Sendable {
-    /// The batches drawn (`c_shaders`).
-    public var batches = 0
-
-    /// The draw surfaces of every 3D view (`c_surfaces`).
-    public var surfaces = 0
-
-    /// The points of every batch (`c_vertexes`).
-    public var vertices = 0
-
-    /// The indexes of every batch (`c_indexes`).
-    public var indexes = 0
-
-    /// The indexes of every batch times its passes, dynamic lights' passes added (`c_totalIndexes`).
-    public var totalIndexes = 0
-
-    /// The points dynamic lights were projected onto (`c_dlightVertexes`).
-    public var lightVertices = 0
-
-    /// The indexes dynamic lights' passes drew (`c_dlightIndexes`).
-    public var lightIndexes = 0
-
-    /// Creates zeroed counters.
-    public init() {}
 }

@@ -39,11 +39,14 @@ public final class FrameEncoder {
     /// The stage kernel.
     let kernel: StageKernel
 
+    /// The deform kernel, which reads the stage kernel's tables.
+    let deforms: DeformKernel
+
     /// The material pipelines and depth states.
     public let pipelines: MaterialPipelines
 
     /// Each frame slot's buffers, by slot.
-    private let buffers: [FrameBuffers]
+    let buffers: [FrameBuffers]
 
     /// The kernel's bindings.
     private let computeArguments: any MTL4ArgumentTable
@@ -95,6 +98,7 @@ public final class FrameEncoder {
         self.renderer = renderer
         self.pipelines = pipelines
         kernel = try StageKernel(renderer: renderer)
+        deforms = try DeformKernel(renderer: renderer)
         viewClear = try ViewClear(renderer: renderer)
         buffers = try (0..<MetalRenderer.framesInFlight).map { slot throws(EngineError) in
             try FrameBuffers(device: renderer.device, slot: slot)
@@ -116,9 +120,11 @@ public final class FrameEncoder {
         }
         tail = try EncodingLane(device: renderer.device, index: Self.laneCount)
         computeArguments.setAddress(kernel.tables.gpuAddress, index: StageKernel.Binding.tables.rawValue)
-        // A film's frame is drawn with 2D's blend whatever materials are registered.
+        // Films, dynamic lights, beams, the sky box, volume shadows and flares' tests are drawn with these whatever
+        // materials are registered.
         try pipelines.prepare([
-            FramePlanner.rawKey, FramePlanner.lightKeys.additive, FramePlanner.lightKeys.modulated,
+            FramePlanner.rawKey, FramePlanner.lightKeys.additive, FramePlanner.lightKeys.modulated, PipelineKey(),
+            FramePlanner.unchangedColourKey, FramePlanner.darkeningKey,
         ])
         renderer.residency.addAllocations(buffers.flatMap(\.allocations) + [kernel.tables])
         renderer.residency.commit()
@@ -144,6 +150,7 @@ public final class FrameEncoder {
         let cinematicBytes = plan.uploads.reduce(0) { $0 + $1.frame.pixels.count }
         guard plan.vertices.count <= Self.vertexCapacity, plan.indices.count <= Self.indexCapacity,
             outputCount <= Self.outputCapacity, plan.draws.count <= Self.drawCapacity,
+            plan.deforms.count <= Self.drawCapacity,
             plan.transforms.count <= Self.transformCapacity, cinematicBytes <= Self.cinematicCapacity
         else {
             throw EngineError.fatal(
@@ -154,7 +161,7 @@ public final class FrameEncoder {
         activeLanes = 0
         let cinematicOffsets = frame.fillCinematics(plan.uploads)
         try resolve(plan, frame: frame, uniforms: uniforms, textures: textures, registry: registry)
-        if !plan.draws.isEmpty { try encodeStages(plan, frame: frame, into: commandBuffer) }
+        if !plan.draws.isEmpty || !plan.deforms.isEmpty { try encodeStages(plan, frame: frame, into: commandBuffer) }
         let layout = PassLayout(
             views: plan.views, viewClear: viewClear,
             size: SIMD2(renderer.targets.size.width, renderer.targets.size.height),
@@ -194,7 +201,7 @@ public final class FrameEncoder {
             if isParallel, isLast, run.draws.count >= 2 * Self.passesPerLane {
                 try recordInLanes(run, into: commandBuffer, slot: slot, layout: layout)
             } else {
-                try recordRun(run, layout: layout, into: commandBuffer)
+                try recordRun(run, layout: layout, into: commandBuffer, slot: slot)
             }
             nextView = viewEnd
             drawIndex = end
@@ -202,7 +209,9 @@ public final class FrameEncoder {
         }
     }
 
-    /// Records the stage kernel for every pass.
+    /// Records the deform kernel for every deformed batch, then the stage kernel for every pass.
+    ///
+    /// The deforms move the batches' vertices in place; an intra-pass barrier makes the stage kernel wait for them.
     ///
     /// - Parameters:
     ///   - plan: The plan.
@@ -216,6 +225,18 @@ public final class FrameEncoder {
             throw EngineError.fatal("Couldn't begin the frame's stage maths")
         }
         encoder.label = "Stage maths"
+        for (number, deform) in plan.deforms.enumerated() {
+            let arguments = computeArguments
+            arguments.setAddress(
+                frame.vertices.gpuAddress + UInt64(deform.vertices.lowerBound * MemoryLayout<SurfaceVertex>.stride),
+                index: DeformKernel.Binding.vertices.rawValue)
+            arguments.setAddress(frame.deformAddress(number), index: DeformKernel.Binding.program.rawValue)
+            encoder.setArgumentTable(arguments)
+            deforms.dispatch(encoder, vertexCount: deform.vertices.count)
+        }
+        if !plan.deforms.isEmpty {
+            encoder.barrier(afterEncoderStages: .dispatch, beforeEncoderStages: .dispatch, visibilityOptions: .device)
+        }
         var output = 0
         for (number, draw) in plan.draws.enumerated() {
             let arguments = computeArguments

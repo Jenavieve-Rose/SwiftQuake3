@@ -64,6 +64,19 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// The back end's CPU half, made at registration.
     var planner: FramePlanner?
 
+    /// Starts the film a material's video stage names and returns its number, or `nil` when it can't
+    /// (`ri.CIN_PlayCinematic`).
+    ///
+    /// The client sets it when it can play films (chunk 13.5); materials registered after take it. Until then no
+    /// film starts, and video stages show their texture as it is.
+    public var startCinematic: @Sendable (String) -> Int? = { _ in nil }
+
+    /// Advances a film and returns its current frame, or `nil` when it has none (`ri.CIN_RunCinematic` and
+    /// `ri.CIN_UploadCinematic`).
+    ///
+    /// The planner made at the next registration calls it whenever it draws a video stage.
+    public var runCinematic: @Sendable (Int) -> CinematicFrame? = { _ in nil }
+
     /// The frame's commands.
     var commands = RenderCommandList()
 
@@ -138,9 +151,10 @@ public final class MetalSceneRenderer: SceneRenderer {
             let textures = try TextureRegistry(settings: textureSettings, assets: assets)
             var materials = try MaterialRegistry(
                 settings: materialSettings, textures: textures, library: try assets.materials())
-            materials.startCinematic = { _ in nil }
+            materials.startCinematic = startCinematic
             planner = FramePlanner(
                 registry: materials, identityLight: textures.mappings.identityLight, milliseconds: milliseconds)
+            planner?.runCinematic = runCinematic
             setDisplayRamp(textures.mappings)
             self.materials = materials
             isRegistered = true

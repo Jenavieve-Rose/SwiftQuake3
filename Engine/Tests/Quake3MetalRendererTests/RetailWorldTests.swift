@@ -4,11 +4,16 @@ import Quake3FileSystem
 import Quake3TestSupport
 import Testing
 
-/// Loads three retail maps with the port's renderer, draws 50 views of each and samples each light grid at 1,000
-/// points, and compares every step's digest with id's (T10.2, T10.4).
+/// Loads three retail maps with the port's renderer, draws 50 views of each, 20 more with retail models in them,
+/// samples each light grid at 1,000 points and makes 500 seeded marks between them, and compares every step's
+/// digest with id's (T10.2, T10.4, T11.1, T11.2).
 ///
+/// The marks are made as `CG_ImpactMark` makes them, on the maps' faces and curves: most as weapons leave them,
+/// some large or with small limits so id's limits of 64 surfaces, points and fragments are reached, and some
+/// in the air.
 /// The views stand at the maps' entities and look about them; each digest covers the view's cluster, far plane,
-/// visible box, visible leaves and sorted draw surfaces. The summary, `retail-world.tsv`, holds the steps and id's
+/// visible box, visible leaves and sorted draw surfaces. The model views add players, weapons and items near and
+/// far, each followed by its blended points, and the tags of three player models. The summary, `retail-world.tsv`, holds the steps and id's
 /// digests; the traces themselves come from the game's files and are never committed. The replay runs with
 /// `com_parallel` 0 and 1, which must both give id's digests (T10.7).
 @Suite("Retail world", .tags(.retailData, .parity), .enabled(if: RetailData.isAvailable))
@@ -33,21 +38,24 @@ struct RetailWorldTests {
     }
 
     @Test(
-        "Three maps load, draw 150 views and light 3,000 points as id's renderer does",
+        "Three maps load, draw 210 views with models, light 3,000 points and take 500 marks as id's renderer does",
         arguments: [false, true])
     func matchesReference(isParallel: Bool) throws {
         let workspace = try TemporaryWorkspace()
         let assets = GameAssets(files: try GameFileSystem(folders: try workspace.linkRetailArchives()))
         var replay = WorldReplay(assets: assets, isParallel: isParallel)
         var views = 0
+        var marks = 0
         for line in try ReferenceTrace.lines(ofFixture: "retail-world.tsv") {
             // A digest is the last three fields of a row.
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).dropLast(3)
             let step = try #require(ReferenceTrace(lines: ["> " + fields.joined(separator: "\t")[...]]).steps.first)
             let rows = try replay.run(step)
             if step.verb == "renderview" { views += 1 }
+            if step.verb == "markfragments" { marks += 1 }
             #expect(Self.summary(of: step, rows: rows) == String(line))
         }
-        #expect(views == 150)
+        #expect(views == 210)
+        #expect(marks == 500)
     }
 }

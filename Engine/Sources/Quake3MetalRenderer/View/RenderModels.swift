@@ -8,14 +8,16 @@ public enum RenderModelKind: Equatable, Sendable {
     /// One of the world's brush models, `*0` to `*N`, by its index in ``RenderWorld/submodels`` (`MOD_BRUSH`).
     case brush(Int)
 
-    /// A mesh model by name, which Phase 11 loads; until then it draws nothing.
-    case mesh(String)
+    /// A mesh model, by its index in ``RenderModels/meshes`` (`MOD_MESH`).
+    case mesh(Int)
 }
 
 /// The renderer's models by handle (`tr.models`, `tr_model.c`).
 ///
 /// ``reset()`` gives handle 0 to a bad model, as `R_ModelInit` does; loading a world names its brush models
-/// `*0`, `*1` and on, and the client registers the rest by name. A name registered twice gets its first handle.
+/// `*0`, `*1` and on, and ``register(_:loading:)`` reads mesh models by name (`RenderModels+Loading.swift`). A
+/// name registered twice gets its first handle, and a name that failed keeps a bad handle so that it isn't read
+/// again.
 ///
 /// ```swift
 /// var models = RenderModels()
@@ -28,7 +30,13 @@ public struct RenderModels: Sendable {
     public static let maximumCount = 1024
 
     /// The models in handle order, with their names.
-    private var models: [(name: String, kind: RenderModelKind)] = [("", .bad)]
+    var models: [(name: String, kind: RenderModelKind)] = [("", .bad)]
+
+    /// The mesh models that ``RenderModelKind/mesh(_:)`` handles point at, in the order they loaded.
+    public internal(set) var meshes: [MeshModel] = []
+
+    /// The skins, which entities name by handle (`tr.skins`); kept here because the same views read both.
+    public var skins = RenderSkins()
 
     /// Creates the list with only the bad model.
     public init() {}
@@ -42,8 +50,21 @@ public struct RenderModels: Sendable {
         models.indices.contains(Int(handle)) ? models[Int(handle)].kind : .bad
     }
 
+    /// Returns the mesh model with handle `handle`, or `nil` when it is not a mesh.
+    ///
+    /// - Parameter handle: The handle.
+    /// - Returns: The mesh, or `nil`.
+    public func mesh(_ handle: Int32) -> MeshModel? {
+        if case .mesh(let index) = self[handle] { return meshes[index] }
+        return nil
+    }
+
     /// Forgets every model but the bad one (`R_ModelInit`).
-    public mutating func reset() { models.removeSubrange(1...) }
+    public mutating func reset() {
+        models.removeSubrange(1...)
+        meshes.removeAll()
+        skins = RenderSkins()
+    }
 
     /// Names the world's brush models `*0` to `*N` (`R_LoadSubmodels`, `tr_bsp.c`).
     ///
@@ -54,40 +75,15 @@ public struct RenderModels: Sendable {
         }
     }
 
-    /// Adds a model the renderer looked for, found or not, and returns its handle; 0 when it wasn't found.
+    /// Returns the handle of a model registered already: a brush model's `*N` or a mesh read before; 0 for
+    /// any other name or one that failed.
     ///
-    /// The Metal renderer keeps its handles in step with the model files it reads: every new name takes the next
-    /// handle, as id's `R_RegisterModel` allocated one before loading, and a missing file's handle stays bad.
-    ///
-    /// ```swift
-    /// let handle = models.register("models/powerups/armor/armor_red.md3", exists: true)
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - name: The model's path.
-    ///   - exists: Whether its file was found.
+    /// - Parameter name: The model's name, compared exactly.
     /// - Returns: The handle, or 0.
-    public mutating func register(_ name: String, exists: Bool) -> Int32 {
-        guard !name.isEmpty else { return 0 }
-        if let index = models.firstIndex(where: { $0.name == name }) {
-            return models[index].kind == .bad ? 0 : Int32(index)
+    public func register(_ name: String) -> Int32 {
+        guard let index = models.firstIndex(where: { $0.name == name }), models[index].kind != .bad else {
+            return 0
         }
-        guard models.count < Self.maximumCount else { return 0 }
-        models.append((name, exists ? .mesh(name) : .bad))
-        return exists ? Int32(models.count - 1) : 0
-    }
-
-    /// Returns the handle of a model, adding it if it is new (`RE_RegisterModel`).
-    ///
-    /// - Parameter name: The model's file name, or a brush model's `*N`.
-    /// - Returns: The handle; 0 for an empty name or when the list is full.
-    public mutating func register(_ name: String) -> Int32 {
-        guard !name.isEmpty else { return 0 }
-        if let index = models.firstIndex(where: { $0.name == name }) {
-            return models[index].kind == .bad ? 0 : Int32(index)
-        }
-        guard models.count < Self.maximumCount else { return 0 }
-        models.append((name, .mesh(name)))
-        return Int32(models.count - 1)
+        return Int32(index)
     }
 }

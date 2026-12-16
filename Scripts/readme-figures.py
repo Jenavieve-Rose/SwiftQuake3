@@ -47,7 +47,7 @@ def capture_rows():
                 'Client and demos': ['retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt',
                                      'client-input.txt'],
                 'Movement': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
-                'Renderer': ['assets-textures.txt', 'assets-shaders.txt', 'assets-stages.txt', 'retail-textures.tsv',
+                'Renderer': ['assets-textures.txt', 'assets-shaders.txt', 'assets-stages.txt', 'assets-deforms.txt', 'assets-sky.txt', 'assets-fog.txt', 'assets-portal.txt', 'assets-flares.txt', 'retail-textures.tsv',
                              'retail-materials.tsv'],
                 'World renderer': ['assets-world.txt', 'retail-world.tsv'],
                 'Build identity': ['reference-identity.tsv']}

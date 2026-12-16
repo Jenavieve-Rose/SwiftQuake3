@@ -103,7 +103,7 @@ public struct StageEntity: Equatable, Sendable {
     }
 }
 
-/// What every stage of one draw shares: the time, the light scale, the viewer and the entity.
+/// What every stage of one draw shares: the time, the light scale, the viewer, the entity and the fog.
 ///
 /// ```swift
 /// let scene = StageScene(time: 2.5, identityLight: 0.5, viewOrigin: eye, entity: StageEntity())
@@ -123,6 +123,9 @@ public struct StageScene: Equatable, Sendable {
 
     /// The entity being drawn.
     public var entity: StageEntity
+
+    /// The fog the batch is in, which fades stages that blend (`tess.fogNum`); `nil` for none.
+    public var fog: FogVectors?
 
     /// Creates a scene.
     ///

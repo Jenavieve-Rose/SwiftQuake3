@@ -43,7 +43,7 @@ public struct MaterialVertex: Equatable, BitwiseCopyable, Sendable {
 
 /// What every vertex of a material draw shares, laid out as `MaterialUniforms` in `Shaders/Material.metal`.
 ///
-/// One matrix, 64 bytes at offset 0, 16-byte aligned.
+/// A matrix, 64 bytes at offset 0, then the clip plane at 64; 80 bytes, 16-byte aligned.
 ///
 /// ```swift
 /// let uniforms = MaterialUniforms(clipFromWorld: matrix_identity_float4x4)
@@ -52,8 +52,17 @@ public struct MaterialUniforms: BitwiseCopyable, Sendable {
     /// The matrix from world space to clip space.
     public var clipFromWorld: simd_float4x4
 
+    /// The plane a portal view cuts along, in the draw's own space: a vertex is kept where its dot product with
+    /// *xyz*, plus *w*, is not negative. (0, 0, 0, 1) keeps everything.
+    public var clipPlane: SIMD4<Float>
+
     /// Creates the uniforms.
     ///
-    /// - Parameter clipFromWorld: The matrix from world space to clip space.
-    public init(clipFromWorld: simd_float4x4) { self.clipFromWorld = clipFromWorld }
+    /// - Parameters:
+    ///   - clipFromWorld: The matrix from world space to clip space.
+    ///   - clipPlane: The plane to cut along; by default none.
+    public init(clipFromWorld: simd_float4x4, clipPlane: SIMD4<Float> = SIMD4(0, 0, 0, 1)) {
+        self.clipFromWorld = clipFromWorld
+        self.clipPlane = clipPlane
+    }
 }

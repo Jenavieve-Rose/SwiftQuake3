@@ -46,6 +46,16 @@ struct ResolvedDraw: Sendable {
 
     /// The 3D view the pass belongs to, as an index of ``FramePlan/views``, or `nil` for 2D's whole screen.
     let view: Int?
+
+    /// The part of the depth range the draw uses (``StageDraw/depthRange``).
+    let depthRange: Calibration.DepthRange
+
+    /// The byte offset in the pass's visibility results where the draw records whether any pixel passed, or
+    /// `nil` for a draw that records nothing.
+    var visibilityOffset: Int?
+
+    /// What the draw's indices make (``StageDraw/primitive``).
+    var primitive = DrawPrimitive.triangles
 }
 
 /// What every piece of a render pass shares: the frame's views, the view clear, the target's size and the
@@ -87,14 +97,17 @@ extension ResolvedDraw {
         let size = layout.size
         // nil is 2D's whole screen; every pass sets its own rectangle when it differs from the last.
         var placedView: Int?? = .none
-        func place(_ view: Int?) {
-            guard placedView != .some(view) else { return }
+        var placedRange = Calibration.DepthRange.full
+        func place(_ view: Int?, depthRange: Calibration.DepthRange = .full) {
+            guard placedView != .some(view) || placedRange != depthRange else { return }
             placedView = .some(view)
+            placedRange = depthRange
             let rectangle = view.map { layout.views[$0].viewport } ?? SIMD4(0, 0, size.x, size.y)
             let x = min(max(rectangle.x, 0), size.x)
             let y = min(max(rectangle.y, 0), size.y)
             encoder.setViewport(
-                Calibration.viewport(x: rectangle.x, y: rectangle.y, width: rectangle.z, height: rectangle.w))
+                Calibration.viewport(
+                    x: rectangle.x, y: rectangle.y, width: rectangle.z, height: rectangle.w, depthRange: depthRange))
             encoder.setScissorRect(
                 MTLScissorRect(
                     x: x, y: y, width: max(min(rectangle.x + rectangle.z, size.x) - x, 0),
@@ -110,7 +123,7 @@ extension ResolvedDraw {
         }
         for (drawIndex, draw) in zip(draws.indices, draws) {
             clearViews(through: drawIndex)
-            place(draw.view)
+            place(draw.view, depthRange: draw.depthRange)
             arguments.setAddress(draw.outputs, index: 0)
             arguments.setAddress(draw.uniforms, index: 1)
             arguments.setAddress(draw.windows.0, index: 2)
@@ -128,9 +141,14 @@ extension ResolvedDraw {
             } else {
                 encoder.setDepthBias(0, slopeScale: 0, clamp: 0)
             }
+            if let offset = draw.visibilityOffset { encoder.setVisibilityResultMode(.boolean, offset: offset) }
+            if draw.primitive == .triangleEdges { encoder.setTriangleFillMode(.lines) }
             encoder.drawIndexedPrimitives(
-                primitiveType: .triangle, indexCount: draw.indexCount, indexType: .uint32,
-                indexBuffer: draw.indices, indexBufferLength: draw.indexCount * MemoryLayout<UInt32>.stride)
+                primitiveType: draw.primitive == .lines ? .line : .triangle, indexCount: draw.indexCount,
+                indexType: .uint32, indexBuffer: draw.indices,
+                indexBufferLength: draw.indexCount * MemoryLayout<UInt32>.stride)
+            if draw.primitive == .triangleEdges { encoder.setTriangleFillMode(.fill) }
+            if draw.visibilityOffset != nil { encoder.setVisibilityResultMode(.disabled, offset: 0) }
         }
         clearViews(through: Int.max)
     }

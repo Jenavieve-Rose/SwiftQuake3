@@ -6,7 +6,8 @@ import Quake3Foundation
 ///
 /// id cleared the depth buffer, and with `r_fastsky` the colour buffer too, inside the view's scissor. A Metal
 /// pass can only clear its whole target as it starts, so ``FrameEncoder`` draws one triangle over the viewport
-/// (`Shaders/ViewClear.metal`) at depth 1 instead, with the depth test off and depth written. Both pipelines
+/// (`Shaders/ViewClear.metal`) at depth 1 instead, with the depth test off and depth written, and the stencil set
+/// to 0. Both pipelines
 /// and the depth state are made once, when the encoder is.
 ///
 /// ```swift
@@ -52,6 +53,12 @@ struct ViewClear: Sendable {
         depth.label = "View clear"
         depth.depthCompareFunction = .always
         depth.isDepthWriteEnabled = true
+        // The stencil goes back to 0 too, the reference every pass keeps, as `r_shadows 2` cleared it.
+        let stencil = MTLStencilDescriptor()
+        stencil.stencilCompareFunction = .always
+        stencil.depthStencilPassOperation = .replace
+        depth.frontFaceStencil = stencil
+        depth.backFaceStencil = stencil
         guard let state = renderer.device.makeDepthStencilState(descriptor: depth) else {
             throw EngineError.fatal("Couldn't make the view clear's depth state")
         }

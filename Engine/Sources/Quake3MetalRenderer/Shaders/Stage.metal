@@ -9,11 +9,13 @@
 //
 // The file is compiled in safe floating-point mode without contraction, so each operation rounds as id's C did
 // in single precision. Where id's C worked in double (the turbulence index), the sum is carried exactly in two
-// floats. Fog's colours and coordinates are Phase 11's.
+// floats. In a fog, a blending stage's colours fade by the fog's density, and the fog pass draws the fog itself
+// (`RB_CalcFogTexCoords`, `R_FogFactor`, `RB_FogPass`).
 
 #include <metal_stdlib>
 #include "ShaderTypes.h"
 #include "StageMaths.h"
+#include "StageFog.h"
 
 #pragma METAL fp math_mode(safe)
 #pragma METAL fp contract(off)
@@ -248,8 +250,21 @@ kernel void stageVertices(const device SurfaceVertex *vertices [[buffer(0)]],
         return;
     }
     SurfaceVertex surface = vertices[index];
+    MaterialVertex output;
+    output.position = surface.position;
+    if (program.fogKind == 4) {
+        // RB_FogPass.
+        output.texture0 = fogCoordinates(program, surface.position.xyz);
+        output.texture1 = float2(0);
+        output.colour = float4(program.fogColour) / 255.0f;
+        outputs[index] = output;
+        return;
+    }
     uchar4 colour = stageColour(program, tables, surface);
     colour.w = stageAlpha(program, tables, surface, colour);
+    if (program.fogKind != 0) {
+        colour = fogFaded(program, tables, colour, surface.position.xyz);
+    }
     float2 coordinates[2] = { float2(0), float2(0) };
     for (int number = 0; number < 2; number++) {
         constant StageBundle &bundle = program.bundles[number];
@@ -262,8 +277,6 @@ kernel void stageVertices(const device SurfaceVertex *vertices [[buffer(0)]],
         }
         coordinates[number] = point;
     }
-    MaterialVertex output;
-    output.position = surface.position;
     output.texture0 = coordinates[0];
     output.texture1 = coordinates[1];
     output.colour = float4(colour) / 255.0f;

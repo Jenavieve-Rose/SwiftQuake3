@@ -73,6 +73,19 @@ public struct WorldSettings: Equatable, Sendable {
     /// drawn (`r_fastsky`).
     public var usesFastSky = false
 
+    /// A Boolean value that indicates whether the sky is drawn in front of everything, to show how much of it a
+    /// view draws (`r_showsky`).
+    public var showsSky = false
+
+    /// A Boolean value that indicates whether portals and mirrors draw the view through them (`r_noportals 0`).
+    ///
+    /// They never do with ``usesFastSky``, as in id.
+    public var drawsPortals = true
+
+    /// A Boolean value that indicates whether a view that sees a portal draws only the view through it, to show
+    /// what it holds (`r_portalOnly`).
+    public var drawsPortalOnly = false
+
     /// The depth-bias slope factor for materials with `polygonOffset` (`r_offsetfactor`).
     public var offsetFactor: Float = -1
 
@@ -87,6 +100,47 @@ public struct WorldSettings: Equatable, Sendable {
     /// machine's cores (`com_parallel 1`) or does them one after another (`com_parallel 0`); both give the same
     /// draw surfaces in the same order (D-11).
     public var isParallel = true
+
+    /// How quickly models drop to coarser levels with distance, at most 20 (`r_lodscale`).
+    public var lodScale: Float = 5
+
+    /// Levels added to every model's choice; 1 or 2 draws coarser models (`r_lodbias`).
+    public var lodBias = 0
+
+    /// Which shadows models cast (`cg_shadows`, which id's renderer reads as `r_shadows`).
+    ///
+    /// 0 draws none, 1 blobs that the client game draws itself, 2 stencil volumes, 3 planar shadows on the ground.
+    public var shadows = 1
+
+    /// A Boolean value that indicates whether the map's flares are drawn (`r_flares`).
+    ///
+    /// id's 1.32b never adds them, whatever `r_flares` says, so the default, 0, draws as id did: see
+    /// `Reference/DIFFERENCES.md`.
+    public var drawsFlares = false
+
+    /// The size of a flare's glow, in 640ths of the view's width, before the part that grows near the viewer
+    /// (`r_flareSize`).
+    public var flareSize: Float = 40
+
+    /// How quickly a flare brightens and dims, in its whole range per second (`r_flareFade`).
+    public var flareFade: Float = 7
+
+    /// The width of a rail's rings, in units (`r_railWidth`).
+    public var railWidth: Int32 = 16
+
+    /// The width of a rail's core, in units (`r_railCoreWidth`).
+    public var railCoreWidth: Int32 = 6
+
+    /// The length of each of a rail's rings, in units (`r_railSegmentLength`).
+    public var railSegmentLength: Float = 32
+
+    /// A Boolean value that indicates whether every batch's triangles are outlined in white over everything
+    /// (`r_showtris`).
+    public var showsTriangles = false
+
+    /// A Boolean value that indicates whether every batch's normals are drawn as white lines 2 units long over
+    /// everything (`r_shownormals`).
+    public var showsNormals = false
 
     /// Creates the defaults.
     public init() {}

@@ -134,3 +134,37 @@ public enum DepthTest: Hashable, Sendable {
     /// Every pixel, as for pictures on the screen.
     case disabled
 }
+
+/// What a pass's indices draw.
+///
+/// Every material's pass fills triangles; `r_showtris` outlines them and `r_shownormals` draws lines, as id's
+/// `DrawTris` and `DrawNormals` (`tr_shade.c`) did with OpenGL's line modes.
+public enum DrawPrimitive: Hashable, Sendable {
+    /// Filled triangles, three indices each.
+    case triangles
+
+    /// The triangles' edges, three indices each (`GLS_POLYMODE_LINE`).
+    case triangleEdges
+
+    /// Lines, two indices each (`GL_LINES`).
+    case lines
+}
+
+/// What a pass does with the stencil, which only volume shadows use (`tr_shadows.c`).
+///
+/// A stage of a material leaves the stencil alone. With `r_shadows 2` each shadow volume is drawn twice without
+/// colour, adding one where its faces toward the viewer pass the depth test and taking one away where its
+/// faces away from the viewer do; then one pass over the view darkens every pixel left non-zero.
+public enum StencilUse: Hashable, Sendable {
+    /// The stencil is neither tested nor written.
+    case none
+
+    /// Adds one where the pass's pixels pass the depth test (`GL_INCR`).
+    case increment
+
+    /// Takes one away where they pass it (`GL_DECR`).
+    case decrement
+
+    /// Draws only where the stencil is not zero (`GL_NOTEQUAL`, 0), writing depth (`RB_ShadowFinish`).
+    case shadowed
+}

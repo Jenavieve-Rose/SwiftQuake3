@@ -88,6 +88,9 @@ struct WorldReplay {
         case "newframe", "clearscene", "addentity", "sprites", "light", "lights", "poly", "renderview",
             "lightpoint", "entitylight":
             return try runView(step)
+        case "markfragments": return markFragments(step)
+        case "registermodel", "registerskin", "addmodel", "lerptag", "modelbounds", "meshpoints":
+            return try runMesh(step)
         default: return try materials.run(step)
         }
     }
@@ -163,6 +166,8 @@ struct WorldReplay {
         case "r_vertexLight": settings.usesVertexLighting = number != 0
         case "r_subdivisions": settings.subdivisions = Float(value) ?? 4
         case "r_noportals": break
+        case "r_lodbias": settings.lodBias = number
+        case "cg_shadows": settings.shadows = number
         default: return
         }
         frontEnd.settings = settings

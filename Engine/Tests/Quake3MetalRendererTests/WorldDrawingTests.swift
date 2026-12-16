@@ -5,6 +5,7 @@ import Quake3Foundation
 import Quake3Game
 import Quake3TestSupport
 import Testing
+
 @testable import Quake3MetalRenderer
 
 /// Drawing `q3dm1` with the Metal renderer: dynamic lights, a view in part of the screen, and `r_speeds`

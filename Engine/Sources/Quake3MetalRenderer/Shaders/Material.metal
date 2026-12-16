@@ -32,18 +32,39 @@ struct MaterialFragmentIn {
     float4 colour;
 };
 
+/// A stage's vertex as the vertex stage writes it: what the rasterizer interpolates, matched to
+/// `MaterialFragmentIn` by name, and the distance from a portal view's plane.
+struct MaterialVertexOut {
+    /// The position in clip space.
+    float4 position [[position]];
+
+    /// The first texture's coordinates.
+    float2 texture0;
+
+    /// The second texture's coordinates.
+    float2 texture1;
+
+    /// The colour and alpha.
+    float4 colour;
+
+    /// How far the vertex is in front of a portal view's plane; the rasterizer cuts where it is negative
+    /// (`GL_CLIP_PLANE0`, `RB_BeginDrawingView`).
+    float clipDistance [[clip_distance]] [1];
+};
+
 /// Vertex stage of a material stage: places a vertex and passes on its coordinates and colour.
 ///
 /// - vertexID: The vertex's index in `vertices`, from the draw's index buffer.
 /// - vertices: The stage's vertices, at buffer index 0 of the argument table.
 /// - uniforms: The draw's matrix, at buffer index 1.
-/// - Returns: The vertex in clip space with its coordinates and colour.
-vertex MaterialFragmentIn materialVertex(
+/// - Returns: The vertex in clip space with its coordinates, colour and distance from a portal view's plane.
+vertex MaterialVertexOut materialVertex(
     uint vertexID [[vertex_id]], const device MaterialVertex *vertices [[buffer(0)]],
     constant MaterialUniforms &uniforms [[buffer(1)]]) {
     MaterialVertex input = vertices[vertexID];
-    MaterialFragmentIn out;
+    MaterialVertexOut out;
     out.position = uniforms.clipFromWorld * input.position;
+    out.clipDistance[0] = dot(uniforms.clipPlane, float4(input.position.xyz, 1));
     out.texture0 = input.texture0;
     out.texture1 = input.texture1;
     out.colour = input.colour;

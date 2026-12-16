@@ -8,9 +8,17 @@ SwiftQuake3 comparison harness: models and fonts. It includes id's files to reac
 #include "renderer/tr_surface.c"
 #include "renderer/tr_font.c"
 
-/* Stands in for tr_shader.c's: the names are all the captures need. */
+int usesIdShaders;
+
+/* Stands in for tr_shader.c's: the names are all the model and skin captures need. The views of the world find
+   models' and skins' shaders with id's own (assets_meshes.c). */
 shader_t *R_FindShader( const char *name, int lightmapIndex, qboolean mipRawImage ) {
-	shader_t *shader = calloc( 1, sizeof( *shader ) );
+	shader_t *shader;
+
+	if ( usesIdShaders ) {
+		return Id_FindShader( name, lightmapIndex, mipRawImage );
+	}
+	shader = calloc( 1, sizeof( *shader ) );
 
 	Q_strncpyz( shader->name, name, sizeof( shader->name ) );
 	return shader;

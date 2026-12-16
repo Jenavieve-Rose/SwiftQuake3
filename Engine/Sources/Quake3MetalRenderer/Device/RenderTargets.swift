@@ -15,13 +15,14 @@ struct RenderTargets {
     /// The pixel format of the frame texture: 8-bit red, green, blue and alpha, as 1.32b's frame buffer.
     static let framePixelFormat = MTLPixelFormat.rgba8Unorm
 
-    /// The pixel format of the depth texture.
-    static let depthPixelFormat = MTLPixelFormat.depth32Float
+    /// The pixel format of the depth texture: 32-bit float depth and an 8-bit stencil, which volume shadows
+    /// count in (owner's call, doc D-18).
+    static let depthPixelFormat = MTLPixelFormat.depth32Float_stencil8
 
     /// The texture the scene and 2D passes draw into, which the screen pass reads.
     let frame: any MTLTexture
 
-    /// The depth the scene and 2D passes test against, 32-bit float, cleared each frame.
+    /// The depth the scene and 2D passes test against, 32-bit float, and the stencil, cleared each frame.
     let depth: any MTLTexture
 
     /// The frame's pixels read back for a screenshot: red, green, blue and alpha, rows top first.

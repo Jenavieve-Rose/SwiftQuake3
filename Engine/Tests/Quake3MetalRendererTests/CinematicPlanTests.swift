@@ -66,6 +66,28 @@ struct CinematicPlanTests {
         #expect(second.uploads.isEmpty)
     }
 
+    @Test("A video stage runs its film each time it is drawn and copies the frame before its pass")
+    func videoStage() throws {
+        let scene = try FrameScene()
+        var planner = scene.planner()
+        let calls = Counter()
+        planner.runCinematic = { film in
+            calls.add(film)
+            return Self.frame(32, 32, client: film, isDirty: calls.values.count == 1)
+        }
+        let picture = RenderCommand.stretchPicture(
+            StretchPicture(material: scene.video, rectangle: [0, 0, 8, 8], textureCoordinates: [0, 0, 1, 1]))
+        let first = try planner.plan([picture])
+        let scratch = scene.registry.textures.builtIn.scratch[2]
+        #expect(first.draws.map(\.texture0) == [scratch])
+        #expect(first.uploads.map(\.texture) == [scratch])
+        #expect(first.uploads.map(\.beforeDraw) == [0])
+        // The same size, not dirty: run, but not copied again.
+        let second = try planner.plan([picture])
+        #expect(second.uploads.isEmpty)
+        #expect(calls.values == [2, 2])
+    }
+
     @Test("A raw frame is drawn before the open batch, which later pictures join; uploads keep their place")
     func ordering() throws {
         let scene = try FrameScene()
@@ -90,4 +112,20 @@ struct CinematicPlanTests {
         #expect(throws: EngineError.self) { try planner.plan([.uploadCinematic(short)]) }
         #expect(throws: EngineError.self) { try planner.plan([.uploadCinematic(Self.frame(4, 4, client: 32))]) }
     }
+}
+
+/// A list of the films a test's ``FramePlanner/runCinematic`` was asked for, appended to from its closure.
+///
+/// ```swift
+/// let calls = Counter()
+/// planner.runCinematic = { film in calls.add(film); return nil }
+/// ```
+final class Counter {
+    /// The films asked for, in order.
+    private(set) var values: [Int] = []
+
+    /// Records a film.
+    ///
+    /// - Parameter value: The film's number.
+    func add(_ value: Int) { values.append(value) }
 }
