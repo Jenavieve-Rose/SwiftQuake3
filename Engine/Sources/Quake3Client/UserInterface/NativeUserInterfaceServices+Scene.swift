@@ -78,7 +78,7 @@ extension NativeUserInterfaceServices {
     /// Draws the scene from a view (`trap_R_RenderScene`).
     ///
     /// - Parameter view: The view.
-    func renderScene(_ view: RenderView) { client.renderer.renderScene(view) }
+    func renderScene(_ view: RenderView) { client.renderModuleScene(view) }
 
     /// Sets the colour later pictures are drawn in, or white for `nil` (`trap_R_SetColor`).
     ///
@@ -97,7 +97,7 @@ extension NativeUserInterfaceServices {
     func drawStretchPicture(
         x: Float, y: Float, width: Float, height: Float, textureCoordinates: SIMD4<Float>, shader: Int32
     ) {
-        client.renderer.drawStretchPicture(
+        client.drawModulePicture(
             x: x, y: y, width: width, height: height, textureCoordinates: textureCoordinates, shader: shader)
     }
 

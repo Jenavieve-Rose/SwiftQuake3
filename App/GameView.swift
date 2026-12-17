@@ -20,7 +20,10 @@ struct GameView: View {
 
     var body: some View {
         ZStack {
+            // Under the title bar too, so that in full screen the layer covers the whole display, which direct
+            // presentation needs.
             GameLayerRepresentable(engine: engine, baseGame: baseGame)
+                .ignoresSafeArea()
             if let message = engine.status.fatalError {
                 VStack(spacing: 12) {
                     Label("The engine stopped", systemImage: "exclamationmark.octagon")

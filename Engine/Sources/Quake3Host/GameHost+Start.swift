@@ -52,8 +52,11 @@ public struct HostSetup: Sendable {
 
 extension GameHost {
     /// The engine's own variables (`Com_Init`, `common.c`), with `com_parallel` (design decision D-11).
+    ///
+    /// `com_maxfps` starts at 0, no limit, where id's started at 85 (owner's call, 17 December 2026): frames are
+    /// limited by the display's refresh only when `r_swapInterval` asks for it (``run()``).
     static let engineVariables: [(name: String, value: String, flags: ConsoleVariableFlags)] = [
-        ("com_maxfps", "85", .archive), ("com_blood", "1", .archive), ("developer", "0", .temporary),
+        ("com_maxfps", "0", .archive), ("com_blood", "1", .archive), ("developer", "0", .temporary),
         ("logfile", "0", .temporary), ("timescale", "1", [.cheat, .systemInfo]), ("fixedtime", "0", .cheat),
         ("com_showtrace", "0", .cheat), ("com_dropsim", "0", .cheat), ("viewlog", "0", .cheat),
         ("com_speeds", "0", []), ("timedemo", "0", .cheat), ("com_cameraMode", "0", .cheat),
@@ -121,6 +124,9 @@ extension GameHost {
         try client.variables.register(
             "version", defaultValue: EngineIdentity.banner, flags: [.readOnly, .serverInfo])
         try shell.registerVMCommands()
+        // Owner's call, 17 December 2026: a game in the app is unpure unless the player says otherwise, so that
+        // it runs the native cgame and ui, which a pure server forbids (`cl_cgame.c`). id's default was 1.
+        try client.variables.register("sv_pure", defaultValue: "0", flags: .systemInfo)
 
         let loopback = LoopbackTransport()
         let environment = ServerEnvironment(

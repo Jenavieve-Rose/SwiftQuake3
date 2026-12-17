@@ -7,8 +7,9 @@ import SwiftUI
 ///
 /// The app owns the ``GameDataSelection`` so that the player's choice outlives the window's views. With a
 /// complete data folder the window shows ``GameView``, which starts the engine and the intro; otherwise it shows
-/// the launcher to pick one. The window opens at 1280 × 960 points, twice id's default 640 × 480, and can be resized
-/// and made full screen; the game restarts its video at the new size.
+/// the launcher to pick one. The window opens at 1280 × 960 points, twice id's default 640 × 480, and can be resized;
+/// with `r_fullscreen` 1, id's default, the game puts it in full screen once it starts (``GameLayerView``). The game
+/// restarts its video at each new size.
 @main
 struct SwiftQuake3App: App {
     /// The player's choice of game data, created once at launch.

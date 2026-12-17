@@ -43,7 +43,7 @@ extension GameClient {
                 isAdditive: call == .addAdditiveLight)
         case .renderScene:
             let bytes = try memory.readBytes(at: try arguments.address(0, in: memory), count: RenderView.size)
-            renderer.renderScene(RenderView(words: bytes))
+            renderModuleScene(RenderView(words: bytes))
         case .setColour:
             guard let address = arguments.optionalAddress(0, in: memory) else {
                 renderer.setColour(nil)
@@ -52,7 +52,7 @@ extension GameClient {
             var words = MemoryWords(try memory.readBytes(at: address, count: 16))
             renderer.setColour(SIMD4(words.float(), words.float(), words.float(), words.float()))
         case .drawStretchPicture:
-            renderer.drawStretchPicture(
+            drawModulePicture(
                 x: arguments.float(0, in: memory), y: arguments.float(1, in: memory),
                 width: arguments.float(2, in: memory), height: arguments.float(3, in: memory),
                 textureCoordinates: SIMD4(

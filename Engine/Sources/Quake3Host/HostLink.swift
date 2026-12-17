@@ -28,6 +28,9 @@ public final class HostLink: Sendable {
     /// The end of ``tickStream`` that ``tick()`` writes to.
     private let tickContinuation: AsyncStream<Void>.Continuation
 
+    /// Whether ``finish()`` was called, for a host that runs frames without waiting for ticks.
+    private let finished = Mutex(false)
+
     /// The moment the link was made, from which ``milliseconds()`` counts.
     private let start = ContinuousClock.now
 
@@ -74,7 +77,13 @@ public final class HostLink: Sendable {
     public func tick() { tickContinuation.yield() }
 
     /// Ends the stream of ticks, which stops the host's run loop once its frame ends.
-    public func finish() { tickContinuation.finish() }
+    public func finish() {
+        finished.withLock { $0 = true }
+        tickContinuation.finish()
+    }
+
+    /// A Boolean value that indicates whether ``finish()`` was called, so the host's run loop should end.
+    public var isFinished: Bool { finished.withLock { $0 } }
 
     /// The ticks, for the host's run loop.
     var ticks: AsyncStream<Void> { tickStream }
@@ -134,6 +143,19 @@ public struct HostStatus: Equatable, Sendable {
 
     /// The number of frames the host has run.
     public var frameCount = 0
+
+    /// A Boolean value that indicates whether the game wants the whole screen (`r_fullscreen`, `GLimp_Init`).
+    ///
+    /// The value is the variable's own, which changes only at a `vid_restart` because the variable is latched, so
+    /// the app changes the window when this does, as id's video set-up did, and leaves alone a window the player
+    /// put in or out of full screen themselves.
+    public var wantsFullScreen = false
+
+    /// A Boolean value that indicates whether frames wait for the display's refresh (`r_swapInterval` not 0).
+    ///
+    /// The app sets its layer's display sync from it. With it off the host runs frames without waiting for the
+    /// display link's ticks, as fast as `com_maxfps` lets it (owner's call, 17 December 2026).
+    public var isSynchronizedToDisplay = false
 
     /// Creates the status of a host that hasn't started.
     public init() {}

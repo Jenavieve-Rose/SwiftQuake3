@@ -63,14 +63,18 @@ struct MachineCommandTests {
         var console = Console()
         console.registerVariableCommands()
         try console.registerVMCommands()
-        #expect(console.variables["vm_game"]?.value == "2")
-        #expect(console.execution(of: .game) == .translated)
+        #expect(console.variables["vm_game"]?.value == "0")
+        #expect(console.execution(of: .game) == .native)
         console.machineSummaries = [machine.summary]
         console.addCommandText("vminfo\nvmprofile\nset vm_ui 1\nset vm_cgame 0\n")
         try console.executeCommandBuffer()
         #expect(console.printed == expected)
         #expect(console.execution(of: .userInterface) == .interpreted)
         #expect(console.execution(of: .clientGame) == .native)
+        console.addCommandText("set fs_game missionpack\n")
+        try console.executeCommandBuffer()
+        #expect(console.execution(of: .clientGame) == .translated)
+        #expect(console.execution(of: .userInterface) == .interpreted)
     }
 
     /// Names for the procedures of ``twoProcedures()``, with lines that name nothing.

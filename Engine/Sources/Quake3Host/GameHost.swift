@@ -115,6 +115,9 @@ public final class GameHost {
     /// - Returns: The text.
     public func takeOutput() -> String { client.takeOutput() }
 
+    /// A Boolean value that indicates whether frames wait for the display's refresh: `r_swapInterval` is not 0.
+    var isSynchronizedToDisplay: Bool { client.variables.integer("r_swapInterval") != 0 }
+
     /// Publishes the host's status to the app.
     func publishStatus() {
         var status = HostStatus()
@@ -124,6 +127,8 @@ public final class GameHost {
         status.isQuitRequested = isQuitRequested
         status.fatalError = fatalError
         status.frameCount = frameCount
+        status.wantsFullScreen = client.variables.integer("r_fullscreen") != 0
+        status.isSynchronizedToDisplay = isSynchronizedToDisplay
         link.publish(status)
     }
 }

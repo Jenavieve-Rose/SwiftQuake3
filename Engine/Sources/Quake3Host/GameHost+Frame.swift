@@ -10,8 +10,12 @@ import Quake3Server
 import Quake3VM
 
 extension GameHost {
-    /// Runs a frame on each of the link's ticks, until the ticks end, the player quits, or a fatal error stops the
-    /// engine.
+    /// Runs frames until the ticks end, the player quits, or a fatal error stops the engine.
+    ///
+    /// With `r_swapInterval` set, a frame runs on each of the link's ticks, which the display link sends at each
+    /// refresh. Without it the loop doesn't wait for ticks: it tries a frame again and again, as id's `Com_Frame`
+    /// loop did, so the frame rate is limited only by `com_maxfps` and the engine's millisecond clock (owner's
+    /// call, 17 December 2026). Between tries that are too soon it sleeps a fifth of a millisecond.
     ///
     /// A quit then shuts the server and the client down (``shutDown()``). The console's text goes to standard
     /// output after each frame, and the last status published says the host stopped.
@@ -20,10 +24,16 @@ extension GameHost {
     /// Task { @ClientActor in await host.run() }
     /// ```
     public func run() async {
-        for await _ in link.ticks {
-            await runFrame(at: link.milliseconds())
+        var ticks = link.ticks.makeAsyncIterator()
+        while !link.isFinished {
+            let isWaitingForTicks = isSynchronizedToDisplay
+            if isWaitingForTicks {
+                guard await ticks.next() != nil else { break }
+            }
+            let hasRun = await runFrame(at: link.milliseconds())
             writeOutput()
             if isQuitRequested || fatalError != nil { break }
+            if !isWaitingForTicks, !hasRun { try? await Task.sleep(for: Self.untimedRetryDelay) }
         }
         if isQuitRequested { await shutDown() }
         writeOutput()
@@ -31,6 +41,9 @@ extension GameHost {
         status.isStopped = true
         link.publish(status)
     }
+
+    /// How long the loop sleeps after a try that was too soon for a frame, when frames don't wait for ticks.
+    private static let untimedRetryDelay = Duration.microseconds(200)
 
     /// Writes the console's text since the last call to standard output, as id's `Sys_Print` did on the Mac and
     /// Linux (`unix_main.c`), and forgets it.

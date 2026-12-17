@@ -80,7 +80,7 @@ step "Bytecode translated to Swift"
 Scripts/translate-test-programs.sh
 Scripts/translate-qvms.sh --clean
 if Scripts/translate-qvms.sh --print-folder; then
-    Scripts/translate-qvms.sh
+    Scripts/translate-qvms.sh --base-only
 else
     print "The retail modules stay untranslated, and the tests of their translations are skipped."
 fi

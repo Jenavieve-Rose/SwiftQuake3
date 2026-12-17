@@ -41,6 +41,9 @@ final class GameLayerView: NSView {
     /// The size in pixels the engine was last told, so a resize asks for one restart.
     private var appliedSize: PixelSize?
 
+    /// The last value of ``HostStatus/wantsFullScreen`` the window was made to follow, or `nil` before the first.
+    private var followedFullScreen: Bool?
+
     /// The observers of the window's focus, removed when the view leaves it.
     private var observers: [any NSObjectProtocol] = []
 
@@ -90,6 +93,8 @@ final class GameLayerView: NSView {
         window.makeFirstResponder(self)
         window.acceptsMouseMovedEvents = true
         layer.contentsScale = window.backingScaleFactor
+        // An opaque layer that fills a full-screen window can go to the display directly, with no compositing.
+        layer.isOpaque = true
         let size = pixelSize
         appliedSize = size
         engine.start(baseGame: baseGame, layer: layer, pixelSize: size)
@@ -152,6 +157,31 @@ final class GameLayerView: NSView {
         }
         engine.step()
         if engine.status.fatalError != nil { stopTicking() }
+        followFullScreenRequest()
+        followDisplaySync()
+    }
+
+    /// Makes the layer wait for the display's refresh, or not, as the game's `r_swapInterval` says.
+    ///
+    /// With display sync off a drawable is shown as soon as it is presented, so the frame rate isn't held to the
+    /// display's, and a frame can tear, as a swap interval of 0 allowed in id's OpenGL.
+    private func followDisplaySync() {
+        guard engine.status.frameCount > 0, let layer = layer as? CAMetalLayer else { return }
+        let isSynchronized = engine.status.isSynchronizedToDisplay
+        if layer.displaySyncEnabled != isSynchronized { layer.displaySyncEnabled = isSynchronized }
+    }
+
+    /// Puts the window in or out of full screen when the game's `r_fullscreen` changes, and once when the first
+    /// frame has run.
+    ///
+    /// Only a change of the variable moves the window, so a window the player put in or out of full screen with
+    /// the green button or Control-Command-F stays as they left it until the next change.
+    private func followFullScreenRequest() {
+        guard engine.status.frameCount > 0, let window = unsafe window else { return }
+        let isWanted = engine.status.wantsFullScreen
+        guard isWanted != followedFullScreen else { return }
+        followedFullScreen = isWanted
+        if window.styleMask.contains(.fullScreen) != isWanted { window.toggleFullScreen(nil) }
     }
 
     /// Returns a point of a view in the global display coordinates `CGWarpMouseCursorPosition` takes: from the top

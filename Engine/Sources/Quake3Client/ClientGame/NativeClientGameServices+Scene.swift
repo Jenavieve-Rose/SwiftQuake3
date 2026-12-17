@@ -155,7 +155,7 @@ extension NativeClientGameServices {
     /// Draws the scene (`trap_R_RenderScene`).
     ///
     /// - Parameter view: The view.
-    func renderScene(_ view: RenderView) { client.renderer.renderScene(view) }
+    func renderScene(_ view: RenderView) { client.renderModuleScene(view) }
 
     /// Sets the colour of the 2D drawing that follows (`trap_R_SetColor`).
     ///
@@ -174,7 +174,7 @@ extension NativeClientGameServices {
     func drawStretchPicture(
         x: Float, y: Float, width: Float, height: Float, textureCoordinates: SIMD4<Float>, shader: Int32
     ) {
-        client.renderer.drawStretchPicture(
+        client.drawModulePicture(
             x: x, y: y, width: width, height: height, textureCoordinates: textureCoordinates, shader: shader)
     }
 

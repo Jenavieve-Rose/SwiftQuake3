@@ -182,7 +182,7 @@ swift test --package-path Engine
 | `swift test --package-path Engine` | Runs the engine's tests |
 | `Scripts/verify.sh` | Runs what a phase has to pass: lint, import rules, Debug and Release builds, and the phase's own tests, optimised and again under Thread Sanitizer (`--all` runs every test) |
 | `Scripts/parity.sh` | Rebuilds the reference programs and checks every pinned capture. Also needs `cmake` and SDL2; see [Reference](Reference/README.md) |
-| `Scripts/translate-qvms.sh` | Turns the bytecode in your copy of the game into Swift for the next build. An optimised build then takes some minutes longer |
+| `Scripts/translate-qvms.sh` | Turns the bytecode in your copy of the game, Team Arena and mods included, into Swift for the next build. An optimised build then takes some minutes longer |
 | `Scripts/translate-test-programs.sh` | Does the same for the made-up programs that a test compares |
 | `swift run --package-path Engine q3tool listen --data <folder> four` | Plays the sound of the retail demo `four` through PHASE in real time; `--set s_spatialMode classic` gives 1.32b's dry sound |
 | `Scripts/readme-figures.py` | Redraws the charts on this page |
