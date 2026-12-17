@@ -54,8 +54,8 @@ public final class FrameEncoder {
     /// The material passes' bindings when the frame's own command buffer records them.
     let renderArguments: any MTL4ArgumentTable
 
-    /// The pipelines that clear a 3D view's rectangle.
-    let viewClear: ViewClear
+    /// The pipelines that clear a 3D view's rectangle, for the renderer's number of samples.
+    private(set) var viewClear: ViewClear
 
     /// The lanes a long last run of passes is split over when ``isParallel`` is set.
     let lanes: [EncodingLane]
@@ -207,6 +207,17 @@ public final class FrameEncoder {
             drawIndex = end
             isFirstPass = false
         }
+    }
+
+    /// Makes the view clear's pipelines again when the renderer's number of samples has changed since they were
+    /// made.
+    ///
+    /// The scene renderer calls it as a registration begins, after ``MetalRenderer/setSampleCount(_:)``.
+    ///
+    /// - Throws: `EngineError.fatal` when Metal can't make a pipeline.
+    func matchSampleCount() throws(EngineError) {
+        guard viewClear.sampleCount != renderer.sampleCount else { return }
+        viewClear = try ViewClear(renderer: renderer)
     }
 
     /// Records the deform kernel for every deformed batch, then the stage kernel for every pass.

@@ -14,6 +14,10 @@ extension MetalSceneRenderer {
     /// id's Mac build also differs in `r_ext_texture_env_add` (1) and `r_stencilbits` (8), which change nothing
     /// here.
     ///
+    /// Three are not id's: `r_ext_texture_filter_anisotropic`, `r_ext_max_anisotropy` and `r_ext_multisample`, with
+    /// ioquake3's names and defaults (all off), turn on anisotropic filtering and multisampling, which 1.32b lacked.
+    /// The app's host starts them, and `r_picmip` and `r_textureMode`, at the best quality (owner's call).
+    ///
     /// Many set up OpenGL (`r_glDriver`, the `r_ext_*` switches, `r_colorbits`, `r_depthbits`, `r_stencilbits`,
     /// `r_stereo`, `r_swapInterval`, `r_primitives`, `r_drawBuffer`, `r_finish`, …) or debug id's back end
     /// (`r_showImages`, `r_measureOverdraw`, `r_logFile`, `r_nobind`, …), which Metal replaces. They are made so
@@ -25,7 +29,9 @@ extension MetalSceneRenderer {
             ("r_glDriver", "libGL.so.1", latchedArchive), ("r_allowExtensions", "1", latchedArchive),
             ("r_ext_compressed_textures", "0", latchedArchive), ("r_ext_gamma_control", "1", latchedArchive),
             ("r_ext_multitexture", "1", latchedArchive), ("r_ext_compiled_vertex_array", "1", latchedArchive),
-            ("r_ext_texture_env_add", "0", latchedArchive), ("r_picmip", "1", latchedArchive),
+            ("r_ext_texture_env_add", "0", latchedArchive),
+            ("r_ext_texture_filter_anisotropic", "0", latchedArchive), ("r_ext_max_anisotropy", "2", latchedArchive),
+            ("r_ext_multisample", "0", latchedArchive), ("r_picmip", "1", latchedArchive),
             ("r_roundImagesDown", "1", latchedArchive), ("r_colorMipLevels", "0", .latched),
             ("r_detailtextures", "1", latchedArchive), ("r_texturebits", "0", latchedArchive),
             ("r_colorbits", "0", latchedArchive), ("r_stereo", "0", latchedArchive),
@@ -104,8 +110,8 @@ extension MetalSceneRenderer {
     /// calls it from `RE_BeginRegistration`).
     ///
     /// Making each variable again gives a latched one its waiting value, as `Cvar_Get` does, and the ranges id
-    /// checks are held. Then the latched variables set the textures, the materials, the world's loading and the
-    /// back end, and the per-frame ones are read too, so the colour mappings the registration makes use the
+    /// checks are held. Then the latched variables set the textures, the materials, the world's loading, the back
+    /// end, the anisotropy and the samples a pixel has, and the per-frame ones are read too, so the colour mappings the registration makes use the
     /// current gamma. A too-low `r_intensity` is written back as 1, as `R_SetColorMappings` does.
     func readRegistrationVariables() {
         guard let client else { return }
@@ -135,6 +141,9 @@ extension MetalSceneRenderer {
             worldSettings.isFullbright = variables.integer("r_fullbright") != 0
             worldSettings.usesSingleMaterial = variables.integer("r_singleShader") != 0
             isPipelined = variables.integer("r_smp") != 0
+            let isAnisotropic = variables.integer("r_ext_texture_filter_anisotropic") != 0
+            maximumAnisotropy = isAnisotropic ? min(max(Int(variables.integer("r_ext_max_anisotropy")), 1), 16) : 1
+            requestedSampleCount = max(Int(variables.integer("r_ext_multisample")), 1)
             if variables.number("r_intensity") <= 1, variables.string("r_intensity") != "1" {
                 try client.variables.set("r_intensity", to: "1")
             }

@@ -5,8 +5,7 @@ import Quake3FileSystem
 public import Quake3Foundation
 public import Quake3Game
 
-/// The world, models and the scene: the world, models and skins are the Metal renderer's own; the stand-in still
-/// answers entity tokens and visibility, which only it reads.
+/// The world, models and the scene: the map, its entity text and visibility, models, skins and the scene's lists.
 extension MetalSceneRenderer {
     /// Returns a model's handle, reading it the first time (`RE_RegisterModel`, `tr_model.c`).
     ///
@@ -57,22 +56,31 @@ extension MetalSceneRenderer {
 
     /// Loads a map: its entities, inline models and visibility, and everything that draws it (`RE_LoadWorldMap`).
     ///
-    /// The lightmaps become textures and the map's materials are found; both go to the GPU before this returns.
+    /// The entity text is kept for ``nextEntityToken(capacity:)`` even before a registration. The lightmaps become
+    /// textures and the map's materials are found; both go to the GPU before this returns.
     ///
     /// - Parameter name: The BSP file's path.
     /// - Throws: `EngineError.drop(_:)` when a world is loaded already, or the file is missing or damaged.
     public func loadWorld(_ name: String) throws(EngineError) {
-        try stand.loadWorld(name)
+        guard entityText == nil else { throw .drop("ERROR: attempted to redundantly load world map\n") }
+        let map: BSPFile
+        do {
+            guard let contents = try assets.files.contents(of: name) else {
+                throw EngineError.drop("RE_LoadWorldMap: \(name) not found")
+            }
+            map = try BSPFile(contents: contents, file: name)
+        } catch let error as EngineError {
+            throw error
+        } catch {
+            throw .drop("RE_LoadWorldMap: \(name): \(error)")
+        }
+        let text = ScriptTokenizer(bytes: map.entityText)
+        entityText = text
+        entityCursor = text
         // COM_SkipPath, then COM_StripExtension, which cuts at the first dot.
         let file = name.split(separator: "/", omittingEmptySubsequences: false).last.map(String.init) ?? name
         worldBaseName = String(file.prefix { $0 != "." })
         guard var materials else { return }
-        let map: BSPFile
-        do {
-            map = try assets.map(at: name)
-        } catch {
-            throw .drop("RE_LoadWorldMap: \(name): \(error)")
-        }
         let loaded = try RenderWorld(map: map, name: name, materials: &materials, settings: worldSettings)
         self.materials = materials
         notices += loaded.notices
@@ -85,11 +93,10 @@ extension MetalSceneRenderer {
     }
 
     /// Notes the world's visibility for the next scenes (`R_SetWorldVisData`).
-    public func setWorldVisibility() { stand.setWorldVisibility() }
+    public func setWorldVisibility() {}
 
     /// Empties the scene (`RE_ClearScene`).
     public func clearScene() {
-        stand.clearScene()
         scene.clearScene()
     }
 
@@ -99,7 +106,6 @@ extension MetalSceneRenderer {
     ///
     /// - Parameter entity: The entity.
     public func addEntity(_ entity: RenderEntity) {
-        stand.addEntity(entity)
         guard isRegistered else { return }
         do {
             try scene.add(entity)
@@ -116,7 +122,6 @@ extension MetalSceneRenderer {
     ///   - vertices: Every polygon's vertices, one after another.
     ///   - count: The polygons.
     public func addPolygons(shader: Int32, vertexCount: Int32, vertices: [PolygonVertex], count: Int32) {
-        stand.addPolygons(shader: shader, vertexCount: vertexCount, vertices: vertices, count: count)
         guard isRegistered else { return }
         let used = Array(vertices.prefix(Int(max(vertexCount, 0)) * Int(max(count, 0))))
         notices += scene.addPolygons(
@@ -128,7 +133,6 @@ extension MetalSceneRenderer {
     /// - Parameter point: The point.
     /// - Returns: The ambient and directed light, the light's direction, and whether the world has a light grid.
     public func light(at point: Vector3) -> (ambient: Vector3, directed: Vector3, direction: Vector3, isFound: Bool) {
-        _ = stand.light(at: point)
         guard let grid = world?.lightGrid else { return (.zero, .zero, .zero, false) }
         let light = EntityLighting.sample(
             grid, at: point, ambientScale: worldSettings.ambientScale, directedScale: worldSettings.directedScale)
@@ -143,7 +147,6 @@ extension MetalSceneRenderer {
     ///   - colour: Its red, green and blue.
     ///   - isAdditive: Whether it adds without the usual scaling.
     public func addLight(at origin: Vector3, intensity: Float, colour: Vector3, isAdditive: Bool) {
-        stand.addLight(at: origin, intensity: intensity, colour: colour, isAdditive: isAdditive)
         guard isRegistered else { return }
         scene.add(DynamicLight(origin: origin, radius: intensity, colour: colour, isAdditive: isAdditive))
     }
@@ -155,7 +158,6 @@ extension MetalSceneRenderer {
     ///
     /// - Parameter view: What it is seen from.
     public func renderScene(_ view: RenderView) {
-        stand.renderScene(view)
         guard isRegistered, let materials else { return }
         defer { scene.clearScene() }
         // The front end reads its cvars at each view, as id's does.
@@ -225,21 +227,35 @@ extension MetalSceneRenderer {
         }
     }
 
-    /// Returns the next word of the map's entity text (`R_GetEntityToken`).
+    /// Returns the next word of the map's entity text, starting over after the last (`R_GetEntityToken`).
     ///
-    /// - Parameter capacity: The size of the module's buffer, the word's end included.
-    /// - Returns: The word, and `false` when there was none.
+    /// - Parameter capacity: The size of the module's buffer, the word's end included; the word is cut to fit.
+    /// - Returns: The word, and `false` once the text is exhausted.
     public func nextEntityToken(capacity: Int) -> (token: String, isFound: Bool) {
-        stand.nextEntityToken(capacity: capacity)
+        let word = entityCursor.next() ?? ""
+        let token = String(gameBytes: word.gameBytes.prefix(max(capacity - 1, 0)))
+        guard entityCursor.isAtEnd || word.isEmpty else { return (token, true) }
+        entityCursor = entityText ?? ScriptTokenizer(bytes: [])
+        return (token, false)
     }
 
     /// Returns `true` if one point is in the potentially visible set of another; otherwise, `false` (`R_inPVS`).
     ///
+    /// id found each point's leaf with `R_PointInLeaf` and read the first's row with `CM_ClusterPVS`, which gives
+    /// the first row for a cluster outside the map. A second point outside the map is never visible, where id read
+    /// before the row; a map without visibility sees everything.
+    ///
     /// - Parameters:
     ///   - first: The point looked from.
     ///   - second: The point looked for.
-    /// - Returns: Whether the second can be seen from the first.
+    /// - Returns: Whether the second can be seen from the first; `false` with no world loaded.
     public func isInPotentiallyVisibleSet(_ first: Vector3, _ second: Vector3) -> Bool {
-        stand.isInPotentiallyVisibleSet(first, second)
+        guard let world else { return false }
+        let viewer = world.nodes[world.leaf(containing: first)].cluster
+        let cluster = world.nodes[world.leaf(containing: second)].cluster
+        guard (0..<world.clusterCount).contains(cluster) else { return false }
+        guard let visibility = world.visibility else { return true }
+        let row = (0..<world.clusterCount).contains(viewer) ? viewer : 0
+        return visibility[row * world.clusterBytes + (cluster >> 3)] & (1 << (cluster & 7)) != 0
     }
 }

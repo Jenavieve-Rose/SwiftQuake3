@@ -18,6 +18,10 @@ import Synchronization
 /// size, such as entering full screen, asks the engine for a `vid_restart` at the new size, as id's mode changes
 /// did.
 ///
+/// At launch the app comes to the front, and the engine's frames are held until the window is in the mode the
+/// configuration asks for, so a game set to full screen draws its first frame there. The frames are held again
+/// whenever the window goes in or out of full screen.
+///
 /// ```swift
 /// let view = GameLayerView(engine: engine, baseGame: baseGame)
 /// ```
@@ -90,6 +94,10 @@ final class GameLayerView: NSView {
         stopTicking()
         // NSView's window is an unowned reference; AppKit clears it before the window goes.
         guard let window = unsafe window, let layer = layer as? CAMetalLayer else { return }
+        // Asks for the focus; macOS gives it only if the app in front lets it go, so a copy started from a shell
+        // stays behind until the player clicks it (followFullScreenRequest waits for that).
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
         window.makeFirstResponder(self)
         window.acceptsMouseMovedEvents = true
         layer.contentsScale = window.backingScaleFactor
@@ -97,6 +105,7 @@ final class GameLayerView: NSView {
         layer.isOpaque = true
         let size = pixelSize
         appliedSize = size
+        if followedFullScreen == nil { engine.link.holdFrames(true) }
         engine.start(baseGame: baseGame, layer: layer, pixelSize: size)
         engine.isWindowKey = window.isKeyWindow
         let center = NotificationCenter.default
@@ -106,12 +115,7 @@ final class GameLayerView: NSView {
                     MainActor.assumeIsolated { self?.engine.isWindowKey = isKey }
                 })
         }
-        for name in [NSWindow.didEnterFullScreenNotification, NSWindow.didExitFullScreenNotification] {
-            observers.append(
-                center.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
-                    MainActor.assumeIsolated { self?.applySizeIfChanged() }
-                })
-        }
+        observeFullScreenChanges(of: window)
         let link = displayLink(target: self, selector: #selector(refresh))
         link.add(to: .main, forMode: .common)
         displayLink = link
@@ -122,6 +126,43 @@ final class GameLayerView: NSView {
         fallbackTimer = timer
         attachRawMouse()
     }
+
+    /// Holds the engine's frames while the window goes in or out of full screen, and sizes the engine once it has.
+    ///
+    /// - Parameter window: The view's window.
+    private func observeFullScreenChanges(of window: NSWindow) {
+        let center = NotificationCenter.default
+        for name in [NSWindow.willEnterFullScreenNotification, NSWindow.willExitFullScreenNotification] {
+            observers.append(
+                center.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.holdFramesForTransition() }
+                })
+        }
+        for name in [NSWindow.didEnterFullScreenNotification, NSWindow.didExitFullScreenNotification] {
+            observers.append(
+                center.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated {
+                        self?.applySizeIfChanged()
+                        self?.engine.link.holdFrames(false)
+                    }
+                })
+        }
+    }
+
+    /// Holds the engine's frames while the window changes mode, and lets them go after ``transitionHoldLimit``
+    /// at the latest.
+    ///
+    /// AppKit reports a change that failed only to the window's delegate, which SwiftUI owns, so a time limit
+    /// stands in for that report.
+    private func holdFramesForTransition() {
+        let link = engine.link
+        link.holdFrames(true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.transitionHoldLimit) { link.holdFrames(false) }
+    }
+
+    /// The longest the engine's frames wait for the window to change mode, in seconds; AppKit's animation takes
+    /// under one.
+    private static let transitionHoldLimit = 3.0
 
     /// The fallback timer's period in seconds: 20 frames a second, the server's own rate.
     private static let fallbackInterval = 0.05
@@ -166,22 +207,33 @@ final class GameLayerView: NSView {
     /// With display sync off a drawable is shown as soon as it is presented, so the frame rate isn't held to the
     /// display's, and a frame can tear, as a swap interval of 0 allowed in id's OpenGL.
     private func followDisplaySync() {
-        guard engine.status.frameCount > 0, let layer = layer as? CAMetalLayer else { return }
+        guard engine.status.isStarted, let layer = layer as? CAMetalLayer else { return }
         let isSynchronized = engine.status.isSynchronizedToDisplay
         if layer.displaySyncEnabled != isSynchronized { layer.displaySyncEnabled = isSynchronized }
     }
 
-    /// Puts the window in or out of full screen when the game's `r_fullscreen` changes, and once when the first
-    /// frame has run.
+    /// Puts the window in or out of full screen when the game's `r_fullscreen` changes, and once when the engine
+    /// has started, before its first frame.
     ///
     /// Only a change of the variable moves the window, so a window the player put in or out of full screen with
-    /// the green button or Control-Command-F stays as they left it until the next change.
+    /// the green button or Control-Command-F stays as they left it until the next change. The first time, the
+    /// engine's frames, held since it started, go on once the window is in full screen, or at once when it needs no
+    /// change.
+    ///
+    /// A copy started in the background, from a shell, waits with its frames held until the player brings it to
+    /// the front: macOS lets no app take the focus for itself, and a window that isn't in front goes to full
+    /// screen only once it is, so it would otherwise start its game in a window.
     private func followFullScreenRequest() {
-        guard engine.status.frameCount > 0, let window = unsafe window else { return }
+        guard engine.status.isStarted, let window = unsafe window else { return }
         let isWanted = engine.status.wantsFullScreen
         guard isWanted != followedFullScreen else { return }
+        let isFirst = followedFullScreen == nil
+        let needsChange = window.styleMask.contains(.fullScreen) != isWanted
+        if isFirst, needsChange, !(NSApp.isActive && window.isKeyWindow) { return }
         followedFullScreen = isWanted
-        if window.styleMask.contains(.fullScreen) != isWanted { window.toggleFullScreen(nil) }
+        if needsChange { window.toggleFullScreen(nil) }
+        guard isFirst else { return }
+        if needsChange { holdFramesForTransition() } else { engine.link.holdFrames(false) }
     }
 
     /// Returns a point of a view in the global display coordinates `CGWarpMouseCursorPosition` takes: from the top

@@ -65,6 +65,19 @@ extension GameHost {
         ("com_parallel", "1", .archive),
     ]
 
+    /// The renderer's quality settings the app starts at, made before the renderer makes them with id's defaults.
+    ///
+    /// Owner's call, 17 December 2026: the app starts at the best quality. Textures keep their full size
+    /// (`r_picmip` 0, id's default 1) and blend between mip levels (`GL_LINEAR_MIPMAP_LINEAR`, id's
+    /// `GL_LINEAR_MIPMAP_NEAREST`); mipmapped textures are filtered 16 times anisotropically and pixels have 4
+    /// samples, the most an Apple GPU draws with. The last three use ioquake3's names; 1.32b had neither. A
+    /// value the configuration file sets wins over these, as over any default.
+    static let qualityVariables: [(name: String, value: String, flags: ConsoleVariableFlags)] = [
+        ("r_picmip", "0", [.archive, .latched]), ("r_textureMode", "GL_LINEAR_MIPMAP_LINEAR", .archive),
+        ("r_ext_texture_filter_anisotropic", "1", [.archive, .latched]),
+        ("r_ext_max_anisotropy", "16", [.archive, .latched]), ("r_ext_multisample", "4", [.archive, .latched]),
+    ]
+
     /// The server's commands, which the client's command buffer hands to the host (`SV_AddOperatorCommands`,
     /// `sv_ccmds.c`).
     static let serverCommands = [
@@ -127,6 +140,9 @@ extension GameHost {
         // Owner's call, 17 December 2026: a game in the app is unpure unless the player says otherwise, so that
         // it runs the native cgame and ui, which a pure server forbids (`cl_cgame.c`). id's default was 1.
         try client.variables.register("sv_pure", defaultValue: "0", flags: .systemInfo)
+        for variable in Self.qualityVariables {
+            try client.variables.register(variable.name, defaultValue: variable.value, flags: variable.flags)
+        }
 
         let loopback = LoopbackTransport()
         let environment = ServerEnvironment(

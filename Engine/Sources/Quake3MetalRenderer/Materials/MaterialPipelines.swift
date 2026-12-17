@@ -25,6 +25,9 @@ public final class MaterialPipelines {
     /// The pipelines by key.
     private var pipelines: [PipelineKey: any MTLRenderPipelineState] = [:]
 
+    /// The samples a pixel has in the targets ``pipelines`` were compiled for.
+    private var sampleCount = 1
+
     /// The depth-stencil states, by ``depthStateIndex(writesDepth:test:)``.
     private let depthStates: [any MTLDepthStencilState]
 
@@ -127,10 +130,19 @@ public final class MaterialPipelines {
 
     /// Compiles the pipelines of keys that have none yet.
     ///
+    /// When the renderer's number of samples has changed, every pipeline compiled before is compiled again for
+    /// the new count first, so the keys ``FrameEncoder`` prepares at setup (films, lights, shadows, flares) stay.
+    ///
     /// - Parameter keys: The keys, as ``MaterialRegistry/takePendingPipelineKeys()`` gives them.
     /// - Throws: `EngineError.fatal` when the compiler fails, which means the shader or a descriptor is wrong.
     public func prepare(_ keys: some Sequence<PipelineKey>) throws(EngineError) {
-        for key in keys where pipelines[key] == nil {
+        var wanted = Array(keys)
+        if sampleCount != renderer.sampleCount {
+            wanted += pipelines.keys
+            pipelines.removeAll()
+            sampleCount = renderer.sampleCount
+        }
+        for key in wanted where pipelines[key] == nil {
             do {
                 pipelines[key] = try renderer.compiler.makeRenderPipelineState(descriptor: descriptor(for: key))
             } catch {
@@ -164,6 +176,7 @@ public final class MaterialPipelines {
         descriptor.label = "Material \(key)"
         descriptor.vertexFunctionDescriptor = vertexFunction
         descriptor.fragmentFunctionDescriptor = specialised
+        descriptor.rasterSampleCount = sampleCount
         let attachment = descriptor.colorAttachments[0]
         attachment?.pixelFormat = Self.colourFormat
         if key.blends {

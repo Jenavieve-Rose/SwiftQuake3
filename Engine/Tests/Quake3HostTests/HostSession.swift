@@ -91,6 +91,11 @@ final class HostSession {
         return HostSession(host: host, workspace: workspace, recording: recording, clock: clock)
     }
 
+    /// Moves the session's clock on without running a frame, for a host that runs its own loop.
+    ///
+    /// - Parameter milliseconds: The time to add.
+    func advanceClock(by milliseconds: Int32) { time += milliseconds }
+
     /// Runs frames on the session's clock.
     ///
     /// - Parameters:

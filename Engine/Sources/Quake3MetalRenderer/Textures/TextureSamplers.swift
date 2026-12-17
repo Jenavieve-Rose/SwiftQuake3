@@ -8,6 +8,10 @@ import Quake3Foundation
 /// them in sampler states instead, so there is one for each mode of filtering and each kind of edge, and
 /// ``sampler(for:mode:)`` picks a texture's. Changing `r_textureMode` picks other samplers and changes no texture.
 ///
+/// Mipmapped textures may also be filtered anisotropically (`r_ext_texture_filter_anisotropic` and
+/// `r_ext_max_anisotropy`, additions to 1.32b like ioquake3's, which set it only on mipmapped images); a change of
+/// the maximum makes the set again (``TextureCache/setMaximumAnisotropy(_:)``).
+///
 /// ```swift
 /// let sampler = cache.samplers.sampler(for: registry[wall], mode: registry.textureMode)
 /// arguments.setSamplerState(sampler.gpuResourceID, index: 0)
@@ -47,14 +51,22 @@ struct TextureSamplers {
     /// The samplers, in the order of ``Key/all``.
     private let samplers: [any MTLSamplerState]
 
+    /// The anisotropy of mipmapped textures' samplers: 1 for none.
+    let maximumAnisotropy: Int
+
     /// Makes every sampler.
     ///
-    /// - Parameter device: The GPU.
+    /// - Parameters:
+    ///   - device: The GPU.
+    ///   - maximumAnisotropy: The anisotropy of mipmapped textures, held between 1 (none) and 16.
     /// - Throws: `EngineError.fatal` when Metal can't make one.
-    init(device: any MTLDevice) throws(EngineError) {
+    init(device: any MTLDevice, maximumAnisotropy: Int = 1) throws(EngineError) {
+        let anisotropy = min(max(maximumAnisotropy, 1), 16)
+        self.maximumAnisotropy = anisotropy
         var samplers: [any MTLSamplerState] = []
         for key in Key.all {
-            let descriptor = Self.descriptor(mode: key.mode, wrap: key.wrap, hasWhiteBorder: key.hasWhiteBorder)
+            let descriptor = Self.descriptor(
+                mode: key.mode, wrap: key.wrap, hasWhiteBorder: key.hasWhiteBorder, maximumAnisotropy: anisotropy)
             guard let sampler = device.makeSamplerState(descriptor: descriptor) else {
                 throw EngineError.fatal("Couldn't make a texture sampler")
             }
@@ -82,8 +94,11 @@ struct TextureSamplers {
     ///   - mode: The filter of a mipmapped texture, or `nil` for one without mipmaps.
     ///   - wrap: The wrapping.
     ///   - hasWhiteBorder: `true` for a white border past clamped edges.
+    ///   - maximumAnisotropy: The anisotropy of a mipmapped texture, 1 to 16; a texture without mipmaps has none.
     /// - Returns: The descriptor, usable from argument tables.
-    static func descriptor(mode: TextureMode?, wrap: TextureWrap, hasWhiteBorder: Bool) -> MTLSamplerDescriptor {
+    static func descriptor(
+        mode: TextureMode?, wrap: TextureWrap, hasWhiteBorder: Bool, maximumAnisotropy: Int = 1
+    ) -> MTLSamplerDescriptor {
         let descriptor = MTLSamplerDescriptor()
         descriptor.supportArgumentBuffers = true
         let address = wrap == .repeat ? MTLSamplerAddressMode.repeat : clampAddressMode
@@ -108,6 +123,8 @@ struct TextureSamplers {
             descriptor.minFilter = mode == .linearMipmapLinear ? .linear : .nearest
             descriptor.mipFilter = .linear
         }
+        // As ioquake3: only a texture with mip levels is filtered anisotropically.
+        descriptor.maxAnisotropy = descriptor.mipFilter == .notMipmapped ? 1 : min(max(maximumAnisotropy, 1), 16)
         return descriptor
     }
 }

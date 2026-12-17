@@ -191,11 +191,14 @@ struct FrameStack {
 
     /// Makes the stack and uploads the scene's textures and pipelines.
     ///
+    /// - Parameter sampleCount: The samples each pixel of the frame has, 1 for no multisampling; the pipelines are
+    ///   compiled for it.
     /// - Throws: `EngineError` when the setup fails.
-    init() throws {
+    init(sampleCount: Int = 1) throws {
         let device = try #require(GPUSupport.device)
         surface = try OffscreenSurface(device: device, size: PixelSize(width: Self.side, height: Self.side))
         renderer = try MetalRenderer(device: device, surface: surface)
+        try renderer.setSampleCount(sampleCount)
         scene = try FrameScene()
         cache = try TextureCache(renderer: renderer)
         try cache.upload(scene.registry.takePendingUploads())

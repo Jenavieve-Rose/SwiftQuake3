@@ -160,7 +160,47 @@ public final class MetalRenderer {
         guard size != targets.size else { return }
         try waitUntilIdle()
         try surface.resize(to: size)
-        let replacement = try RenderTargets(device: device, size: size)
+        try replaceTargets(with: RenderTargets(device: device, size: size, sampleCount: targets.sampleCount))
+    }
+
+    /// Returns the most samples a pixel can have, up to `requested`, that the device draws with.
+    ///
+    /// ```swift
+    /// renderer.supportedSampleCount(4)  // 4 on Apple silicon
+    /// renderer.supportedSampleCount(0)  // 1: no multisampling
+    /// ```
+    ///
+    /// - Parameter requested: The samples asked for (`r_ext_multisample`); 0 and 1 mean none.
+    /// - Returns: 8, 4 or 2 when the device supports it and no more was asked for; otherwise, 1.
+    public func supportedSampleCount(_ requested: Int) -> Int {
+        for count in [8, 4, 2] where count <= requested && device.supportsTextureSampleCount(count) {
+            return count
+        }
+        return 1
+    }
+
+    /// The samples each pixel of the frame has: 1 without multisampling.
+    public var sampleCount: Int { targets.sampleCount }
+
+    /// Changes the samples each pixel of the frame has, making the targets again when the count changes.
+    ///
+    /// The scene renderer calls it as a registration begins, before it compiles pipelines, which must be made for
+    /// the same count. It waits for the GPU, because the old targets may still be in use.
+    ///
+    /// - Parameter requested: The samples asked for, which ``supportedSampleCount(_:)`` lowers to what the device
+    ///   supports.
+    /// - Throws: `EngineError.fatal` when the GPU fails or a texture can't be made.
+    public func setSampleCount(_ requested: Int) throws(EngineError) {
+        let count = supportedSampleCount(requested)
+        guard count != targets.sampleCount else { return }
+        try waitUntilIdle()
+        try replaceTargets(with: RenderTargets(device: device, size: targets.size, sampleCount: count))
+    }
+
+    /// Puts new targets in place of the old, which the GPU has finished with, and clears the next frame.
+    ///
+    /// - Parameter replacement: The new targets.
+    private func replaceTargets(with replacement: RenderTargets) {
         residency.removeAllocations(targets.allocations)
         residency.addAllocations(replacement.allocations)
         residency.commit()

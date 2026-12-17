@@ -45,7 +45,8 @@ struct HostFrameTests {
 
     @Test("T13.6: a fault in the cgame mid-game returns to the menu with a message, and play starts again")
     func faultReturnsToMenu() async throws {
-        let session = try await HostSession.start(commandLine: "+set g_doWarmup 0 +map q3dm1")
+        // The fault is an instruction budget, which only bytecode has: the native cgame is the default since Q-6.
+        let session = try await HostSession.start(commandLine: "+set vm_cgame 2 +set g_doWarmup 0 +map q3dm1")
         try #require(await session.run(until: { $0.client.state == .active }, frames: 600))
         await session.run(frames: 20)
         #expect(session.host.client.limitClientGameInstructions(to: 200_000))

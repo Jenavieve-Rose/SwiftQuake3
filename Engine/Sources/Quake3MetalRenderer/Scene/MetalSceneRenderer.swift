@@ -41,11 +41,11 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// The engine's clock in milliseconds (`ri.Milliseconds`).
     let milliseconds: @Sendable () -> Int
 
-    /// The answers about the world and models until chunks 10.1 to 11.7 replace them.
-    let stand: RecordingRenderer
+    /// The loaded map's entity text, from its start, or `nil` before a map is loaded (`s_worldData.entityString`).
+    var entityText: ScriptTokenizer?
 
-    /// The stand-in's call recording, emptied after each frame.
-    let standRecording = CallRecording()
+    /// Where ``nextEntityToken(capacity:)`` reads the entity text next (`s_worldData.entityParsePoint`).
+    var entityCursor = ScriptTokenizer(bytes: [])
 
     /// The textures on the GPU.
     let cache: TextureCache
@@ -113,6 +113,14 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// Once ``attach(to:)`` is called, each registration reads it from `r_smp`, which is latched as in id.
     public var isPipelined = false
 
+    /// The anisotropy of mipmapped textures, 1 (none, as in 1.32b) to 16, which each registration reads from
+    /// `r_ext_texture_filter_anisotropic` and `r_ext_max_anisotropy` and gives the samplers.
+    public var maximumAnisotropy = 1
+
+    /// The samples a pixel is asked to have, which each registration reads from `r_ext_multisample` and the
+    /// renderer lowers to what the device supports; 0 and 1 are no multisampling, as in 1.32b.
+    public var requestedSampleCount = 1
+
     /// The back end that runs frames when ``isPipelined`` is set.
     let backEnd = RenderBackEnd()
 
@@ -166,7 +174,6 @@ public final class MetalSceneRenderer: SceneRenderer {
         self.renderer = renderer
         self.assets = assets
         self.milliseconds = milliseconds
-        stand = RecordingRenderer(files: assets.files, recording: standRecording)
         cache = try TextureCache(renderer: renderer)
         pipelines = try MaterialPipelines(renderer: renderer)
         encoder = try FrameEncoder(renderer: renderer, pipelines: pipelines)
@@ -177,17 +184,20 @@ public final class MetalSceneRenderer: SceneRenderer {
     ///
     /// - Returns: The configuration.
     public func beginRegistration() -> RendererConfiguration {
-        _ = stand.beginRegistration()
+        entityText = nil
+        entityCursor = ScriptTokenizer(bytes: [])
         // R_Init calls R_Register, whose Cvar_Get calls apply what the console latched.
         readRegistrationVariables()
         if isRegistered { release() }
         syncBackEnd()
-        if let requested = sizeRequest?.size.withLock({ $0 }) {
-            do {
-                try renderer.resize(to: requested)
-            } catch {
-                pendingError = error
-            }
+        do {
+            if let requested = sizeRequest?.size.withLock({ $0 }) { try renderer.resize(to: requested) }
+            // The back end is idle: the targets, the samplers and the view clear change only here.
+            try renderer.setSampleCount(requestedSampleCount)
+            try encoder.matchSampleCount()
+            try cache.setMaximumAnisotropy(maximumAnisotropy)
+        } catch {
+            pendingError = error
         }
         let size = renderer.targets.size
         do {
@@ -240,13 +250,12 @@ public final class MetalSceneRenderer: SceneRenderer {
     ///
     /// id drew every image once here (`RB_ShowImages`) so the driver would load them; Metal textures are resident
     /// already.
-    public func endRegistration() { stand.endRegistration() }
+    public func endRegistration() {}
 
     /// Stops the renderer: its textures, materials and fonts go (`RE_Shutdown`, `tr_init.c`).
     ///
     /// - Parameter destroyingWindow: Whether the window goes too; the window belongs to the app here.
     public func shutdown(destroyingWindow: Bool) {
-        stand.shutdown(destroyingWindow: destroyingWindow)
         if isRegistered { release() }
         notices.append(ConsoleNotice("RE_Shutdown( \(destroyingWindow ? 1 : 0) )\n"))
     }

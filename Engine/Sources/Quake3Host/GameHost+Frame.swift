@@ -15,7 +15,8 @@ extension GameHost {
     /// With `r_swapInterval` set, a frame runs on each of the link's ticks, which the display link sends at each
     /// refresh. Without it the loop doesn't wait for ticks: it tries a frame again and again, as id's `Com_Frame`
     /// loop did, so the frame rate is limited only by `com_maxfps` and the engine's millisecond clock (owner's
-    /// call, 17 December 2026). Between tries that are too soon it sleeps a fifth of a millisecond.
+    /// call, 17 December 2026). Between tries that are too soon it sleeps a fifth of a millisecond. While the app
+    /// holds the frames (``HostLink/holdFrames(_:)``), the loop waits for ticks and runs none.
     ///
     /// A quit then shuts the server and the client down (``shutDown()``). The console's text goes to standard
     /// output after each frame, and the last status published says the host stopped.
@@ -26,10 +27,11 @@ extension GameHost {
     public func run() async {
         var ticks = link.ticks.makeAsyncIterator()
         while !link.isFinished {
-            let isWaitingForTicks = isSynchronizedToDisplay
+            let isWaitingForTicks = isSynchronizedToDisplay || link.areFramesHeld
             if isWaitingForTicks {
                 guard await ticks.next() != nil else { break }
             }
+            if link.areFramesHeld { continue }
             let hasRun = await runFrame(at: link.milliseconds())
             writeOutput()
             if isQuitRequested || fatalError != nil { break }

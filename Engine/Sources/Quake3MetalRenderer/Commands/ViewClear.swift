@@ -7,8 +7,8 @@ import Quake3Foundation
 /// id cleared the depth buffer, and with `r_fastsky` the colour buffer too, inside the view's scissor. A Metal
 /// pass can only clear its whole target as it starts, so ``FrameEncoder`` draws one triangle over the viewport
 /// (`Shaders/ViewClear.metal`) at depth 1 instead, with the depth test off and depth written, and the stencil set
-/// to 0. Both pipelines
-/// and the depth state are made once, when the encoder is.
+/// to 0. Both pipelines and the depth state are made when the encoder is, and again when the frame's number of
+/// samples changes (``FrameEncoder/matchSampleCount()``).
 ///
 /// ```swift
 /// clear.encode(into: encoder, clearsColour: view.clearsColour)
@@ -23,9 +23,12 @@ struct ViewClear: Sendable {
     /// Writes depth everywhere the triangle covers.
     let depthState: any MTLDepthStencilState
 
-    /// Creates the pipelines and the depth state.
+    /// The samples a pixel has in the targets the pipelines draw into.
+    let sampleCount: Int
+
+    /// Creates the pipelines and the depth state, for the renderer's current number of samples.
     ///
-    /// - Parameter renderer: The renderer, whose compiler, library and device are used.
+    /// - Parameter renderer: The renderer, whose compiler, library, device and targets are used.
     /// - Throws: `EngineError.fatal` when Metal can't make one of them.
     init(renderer: MetalRenderer) throws(EngineError) {
         func pipeline(writesColour: Bool) throws(EngineError) -> any MTLRenderPipelineState {
@@ -41,12 +44,14 @@ struct ViewClear: Sendable {
             descriptor.fragmentFunctionDescriptor = fragmentFunction
             descriptor.colorAttachments[0].pixelFormat = MaterialPipelines.colourFormat
             descriptor.colorAttachments[0].writeMask = writesColour ? .all : []
+            descriptor.rasterSampleCount = renderer.sampleCount
             do {
                 return try renderer.compiler.makeRenderPipelineState(descriptor: descriptor)
             } catch {
                 throw EngineError.fatal("Couldn't make the view clear's pipeline: \(error)")
             }
         }
+        sampleCount = renderer.sampleCount
         colourAndDepth = try pipeline(writesColour: true)
         depthOnly = try pipeline(writesColour: false)
         let depth = MTLDepthStencilDescriptor()

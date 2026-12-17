@@ -31,6 +31,9 @@ public final class HostLink: Sendable {
     /// Whether ``finish()`` was called, for a host that runs frames without waiting for ticks.
     private let finished = Mutex(false)
 
+    /// Whether the app has asked the host to hold its frames, which ``holdFrames(_:)`` sets.
+    private let framesHeld = Mutex(false)
+
     /// The moment the link was made, from which ``milliseconds()`` counts.
     private let start = ContinuousClock.now
 
@@ -84,6 +87,23 @@ public final class HostLink: Sendable {
 
     /// A Boolean value that indicates whether ``finish()`` was called, so the host's run loop should end.
     public var isFinished: Bool { finished.withLock { $0 } }
+
+    /// Holds the host's frames, or lets them go on.
+    ///
+    /// The app holds them while its window goes in or out of full screen, so that no frame is drawn at the size
+    /// the window is leaving and the game starts at the size it ends at. While they are held the host waits for
+    /// ticks and runs nothing; the engine's clock goes on, so the next frame takes the time that passed.
+    ///
+    /// ```swift
+    /// link.holdFrames(true)   // NSWindow.willEnterFullScreenNotification
+    /// link.holdFrames(false)  // NSWindow.didEnterFullScreenNotification
+    /// ```
+    ///
+    /// - Parameter isHeld: `true` to hold the frames; `false` to run them again.
+    public func holdFrames(_ isHeld: Bool) { framesHeld.withLock { $0 = isHeld } }
+
+    /// A Boolean value that indicates whether the app holds the host's frames (``holdFrames(_:)``).
+    public var areFramesHeld: Bool { framesHeld.withLock { $0 } }
 
     /// The ticks, for the host's run loop.
     var ticks: AsyncStream<Void> { tickStream }
@@ -156,6 +176,10 @@ public struct HostStatus: Equatable, Sendable {
     /// The app sets its layer's display sync from it. With it off the host runs frames without waiting for the
     /// display link's ticks, as fast as `com_maxfps` lets it (owner's call, 17 December 2026).
     public var isSynchronizedToDisplay = false
+
+    /// A Boolean value that indicates whether the host has started: it has read the configuration and queued the
+    /// command line, and its status says what the configuration asked for, before its first frame.
+    public var isStarted = false
 
     /// Creates the status of a host that hasn't started.
     public init() {}

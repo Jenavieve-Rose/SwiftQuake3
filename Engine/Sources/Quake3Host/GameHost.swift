@@ -129,6 +129,7 @@ public final class GameHost {
         status.frameCount = frameCount
         status.wantsFullScreen = client.variables.integer("r_fullscreen") != 0
         status.isSynchronizedToDisplay = isSynchronizedToDisplay
+        status.isStarted = true
         link.publish(status)
     }
 }

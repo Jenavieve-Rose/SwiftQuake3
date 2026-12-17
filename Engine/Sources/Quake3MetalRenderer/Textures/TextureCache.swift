@@ -21,8 +21,8 @@ public final class TextureCache {
     /// The renderer whose device and queue the cache uses.
     let renderer: MetalRenderer
 
-    /// The sampler of every filter and edge.
-    let samplers: TextureSamplers
+    /// The sampler of every filter and edge, at the anisotropy ``setMaximumAnisotropy(_:)`` set last.
+    private(set) var samplers: TextureSamplers
 
     /// The textures by handle; `nil` for a handle whose levels haven't been uploaded.
     var textures: [(any MTLTexture)?] = []
@@ -78,6 +78,19 @@ public final class TextureCache {
         self.windows = windows
         renderer.queue.addResidencySet(residency)
         removeAll()
+    }
+
+    /// Makes the samplers again when the anisotropy of mipmapped textures changes.
+    ///
+    /// The scene renderer calls it as a registration begins, when no frame the GPU hasn't finished uses the old
+    /// samplers (``MetalSceneRenderer/beginRegistration()`` waits for the GPU first).
+    ///
+    /// - Parameter maximum: The most texels a sample of a mipmapped texture blends along its longer axis, 1 to 16;
+    ///   1 is no anisotropic filtering, as in 1.32b.
+    /// - Throws: `EngineError.fatal` when Metal can't make a sampler.
+    func setMaximumAnisotropy(_ maximum: Int) throws(EngineError) {
+        guard maximum != samplers.maximumAnisotropy else { return }
+        samplers = try TextureSamplers(device: renderer.device, maximumAnisotropy: maximum)
     }
 
     deinit {

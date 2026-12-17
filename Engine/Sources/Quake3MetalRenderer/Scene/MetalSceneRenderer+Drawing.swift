@@ -165,7 +165,6 @@ extension MetalSceneRenderer {
     /// Plans, draws and shows the frame that ``endFrame()`` ends, keeping any error for ``takeError()``.
     private func finishFrame() {
         commands.add(.swapBuffers)
-        _ = standRecording.takeLines()
         do {
             try sendToGPU()
             defer {

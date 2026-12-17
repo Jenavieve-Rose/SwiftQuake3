@@ -137,10 +137,12 @@ struct WorldViewProbe {
     ///   - height: The screen's height in pixels.
     ///   - usesFastSky: `false` to draw the sky instead of clearing to black (`r_fastsky 0`).
     ///   - packsLightmaps: `false` to give each lightmap a texture of its own instead of an atlas cell.
+    ///   - sampleCount: The samples a pixel is asked to have (`r_ext_multisample`); 1 is none, as the reference.
+    ///   - anisotropy: The anisotropy of mipmapped textures (`r_ext_max_anisotropy`); 1 is none, as the reference.
     /// - Throws: Whatever setting up the GPU, the files or the map throws.
     init(
         map: String = "maps/q3dm1.bsp", width: Int, height: Int, usesFastSky: Bool = true,
-        packsLightmaps: Bool = true
+        packsLightmaps: Bool = true, sampleCount: Int = 1, anisotropy: Int = 1
     ) throws {
         workspace = try TemporaryWorkspace()
         let files = try GameFileSystem(folders: try workspace.linkRetailArchives())
@@ -154,6 +156,8 @@ struct WorldViewProbe {
         scene.textureSettings.deviceSupportsGamma = false
         scene.worldSettings.usesFastSky = usesFastSky
         scene.cache.packsLightmaps = packsLightmaps
+        scene.requestedSampleCount = sampleCount
+        scene.maximumAnisotropy = anisotropy
         _ = scene.beginRegistration()
         try scene.loadWorld(map)
         scene.endRegistration()
