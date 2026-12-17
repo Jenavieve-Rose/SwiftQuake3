@@ -5,12 +5,21 @@ import Quake3Foundation
 /// The textures a frame is drawn into before the screen pass copies it to the surface.
 ///
 /// ``MetalRenderer`` makes them at setup, on a resize and when the number of samples changes, never during a
-/// frame. They live only on the GPU (private storage) and are always the size of the surface.
+/// frame. They are always the size of the surface. The screen pass and screenshots read ``frame`` alone.
 ///
-/// Without multisampling the passes draw straight into ``frame``. With it (`r_ext_multisample`, an addition to
-/// 1.32b like ioquake3's) they draw into ``samples`` and a multisampled ``depth``, and each pass resolves its
-/// colour into ``frame`` as it ends; ``attachColour(to:keepsSamples:)`` sets a pass up either way. The screen pass
-/// and screenshots read ``frame`` alone.
+/// The textures a render pass draws into and throws away live only in the GPU's tile memory (`.memoryless`), as
+/// Apple recommends for Apple GPUs, so they take no memory and are never written out:
+///
+/// - ``depth``, the depth and stencil of a frame drawn in one render pass, which is almost every frame. A frame
+///   broken into several passes, where a film's frame is uploaded or a screenshot taken between them
+///   (``FrameEncoder``), keeps its depth from one to the next in ``keptDepth``, in memory, instead.
+/// - ``samples``, the multisampled colour (`r_ext_multisample`, an addition to 1.32b like ioquake3's). Each pass
+///   resolves it into a frame texture as it ends, in tile memory. Because a frame starts from the last one's
+///   picture, as id's did, each pass first draws the latest frame into its samples (``FrameSeed``); a texture
+///   can't be read and resolved into in one pass, so the frame texture alternates between two
+///   (``finishPass()``).
+///
+/// Without multisampling the passes load and store ``frame`` directly, as before.
 ///
 /// ```swift
 /// let targets = try RenderTargets(device: device, size: surface.size, sampleCount: 4)
@@ -24,15 +33,21 @@ struct RenderTargets {
     /// count in (owner's call, doc D-18).
     static let depthPixelFormat = MTLPixelFormat.depth32Float_stencil8
 
-    /// The texture that holds the finished frame, one sample a pixel, which the screen pass and screenshots read.
-    let frame: any MTLTexture
+    /// The frame textures, one sample a pixel: one without multisampling, two with it, used in turn.
+    private let frames: [any MTLTexture]
 
-    /// The multisampled colour the passes draw into and resolve into ``frame``, or `nil` without multisampling.
+    /// The index in ``frames`` of the texture that holds the latest picture.
+    private var latest = 0
+
+    /// The multisampled colour the passes draw into and resolve, in tile memory, or `nil` without multisampling.
     let samples: (any MTLTexture)?
 
-    /// The depth the scene and 2D passes test against, 32-bit float, and the stencil, multisampled with
-    /// ``samples``.
+    /// The depth, 32-bit float, and the stencil, whose volume shadows count in it, of a frame drawn in one render
+    /// pass: in tile memory, multisampled with ``samples``.
     let depth: any MTLTexture
+
+    /// The depth and stencil of a frame broken into several render passes, kept in memory from one to the next.
+    let keptDepth: any MTLTexture
 
     /// The frame's pixels read back for a screenshot: red, green, blue and alpha, rows top first.
     let readback: any MTLBuffer
@@ -40,7 +55,7 @@ struct RenderTargets {
     /// The size of every target.
     let size: PixelSize
 
-    /// The samples a pixel has in ``samples`` and ``depth``: 1 without multisampling.
+    /// The samples a pixel has in ``samples`` and the depth textures: 1 without multisampling.
     let sampleCount: Int
 
     /// Makes the targets for a surface of the given size.
@@ -53,12 +68,12 @@ struct RenderTargets {
     /// - Throws: `EngineError.fatal` when a texture or the read-back buffer can't be made.
     init(device: any MTLDevice, size: PixelSize, sampleCount: Int = 1) throws(EngineError) {
         let isMultisampled = sampleCount > 1
-        func texture(_ format: MTLPixelFormat, samples: Int, usage: MTLTextureUsage, label: String) throws(EngineError)
-            -> any MTLTexture
-        {
+        func texture(
+            _ format: MTLPixelFormat, samples: Int, storage: MTLStorageMode, usage: MTLTextureUsage, label: String
+        ) throws(EngineError) -> any MTLTexture {
             let descriptor = MTLTextureDescriptor.texture2DDescriptor(
                 pixelFormat: format, width: size.width, height: size.height, mipmapped: false)
-            descriptor.storageMode = .private
+            descriptor.storageMode = storage
             descriptor.usage = usage
             if samples > 1 {
                 descriptor.textureType = .type2DMultisample
@@ -70,12 +85,21 @@ struct RenderTargets {
             texture.label = label
             return texture
         }
-        frame = try texture(Self.framePixelFormat, samples: 1, usage: [.renderTarget, .shaderRead], label: "Frame")
+        frames = try (0..<(isMultisampled ? 2 : 1)).map { index throws(EngineError) in
+            try texture(
+                Self.framePixelFormat, samples: 1, storage: .private, usage: [.renderTarget, .shaderRead],
+                label: "Frame \(index)")
+        }
         samples =
             isMultisampled
-            ? try texture(Self.framePixelFormat, samples: sampleCount, usage: .renderTarget, label: "Frame samples")
+            ? try texture(
+                Self.framePixelFormat, samples: sampleCount, storage: .memoryless, usage: .renderTarget,
+                label: "Frame samples")
             : nil
-        depth = try texture(Self.depthPixelFormat, samples: sampleCount, usage: .renderTarget, label: "Depth")
+        depth = try texture(
+            Self.depthPixelFormat, samples: sampleCount, storage: .memoryless, usage: .renderTarget, label: "Depth")
+        keptDepth = try texture(
+            Self.depthPixelFormat, samples: sampleCount, storage: .private, usage: .renderTarget, label: "Kept depth")
         guard let readback = device.makeBuffer(length: size.width * size.height * 4, options: .storageModeShared) else {
             throw EngineError.fatal("Couldn't make a buffer to read back a \(size.width) × \(size.height) frame")
         }
@@ -85,28 +109,43 @@ struct RenderTargets {
         self.sampleCount = sampleCount
     }
 
-    /// Every allocation the targets hold, for the renderer's residency set.
+    /// The frame texture that holds the latest picture, one sample a pixel, which the screen pass, screenshots
+    /// and the next pass's ``FrameSeed`` read.
+    var frame: any MTLTexture { frames[latest] }
+
+    /// Every allocation in memory the targets hold, for the renderer's residency set; the textures in tile
+    /// memory have none.
     var allocations: [any MTLAllocation] {
-        [frame, depth, readback] + (samples.map { [$0] } ?? [])
+        frames + [keptDepth, readback]
     }
 
-    /// Points a pass's colour attachment at the targets: ``frame`` alone, or ``samples`` resolved into ``frame``.
+    /// Points a pass's colour attachment at the targets: ``frame`` alone, or ``samples`` resolved into the other
+    /// frame texture.
     ///
-    /// The attachment loads what the targets hold unless the caller sets another load action after.
+    /// Without multisampling the attachment loads and stores ``frame``. With it the samples start undefined and
+    /// the pass must draw ``frame`` into them first (``FrameSeed``); the pass resolves them as it ends, and the
+    /// caller then calls ``finishPass()``.
     ///
-    /// - Parameters:
-    ///   - attachment: The pass's first colour attachment.
-    ///   - keepsSamples: `true` while a later pass loads the samples, so they are stored as well as resolved.
-    ///     Passes always keep them, because a frame starts from the last one's picture, as id's did.
-    func attachColour(to attachment: MTLRenderPassColorAttachmentDescriptor, keepsSamples: Bool = true) {
-        attachment.loadAction = .load
+    /// - Parameter attachment: The pass's first colour attachment.
+    func attachColour(to attachment: MTLRenderPassColorAttachmentDescriptor) {
         if let samples {
             attachment.texture = samples
-            attachment.resolveTexture = frame
-            attachment.storeAction = keepsSamples ? .storeAndMultisampleResolve : .multisampleResolve
+            attachment.resolveTexture = frames[1 - latest]
+            attachment.loadAction = .dontCare
+            attachment.storeAction = .multisampleResolve
         } else {
             attachment.texture = frame
+            attachment.loadAction = .load
             attachment.storeAction = .store
         }
+    }
+
+    /// Makes the texture a pass attached with ``attachColour(to:)`` resolves into the one that holds the latest
+    /// picture.
+    ///
+    /// Call it once for each such pass, in the order the passes are recorded. Without multisampling it does
+    /// nothing.
+    mutating func finishPass() {
+        if samples != nil { latest = 1 - latest }
     }
 }

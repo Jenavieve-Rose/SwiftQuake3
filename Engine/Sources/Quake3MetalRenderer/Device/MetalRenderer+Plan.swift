@@ -78,8 +78,9 @@ extension MetalRenderer {
                 if let target {
                     let uniforms = try slots[slotIndex].push(ScreenUniforms(ramp: displayRamp))
                     let screenPass = screenPass
+                    let frame = targets.frame
                     try encoder.recordTail(main: commandBuffer, slot: slotIndex) { buffer throws(EngineError) in
-                        try screenPass.encode(into: buffer, target: target.texture, uniforms: uniforms)
+                        try screenPass.encode(into: buffer, frame: frame, target: target.texture, uniforms: uniforms)
                     }
                 }
             }

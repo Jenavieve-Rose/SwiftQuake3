@@ -5,15 +5,14 @@ import Quake3Foundation
 /// The last pass of every frame: copies the finished frame into the surface's target.
 ///
 /// ``MetalRenderer`` makes one at setup. Its pipeline (`screenVertex` and `screenFragment`, in
-/// `Shaders/Screen.metal`) is compiled then, for the surface's pixel format, and never again. Its argument
-/// table binds the frame texture; ``bind(frame:)`` sets it at setup and after a resize. Each frame,
-/// ``encode(into:target:)`` draws one triangle over the target. Overbright and gamma belong in this pass
+/// `Shaders/Screen.metal`) is compiled then, for the surface's pixel format, and never again. Each frame,
+/// ``encode(into:frame:target:uniforms:)`` binds the frame texture that holds the latest picture, which alternates
+/// between two with multisampling (``RenderTargets/frame``), and draws one triangle over the target. Overbright and gamma belong in this pass
 /// (design doc 6.4) and replace 1.32b's hardware gamma ramp (`GLimp_SetGamma`).
 ///
 /// ```swift
 /// let pass = try ScreenPass(device: device, library: library, compiler: compiler, pixelFormat: .bgra8Unorm)
-/// pass.bind(frame: targets.frame)
-/// pass.encode(into: slot.commandBuffer, target: target.texture)
+/// try pass.encode(into: commandBuffer, frame: targets.frame, target: target.texture, uniforms: uniforms)
 /// ```
 struct ScreenPass {
     /// The frame texture's index in the argument table and in the fragment function's parameters.
@@ -59,24 +58,17 @@ struct ScreenPass {
         }
     }
 
-    /// Binds the texture the pass copies from.
-    ///
-    /// Call it only when no frame the GPU has not finished uses the table.
-    ///
-    /// - Parameter frame: The texture the scene and 2D passes draw into, the size of the surface.
-    func bind(frame: any MTLTexture) {
-        arguments.setTexture(frame.gpuResourceID, index: Self.frameTextureIndex)
-    }
-
     /// Encodes the pass: the frame, each level looked up in the display's ramp, drawn over `target`.
     ///
     /// - Parameters:
     ///   - commandBuffer: The frame's command buffer.
+    ///   - frame: The texture the scene and 2D passes left the frame in, the size of the surface.
     ///   - target: The surface's texture for this frame.
     ///   - uniforms: The address of the frame's ``ScreenUniforms``.
     /// - Throws: `EngineError.fatal` when the encoder can't be made.
     func encode(
-        into commandBuffer: any MTL4CommandBuffer, target: any MTLTexture, uniforms: MTLGPUAddress
+        into commandBuffer: any MTL4CommandBuffer, frame: any MTLTexture, target: any MTLTexture,
+        uniforms: MTLGPUAddress
     ) throws(EngineError) {
         let pass = MTL4RenderPassDescriptor()
         pass.colorAttachments[0].texture = target
@@ -88,6 +80,7 @@ struct ScreenPass {
         encoder.label = "Screen pass"
         encoder.barrier(afterQueueStages: .fragment, beforeStages: .fragment)
         encoder.setRenderPipelineState(pipeline)
+        arguments.setTexture(frame.gpuResourceID, index: Self.frameTextureIndex)
         arguments.setAddress(uniforms, index: 0)
         encoder.setArgumentTable(arguments, stages: .fragment)
         encoder.drawPrimitives(primitiveType: .triangle, vertexStart: 0, vertexCount: 3)

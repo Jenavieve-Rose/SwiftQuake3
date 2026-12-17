@@ -33,7 +33,7 @@ extension MetalRenderer {
             target = surface.nextTarget()
             if let target {
                 try screenPass.encode(
-                    into: commandBuffer, target: target.texture,
+                    into: commandBuffer, frame: targets.frame, target: target.texture,
                     uniforms: try slots[slotIndex].push(ScreenUniforms(ramp: displayRamp)))
             }
         } catch {
@@ -61,9 +61,10 @@ extension MetalRenderer {
         }
     }
 
-    /// Records the pass that clears the frame texture, and its samples with multisampling, to `colour`.
+    /// Records the pass that clears the frame texture that holds the latest picture to `colour`.
     ///
-    /// It starts with a barrier, because the previous frame's screen pass may still be reading the texture.
+    /// It starts with a barrier, because the previous frame's screen pass may still be reading the texture. With
+    /// multisampling the next pass starts its samples from the cleared texture (``FrameSeed``).
     ///
     /// - Parameters:
     ///   - commandBuffer: The frame's command buffer, begun.
@@ -71,8 +72,9 @@ extension MetalRenderer {
     /// - Throws: `EngineError.fatal` when the encoder can't be made.
     func encodeClear(into commandBuffer: any MTL4CommandBuffer, colour: SIMD4<Float>) throws(EngineError) {
         let pass = MTL4RenderPassDescriptor()
-        targets.attachColour(to: pass.colorAttachments[0])
+        pass.colorAttachments[0].texture = targets.frame
         pass.colorAttachments[0].loadAction = .clear
+        pass.colorAttachments[0].storeAction = .store
         pass.colorAttachments[0].clearColor = MTLClearColor(
             red: Double(colour.x), green: Double(colour.y), blue: Double(colour.z), alpha: Double(colour.w))
         guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else {

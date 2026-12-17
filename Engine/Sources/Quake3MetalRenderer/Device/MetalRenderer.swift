@@ -122,7 +122,6 @@ public final class MetalRenderer {
         targets = try RenderTargets(device: device, size: surface.size)
         screenPass = try ScreenPass(
             device: device, library: library, compiler: compiler, pixelFormat: surface.pixelFormat)
-        screenPass.bind(frame: targets.frame)
         residency.addAllocations(targets.allocations + slots.map(\.uniforms))
         residency.commit()
         queue.addResidencySets([residency, surface.residencySet])
@@ -206,6 +205,5 @@ public final class MetalRenderer {
         residency.commit()
         targets = replacement
         frameNeedsClear = true
-        screenPass.bind(frame: targets.frame)
     }
 }

@@ -87,8 +87,10 @@ extension FrameEncoder {
 
     /// Returns a render pass over the frame and depth targets, loading or clearing depth as the run needs.
     ///
-    /// With multisampling the pass draws into the targets' samples and resolves them into the frame as it ends,
-    /// keeping the samples for the next run and the next frame (``RenderTargets/attachColour(to:keepsSamples:)``).
+    /// With multisampling the pass draws into the targets' samples and resolves them into the other frame texture
+    /// as it ends (``RenderTargets/attachColour(to:)``). A run that is the whole frame uses the depth in tile
+    /// memory, cleared at the start and thrown away at the end; the runs of a frame broken into several keep
+    /// theirs in ``RenderTargets/keptDepth`` from one to the next.
     ///
     /// - Parameters:
     ///   - run: The run.
@@ -100,7 +102,7 @@ extension FrameEncoder {
     ) -> MTL4RenderPassDescriptor {
         let pass = MTL4RenderPassDescriptor()
         targets.attachColour(to: pass.colorAttachments[0])
-        let depth = targets.depth
+        let depth = run.isFirst && run.isLast ? targets.depth : targets.keptDepth
         pass.depthAttachment.texture = depth
         pass.depthAttachment.loadAction = run.isFirst ? .clear : .load
         pass.depthAttachment.storeAction = run.isLast ? .dontCare : .store
@@ -134,6 +136,7 @@ extension FrameEncoder {
             throw EngineError.fatal("Couldn't begin the frame's passes")
         }
         encoder.label = "Passes"
+        seed.encode(into: encoder, targets: renderer.targets)
         ResolvedDraw.record(
             resolved[run.draws], views: run.views, layout: layout, encoder: encoder, arguments: renderArguments)
         encoder.endEncoding()
@@ -198,6 +201,8 @@ extension FrameEncoder {
             encoder.label = "Passes, piece \(index)"
             encoders.append(encoder)
         }
+        // The samples start each pass undefined: the first piece draws the latest picture into them first.
+        seed.encode(into: encoders[0], targets: renderer.targets)
         let shared = unsafe LanePieces(encoders: encoders, tables: tables)
         let draws = resolved
         DispatchQueue.concurrentPerform(iterations: pieces.count) { index in
@@ -213,7 +218,7 @@ extension FrameEncoder {
     ///
     /// ```swift
     /// try encoder.recordTail(main: commandBuffer, slot: slot) { buffer throws(EngineError) in
-    ///     try screenPass.encode(into: buffer, target: target.texture, uniforms: uniforms)
+    ///     try screenPass.encode(into: buffer, frame: frame, target: target.texture, uniforms: uniforms)
     /// }
     /// ```
     ///

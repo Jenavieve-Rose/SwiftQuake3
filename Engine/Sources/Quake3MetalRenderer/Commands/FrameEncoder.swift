@@ -57,6 +57,9 @@ public final class FrameEncoder {
     /// The pipelines that clear a 3D view's rectangle, for the renderer's number of samples.
     private(set) var viewClear: ViewClear
 
+    /// The pipeline that draws the latest picture into a pass's samples, for the renderer's number of samples.
+    private(set) var seed: FrameSeed
+
     /// The lanes a long last run of passes is split over when ``isParallel`` is set.
     let lanes: [EncodingLane]
 
@@ -100,6 +103,7 @@ public final class FrameEncoder {
         kernel = try StageKernel(renderer: renderer)
         deforms = try DeformKernel(renderer: renderer)
         viewClear = try ViewClear(renderer: renderer)
+        seed = try FrameSeed(renderer: renderer)
         buffers = try (0..<MetalRenderer.framesInFlight).map { slot throws(EngineError) in
             try FrameBuffers(device: renderer.device, slot: slot)
         }
@@ -203,14 +207,15 @@ public final class FrameEncoder {
             } else {
                 try recordRun(run, layout: layout, into: commandBuffer, slot: slot)
             }
+            renderer.targets.finishPass()
             nextView = viewEnd
             drawIndex = end
             isFirstPass = false
         }
     }
 
-    /// Makes the view clear's pipelines again when the renderer's number of samples has changed since they were
-    /// made.
+    /// Makes the view clear's and the seed's pipelines again when the renderer's number of samples has changed
+    /// since they were made.
     ///
     /// The scene renderer calls it as a registration begins, after ``MetalRenderer/setSampleCount(_:)``.
     ///
@@ -218,6 +223,7 @@ public final class FrameEncoder {
     func matchSampleCount() throws(EngineError) {
         guard viewClear.sampleCount != renderer.sampleCount else { return }
         viewClear = try ViewClear(renderer: renderer)
+        seed = try FrameSeed(renderer: renderer)
     }
 
     /// Records the deform kernel for every deformed batch, then the stage kernel for every pass.
