@@ -100,3 +100,19 @@ The same timedemo of `four` (1,260 frames), in front and full screen, with the a
 About 405 fps, or 2.5 ms a frame, against about 450 at id's settings: the best quality costs about a tenth. The
 first launches straight after a fresh build twice printed nothing within a minute; every run after them finished
 in 7 or 8 seconds.
+
+## With memoryless multisampling (`0e9ab02`)
+
+The same timedemo and defaults, after the multisampled colour and the depth moved into tile memory only: each pass
+copies the latest frame into its samples and resolves into the other of two frame textures, so the 4× samples are
+never written to memory or read back.
+
+| Run | fps |
+| --- | --- |
+| 1 | 607.5 |
+| 2 | 605.2 |
+| 3 | 608.1 |
+| 4 | 608.4 |
+
+About 607 fps, or 1.65 ms a frame: half as fast again as before (about 405), and faster than id's own settings
+were with the samples in memory (about 450). Every run finished in about 2 seconds of demo.
