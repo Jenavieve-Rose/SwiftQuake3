@@ -83,6 +83,9 @@ extension ViewFrontEnd {
             view: view, parameters: parameters, cluster: markedCluster, lights: lights,
             entities: settings.drawsEntities ? viewEntities : Array(scene.sceneEntities),
             entityLights: settings.drawsEntities ? entityLights : [], draws: range)
+        if settings.shadows == 4 && settings.drawsEntities && !parameters.isPortal {
+            rendered.modelShadows = planModelShadows()
+        }
         if let portal = try portalView(
             of: rendered, scene: scene, world: world, materials: materials, models: models)
         {

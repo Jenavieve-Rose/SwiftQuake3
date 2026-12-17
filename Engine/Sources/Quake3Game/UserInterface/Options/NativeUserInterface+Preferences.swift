@@ -57,6 +57,8 @@ extension NativeUserInterface {
 
     /// Opens the game options (`UI_PreferencesMenu` and `Preferences_MenuInit`, `ui_preferences.c`).
     ///
+    /// When `ui_extendedOptions` is 1, Sync Every Frame is left out and the rows below it move up (D-24).
+    ///
     /// - Throws: `EngineError` when the menu can't be opened.
     mutating func preferencesMenu() throws(EngineError) {
         cachePreferencesMenu()
@@ -74,7 +76,9 @@ extension NativeUserInterface {
         crosshair.right = Self.preferencesX + 48
         try addItem(crosshair, to: .preferences)
         y += Self.bigSize + 2 + 4
-        for (identifier, name, gap) in Self.preferencesSwitches {
+        // r_finish does nothing on Metal, so the port's game options leave it out (D-24).
+        let switches = Self.preferencesSwitches.filter { !showsExtendedOptions || $0.0 != .syncEveryFrame }
+        for (identifier, name, gap) in switches {
             try addItem(optionItem(.radioButton, name, identifier.rawValue, y: y, menu: .preferences), to: .preferences)
             y += gap
         }

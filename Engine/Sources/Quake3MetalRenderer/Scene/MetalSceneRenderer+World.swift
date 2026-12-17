@@ -90,6 +90,8 @@ extension MetalSceneRenderer {
         frontEnd.settings = worldSettings
         frontEnd.load(loaded)
         try sendToGPU()
+        try prepareVolumetricFog(of: loaded)
+        try prepareModelShadows(of: loaded)
     }
 
     /// Notes the world's visibility for the next scenes (`R_SetWorldVisData`).

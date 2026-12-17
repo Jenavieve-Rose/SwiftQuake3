@@ -88,6 +88,10 @@ public struct StageProgram: BitwiseCopyable, Sendable {
     /// What fog does to the stage, 0 to 4.
     var fogKind: UInt32 = 0
 
+    /// 1 when the stage's fragments work out the fog at each pixel (``FogMode/isPerPixel``), so the kernel leaves
+    /// the colour unfaded and the fog pass's coordinates unset; 0 for id's fog at each vertex.
+    var fogPerPixel: UInt32 = 0
+
     /// Packs a stage and its scene.
     ///
     /// - Parameters:

@@ -60,6 +60,22 @@ public final class FrameEncoder {
     /// The pipeline that draws the latest picture into a pass's samples, for the renderer's number of samples.
     private(set) var seed: FrameSeed
 
+    /// The shadow maps of the loaded world under `r_fog 2`, or `nil` when fog isn't volumetric or nothing in the
+    /// world gets a map.
+    ///
+    /// The scene renderer sets it when a world loads (doc D-21); each frame with shadows then draws its maps of
+    /// moving things and lights after the stage maths.
+    public internal(set) var fogShadows: ShadowMaps?
+
+    /// The maps of shadow-mapped model shadows, or `nil` when the loaded world was loaded without `cg_shadows 4`.
+    ///
+    /// The scene renderer sets it when a world loads (doc D-22); each frame with model shadows then draws their maps
+    /// after the stage maths, and its receiving passes read them.
+    public internal(set) var modelShadowMaps: ModelShadowMaps?
+
+    /// Volumetric fog's froxel grid for the loaded world, or `nil` when fog isn't volumetric or the world has none.
+    public internal(set) var fogVolume: FroxelVolume?
+
     /// The lanes a long last run of passes is split over when ``isParallel`` is set.
     let lanes: [EncodingLane]
 
@@ -112,9 +128,9 @@ public final class FrameEncoder {
             compute.maxBufferBindCount = 4
             computeArguments = try renderer.device.makeArgumentTable(descriptor: compute)
             let render = MTL4ArgumentTableDescriptor()
-            render.maxBufferBindCount = 4
-            render.maxTextureBindCount = 2
-            render.maxSamplerStateBindCount = 2
+            render.maxBufferBindCount = 6
+            render.maxTextureBindCount = 3
+            render.maxSamplerStateBindCount = 3
             renderArguments = try renderer.device.makeArgumentTable(descriptor: render)
         } catch {
             throw EngineError.fatal("Couldn't make the frame's argument tables: \(error)")
@@ -124,11 +140,11 @@ public final class FrameEncoder {
         }
         tail = try EncodingLane(device: renderer.device, index: Self.laneCount)
         computeArguments.setAddress(kernel.tables.gpuAddress, index: StageKernel.Binding.tables.rawValue)
-        // Films, dynamic lights, beams, the sky box, volume shadows and flares' tests are drawn with these whatever
-        // materials are registered.
+        // Films, dynamic lights, beams, the sky box, volume shadows, model shadows and flares' tests are drawn with
+        // these whatever materials are registered.
         try pipelines.prepare([
             FramePlanner.rawKey, FramePlanner.lightKeys.additive, FramePlanner.lightKeys.modulated, PipelineKey(),
-            FramePlanner.unchangedColourKey, FramePlanner.darkeningKey,
+            FramePlanner.unchangedColourKey, FramePlanner.darkeningKey, FramePlanner.modelShadowKey,
         ])
         renderer.residency.addAllocations(buffers.flatMap(\.allocations) + [kernel.tables])
         renderer.residency.commit()
@@ -155,7 +171,8 @@ public final class FrameEncoder {
         guard plan.vertices.count <= Self.vertexCapacity, plan.indices.count <= Self.indexCapacity,
             outputCount <= Self.outputCapacity, plan.draws.count <= Self.drawCapacity,
             plan.deforms.count <= Self.drawCapacity,
-            plan.transforms.count <= Self.transformCapacity, cinematicBytes <= Self.cinematicCapacity
+            plan.transforms.count <= Self.transformCapacity, cinematicBytes <= Self.cinematicCapacity,
+            plan.shadowViews.count <= ShadowMaps.viewCapacity
         else {
             throw EngineError.fatal(
                 "A frame passed its limits: \(plan.vertices.count) vertices, \(plan.indices.count) indices, "
@@ -166,10 +183,15 @@ public final class FrameEncoder {
         let cinematicOffsets = frame.fillCinematics(plan.uploads)
         try resolve(plan, frame: frame, uniforms: uniforms, textures: textures, registry: registry)
         if !plan.draws.isEmpty || !plan.deforms.isEmpty { try encodeStages(plan, frame: frame, into: commandBuffer) }
+        if plan.fogView != nil, let fogShadows { try fogShadows.encodeFrame(plan, frame: frame, into: commandBuffer) }
+        try fogVolume?.encodeFrame(plan, frame: frame, shadows: fogShadows, into: commandBuffer)
+        try modelShadowMaps?.encodeFrame(plan, frame: frame, into: commandBuffer)
         let layout = PassLayout(
             views: plan.views, viewClear: viewClear,
             size: SIMD2(renderer.targets.size.width, renderer.targets.size.height),
-            polygonOffset: SIMD2(polygonOffset.factor, polygonOffset.units))
+            polygonOffset: SIMD2(polygonOffset.factor, polygonOffset.units), tables: kernel.tables.gpuAddress,
+            volume: fogVolume?.binding(for: plan, frame: frame),
+            modelShadows: modelShadowMaps?.binding(for: plan, frame: frame))
         // The passes run in order, broken wherever a film's frame must reach its texture or the screenshot must
         // read the frame between two of them.
         var drawIndex = 0

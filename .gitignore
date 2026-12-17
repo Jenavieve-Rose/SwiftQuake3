@@ -38,3 +38,7 @@ Reference/captures/
 
 # Python bytecode from the Reference scripts
 __pycache__/
+
+# The app icon's pictures are made on each machine from a logo the player has (Scripts/make-app-icon.swift);
+# the Quake III logo is id Software's trademark and is never committed
+App/Assets.xcassets/AppIcon.appiconset/*.png

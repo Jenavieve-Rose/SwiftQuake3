@@ -51,9 +51,10 @@ final class EncodingLane {
             buffers.append(buffer)
         }
         let table = MTL4ArgumentTableDescriptor()
-        table.maxBufferBindCount = 4
-        table.maxTextureBindCount = 2
-        table.maxSamplerStateBindCount = 2
+        table.maxBufferBindCount = 6
+        // The third texture and sampler are volumetric fog's grid.
+        table.maxTextureBindCount = 3
+        table.maxSamplerStateBindCount = 3
         do {
             arguments = try device.makeArgumentTable(descriptor: table)
         } catch {

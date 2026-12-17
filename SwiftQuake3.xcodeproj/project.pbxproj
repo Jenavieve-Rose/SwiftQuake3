@@ -23,6 +23,7 @@
 		930E5927A84DDAE7BCD1147F /* Quake3Audio in Frameworks */ = {isa = PBXBuildFile; productRef = B3A77FF76520EC1B110F570A /* Quake3Audio */; };
 		956E82EB63002C36E8469B5E /* GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920F1587EE4695A7B14AF7B1 /* GameEngine.swift */; };
 		B13E5F484A1B8EDEC895CD89 /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = 665B9EA3C7DF54F9DC63888A /* NOTICE */; };
+		B627DD1D75ACEF53F875660F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CC0DE69429A060115A8FF0C /* Assets.xcassets */; };
 		D86B1B180E32948A76C79B02 /* GameDataFolderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB131E7513383D4C3C212F3 /* GameDataFolderTests.swift */; };
 		DA7F40FA16922D6FDF4D6153 /* Quake3Host in Frameworks */ = {isa = PBXBuildFile; productRef = 8046081A3A00455F74F02D91 /* Quake3Host */; };
 		DFACB6E0BCC887F2F1AE1A4E /* SwiftQuake3App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02291E59BEDA75AB5A03A220 /* SwiftQuake3App.swift */; };
@@ -48,6 +49,7 @@
 		561146A926E5E41CF49B4C4E /* GameLayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLayerView.swift; sourceTree = "<group>"; };
 		5A4D83733169BCE007D6F847 /* Engine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Engine; path = Engine; sourceTree = SOURCE_ROOT; };
 		665B9EA3C7DF54F9DC63888A /* NOTICE */ = {isa = PBXFileReference; path = NOTICE; sourceTree = "<group>"; };
+		6CC0DE69429A060115A8FF0C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		920F1587EE4695A7B14AF7B1 /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngine.swift; sourceTree = "<group>"; };
 		9AB131E7513383D4C3C212F3 /* GameDataFolderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDataFolderTests.swift; sourceTree = "<group>"; };
 		ABBF6DD7B0BA202F9FE9EF20 /* SwiftQuake3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftQuake3.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -112,6 +114,7 @@
 		4C21CB9CDB536356D587E4B3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				6CC0DE69429A060115A8FF0C /* Assets.xcassets */,
 				EFC0176B3414810224482864 /* EngineLauncher.swift */,
 				D52337D6AA4BB63E7E93DD49 /* GameDataFolder.swift */,
 				B1B0F43592E517A1C245AEB8 /* GameDataSelection.swift */,
@@ -241,6 +244,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B627DD1D75ACEF53F875660F /* Assets.xcassets in Resources */,
 				0DC45D93649A083933F99E01 /* COPYING in Resources */,
 				B13E5F484A1B8EDEC895CD89 /* NOTICE in Resources */,
 			);

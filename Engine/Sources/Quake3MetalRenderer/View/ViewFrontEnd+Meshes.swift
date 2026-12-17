@@ -59,13 +59,18 @@ extension ViewFrontEnd {
         if cull(model, entity: entity) == .outside { return }
         if !isPersonal || settings.shadows > 1 { light(entity: number, context: context) }
         let fog = fogNumber(model, entity: entity, context: context)
+        if settings.shadows == 4 && !isPersonal && entity.effects & (Self.noShadowFlag | Self.depthHackFlag) == 0 {
+            noteShadowCaster(model, entity: number)
+        }
         for (index, surface) in model.surfaces.enumerated() {
             let handle = surfaceMaterial(
                 surface, materials: mesh.materials[level][index], entity: entity, context: context)
             let material = context.materials[handle]
             let source = DrawSource.mesh(model: Int(modelHandle), level: level, surface: index)
             let castsShadow = entity.effects & (Self.noShadowFlag | Self.depthHackFlag) == 0
-            if !isPersonal && settings.shadows == 2 && fog == 0 && castsShadow && material.sort == MaterialSort.opaque {
+            // cg_shadows 5 is id's stencil shadow repaired (doc D-23): the same models cast.
+            let volumes = settings.shadows == 2 || settings.shadows == 5
+            if !isPersonal && volumes && fog == 0 && castsShadow && material.sort == MaterialSort.opaque {
                 addDraw(source, material: context.materials[context.materials.shadowMaterial], fog: 0, dynamicLight: 0)
             }
             if settings.shadows == 3 && fog == 0 && entity.effects & Self.shadowPlaneFlag != 0

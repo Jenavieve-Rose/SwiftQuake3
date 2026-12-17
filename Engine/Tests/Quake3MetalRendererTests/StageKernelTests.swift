@@ -95,9 +95,10 @@ struct StageKernelTests {
     /// Returns the Swift layout of ``StageProgram``: its stride, alignment and every field's offset.
     ///
     /// Then those of ``ScreenUniforms``, ``TextureWindow``, ``DeformStep`` and ``DeformProgram``, and last the
-    /// offsets of ``StageProgram``'s fog fields and ``MaterialUniforms``'s clip plane.
+    /// offsets of ``StageProgram``'s fog fields, ``MaterialUniforms``'s clip plane and ``StageProgram``'s
+    /// per-pixel fog flag.
     ///
-    /// - Returns: 45 values, in the order `shaderLayouts` writes them.
+    /// - Returns: 46 values, in the order `shaderLayouts` writes them.
     private static func programLayout() -> [Int?] {
         typealias Layout = MemoryLayout<StageProgram>
         return [
@@ -126,6 +127,47 @@ struct StageKernelTests {
             MemoryLayout<StageProgram>.offset(of: \.fogEyeDepth) ?? -1,
             MemoryLayout<StageProgram>.offset(of: \.fogKind) ?? -1,
             MemoryLayout<MaterialUniforms>.offset(of: \.clipPlane) ?? -1,
+            MemoryLayout<StageProgram>.offset(of: \.fogPerPixel) ?? -1,
+        ] + volumeLayout()
+    }
+
+    /// Returns the Swift layout of the froxel volume's structures, ``FroxelUniforms``, ``FroxelFog`` and
+    /// ``FroxelLight``, and of the model shadows' ``ModelShadowData``: each's stride, alignment and every field's
+    /// offset.
+    ///
+    /// - Returns: 34 values, in the order `shaderLayouts` writes them after ``StageProgram/fogPerPixel``.
+    private static func volumeLayout() -> [Int] {
+        [
+            MemoryLayout<FroxelUniforms>.stride, MemoryLayout<FroxelUniforms>.alignment,
+            MemoryLayout<FroxelUniforms>.offset(of: \.sunWorld) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.sunMoving) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.origin) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.forward) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.left) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.up) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.previousOrigin) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.previousForward) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.previousLeft) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.previousUp) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.sunDirection) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.sunLight) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.shadowBias) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.weights) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.gridOrigin) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.gridInverseCell) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.gridSize) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.counts) ?? -1,
+            MemoryLayout<FroxelUniforms>.offset(of: \.jitter) ?? -1,
+            MemoryLayout<FroxelFog>.stride, MemoryLayout<FroxelFog>.alignment,
+            MemoryLayout<FroxelFog>.offset(of: \.minimum) ?? -1,
+            MemoryLayout<FroxelFog>.offset(of: \.maximum) ?? -1,
+            MemoryLayout<FroxelFog>.offset(of: \.colour) ?? -1,
+            MemoryLayout<FroxelLight>.stride, MemoryLayout<FroxelLight>.alignment,
+            MemoryLayout<FroxelLight>.offset(of: \.origin) ?? -1,
+            MemoryLayout<FroxelLight>.offset(of: \.colour) ?? -1,
+            MemoryLayout<ModelShadowData>.stride, MemoryLayout<ModelShadowData>.alignment,
+            MemoryLayout<ModelShadowData>.offset(of: \.mapFromWorld) ?? -1,
+            MemoryLayout<ModelShadowData>.offset(of: \.parameters) ?? -1,
         ]
     }
 

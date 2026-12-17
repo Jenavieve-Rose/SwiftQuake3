@@ -98,6 +98,48 @@ public struct FogVectors: Equatable, Sendable {
     }
 }
 
+extension FogVectors {
+    /// Returns the parts of a point's fog coordinates that are linear in the point, which a rasterizer can
+    /// interpolate exactly between vertices: *s*, and the point's depth under the fog's surface.
+    ///
+    /// Per-pixel fog (`r_fog 1`, doc D-21) has the stage kernel write these for each vertex and the fragment stage
+    /// finish them with ``pixelCoordinates(fromLinear:)``. id finished them at each vertex instead, so its *t*, which
+    /// is not linear in the point, was interpolated across a polygon; that smears the fog where a polygon crosses
+    /// the fog's surface.
+    ///
+    /// ```swift
+    /// let linear = fog.linearCoordinates(of: point)
+    /// let coordinates = fog.pixelCoordinates(fromLinear: linear)  // within 10^-4 of fog.coordinates(of: point)
+    /// ```
+    ///
+    /// - Parameter point: The point, in the batch's space.
+    /// - Returns: *s*, and the depth under the fog's surface in world units (negative above it).
+    public func linearCoordinates(of point: Vector3) -> SIMD2<Float> {
+        SIMD2(
+            point.dot(Vector3(distance.x, distance.y, distance.z)) + distance.w,
+            point.dot(Vector3(depth.x, depth.y, depth.z)) + depth.w)
+    }
+
+    /// Returns a pixel's fog coordinates from its interpolated linear parts, in single precision as the fragment
+    /// stage works them out (`Shaders/Fog.metal`).
+    ///
+    /// It is id's `RB_CalcFogTexCoords` after the dot products, with id's double step done in float; at a vertex
+    /// it is within 10^-4 of ``coordinates(of:)`` (T14F.1).
+    ///
+    /// - Parameter linear: The pixel's *s* and depth under the fog's surface (``linearCoordinates(of:)``).
+    /// - Returns: *s*, and *t*: 1/32 out of the fog, up to 31/32 deep in it.
+    public func pixelCoordinates(fromLinear linear: SIMD2<Float>) -> SIMD2<Float> {
+        let depth = linear.y
+        let t: Float
+        if isEyeOutside {
+            t = depth < 1 ? 1 / 32 : 1 / 32 + 30 / 32 * depth / (depth - eyeDepth)
+        } else {
+            t = depth < 0 ? 1 / 32 : 31 / 32
+        }
+        return SIMD2(linear.x, t)
+    }
+}
+
 /// The fading of colours by fog (`RB_CalcModulateColorsByFog` and its kin, `tr_shade_calc.c`).
 ///
 /// The density comes from ``FogTable``, which also makes the `*fog` image the fog pass draws.

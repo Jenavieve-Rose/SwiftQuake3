@@ -70,12 +70,17 @@ extension GameHost {
     /// Owner's call, 17 December 2026: the app starts at the best quality. Textures keep their full size
     /// (`r_picmip` 0, id's default 1) and blend between mip levels (`GL_LINEAR_MIPMAP_LINEAR`, id's
     /// `GL_LINEAR_MIPMAP_NEAREST`); mipmapped textures are filtered 16 times anisotropically and pixels have 4
-    /// samples, the most an Apple GPU draws with. The last three use ioquake3's names; 1.32b had neither. A
-    /// value the configuration file sets wins over these, as over any default.
+    /// samples, the most an Apple GPU draws with. Those three use ioquake3's names; 1.32b had neither. Fog is lit
+    /// and volumetric (`r_fog 2`, owner's call of the same day, doc D-21; the renderer's default is id's fog), and
+    /// models cast shadow-mapped shadows (`cg_shadows 4`, owner's call of the same day, doc D-22; id's default 1 is
+    /// a blob). The native menus show the port's own settings pages (`ui_extendedOptions 1`, owner's call of the same
+    /// day, doc D-24; unset, they are id's). A value the configuration file sets wins over these, as over any default.
     static let qualityVariables: [(name: String, value: String, flags: ConsoleVariableFlags)] = [
         ("r_picmip", "0", [.archive, .latched]), ("r_textureMode", "GL_LINEAR_MIPMAP_LINEAR", .archive),
         ("r_ext_texture_filter_anisotropic", "1", [.archive, .latched]),
         ("r_ext_max_anisotropy", "16", [.archive, .latched]), ("r_ext_multisample", "4", [.archive, .latched]),
+        ("r_fog", "2", [.archive, .latched]), ("cg_shadows", "4", .archive),
+        ("ui_extendedOptions", "1", .archive),
     ]
 
     /// The server's commands, which the client's command buffer hands to the host (`SV_AddOperatorCommands`,

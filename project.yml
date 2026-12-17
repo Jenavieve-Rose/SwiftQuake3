@@ -50,6 +50,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: org.swiftquake3.SwiftQuake3
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.action-games
+        # The icon's pictures are made locally by Scripts/make-app-icon.swift and never committed; without them the
+        # asset catalog gives no icon and the app shows the system's generic one.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_NSHumanReadableCopyright: "Based on Quake III Arena by id Software. GPL-2.0-or-later; see COPYING and NOTICE."
         ENABLE_HARDENED_RUNTIME: YES
         # The player's data folder is arbitrary, so the App Sandbox is off (design doc D-8).

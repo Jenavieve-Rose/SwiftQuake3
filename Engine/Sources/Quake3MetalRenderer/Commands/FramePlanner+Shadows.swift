@@ -28,8 +28,14 @@ extension FramePlanner {
     /// Pixels behind more fronts than backs are in shadow. A batch of 500 points or more has no shadow, as id's
     /// buffers had room for only twice 500.
     ///
+    /// With `cg_shadows 5` the repaired volume of ``addClosedShadowVolume(placement:)`` is drawn instead.
+    ///
     /// - Parameter placement: The batch's placement, whose entity gives the light's direction in its space.
     mutating func addShadowVolume(placement: BatchPlacement) {
+        if worldSettings.shadows == 5 {
+            addClosedShadowVolume(placement: placement)
+            return
+        }
         let count = batchVertices.count
         guard count < Self.batchVertexCapacity / 2 else { return }
         let light = placement.entity.lightDirection
@@ -86,7 +92,7 @@ extension FramePlanner {
     }
 
     /// Darkens every pixel of a view that a shadow volume left non-zero in the stencil, with `r_shadows 2`
-    /// (`RB_ShadowFinish`).
+    /// (`RB_ShadowFinish`), or the repaired volumes of `cg_shadows 5` (doc D-23).
     ///
     /// id drew a quad 10 units in front of the viewer, 100 each way, in 60 per cent grey, multiplying the
     /// frame by it and writing its depth where it drew. Shadows of several volumes overlap without darkening
@@ -97,7 +103,7 @@ extension FramePlanner {
     ///   - view: The view's index in the plan.
     ///   - clipFromWorld: The view's projection times its view matrix.
     mutating func finishShadows(_ parameters: ViewParameters, view: Int, clipFromWorld: simd_float4x4) {
-        guard worldSettings.shadows == 2 else { return }
+        guard worldSettings.shadows == 2 || worldSettings.shadows == 5 else { return }
         let axis = parameters.axis
         let centre = parameters.origin + axis.forward * 10
         // OpenGL's eye x is right, which is the viewer's left turned round.

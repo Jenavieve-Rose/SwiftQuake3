@@ -104,6 +104,19 @@ public struct FramePlanner {
     /// How the world is drawn: `r_lodCurveError`, `r_fastsky` and the rest.
     public var worldSettings = WorldSettings()
 
+    /// The loaded world's volumetric fog, or `nil` when fog isn't volumetric or the world has none.
+    ///
+    /// The scene renderer sets it when a world loads; the planner then plans each frame's ``FramePlan/volume``,
+    /// ``FramePlan/sun`` and ``FramePlan/lightShadows``.
+    public var volumetric: VolumetricSetup?
+
+    /// The loaded world's casters for model shadows, or `nil` when `cg_shadows` was neither 4 nor 5 when it loaded.
+    ///
+    /// The scene renderer sets it when a world loads. Under 4 (doc D-22) the planner copies the casters near each
+    /// of a frame's ``FramePlan/modelShadows`` into the frame; under 5 (D-23) it ends each repaired volume at the
+    /// first of them under its model.
+    public var modelShadowWorld: ShadowCasters?
+
     /// The size of the screen in pixels, which turns id's bottom-up viewports into Metal's top-down ones.
     public var screenSize = SIMD2<Int>(640, 480)
 
@@ -199,11 +212,15 @@ public struct FramePlanner {
         speeds.indexes += batchIndices.count
         speeds.totalIndexes += batchIndices.count * material.unfoggedPassCount
         var placement = batchPlacement ?? .twoDimensional
-        if batchPlacement != nil && material.iterator == .sky {
+        // Decided on the batch as it came, before the sky puts its clouds in place of its triangles.
+        let readsVolume = batchPlacement != nil && batchReadsVolume(material, placement: placement)
+        let isSky = batchPlacement != nil && material.iterator == .sky
+        if isSky {
             // RB_StageIteratorSky: nothing with r_fastsky, else the box and then the clouds, at the far end.
             if worldSettings.usesFastSky { return }
             placement.depthRange = worldSettings.showsSky ? .nearest : .sky
-            try prepareSky(material, placement: placement, depthRange: placement.depthRange)
+            try prepareSky(
+                material, placement: placement, depthRange: placement.depthRange, readsVolume: readsVolume)
         }
         if handle == registry.shadowMaterial, batchPlacement != nil {
             addShadowVolume(placement: placement)
@@ -225,13 +242,17 @@ public struct FramePlanner {
         }
         let keys = material.pipelineKeys
         for (number, stage) in material.stages.enumerated() {
-            let program = try StageProgram(stage, of: material, scene: scene, vertexCount: batchVertices.count)
+            var program = try StageProgram(stage, of: material, scene: scene, vertexCount: batchVertices.count)
+            let key =
+                readsVolume
+                ? volumeFogged(&program, stage: stage, key: keys[number], fades: !isSky)
+                : pixelFogged(&program, key: keys[number])
             let (texture, film) = boundTexture(stage.bundle)
             // R_BindAnimatedImage runs a video stage's film and copies its frame before the stage draws.
             if let film, let picture = runCinematic(film) { try upload(picture) }
             frame.draws.append(
                 StageDraw(
-                    material: handle, stage: number, program: program, key: keys[number],
+                    material: handle, stage: number, program: program, key: key,
                     writesDepth: stage.writesDepth, depthTest: stage.depthTest, culling: material.culling,
                     texture0: texture, texture1: stage.secondBundle.map { boundTexture($0).texture },
                     film: film, vertices: vertexStart..<frame.vertices.count,
@@ -239,10 +260,25 @@ public struct FramePlanner {
                     view: placement.view, hasPolygonOffset: material.hasPolygonOffset,
                     depthRange: placement.depthRange))
         }
+        addShadowCaster(
+            material, placement: placement, vertices: vertexStart..<frame.vertices.count,
+            indices: indexStart..<frame.indices.count)
+        addModelShadowCaster(
+            material, placement: placement, vertices: vertexStart..<frame.vertices.count,
+            indices: indexStart..<frame.indices.count)
         if batchLights != 0, batchPlacement != nil {
             try addLightPasses(material, vertexStart: vertexStart, deforms: deforms)
         }
-        if let fog = scene.fog, material.fogPass != .none {
+        if !isSky {
+            addModelShadowReceiver(
+                material, placement: placement, vertices: vertexStart..<frame.vertices.count,
+                indices: indexStart..<frame.indices.count)
+        }
+        if readsVolume {
+            addVolumeFogPass(
+                material, placement: placement, isSky: isSky, vertices: vertexStart..<frame.vertices.count,
+                indices: indexStart..<frame.indices.count)
+        } else if let fog = scene.fog, material.fogPass != .none {
             addFogPass(
                 material, fog: fog, placement: placement, vertices: vertexStart..<frame.vertices.count,
                 indices: indexStart..<frame.indices.count)

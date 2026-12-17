@@ -206,6 +206,10 @@ struct StageProgram {
 
     /// What fog does to the stage, as listed above.
     uint fogKind;
+
+    /// 1 when the stage's fragments work out the fog at each pixel (`r_fog` 1 and 2), so the kernel leaves the
+    /// colour unfaded and the fog pass's coordinates unset; 0 for id's fog at each vertex.
+    uint fogPerPixel;
 };
 
 /// The most vertex deforms a material holds (`MAX_SHADER_DEFORMS`, `tr_local.h`).
@@ -266,6 +270,105 @@ struct ScreenUniforms {
     /// The shown level of each of the frame's 256 levels, 0 to 1: `r_gamma`'s curve, scaled by the overbright
     /// bits and held at 1 (`ColorMappings.gammaTable`), or the identity when the display ramp is off.
     float ramp[256];
+};
+
+/// What the froxel volume's kernels read each frame (`FogVolume.metal`, doc D-21): the view the grid follows, the
+/// last frame's view for reprojection, the sun and its shadow maps, the light grid and the lighting weights.
+///
+/// 400 bytes, every member 16-byte aligned. `FroxelUniforms` in Swift has the same layout.
+struct FroxelUniforms {
+    /// The sun's static shadow map's matrix from world space to its clip space, a parallel projection.
+    metal::float4x4 sunWorld;
+
+    /// The matrix of the sun's map of moving things around the viewer.
+    metal::float4x4 sunMoving;
+
+    /// The viewer's origin in xyz; w is the depth where the grid's first slice ends.
+    metal::float4 origin;
+
+    /// The view's forward axis in xyz; w is the depth where the grid's last slice ends.
+    metal::float4 forward;
+
+    /// The view's left axis in xyz; w is the tangent of half the horizontal field of view.
+    metal::float4 left;
+
+    /// The view's up axis in xyz; w is the tangent of half the vertical field of view.
+    metal::float4 up;
+
+    /// The last frame's origin in xyz; w is how much of the last frame's light is kept, 0 for none.
+    metal::float4 previousOrigin;
+
+    /// The last frame's forward axis in xyz; w unused.
+    metal::float4 previousForward;
+
+    /// The last frame's left axis in xyz; w is its horizontal tangent.
+    metal::float4 previousLeft;
+
+    /// The last frame's up axis in xyz; w is its vertical tangent.
+    metal::float4 previousUp;
+
+    /// The direction towards the sun in xyz; w is 1 with a sun, 0 without.
+    metal::float4 sunDirection;
+
+    /// The sun's light in rgb, 1 for full strength; w is 1 when the map of moving things is drawn this frame.
+    metal::float4 sunLight;
+
+    /// Shadow biases: x for the sun's static map and y for its moving map, in depth units; z for lights, in world
+    /// units; w is the light maps' near distance (`LightProjection.near`).
+    metal::float4 shadowBias;
+
+    /// How strongly each light shows in fog: x the light grid, y dynamic lights, z the sun; w is the phase
+    /// function's anisotropy, from -1 (back) to 1 (forward).
+    metal::float4 weights;
+
+    /// The light grid's first point in xyz; w is 1 when the world has a light grid.
+    metal::float4 gridOrigin;
+
+    /// The reciprocal of the light grid's cell size in xyz; w unused.
+    metal::float4 gridInverseCell;
+
+    /// The light grid's number of points along x, y and z; w unused.
+    metal::uint4 gridSize;
+
+    /// x the number of fogs, y the number of lights; z and w unused.
+    metal::uint4 counts;
+
+    /// x is where in its slice each froxel's light is sampled this frame, 0 to 1; y, z and w unused.
+    metal::float4 jitter;
+};
+
+/// A fog the froxel volume fills its slices from: a map's fog box or the haze. 48 bytes; `FroxelFog` in Swift.
+struct FroxelFog {
+    /// The box's lowest corner in xyz; w is the reciprocal of the distance to opaque.
+    metal::float4 minimum;
+
+    /// The box's highest corner in xyz; w is 1 when the fog shows its own colour without light, 0 otherwise.
+    metal::float4 maximum;
+
+    /// The fog's colour in rgb, 0 to 1; w is 1 for a box, 0 for fog everywhere (the haze).
+    metal::float4 colour;
+};
+
+/// A dynamic light that the froxel volume adds to fog. 32 bytes; `FroxelLight` in Swift.
+struct FroxelLight {
+    /// The light's centre in xyz; w is its radius.
+    metal::float4 origin;
+
+    /// The light's colour in rgb, 0 to 1; w is its slot in the light shadow maps, or -1 without a map.
+    metal::float4 colour;
+};
+
+/// One model shadow of a frame under `cg_shadows 4` (doc D-22): its map's projection and how it fades. 80 bytes,
+/// 16-byte aligned; `ModelShadowData` in Swift.
+struct ModelShadowData {
+    /// The matrix from world space to the map's clip space: x and y from -1 to 1 across the map, z from 0 nearest
+    /// the light to 1 past the shadow's reach.
+    metal::float4x4 mapFromWorld;
+
+    /// x: the world units the map's depth spans; y: the distance past the model at which its shadow has faded
+    /// away; z: the distance at which it starts to fade; w: the number of the frame's shadows, the same in every
+    /// entry.
+    metal::float4 parameters;
 };
 
 #endif

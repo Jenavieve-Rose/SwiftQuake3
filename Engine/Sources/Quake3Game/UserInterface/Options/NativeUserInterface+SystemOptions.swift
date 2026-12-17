@@ -17,6 +17,15 @@ enum SystemOptionItem: Int32 {
 
     /// The sound page's back button (`ID_BACK`).
     case soundBack = 18
+
+    /// The port's sound page's spatial audio, PHASE's or id's classic (`s_spatialMode`, D-12, D-24).
+    case spatialAudio = 19
+
+    /// The port's sound page's reverb level slider (`s_reverbLevel`, D-24).
+    case reverb = 20
+
+    /// The port's sound page's occlusion switch (`s_occlusion`, D-24).
+    case occlusion = 21
 }
 
 extension NativeUserInterface {
@@ -43,7 +52,8 @@ extension NativeUserInterface {
 
     /// Opens the sound options (`UI_SoundOptionsMenu` and `UI_SoundOptionsMenu_Init`, `ui_sound.c`).
     ///
-    /// The A3D switch is commented out in id's file and left out here too.
+    /// The A3D switch is commented out in id's file and left out here too. When `ui_extendedOptions` is 1 the
+    /// sound quality, which PHASE doesn't use, gives way to the port's spatial audio, reverb and occlusion (D-24).
     ///
     /// - Throws: `EngineError` when the menu can't be opened.
     mutating func soundOptionsMenu() throws(EngineError) {
@@ -55,10 +65,40 @@ extension NativeUserInterface {
         effects.slider = MenuSlider(minimum: 0, maximum: 10, value: services.variableValue("s_volume") * 10)
         var music = optionItem(.slider, "Music Volume:", 15, x: 400, y: y + 18, menu: .systemOptions)
         music.slider = MenuSlider(minimum: 0, maximum: 10, value: services.variableValue("s_musicvolume") * 10)
+        if showsExtendedOptions {
+            try finishSystemPage(
+                .soundOptions, current: .sound, items: [effects, music] + extendedSoundItems(below: y + 36), back: 18)
+            return
+        }
         var quality = optionItem(.spinControl, "Sound Quality:", 16, x: 400, y: y + 36, menu: .systemOptions)
         quality.list.names = ["Low", "High"]
         quality.value = services.variableValue("s_compression") == 0 ? 1 : 0
         try finishSystemPage(.soundOptions, current: .sound, items: [effects, music, quality], back: 18)
+    }
+
+    /// Returns the port's sound settings, one row of 18 each from `y` down: spatial audio, the reverb level and
+    /// occlusion, the last two greyed in classic mode, which has neither (D-12, D-24).
+    ///
+    /// - Parameter y: The first row's top.
+    /// - Returns: The three widgets.
+    private func extendedSoundItems(below y: Int32) -> [MenuItem] {
+        let isClassic = services.variableText("s_spatialMode") == "classic"
+        var spatial = optionItem(
+            .spinControl, "Spatial Audio:", SystemOptionItem.spatialAudio.rawValue, x: 400, y: y, menu: .systemOptions)
+        spatial.list.names = ["Spatial", "Classic"]
+        spatial.value = isClassic ? 1 : 0
+        var reverb = optionItem(
+            .slider, "Reverb:", SystemOptionItem.reverb.rawValue, x: 400, y: y + 18, menu: .systemOptions)
+        reverb.slider = MenuSlider(minimum: 0, maximum: 10, value: services.variableValue("s_reverbLevel") * 10)
+        var occlusion = optionItem(
+            .spinControl, "Occlusion:", SystemOptionItem.occlusion.rawValue, x: 400, y: y + 36, menu: .systemOptions)
+        occlusion.list.names = ["Off", "On"]
+        occlusion.value = services.variableValue("s_occlusion") != 0 ? 1 : 0
+        if isClassic {
+            reverb.flags.insert(.grayed)
+            occlusion.flags.insert(.grayed)
+        }
+        return [spatial, reverb, occlusion]
     }
 
     /// Opens the network options (`UI_NetworkOptionsMenu` and `UI_NetworkOptionsMenu_Init`, `ui_network.c`).
@@ -134,6 +174,13 @@ extension NativeUserInterface {
             try services.setVariableValue("s_compression", to: target.value != 0 ? 0 : 1)
             try forceMenuOff()
             try services.executeText("snd_restart\n", timing: .append)
+        case (.sound, .spatialAudio):
+            // ui_sound.c restarts the sound for its quality switch the same way.
+            try services.setVariable("s_spatialMode", to: target.value != 0 ? "classic" : "spatial")
+            try forceMenuOff()
+            try services.executeText("snd_restart\n", timing: .append)
+        case (.sound, .reverb): try services.setVariableValue("s_reverbLevel", to: target.slider.value / 10)
+        case (.sound, .occlusion): try services.setVariableValue("s_occlusion", to: Float(target.value))
         case (.network, .first):
             let choice = Int(target.value)
             if Self.rates.indices.contains(choice) { try services.setVariableValue("rate", to: Self.rates[choice]) }

@@ -120,6 +120,39 @@ public struct FramePlan: Sendable {
     /// The batches whose vertices the deform kernel moves before any stage maths, in order.
     public var deforms: [DeformDraw] = []
 
+    /// The sun's map of moving things for this frame, or `nil` when the world has no sun under volumetric fog or the
+    /// frame shows no world.
+    public var sun: SunFrame?
+
+    /// The index in ``views`` of the view volumetric fog is planned for: the frame's first view of the world that
+    /// isn't seen through a portal, under `r_fog 2`; `nil` when the frame has none.
+    public var fogView: Int?
+
+    /// The froxel volume's view and lights for ``fogView``, or `nil` when the frame has no volumetric fog.
+    public var volume: FroxelFrame?
+
+    /// The lights given shadow maps this frame, brightest first, under volumetric fog.
+    public var lightShadows: [LightShadow] = []
+
+    /// The batches of moving things drawn into the frame's shadow maps.
+    public var shadowCasters: [ShadowCaster] = []
+
+    /// The views the frame's shadow maps are drawn with, empty when the frame has no shadows.
+    ///
+    /// The sun's map of moving things is first (the identity without a sun), then the six faces of each of
+    /// ``lightShadows``, in order.
+    public var shadowViews: [simd_float4x4] = []
+
+    /// The index in ``views`` of the view whose models cast shadow-mapped shadows under `cg_shadows 4`: the
+    /// frame's first view of the world that isn't a portal's; `nil` when the frame has none (doc D-22).
+    public var modelShadowView: Int?
+
+    /// The model shadows of ``modelShadowView``, nearest the viewer first; each's index is its slot in the maps.
+    public var modelShadows: [ModelShadowFrame] = []
+
+    /// The batches drawn into the model shadows' maps.
+    public var modelShadowCasters: [ModelShadowCaster] = []
+
     /// What planning printed: the warnings of sprite batches that aren't whole quads.
     public var notices: [ConsoleNotice] = []
 
@@ -136,6 +169,15 @@ public struct FramePlan: Sendable {
         views.removeAll(keepingCapacity: true)
         uploads.removeAll(keepingCapacity: true)
         deforms.removeAll(keepingCapacity: true)
+        sun = nil
+        fogView = nil
+        volume = nil
+        lightShadows.removeAll(keepingCapacity: true)
+        shadowCasters.removeAll(keepingCapacity: true)
+        shadowViews.removeAll(keepingCapacity: true)
+        modelShadowView = nil
+        modelShadows.removeAll(keepingCapacity: true)
+        modelShadowCasters.removeAll(keepingCapacity: true)
         notices.removeAll()
         screenshot = nil
         isShown = false

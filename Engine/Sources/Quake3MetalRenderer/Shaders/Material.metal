@@ -9,6 +9,7 @@
 
 #include <metal_stdlib>
 #include "ShaderTypes.h"
+#include "MaterialShading.h"
 using namespace metal;
 
 /// The stage's alpha test: 0 for none, 1 for `GT0`, 2 for `LT128`, 3 for `GE128` (`GLS_ATEST_*`, `tr_local.h`).
@@ -71,19 +72,8 @@ vertex MaterialVertexOut materialVertex(
     return out;
 }
 
-/// Returns coordinates in the texture's own space as coordinates in the texture it is drawn from.
-///
-/// - point: The coordinates.
-/// - window: Where the texture lies; the identity for a texture of its own.
-/// - Returns: The coordinates clamped to the window's bounds, then scaled and moved.
-static float2 windowed(float2 point, constant TextureWindow &window) {
-    return clamp(point, window.bounds.xy, window.bounds.zw) * window.transform.xy + window.transform.zw;
-}
-
-/// Fragment stage of a material stage: the texture times the colour, the second texture combined, alpha tested.
-///
-/// `GL_MODULATE` multiplies colour and alpha by the second texture's. `GL_ADD` adds the second texture's colour,
-/// clamped to 1, and multiplies the alphas.
+/// Fragment stage of a material stage: the texture times the colour, the second texture combined, alpha tested
+/// (`shadedColour`, MaterialShading.h).
 ///
 /// - in: The interpolated vertex.
 /// - texture0: The stage's texture, at texture index 0.
@@ -97,17 +87,7 @@ fragment float4 materialFragment(
     MaterialFragmentIn in [[stage_in]], texture2d<float> texture0 [[texture(0)]],
     texture2d<float> texture1 [[texture(1)]], sampler sampler0 [[sampler(0)]], sampler sampler1 [[sampler(1)]],
     constant TextureWindow &window0 [[buffer(2)]], constant TextureWindow &window1 [[buffer(3)]]) {
-    float4 colour = texture0.sample(sampler0, windowed(in.texture0, window0)) * in.colour;
-    if (materialMultitexture == 1) {
-        colour *= texture1.sample(sampler1, windowed(in.texture1, window1));
-    } else if (materialMultitexture == 2) {
-        float4 second = texture1.sample(sampler1, windowed(in.texture1, window1));
-        colour = float4(min(colour.rgb + second.rgb, 1.0), colour.a * second.a);
-    }
-    // GL_State (tr_backend.c): glAlphaFunc GL_GREATER 0, GL_LESS 0.5 and GL_GEQUAL 0.5.
-    if ((materialAlphaTest == 1 && colour.a <= 0.0) || (materialAlphaTest == 2 && colour.a >= 0.5)
-        || (materialAlphaTest == 3 && colour.a < 0.5)) {
-        discard_fragment();
-    }
-    return colour;
+    return shadedColour(
+        in.colour, in.texture0, in.texture1, texture0, texture1, sampler0, sampler1, window0, window1,
+        materialMultitexture, materialAlphaTest);
 }

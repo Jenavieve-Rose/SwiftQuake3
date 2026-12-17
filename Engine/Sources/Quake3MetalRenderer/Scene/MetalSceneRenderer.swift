@@ -192,9 +192,11 @@ public final class MetalSceneRenderer: SceneRenderer {
         syncBackEnd()
         do {
             if let requested = sizeRequest?.size.withLock({ $0 }) { try renderer.resize(to: requested) }
-            // The back end is idle: the targets, the samplers and the view clear change only here.
+            // The back end is idle: the targets, the samplers, the view clear and fog's pipelines change only here.
             try renderer.setSampleCount(requestedSampleCount)
             try encoder.matchSampleCount()
+            try pipelines.setCompilesPixelFog(worldSettings.fog.isPerPixel)
+            try pipelines.setCompilesVolumeFog(worldSettings.fog == .volumetric)
             try cache.setMaximumAnisotropy(maximumAnisotropy)
         } catch {
             pendingError = error

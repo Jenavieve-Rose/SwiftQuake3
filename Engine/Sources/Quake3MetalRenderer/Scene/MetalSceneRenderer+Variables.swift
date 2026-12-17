@@ -14,8 +14,10 @@ extension MetalSceneRenderer {
     /// id's Mac build also differs in `r_ext_texture_env_add` (1) and `r_stencilbits` (8), which change nothing
     /// here.
     ///
-    /// Three are not id's: `r_ext_texture_filter_anisotropic`, `r_ext_max_anisotropy` and `r_ext_multisample`, with
-    /// ioquake3's names and defaults (all off), turn on anisotropic filtering and multisampling, which 1.32b lacked.
+    /// Five are not id's: `r_ext_texture_filter_anisotropic`, `r_ext_max_anisotropy` and `r_ext_multisample`, with
+    /// ioquake3's names and defaults (all off), turn on anisotropic filtering and multisampling, which 1.32b lacked,
+    /// and `r_fog` (0, id's fog) chooses per-pixel or volumetric fog, `r_fogShadowLights` how many dynamic
+    /// lights cast shafts through it (doc D-21).
     /// The app's host starts them, and `r_picmip` and `r_textureMode`, at the best quality (owner's call).
     ///
     /// Many set up OpenGL (`r_glDriver`, the `r_ext_*` switches, `r_colorbits`, `r_depthbits`, `r_stencilbits`,
@@ -45,6 +47,8 @@ extension MetalSceneRenderer {
             ("r_ignoreFastPath", "1", latchedArchive), ("r_displayRefresh", "0", .latched),
             ("r_fullbright", "0", [.latched, .cheat]), ("r_mapOverBrightBits", "2", .latched),
             ("r_intensity", "1", .latched), ("r_singleShader", "0", [.cheat, .latched]),
+            ("r_fog", "0", latchedArchive),
+            ("r_fogShadowLights", "4", latchedArchive), ("r_fogHaze", "0", latchedArchive),
         ]
         let anyTime: [(String, String, ConsoleVariableFlags)] = [
             ("r_lodCurveError", "250", [.archive, .cheat]), ("r_lodbias", "0", .archive),
@@ -138,6 +142,10 @@ extension MetalSceneRenderer {
             worldSettings.subdivisions = variables.number("r_subdivisions")
             worldSettings.mapOverbrightBits = Int(variables.integer("r_mapOverBrightBits"))
             worldSettings.usesVertexLighting = variables.integer("r_vertexLight") != 0
+            worldSettings.fog = FogMode(variable: Int(variables.integer("r_fog")))
+            worldSettings.fogShadowLights = min(
+                max(Int(variables.integer("r_fogShadowLights")), 0), ShadowMaps.maximumLights)
+            worldSettings.fogHaze = max(variables.number("r_fogHaze"), 0)
             worldSettings.isFullbright = variables.integer("r_fullbright") != 0
             worldSettings.usesSingleMaterial = variables.integer("r_singleShader") != 0
             isPipelined = variables.integer("r_smp") != 0

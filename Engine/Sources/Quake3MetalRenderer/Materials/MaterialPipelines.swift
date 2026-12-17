@@ -28,6 +28,14 @@ public final class MaterialPipelines {
     /// The samples a pixel has in the targets ``pipelines`` were compiled for.
     private var sampleCount = 1
 
+    /// A Boolean value that indicates whether ``prepare(_:)`` also compiles each key's per-pixel fog variant and
+    /// the per-pixel fog pass (``FogMode/isPerPixel``); off for id's fog, which needs none of them.
+    public private(set) var compilesPixelFog = false
+
+    /// A Boolean value that indicates whether every key that a fog fades gets a variant reading volumetric fog's
+    /// froxel volume (``PipelineKey/volumeVariant``), with ``PipelineKey/volumeFogPass``: under `r_fog 2`.
+    public private(set) var compilesVolumeFog = false
+
     /// The depth-stencil states, by ``depthStateIndex(writesDepth:test:)``.
     private let depthStates: [any MTLDepthStencilState]
 
@@ -52,7 +60,7 @@ public final class MaterialPipelines {
         }
         depthStates = states
         var stencils: [StencilUse: any MTLDepthStencilState] = [:]
-        for use in [StencilUse.increment, .decrement, .shadowed] {
+        for use in [StencilUse.increment, .decrement, .shadowed, .incrementHidden, .decrementHidden] {
             let descriptor = Self.stencilDescriptor(use)
             guard let state = renderer.device.makeDepthStencilState(descriptor: descriptor) else {
                 throw EngineError.fatal("Couldn't make the depth state \(descriptor.label ?? "")")
@@ -99,7 +107,9 @@ public final class MaterialPipelines {
     ///
     /// Every one tests depth at or in front. The volume's passes write no depth and add or take one where the
     /// depth test passes, as `GL_INCR` and `GL_DECR` do, stopping at 0 and 255. The darkening pass writes depth
-    /// and draws where the stencil is not zero; the encoder's stencil reference stays 0.
+    /// and draws where the stencil is not zero; the encoder's stencil reference stays 0. The hidden counts of
+    /// `cg_shadows 5` (doc D-23) test strictly in front, so a volume's face lying on the model's own surface
+    /// counts as hidden, and change the stencil where the test fails, stopping at 0 and 255.
     ///
     /// - Parameter use: The pass's use of the stencil; not ``StencilUse/none``.
     /// - Returns: The description.
@@ -121,6 +131,12 @@ public final class MaterialPipelines {
         case .shadowed:
             stencil.stencilCompareFunction = .notEqual
             descriptor.isDepthWriteEnabled = true
+        case .incrementHidden:
+            stencil.depthFailureOperation = .incrementClamp
+            descriptor.depthCompareFunction = .less
+        case .decrementHidden:
+            stencil.depthFailureOperation = .decrementClamp
+            descriptor.depthCompareFunction = .less
         }
         descriptor.frontFaceStencil = stencil
         descriptor.backFaceStencil = stencil
@@ -142,6 +158,19 @@ public final class MaterialPipelines {
             pipelines.removeAll()
             sampleCount = renderer.sampleCount
         }
+        if compilesPixelFog {
+            wanted += wanted.compactMap { key in
+                guard key.pixelFog == nil, let fade = PixelFog.fade(for: key) else { return nil }
+                var variant = key
+                variant.pixelFog = fade
+                return variant
+            }
+            wanted.append(.pixelFogPass)
+        }
+        if compilesVolumeFog {
+            wanted += wanted.compactMap(\.volumeVariant)
+            wanted.append(.volumeFogPass)
+        }
         for key in wanted where pipelines[key] == nil {
             do {
                 pipelines[key] = try renderer.compiler.makeRenderPipelineState(descriptor: descriptor(for: key))
@@ -151,17 +180,48 @@ public final class MaterialPipelines {
         }
     }
 
+    /// Turns the compiling of per-pixel fog's pipelines on or off, and compiles them for the keys compiled so far
+    /// when it turns on.
+    ///
+    /// The renderer calls it at each registration with the latched `r_fog`, while the back end is idle.
+    ///
+    /// - Parameter isOn: `true` when fog is worked out at each pixel.
+    /// - Throws: `EngineError.fatal` when the compiler fails.
+    public func setCompilesPixelFog(_ isOn: Bool) throws(EngineError) {
+        guard isOn != compilesPixelFog else { return }
+        compilesPixelFog = isOn
+        if isOn { try prepare(Array(pipelines.keys)) }
+    }
+
+    /// Turns the compiling of volumetric fog's pipelines on or off, and compiles them for the keys compiled so far
+    /// when it turns on.
+    ///
+    /// The renderer calls it at each registration with the latched `r_fog`, while the back end is idle.
+    ///
+    /// - Parameter isOn: `true` under volumetric fog.
+    /// - Throws: `EngineError.fatal` when the compiler fails.
+    public func setCompilesVolumeFog(_ isOn: Bool) throws(EngineError) {
+        guard isOn != compilesVolumeFog else { return }
+        compilesVolumeFog = isOn
+        if isOn { try prepare(Array(pipelines.keys)) }
+    }
+
     /// Returns the description of a key's pipeline.
     ///
     /// - Parameter key: The key.
-    /// - Returns: The description: `materialVertex`, `materialFragment` specialised for the key, and the key's
-    ///   blend on the one colour attachment.
+    /// - Returns: The description: `materialVertex` and `materialFragment`, or with a per-pixel fog
+    ///   `materialFogVertex` and `materialFogFragment`, or reading the froxel volume `materialVolumeVertex` and
+    ///   `materialVolumeFragment`, or receiving model shadows `modelShadowVertex` and `modelShadowFragment`,
+    ///   specialised for the key, and the key's blend on the one colour attachment.
     private func descriptor(for key: PipelineKey) -> MTL4RenderPipelineDescriptor {
         let vertexFunction = MTL4LibraryFunctionDescriptor()
-        vertexFunction.name = "materialVertex"
+        let shading =
+            key.receivesModelShadows
+            ? "modelShadow" : key.pixelFog == nil ? "material" : key.readsVolume ? "materialVolume" : "materialFog"
+        vertexFunction.name = shading + "Vertex"
         vertexFunction.library = renderer.library
         let fragmentFunction = MTL4LibraryFunctionDescriptor()
-        fragmentFunction.name = "materialFragment"
+        fragmentFunction.name = shading + "Fragment"
         fragmentFunction.library = renderer.library
         var alphaTest = UInt32(Self.alphaTestNumber(key.alphaTest))
         var multitexture = UInt32(Self.multitextureNumber(key.multitexture))
@@ -169,6 +229,9 @@ public final class MaterialPipelines {
         // Metal copies the values before the calls return.
         unsafe constants.setConstantValue(&alphaTest, type: .uint, index: 0)
         unsafe constants.setConstantValue(&multitexture, type: .uint, index: 1)
+        if var fade = key.pixelFog?.rawValue {
+            unsafe constants.setConstantValue(&fade, type: .uint, index: 2)
+        }
         let specialised = MTL4SpecializedFunctionDescriptor()
         specialised.functionDescriptor = fragmentFunction
         specialised.constantValues = constants
@@ -191,51 +254,6 @@ public final class MaterialPipelines {
             attachment?.blendingState = .disabled
         }
         return descriptor
-    }
-
-    /// Returns Metal's factor for one of id's blend factors.
-    ///
-    /// - Parameter factor: The factor.
-    /// - Returns: Metal's factor of the same meaning.
-    static func factor(_ factor: BlendFactor) -> MTLBlendFactor {
-        switch factor {
-        case .zero: .zero
-        case .one: .one
-        case .sourceColour: .sourceColor
-        case .oneMinusSourceColour: .oneMinusSourceColor
-        case .destinationColour: .destinationColor
-        case .oneMinusDestinationColour: .oneMinusDestinationColor
-        case .sourceAlpha: .sourceAlpha
-        case .oneMinusSourceAlpha: .oneMinusSourceAlpha
-        case .destinationAlpha: .destinationAlpha
-        case .oneMinusDestinationAlpha: .oneMinusDestinationAlpha
-        case .sourceAlphaSaturated: .sourceAlphaSaturated
-        }
-    }
-
-    /// Returns the value of `materialAlphaTest` in `Shaders/Material.metal` for an alpha test.
-    ///
-    /// - Parameter test: The test, or `nil` for none.
-    /// - Returns: 0 for none, 1 for greater than 0, 2 for less than a half, 3 for at least a half.
-    static func alphaTestNumber(_ test: AlphaTest?) -> Int {
-        switch test {
-        case nil: 0
-        case .greaterThanZero: 1
-        case .lessThanHalf: 2
-        case .atLeastHalf: 3
-        }
-    }
-
-    /// Returns the value of `materialMultitexture` in `Shaders/Material.metal` for a combination.
-    ///
-    /// - Parameter combine: The combination, or `nil` for one texture.
-    /// - Returns: 0 for one texture, 1 to multiply, 2 to add.
-    static func multitextureNumber(_ combine: MultitextureCombine?) -> Int {
-        switch combine {
-        case nil: 0
-        case .modulate: 1
-        case .add: 2
-        }
     }
 
     /// Returns where a depth-stencil state is in ``depthStates``.

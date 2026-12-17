@@ -118,6 +118,21 @@ public struct WorldSettings: Equatable, Sendable {
     /// `Reference/DIFFERENCES.md`.
     public var drawsFlares = false
 
+    /// How fog is drawn (`r_fog`); id's fog by default.
+    public var fog = FogMode.vertex
+
+    /// The number of dynamic lights a frame gives shadow maps to under volumetric fog (`r_fogShadowLights`), 0 to
+    /// ``ShadowMaps/maximumLights``.
+    ///
+    /// The brightest lights of the frame's main view get them, for their shafts through the fog (doc D-21).
+    public var fogShadowLights = 4
+
+    /// The distance at which volumetric fog's haze, a thin fog everywhere, is opaque, in world units
+    /// (`r_fogHaze`); 0, the default, is no haze.
+    ///
+    /// Haze is white and lit like the map's fogs, so light shafts show outside the fog volumes too (doc D-21).
+    public var fogHaze: Float = 0
+
     /// The size of a flare's glow, in 640ths of the view's width, before the part that grows near the viewer
     /// (`r_flareSize`).
     public var flareSize: Float = 40

@@ -34,7 +34,7 @@ extension FrameEncoder {
     ) throws(EngineError) {
         resolved.removeAll(keepingCapacity: true)
         var output = 0
-        for draw in plan.draws {
+        for (number, draw) in plan.draws.enumerated() {
             guard let pipeline = pipelines[draw.key] else {
                 throw EngineError.fatal("No pipeline was compiled for \(draw.key)")
             }
@@ -47,7 +47,7 @@ extension FrameEncoder {
                         writesDepth: draw.writesDepth, test: draw.depthTest, stencil: draw.stencil),
                     textures: (first.texture, second.texture), samplers: (first.sampler, second.sampler),
                     windows: (first.window, second.window),
-                    outputs: frame.outputAddress(output),
+                    outputs: frame.outputAddress(output), program: frame.programAddress(number),
                     uniforms: draw.transform.map(frame.transformAddress) ?? uniforms,
                     indices: frame.indexAddress(draw.indices.lowerBound), indexCount: draw.indices.count,
                     cullMode: Calibration.cullMode(
@@ -55,7 +55,8 @@ extension FrameEncoder {
                     hasPolygonOffset: draw.hasPolygonOffset, view: draw.view,
                     depthRange: draw.depthRange,
                     visibilityOffset: draw.visibilityQuery.map { $0 * MemoryLayout<UInt64>.stride },
-                    primitive: draw.primitive))
+                    primitive: draw.primitive, readsVolume: draw.key.readsVolume,
+                    receivesModelShadows: draw.key.receivesModelShadows, clampsDepth: draw.stencil.clampsDepth))
             output += draw.vertices.count
         }
     }

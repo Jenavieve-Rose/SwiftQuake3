@@ -171,10 +171,12 @@ struct WorldViewProbe {
     ///   - fieldOfView: The horizontal and vertical fields of view in degrees.
     ///   - time: The scene's time in milliseconds.
     ///   - entities: The entities `sq3_entity` queued for the view.
+    ///   - lights: The dynamic lights added to the scene, their radius as the intensity.
     /// - Returns: The frame's pixels, red, green, blue and alpha, top row first.
     /// - Throws: An error the renderer kept from the frame.
     func draw(
-        _ view: WorldViewCapture.View, fieldOfView: SIMD2<Float>, time: Int32, entities: [RenderEntity] = []
+        _ view: WorldViewCapture.View, fieldOfView: SIMD2<Float>, time: Int32, entities: [RenderEntity] = [],
+        lights: [DynamicLight] = []
     ) throws -> [UInt8] {
         var refdef = RenderView()
         refdef.width = Int32(surface.size.width)
@@ -187,6 +189,10 @@ struct WorldViewProbe {
         scene.beginFrame(stereoFrame: 0)
         scene.clearScene()
         for entity in entities { scene.addEntity(entity) }
+        for light in lights {
+            scene.addLight(
+                at: light.origin, intensity: light.radius, colour: light.colour, isAdditive: light.isAdditive)
+        }
         scene.renderScene(refdef)
         scene.endFrame()
         if let error = scene.takeError() { throw error }

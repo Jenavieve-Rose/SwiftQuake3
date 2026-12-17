@@ -42,6 +42,15 @@ struct BatchPlacement {
     /// What the batch's deforms read: the view, the entity and their texts; 2D has the world's, unturned.
     var deform = DeformScene(time: 0, viewTime: 0)
 
+    /// A Boolean value that indicates whether an entity draws the batch, rather than the world or 2D.
+    var isEntity = false
+
+    /// The matrix from the entity's space to the world's, which is the identity for the world itself.
+    var worldFromEntity = matrix_identity_float4x4
+
+    /// The index in ``FramePlan/modelShadows`` of the shadow the batch's entity casts, or `nil` when it casts none.
+    var modelShadow: Int?
+
     /// The placement of 2D batches: the screen, and `backEnd.entity2D`, which id never fills.
     static let twoDimensional = BatchPlacement(
         transform: nil, view: nil, viewOrigin: .zero, worldViewOrigin: .zero,
@@ -82,6 +91,8 @@ extension FramePlanner {
             fieldOfViewX: parameters.fieldOfView.x, fieldOfViewY: parameters.fieldOfView.y,
             zNear: worldSettings.nearDistance, zFar: parameters.farDistance)
         let viewMatrix = Calibration.viewMatrix(origin: parameters.origin, axis: parameters.axis)
+        beginVolumetricFog(for: rendered, view: viewIndex)
+        beginModelShadows(for: rendered, view: viewIndex)
         speeds.surfaces += rendered.draws.count
         let originalTime = Float(rendered.view.time) * 0.001
         time = originalTime
@@ -176,7 +187,11 @@ extension FramePlanner {
             worldViewOrigin: eye, viewAxis: rendered.parameters.axis, entity: stageEntity, depthRange: depthRange,
             farDistance: rendered.parameters.farDistance,
             deform: Self.deformScene(
-                rendered, orientation: orientation, entity: drawn, lightDirection: stageEntity.lightDirection))
+                rendered, orientation: orientation, entity: drawn, lightDirection: stageEntity.lightDirection),
+            isEntity: drawn != nil, worldFromEntity: model)
+        if view == frame.modelShadowView, drawn != nil {
+            batchPlacement?.modelShadow = rendered.modelShadows.slot(of: entity)
+        }
         // R_TransformDlights.
         viewLights = rendered.lights.map { light in
             var moved = light

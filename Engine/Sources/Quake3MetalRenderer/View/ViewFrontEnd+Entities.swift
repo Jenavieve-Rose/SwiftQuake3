@@ -46,6 +46,7 @@ extension ViewFrontEnd {
     ) throws(EngineError) {
         viewEntities = Array(entities)
         entityLights = Array(repeating: nil, count: entities.count)
+        shadowCandidates.removeAll(keepingCapacity: true)
         let context = EntityContext(world: world, materials: materials, models: models)
         for (number, entity) in zip(0..., viewEntities) {
             currentEntity = number

@@ -202,14 +202,24 @@ final class GameLayerView: NSView {
         followDisplaySync()
     }
 
-    /// Makes the layer wait for the display's refresh, or not, as the game's `r_swapInterval` says.
+    /// Makes the layer wait for the display's refresh, or not, as the game's `r_swapInterval` says, and keeps
+    /// two drawables while it waits.
     ///
     /// With display sync off a drawable is shown as soon as it is presented, so the frame rate isn't held to the
-    /// display's, and a frame can tear, as a swap interval of 0 allowed in id's OpenGL.
+    /// display's, and a frame can tear, as a swap interval of 0 allowed in id's OpenGL. macOS then sends a
+    /// full-screen game straight to the display.
+    ///
+    /// With display sync on, macOS composites the layer, and a frame drawn each refresh waits behind the others
+    /// in the layer's queue: with the default three drawables the Metal HUD showed 22 to 30 ms from present to
+    /// screen at 120 Hz. Two drawables take one refresh out of that (about 15 ms), at the cost of a stall instead
+    /// of a queued frame when one takes longer than a refresh. Without sync the layer keeps three, so a frame
+    /// never waits for a drawable while the last two are on their way to the screen.
     private func followDisplaySync() {
         guard engine.status.isStarted, let layer = layer as? CAMetalLayer else { return }
         let isSynchronized = engine.status.isSynchronizedToDisplay
         if layer.displaySyncEnabled != isSynchronized { layer.displaySyncEnabled = isSynchronized }
+        let drawables = isSynchronized ? 2 : 3
+        if layer.maximumDrawableCount != drawables { layer.maximumDrawableCount = drawables }
     }
 
     /// Puts the window in or out of full screen when the game's `r_fullscreen` changes, and once when the engine

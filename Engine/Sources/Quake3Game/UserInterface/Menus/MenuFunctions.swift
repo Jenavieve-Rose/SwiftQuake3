@@ -60,6 +60,9 @@ enum MenuIdentifier: Hashable, Sendable {
     /// The graphics options (`s_graphicsoptions`, `ui_video.c`).
     case graphicsOptions
 
+    /// The port's graphics options, shown in place of id's when `ui_extendedOptions` is 1 (D-24).
+    case extendedGraphicsOptions
+
     /// The driver information (`s_driverinfo`, `ui_video.c`).
     case driverInformation
 
@@ -127,6 +130,9 @@ enum MenuDraw: Sendable {
 
     /// The graphics options, fixed up first (`GraphicsOptions_MenuDraw`, `ui_video.c`).
     case graphicsOptions
+
+    /// The port's graphics options, fixed up first as id's are (D-24).
+    case extendedGraphicsOptions
 
     /// The driver information (`DriverInfo_MenuDraw`, `ui_video.c`).
     case driverInformation

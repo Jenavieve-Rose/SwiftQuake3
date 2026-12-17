@@ -14,8 +14,9 @@ using namespace metal;
 ///
 /// One thread writes, for each structure in turn (MaterialVertex, MaterialUniforms, SurfaceVertex,
 /// StageModifier, StageBundle, StageProgram, ScreenUniforms, TextureWindow, DeformStep, DeformProgram), its size,
-/// its alignment and the offset of each field in declaration order: 74 values in all, StageProgram's fog fields
-/// and MaterialUniforms' clip plane last.
+/// its alignment and the offset of each field in declaration order; then StageProgram's fog fields, MaterialUniforms'
+/// clip plane and StageProgram's per-pixel fog flag; then the froxel volume's FroxelUniforms, FroxelFog and
+/// FroxelLight the same way; then the model shadows' ModelShadowData: 109 values in all.
 ///
 /// - layout: The values, bound at buffer index 0.
 kernel void shaderLayouts(device uint *layout [[buffer(0)]]) {
@@ -93,4 +94,39 @@ kernel void shaderLayouts(device uint *layout [[buffer(0)]]) {
     layout[71] = __builtin_offsetof(StageProgram, fogEyeDepth);
     layout[72] = __builtin_offsetof(StageProgram, fogKind);
     layout[73] = __builtin_offsetof(MaterialUniforms, clipPlane);
+    layout[74] = __builtin_offsetof(StageProgram, fogPerPixel);
+    layout[75] = sizeof(FroxelUniforms);
+    layout[76] = alignof(FroxelUniforms);
+    layout[77] = __builtin_offsetof(FroxelUniforms, sunWorld);
+    layout[78] = __builtin_offsetof(FroxelUniforms, sunMoving);
+    layout[79] = __builtin_offsetof(FroxelUniforms, origin);
+    layout[80] = __builtin_offsetof(FroxelUniforms, forward);
+    layout[81] = __builtin_offsetof(FroxelUniforms, left);
+    layout[82] = __builtin_offsetof(FroxelUniforms, up);
+    layout[83] = __builtin_offsetof(FroxelUniforms, previousOrigin);
+    layout[84] = __builtin_offsetof(FroxelUniforms, previousForward);
+    layout[85] = __builtin_offsetof(FroxelUniforms, previousLeft);
+    layout[86] = __builtin_offsetof(FroxelUniforms, previousUp);
+    layout[87] = __builtin_offsetof(FroxelUniforms, sunDirection);
+    layout[88] = __builtin_offsetof(FroxelUniforms, sunLight);
+    layout[89] = __builtin_offsetof(FroxelUniforms, shadowBias);
+    layout[90] = __builtin_offsetof(FroxelUniforms, weights);
+    layout[91] = __builtin_offsetof(FroxelUniforms, gridOrigin);
+    layout[92] = __builtin_offsetof(FroxelUniforms, gridInverseCell);
+    layout[93] = __builtin_offsetof(FroxelUniforms, gridSize);
+    layout[94] = __builtin_offsetof(FroxelUniforms, counts);
+    layout[95] = __builtin_offsetof(FroxelUniforms, jitter);
+    layout[96] = sizeof(FroxelFog);
+    layout[97] = alignof(FroxelFog);
+    layout[98] = __builtin_offsetof(FroxelFog, minimum);
+    layout[99] = __builtin_offsetof(FroxelFog, maximum);
+    layout[100] = __builtin_offsetof(FroxelFog, colour);
+    layout[101] = sizeof(FroxelLight);
+    layout[102] = alignof(FroxelLight);
+    layout[103] = __builtin_offsetof(FroxelLight, origin);
+    layout[104] = __builtin_offsetof(FroxelLight, colour);
+    layout[105] = sizeof(ModelShadowData);
+    layout[106] = alignof(ModelShadowData);
+    layout[107] = __builtin_offsetof(ModelShadowData, mapFromWorld);
+    layout[108] = __builtin_offsetof(ModelShadowData, parameters);
 }

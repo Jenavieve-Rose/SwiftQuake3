@@ -154,7 +154,10 @@ public enum DrawPrimitive: Hashable, Sendable {
 ///
 /// A stage of a material leaves the stencil alone. With `r_shadows 2` each shadow volume is drawn twice without
 /// colour, adding one where its faces toward the viewer pass the depth test and taking one away where its
-/// faces away from the viewer do; then one pass over the view darkens every pixel left non-zero.
+/// faces away from the viewer do; then one pass over the view darkens every pixel left non-zero. With
+/// `cg_shadows 5` (doc D-23) the volumes are closed and counted where they are hidden instead (z-fail): faces away
+/// from the viewer add one and faces toward it take one away where they fail the depth test, with the depth
+/// clamped rather than clipped, so the count stays right with the viewer inside a volume.
 public enum StencilUse: Hashable, Sendable {
     /// The stencil is neither tested nor written.
     case none
@@ -167,4 +170,21 @@ public enum StencilUse: Hashable, Sendable {
 
     /// Draws only where the stencil is not zero (`GL_NOTEQUAL`, 0), writing depth (`RB_ShadowFinish`).
     case shadowed
+
+    /// Adds one where the pass's pixels are hidden: nearer or equal depth already drawn (doc D-23).
+    case incrementHidden
+
+    /// Takes one away where they are hidden (doc D-23).
+    case decrementHidden
+
+    /// A Boolean value that indicates whether the pass's depth is clamped to the view's range instead of clipped.
+    ///
+    /// The hidden counts need it: a closed volume reaching past the far plane, or cut by the near plane, would
+    /// lose the faces that close it.
+    public var clampsDepth: Bool {
+        switch self {
+        case .incrementHidden, .decrementHidden: true
+        case .none, .increment, .decrement, .shadowed: false
+        }
+    }
 }

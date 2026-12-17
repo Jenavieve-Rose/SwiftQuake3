@@ -111,6 +111,9 @@ public struct NativeUserInterface: ~Copyable {
     /// The graphics choices the graphics options opened with (`s_ivo`, `ui_video.c`).
     var initialVideo = VideoOptions()
 
+    /// The choices the port's graphics page opened with, when `ui_extendedOptions` shows it (D-24).
+    var initialGraphics = GraphicsChoices()
+
     /// The renderer's extensions as the driver information lists them (`s_driverinfo.strings`, `ui_video.c`).
     var driverExtensions: [String] = []
 

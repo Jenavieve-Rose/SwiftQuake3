@@ -36,14 +36,34 @@ extension FramePlanner {
         let scene = StageScene(
             time: batchTime, identityLight: identityLight, viewOrigin: placement.viewOrigin,
             worldViewOrigin: placement.worldViewOrigin, entity: placement.entity)
+        var program = StageProgram.fogPass(fog: fog, scene: scene, vertexCount: vertices.count)
+        let key = pixelFogged(&program, key: Self.rawKey)
         frame.draws.append(
             StageDraw(
-                material: material.handle, stage: material.stages.count,
-                program: StageProgram.fogPass(fog: fog, scene: scene, vertexCount: vertices.count),
-                key: Self.rawKey, writesDepth: false,
+                material: material.handle, stage: material.stages.count, program: program, key: key,
+                writesDepth: false,
                 depthTest: material.fogPass == .equal ? .equal : .lessOrEqual, culling: material.culling,
                 texture0: registry.textures.builtIn.fog, texture1: nil, film: nil, vertices: vertices,
                 indices: indices, transform: placement.transform, view: placement.view,
                 hasPolygonOffset: material.hasPolygonOffset, depthRange: placement.depthRange))
+    }
+
+    /// Returns the key a stage draws with, and marks its program, when fog is worked out at each pixel
+    /// (``WorldSettings/fog``); otherwise returns `key` and leaves the program as it is.
+    ///
+    /// A stage the fog fades, or the fog pass, then leaves its colour unfaded and its fog coordinates unset in
+    /// the stage kernel, and draws with the key's per-pixel fog variant, which ``MaterialPipelines`` compiled
+    /// beside the key.
+    ///
+    /// - Parameters:
+    ///   - program: The stage's program, whose ``StageProgram/fogKind`` says what the fog does.
+    ///   - key: The stage's own key.
+    /// - Returns: The key to draw with.
+    func pixelFogged(_ program: inout StageProgram, key: PipelineKey) -> PipelineKey {
+        guard worldSettings.fog.isPerPixel, let fade = PixelFog(rawValue: program.fogKind) else { return key }
+        program.fogPerPixel = 1
+        var fogged = key
+        fogged.pixelFog = fade
+        return fogged
     }
 }

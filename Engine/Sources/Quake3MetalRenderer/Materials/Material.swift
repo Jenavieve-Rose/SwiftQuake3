@@ -166,6 +166,12 @@ public struct Material: Equatable, Sendable {
     /// The fog, or `nil`.
     public internal(set) var fog: MaterialFog?
 
+    /// The sun the material's script gives with `q3map_sun`, or `nil` when it gives none.
+    ///
+    /// Only sky materials give one in the retail scripts. id's renderer kept the last one parsed in `tr.sunLight`
+    /// and `tr.sunDirection`; ``SunSetup/sun(of:registry:)`` takes the world's from its sky instead.
+    public internal(set) var sun: MaterialSun?
+
     /// The stages to draw, in order.
     public internal(set) var stages: [CompiledStage] = []
 

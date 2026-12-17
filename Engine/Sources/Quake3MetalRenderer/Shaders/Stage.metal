@@ -253,8 +253,8 @@ kernel void stageVertices(const device SurfaceVertex *vertices [[buffer(0)]],
     MaterialVertex output;
     output.position = surface.position;
     if (program.fogKind == 4) {
-        // RB_FogPass.
-        output.texture0 = fogCoordinates(program, surface.position.xyz);
+        // RB_FogPass; with fog at each pixel, materialFogFragment works the coordinates out itself.
+        output.texture0 = program.fogPerPixel != 0 ? float2(0) : fogCoordinates(program, surface.position.xyz);
         output.texture1 = float2(0);
         output.colour = float4(program.fogColour) / 255.0f;
         outputs[index] = output;
@@ -262,7 +262,7 @@ kernel void stageVertices(const device SurfaceVertex *vertices [[buffer(0)]],
     }
     uchar4 colour = stageColour(program, tables, surface);
     colour.w = stageAlpha(program, tables, surface, colour);
-    if (program.fogKind != 0) {
+    if (program.fogKind != 0 && program.fogPerPixel == 0) {
         colour = fogFaded(program, tables, colour, surface.position.xyz);
     }
     float2 coordinates[2] = { float2(0), float2(0) };

@@ -116,3 +116,51 @@ never written to memory or read back.
 
 About 607 fps, or 1.65 ms a frame: half as fast again as before (about 405), and faster than id's own settings
 were with the samples in memory (about 450). Every run finished in about 2 seconds of demo.
+
+## With volumetric fog (Phase 14F, doc D-21)
+
+The same timedemo and defaults, with the app's new `r_fog 2`, before the phase's commit. The same build with
+`+set r_fog 0` (id's fog), and a Release build of `3887fad` (the commit that measured about 607), were run the
+same afternoon, one after the other, killed as soon as each printed its result.
+
+| Run | `r_fog 2` | `r_fog 0` | `3887fad` |
+| --- | --- | --- | --- |
+| 1 | 403.5 | 423.4 | 410.3 |
+| 2 | 408.6 | 185.6 | 425.7 |
+| 3 | 416.5 | 368.5 | 416.0 |
+| 4 | 421.7 | 422.3 | 425.7 |
+| Check | | 428.3 | |
+
+All three land at about 410 to 425 fps (2.4 ms a frame); the 185.6 and 368.5 runs are outliers. The older build
+gives the same as the new one, so the drop from about 607 is the machine on that day (on mains, high power mode,
+idle), not Phase 14F's code. The game thread is the limit (see above), so the volume's compute passes and shadow
+maps cost nothing measurable here; a fogged map in front of the camera is the owner's hand check.
+
+## With model shadow maps (Phase 14F, doc D-22)
+
+The same timedemo with the app's new `cg_shadows 4` (and `r_fog 2`), then with `+set cg_shadows 2` (id's stencil
+shadows), the same build, one run after another, each killed as soon as it printed its result.
+
+| Run | `cg_shadows 4` | `cg_shadows 2` |
+| --- | --- | --- |
+| 1 | 395.7 | 408.6 |
+| 2 | 400.9 | 414.1 |
+| 3 | 398.5 | 415.7 |
+| 4 | 397.1 | |
+
+Shadow maps cost about 4 per cent here (about 398 against 413 fps, 0.09 ms a frame): `four` has three other
+players in view, each a group drawn twice into its map plus a pass over the floor under it.
+
+## With repaired stencil shadows (Phase 14F, doc D-23)
+
+The same timedemo with `+set cg_shadows 5` (closed volumes counted where hidden, each ending at the floor under
+its model) and `cg_shadows 4` taken in turn, the same build, each copy in front and full screen, killed as soon as
+it printed its result and gone before the next started.
+
+| Run | `cg_shadows 5` | `cg_shadows 4` |
+| --- | --- | --- |
+| 1 | 407.1 | 405.3 |
+| 2 | 416.3 | 407.5 |
+| 3 | 412.4 | 408.6 |
+
+The repaired volumes cost no more than the shadow maps here (about 412 against 407 fps, within the runs' spread).

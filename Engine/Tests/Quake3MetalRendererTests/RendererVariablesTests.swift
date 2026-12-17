@@ -82,9 +82,10 @@ struct RendererVariablesTests {
     @Test("attaching makes every variable R_Register makes, with id's defaults and flags")
     func attachingRegistersIdsVariables() throws {
         let rig = try Rig()
-        // R_Register's 97 Cvar_Get calls, less the four that are the other side of an #ifdef, and ioquake3's three
-        // for anisotropy and multisampling (doc D-20), off as there.
-        #expect(MetalSceneRenderer.rendererVariables.count == 96)
+        // R_Register's 97 Cvar_Get calls, less the four that are the other side of an #ifdef, ioquake3's three
+        // for anisotropy and multisampling (doc D-20), off as there, and r_fog, r_fogShadowLights and r_fogHaze (doc
+        // D-21), 0 for id's fog.
+        #expect(MetalSceneRenderer.rendererVariables.count == 99)
         let names = MetalSceneRenderer.rendererVariables.map(\.name)
         #expect(Set(names).count == names.count)
         let expected: [(String, String, ConsoleVariableFlags)] = [
@@ -92,7 +93,10 @@ struct RendererVariablesTests {
             ("r_vertexLight", "0", [.archive, .latched]), ("r_fullbright", "0", [.latched, .cheat]),
             ("r_intensity", "1", .latched), ("r_gamma", "1", .archive), ("r_znear", "4", .cheat),
             ("r_textureMode", "GL_LINEAR_MIPMAP_NEAREST", .archive), ("r_showImages", "0", .temporary),
-            ("r_uifullscreen", "0", []), ("cg_shadows", "1", []), ("r_maxpolys", "600", []),
+            ("r_uifullscreen", "0", []), ("r_fog", "0", [.archive, .latched]),
+            ("r_fogShadowLights", "4", [.archive, .latched]), ("r_fogHaze", "0", [.archive, .latched]),
+            ("cg_shadows", "1", []),
+            ("r_maxpolys", "600", []),
             ("r_offsetunits", "-2", .cheat), ("r_glDriver", "libGL.so.1", [.archive, .latched]),
             ("r_ext_texture_filter_anisotropic", "0", [.archive, .latched]),
             ("r_ext_max_anisotropy", "2", [.archive, .latched]), ("r_ext_multisample", "0", [.archive, .latched]),

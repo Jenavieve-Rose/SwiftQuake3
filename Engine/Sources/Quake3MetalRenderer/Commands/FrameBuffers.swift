@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Metal
 import Quake3Foundation
+import simd
 
 /// One frame slot's buffers for its plan: surface vertices, indices, deform and stage programs and the kernel's
 /// outputs.
@@ -41,6 +42,22 @@ struct FrameBuffers {
     /// times that number, so ``fill(_:)`` zeroes the counts the plan uses first. The next frame reads them.
     let visibility: any MTLBuffer
 
+    /// The views the frame's shadow maps are drawn with (``FramePlan/shadowViews``), at most
+    /// ``ShadowMaps/viewCapacity`` matrices.
+    let shadowViews: any MTLBuffer
+
+    /// The froxel volume's uniforms for the frame, one ``FroxelUniforms``, written by ``FroxelVolume`` as it
+    /// encodes.
+    let froxelUniforms: any MTLBuffer
+
+    /// The lights the froxel volume adds to fog (``FroxelFrame/lights``), at most
+    /// ``FroxelLighting/lightCapacity``.
+    let froxelLights: any MTLBuffer
+
+    /// The frame's model shadows (``FramePlan/modelShadows``), at most ``ModelShadow/maximumCount``
+    /// ``ModelShadowData``.
+    let modelShadows: any MTLBuffer
+
     /// Makes the buffers.
     ///
     /// - Parameters:
@@ -69,11 +86,21 @@ struct FrameBuffers {
             FrameEncoder.drawCapacity * MemoryLayout<DeformProgram>.stride, .storageModeShared, "deforms")
         visibility = try make(
             FlareTracker.capacity * MemoryLayout<UInt64>.stride, .storageModeShared, "flare tests")
+        shadowViews = try make(
+            ShadowMaps.viewCapacity * MemoryLayout<simd_float4x4>.stride, .storageModeShared, "shadow views")
+        froxelUniforms = try make(MemoryLayout<FroxelUniforms>.stride, .storageModeShared, "fog volume uniforms")
+        froxelLights = try make(
+            FroxelLighting.lightCapacity * MemoryLayout<FroxelLight>.stride, .storageModeShared, "fog volume lights")
+        modelShadows = try make(
+            ModelShadow.maximumCount * MemoryLayout<ModelShadowData>.stride, .storageModeShared, "model shadows")
     }
 
     /// Every buffer, for the renderer's residency set.
     var allocations: [any MTLAllocation] {
-        [vertices, indices, programs, outputs, cinematics, transforms, deformPrograms, visibility]
+        [
+            vertices, indices, programs, outputs, cinematics, transforms, deformPrograms, visibility, shadowViews,
+            froxelUniforms, froxelLights, modelShadows,
+        ]
     }
 
     /// Copies a plan's vertices, indices and programs into the buffers, which must be large enough.
@@ -91,6 +118,10 @@ struct FrameBuffers {
             }, into: transforms)
         Self.copy(plan.deforms.map(\.program), into: deformPrograms)
         Self.copy([UInt64](repeating: 0, count: plan.flareTests), into: visibility)
+        Self.copy(plan.shadowViews, into: shadowViews)
+        let shadows = plan.modelShadows.prefix(ModelShadow.maximumCount)
+        Self.copy(shadows.map { $0.shadow.data(count: shadows.count) }, into: modelShadows)
+        Self.copy(Array((plan.volume?.lights ?? []).prefix(FroxelLighting.lightCapacity)), into: froxelLights)
     }
 
     /// Returns which of the slot's first `count` flare tests passed: `true` where some of the test's pixel was
@@ -171,7 +202,7 @@ struct FrameBuffers {
     /// - Parameters:
     ///   - values: The values.
     ///   - buffer: The buffer, large enough.
-    private static func copy<Value: BitwiseCopyable>(_ values: [Value], into buffer: any MTLBuffer) {
+    static func copy<Value: BitwiseCopyable>(_ values: [Value], into buffer: any MTLBuffer) {
         values.withUnsafeBytes { bytes in
             if let base = bytes.baseAddress {
                 unsafe buffer.contents().copyMemory(from: base, byteCount: bytes.count)

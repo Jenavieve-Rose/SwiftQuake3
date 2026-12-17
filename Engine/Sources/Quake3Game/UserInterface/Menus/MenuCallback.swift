@@ -32,6 +32,12 @@ enum MenuCallback: Sendable {
     /// The texture detail slider (`GraphicsOptions_TQEvent`, `ui_video.c`).
     case textureDetail
 
+    /// The port's graphics options: tabs, preset, V-Sync, Max FPS, texture detail and back (D-24).
+    case extendedGraphicsOptions
+
+    /// The port's graphics options' accept button (D-24).
+    case applyExtendedGraphics
+
     /// The graphics options' accept button (`GraphicsOptions_ApplyChanges`, `ui_video.c`).
     case applyGraphics
 

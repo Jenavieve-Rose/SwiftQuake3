@@ -32,6 +32,10 @@ public struct RenderedView: Equatable, Sendable {
     /// Where the view's sorted surfaces are in ``ViewFrontEnd/drawSurfaces``.
     public var draws: Range<Int>
 
+    /// The view's shadow-mapped model shadows under `cg_shadows 4` (doc D-22); empty otherwise and for a portal's
+    /// view.
+    public var modelShadows = ModelShadowList()
+
     /// The view through the portal or mirror it sees, drawn before it; at most one, and never one inside a portal
     /// view (`R_MirrorViewBySurface`, `tr_main.c`).
     public var portalViews: [RenderedView] = []
@@ -122,6 +126,10 @@ public struct ViewFrontEnd: Sendable {
     /// The light of each entity in ``viewEntities`` that was lit this view, `nil` for the others
     /// (`ambientLight`, `directedLight` and `lightDir` of `trRefEntity_t`).
     var entityLights: [EntityLight?] = []
+
+    /// The models of the view that cast shadow-mapped shadows under `cg_shadows 4`, as ``addMesh(_:handle:entity:context:)``
+    /// found them (doc D-22).
+    var shadowCandidates: [ModelShadowCandidate] = []
 
     /// Creates a front end with an empty ring of draw surfaces.
     ///

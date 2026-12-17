@@ -26,8 +26,14 @@ extension NativeUserInterface {
     /// Opens the graphics options with the cursor on their tab (`UI_GraphicsOptionsMenu` and
     /// `GraphicsOptions_MenuInit`, `ui_video.c`).
     ///
+    /// When `ui_extendedOptions` is 1 the port's own graphics page opens instead (D-24).
+    ///
     /// - Throws: `EngineError` when the menu can't be opened.
     mutating func graphicsOptionsMenu() throws(EngineError) {
+        if showsExtendedOptions {
+            try extendedGraphicsOptionsMenu()
+            return
+        }
         registerPictures(MenuArt.graphicsOptions)
         menus[.graphicsOptions] = MenuFramework(draw: .graphicsOptions, wrapsAround: true, isFullscreen: true)
         var items = titleAndFrames("SYSTEM SETUP")

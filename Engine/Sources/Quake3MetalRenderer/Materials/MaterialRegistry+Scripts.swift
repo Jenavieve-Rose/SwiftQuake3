@@ -27,6 +27,7 @@ extension MaterialRegistry {
         material.isEntityMergeable = definition.isEntityMergeable
         material.deforms = definition.deforms
         material.fog = definition.fog
+        material.sun = definition.sun
         material.isExplicit = definition.isUsable
         material.isDefault = !definition.isUsable
         if let sky = definition.sky {
