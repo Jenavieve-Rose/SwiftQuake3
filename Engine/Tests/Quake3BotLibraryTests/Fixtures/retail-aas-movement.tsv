@@ -1,0 +1,34 @@
+botvar	max_aaslinks	6144	1	0	00000000
+loadmap	maps/q3dm1.bsp	map	73e12e27	1	942	2	2109	113
+aassetup	1	11	0c7bf9ed
+aasload	q3dm1	1	10	21884579
+aasframe	1	1	11	fe158c24
+aassettings	1	360	80dc6e0a
+aaspredict	1000	1000	1	131470	4fd80dd0
+aashitbox	1001	200	1	26086	4edd4b34
+aasjumps	1002	200	1	19689	9b333a4c
+aasground	1003	200	1	13800	7591f587
+aasphysics	1004	200	1	22000	7fcf3c01
+aasshutdown	1	0	00000000
+loadmap	maps/q3dm17.bsp	map	83f07bfc	20	424	1	756	32
+aassetup	1	11	0c7bf9ed
+aasload	q3dm17	1	10	21884579
+aasframe	2	1	11	fe158c24
+aassettings	1	360	80dc6e0a
+aaspredict	2000	1000	1	132868	880daea7
+aashitbox	2001	200	1	26226	a606f073
+aasjumps	2002	200	1	19697	67a690c1
+aasground	2003	200	1	13800	a2eb368d
+aasphysics	2004	200	1	22000	c4f17a43
+aasshutdown	1	0	00000000
+loadmap	maps/q3tourney2.bsp	map	9dea9981	11	1994	1	4180	206
+aassetup	1	11	0c7bf9ed
+aasload	q3tourney2	1	10	21884579
+aasframe	3	1	11	fe158c24
+aassettings	1	360	80dc6e0a
+aaspredict	3000	1000	1	131940	c6b8e22a
+aashitbox	3001	200	1	26081	d7ce9ea0
+aasjumps	3002	200	1	19719	e96f4230
+aasground	3003	200	1	13800	0ce90c44
+aasphysics	3004	200	1	22000	31dcb1c4
+aasshutdown	1	0	00000000

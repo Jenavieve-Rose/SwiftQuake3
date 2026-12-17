@@ -17,3 +17,13 @@
 set -euo pipefail
 root=${0:A:h:h}
 python3 "$root/Reference/reproduce.py" "$@"
+
+# T14.7: the bot calls and the structure layouts the server bridge reads, taken from id's headers. With --pin
+# they are written again; otherwise they must match their fixtures.
+if (( ${@[(Ie)--pin]} )); then
+    python3 "$root/Reference/botcalls.py"
+    python3 "$root/Reference/botlayouts.py"
+else
+    python3 "$root/Reference/botcalls.py" --check
+    python3 "$root/Reference/botlayouts.py" --check
+fi

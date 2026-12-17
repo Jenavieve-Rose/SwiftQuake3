@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+import Foundation
+import Quake3BotLibrary
 public import Quake3Commands
 public import Quake3FileSystem
 import Quake3Foundation
@@ -223,6 +225,14 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
 
     /// The text printed since the host last took it.
     private var output = ""
+
+    /// The script precompiler the cgame and user interface reach through their `PC_` calls, with its source
+    /// handles and global defines (`l_precomp.c`).
+    ///
+    /// id's client shares the server's bot library; this one is the client's own (`Reference/DIFFERENCES.md`).
+    /// `__DATE__` and `__TIME__` read the Mac's clock.
+    lazy var precompiler = Precompiler(
+        environment: ScriptEnvironment(files: files) { Int64(Date.now.timeIntervalSince1970) })
 
     /// Creates a client that has not started.
     ///

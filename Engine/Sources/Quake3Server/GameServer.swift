@@ -100,13 +100,19 @@ public struct GameServer: ~Copyable {
     /// - Returns: The text.
     public func takeOutput() -> String { bridge.takeOutput() }
 
-    /// Runs the game module once, and moves the server's time on by `duration`.
+    /// Runs the game module once, then the bots' frame when asked, and moves the server's time on by `duration`.
     ///
-    /// - Parameter duration: The milliseconds since the last frame.
+    /// Spawning a level runs the bots after each of its settling frames (`SV_SpawnServer`); a `map_restart`
+    /// doesn't (`SV_MapRestart_f`).
+    ///
+    /// - Parameters:
+    ///   - duration: The milliseconds since the last frame.
+    ///   - isRunningBots: Whether the bots' frame follows at the same time (`SV_BotFrame`).
     /// - Throws: `EngineError` when the module fails.
-    mutating func runGameFrame(lasting duration: Int32) throws(EngineError) {
+    mutating func runGameFrame(lasting duration: Int32, isRunningBots: Bool = false) throws(EngineError) {
         let now = time
         try withGame { game throws(EngineError) in try game.runFrame(levelTime: now) }
+        if isRunningBots { try runBotFrame(time: now) }
         time &+= duration
     }
 

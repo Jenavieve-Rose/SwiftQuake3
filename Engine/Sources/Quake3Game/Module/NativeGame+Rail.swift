@@ -20,6 +20,9 @@ extension NativeGame {
     /// - Throws: `EngineError` when a trace fails or there is no free entity for the trail.
     mutating func fireRail(_ number: Int, aim: WeaponAim) throws(EngineError) {
         let end = aim.muzzle + aim.forward * 8192
+        // `G_Damage` normalises the shared `forward` in place, so each hit after the first is pushed along the
+        // vector the one before left behind.
+        var forward = aim.forward
         var unlinked: [Int] = []
         var hits: Int32 = 0
         var trace: GameTrace
@@ -29,9 +32,10 @@ extension NativeGame {
             let hit = Int(trace.entityNumber)
             if entities[hit].takesDamage {
                 if isAccuracyHit(on: hit, by: number) { hits += 1 }
-                try damage(
-                    hit, inflictor: number, attacker: number, direction: aim.forward,
-                    point: trace.result.endPosition, amount: aim.scaled(100), method: .railgun)
+                forward =
+                    try damage(
+                        hit, inflictor: number, attacker: number, direction: forward,
+                        point: trace.result.endPosition, amount: aim.scaled(100), method: .railgun) ?? forward
             }
             if trace.result.contents.contains(.solid) { break }
             try services.unlink(handle(of: hit), in: &self)

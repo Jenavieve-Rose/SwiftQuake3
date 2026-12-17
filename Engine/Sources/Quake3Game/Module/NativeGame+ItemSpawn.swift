@@ -77,7 +77,7 @@ extension NativeGame {
             let respawn = 45 + random.signedFraction() * 15
             entities[number].state.entityFlags |= EntityFlags.hidden.rawValue
             entities[number].shared.contents = 0
-            entities[number].nextThink = level.time &+ Int32(truncating: respawn * 1000)
+            entities[number].nextThink = Int32(truncating: Float(level.time) + respawn * 1000)
             entities[number].think = .respawnItem
             return
         }

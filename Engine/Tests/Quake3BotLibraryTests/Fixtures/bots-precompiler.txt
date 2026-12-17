@@ -1,0 +1,805 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/scripts/macros.c	=#define A 1\x0a#define B(x, y) x + y * A\x0a#define STR(x) #x\x0a#define CAT(a, b) a ## b\x0a#define EMPTY\x0a#define SELF SELF + 1\x0a#define NOARGS() none\x0a#define SPACED (x) x\x0aA B(2, 3) STR(hello world) STR("q") STR(  a   b  ) CAT(foo, bar) CAT(x, 3) CAT("a", "b") EMPTY end\x0aB((1, 2), 3) B([a, b], {c}) NOARGS() SPACED(4)\x0aSTR(B(1,2)) B(STR(z), A)\x0a#define A 2\x0aA\x0a#undef A\x0aA\x0a#undef A\x0a#undef NOTHING\x0a#define LIST a, b\x0aB(LIST, c)\x0a
+> loose	data/baseq3/scripts/merge1.c	=#define CAT(a, b) a ## b\x0aCAT(1, 2)\x0a
+> loose	data/baseq3/scripts/merge2.c	=#define CAT(a, b) a ## b\x0aCAT(1, x)\x0a
+> loose	data/baseq3/scripts/merge3.c	=#define CAT(a, b) a ## b\x0aCAT(a b, c d)\x0aCAT(, x)\x0aCAT(x, "s")\x0aCAT(+, =)\x0a
+> loose	data/baseq3/scripts/macros2.c	=#define F(x) x\x0aF(1 F(2))\x0aF\x0a(3)\x0a#define G(a,b) a b\x0aG(1)\x0a
+> loose	data/baseq3/scripts/macros3.c	=#define H(a) a\x0aH(1, 2)\x0aafter\x0a
+> loose	data/baseq3/scripts/macros4.c	=#define K(a) a\x0aK(1\x0a
+> loose	data/baseq3/scripts/macros5.c	=#define K(a) a\x0aK x\x0a
+> loose	data/baseq3/scripts/defbad1.c	=#define\x0a
+> loose	data/baseq3/scripts/defbad2.c	=#define 3 x\x0a
+> loose	data/baseq3/scripts/defbad3.c	=#define M(a, a) a\x0a
+> loose	data/baseq3/scripts/defbad4.c	=#define M(a b) a\x0a
+> loose	data/baseq3/scripts/defbad5.c	=#define M(1) a\x0a
+> loose	data/baseq3/scripts/defbad6.c	=#define M(a, b\x0a
+> loose	data/baseq3/scripts/defbad7.c	=#define M ## a\x0a
+> loose	data/baseq3/scripts/defbad8.c	=#define M a ##\x0a
+> loose	data/baseq3/scripts/defbad9.c	=#define M(x) #y\x0aM(1)\x0a
+> loose	data/baseq3/scripts/defbad10.c	=#define M(x, y) x ## y\x0aM(", ")\x0aM(a.b, c)\x0a
+> loose	data/baseq3/scripts/defbad11.c	=#define __LINE__ 3\x0a
+> loose	data/baseq3/scripts/defbad12.c	=#undef\x0a
+> loose	data/baseq3/scripts/defbad13.c	=#undef 3\x0a
+> loose	data/baseq3/scripts/defbad14.c	=#undef __FILE__\x0a
+> loose	data/baseq3/scripts/conditions.c	=#define A 1\x0a#ifdef A\x0ayes1\x0a#else\x0ano1\x0a#endif\x0a#ifndef A\x0ano2\x0a#else\x0ayes2\x0a#endif\x0a#if 1 + 2 * 3 == 7 && !0\x0ayes3\x0a#elif 1\x0ano3\x0a#endif\x0a#if 0\x0ano4\x0a#elif 2 - 2\x0ano4b\x0a#elif A\x0ayes4\x0a#else\x0ano4c\x0a#endif\x0a#if defined(A) && defined A && !defined(Z) && !defined Z\x0ayes5\x0a#endif\x0a#if 0\x0a"leak" "x"\x0a#if 1\x0ainner\x0a#endif\x0a#ifdef A\x0a#endif\x0a#else\x0ayes6\x0a#endif\x0a"after" "leak"\x0a#if 5 > 3 ? 10 : 20\x0ayes7\x0a#endif\x0a#if 0 ? 1 : 0\x0ano8\x0a#endif\x0a#if (1 << 4) == 16 && (256 >> 2) == 64 && (7 & 3) == 3 && (4 | 1) == 5 && (6 ^ 3) == 5\x0ayes9\x0a#endif\x0a#if ~0 == -1 && 0 - 3 == -3 && 10 / 3 == 3 && 10 % 3 == 1 && (1 || 0) && !(1 && 0)\x0ayes10\x0a#endif\x0a#if 2 >= 2 && 2 <= 2 && 3 > 2 && 2 < 3 && 1 != 2\x0ayes11\x0a#endif\x0a#if 0x10 == 16 && 010 == 8 && 0b11 == 3\x0ayes12\x0a#endif\x0a#if 1.5 > 1\x0ayes13\x0a#endif\x0a#if 1 ? 2 : 3 == 2\x0ayes15\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond0.c	=#if\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond1.c	=#if 1 +\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond2.c	=#if (1\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond3.c	=#if 1)\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond4.c	=#if 1 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond5.c	=#if 1 / 0\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond6.c	=#if 1 % 0\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond7.c	=#if "s"\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond8.c	=#if 1 = 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond9.c	=#if defined(A) B\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond10.c	=#if defined(3)\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond11.c	=#if defined(A\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond12.c	=#if 1 ? 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond13.c	=#if 1 : 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond14.c	=#if 1.5 << 1\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond15.c	=#if 1 ++ 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond16.c	=#if 1 -- 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond17.c	=#if * 2\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond18.c	=#if ()\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond19.c	=#endif\x0a
+> loose	data/baseq3/scripts/cond20.c	=#else\x0a
+> loose	data/baseq3/scripts/cond21.c	=#elif 1\x0a
+> loose	data/baseq3/scripts/cond22.c	=#if 1\x0a#else\x0a#else\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond23.c	=#if 1\x0a#else\x0a#elif 1\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond24.c	=#if 1\x0aopen\x0a
+> loose	data/baseq3/scripts/cond25.c	=#ifdef\x0a
+> loose	data/baseq3/scripts/cond26.c	=#ifdef 3\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond27.c	=#unknown\x0a
+> loose	data/baseq3/scripts/cond28.c	=#3\x0a
+> loose	data/baseq3/scripts/cond29.c	=#\x0a
+> loose	data/baseq3/scripts/cond30.c	=a $unknown b\x0a
+> loose	data/baseq3/scripts/cond31.c	=a $ 3\x0a
+> loose	data/baseq3/scripts/cond32.c	=#line\x0ax\x0a#pragma anything at all\x0ay\x0a
+> loose	data/baseq3/scripts/cond33.c	=#error stop here\x0az\x0a
+> loose	data/baseq3/scripts/cond34.c	=#if 0\x0a#error not here\x0a#unknown\x0a#endif\x0az\x0a
+> loose	data/baseq3/scripts/cond35.c	=#if 1 > 2 > 0\x0ayes\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond36.c	=#if -1 ? -2 : -3\x0ayes\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond37.c	=#if 0x7fffffff + 1 < 0\x0ayes\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond38.c	=#if 3 ? 0 ? 1 : 2 : 4\x0ayes\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond39.c	=#if !\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond40.c	=#if -\x0a#endif\x0a
+> loose	data/baseq3/scripts/cond41.c	=#if 1 2 3 4\x0a#endif\x0a
+> loose	data/baseq3/scripts/eval.c	=#eval 1 + 2 * 3\x0a#eval -4 / 2\x0a#eval 0\x0a#eval 1.9\x0a#evalfloat 1.5 * 3\x0a#evalfloat 0 - 2.25\x0a#evalfloat 10 / 4\x0a#evalfloat 3\x0a#evalfloat 1 / 3\x0a#evalfloat -0.001\x0a$evalint(7 % 3) $evalint(-6) $evalfloat(1 / 4) $evalfloat(-2.5) $evalint((1+2)*3) $evalfloat(2)\x0a$evalint(1.5 + 1.25) $evalfloat(1.5 + 1.25)\x0a#define N 4\x0a#eval N * N\x0a$evalint(N + 1)\x0a$evalint(defined(N)) $evalint(defined N)\x0a
+> loose	data/baseq3/scripts/evalbad1.c	=#eval\x0a
+> loose	data/baseq3/scripts/evalbad2.c	=#eval 1 / 0\x0a
+> loose	data/baseq3/scripts/evalbad3.c	=$evalint 3\x0a
+> loose	data/baseq3/scripts/evalbad4.c	=$evalint(1\x0a
+> loose	data/baseq3/scripts/evalbad5.c	=$evalfloat(1 2)\x0a
+> loose	data/baseq3/scripts/evalbad6.c	=$evalint()\x0a
+> loose	data/baseq3/scripts/inc.h	=#define INC included\x0afrom_header\x0a
+> loose	data/baseq3/scripts/nested.h	=#include "scripts/inc.h"\x0anested\x0a
+> loose	data/baseq3/scripts/self.h	=#include "scripts/self.h"\x0a
+> loose	data/baseq3/scripts/include.c	=#include "scripts/inc.h"\x0aINC\x0a#include <scripts/nested.h>\x0aINC\x0a#include "scripts/missing.h"\x0a
+> loose	data/baseq3/scripts/include2.c	=#include <scripts/inc.h\x0a
+> loose	data/baseq3/scripts/include3.c	=#include scripts\x0a
+> loose	data/baseq3/scripts/include4.c	=#include\x0a
+> loose	data/baseq3/scripts/include5.c	=#include "scripts/self.h"\x0a
+> loose	data/baseq3/scripts/include6.c	=#if 1\x0a#include "scripts/inc.h"\x0a#endif\x0aINC\x0a
+> loose	data/baseq3/scripts/include7.c	=#if 1\x0a#include "scripts/open.h"\x0a#endif\x0aafter\x0a
+> loose	data/baseq3/scripts/open.h	=#if 1\x0ainside\x0a
+> loose	data/baseq3/scripts/builtins.c	=__LINE__ __FILE__\x0a\x0a__LINE__ __DATE__ __TIME__\x0a#define __DATE__ x\x0a
+> loose	data/baseq3/scripts/nobuiltins.c	=__LINE__ __FILE__ __DATE__\x0a
+> loose	data/baseq3/scripts/strings.c	="a" "b"\x0a"c" x "d"\x0a#define S "e"\x0aS "f" S\x0a"g" "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"\x0a
+> loose	data/baseq3/scripts/strings2.c	="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"\x0a
+> loose	data/baseq3/scripts/numbers.c	=1 0x10 1.5 017 0b11 10u 3l -4 - 4 4294967295 1e5\x0a
+> loose	data/baseq3/scripts/directives.c	=a ## b\x0a#define M(x) x\x0aM(##)\x0a
+> loose	data/baseq3/scripts/dollar.c	=a $ b $evalint(1)$evalint(2)\x0a
+> loose	data/baseq3/scripts/punct.c	=a::b ... -> >>= .* \\\\ ;\x0a
+> loose	data/baseq3/scripts/punct2.c	=x $\x0a
+> loose	data/baseq3/scripts/lines.c	=a\x0a\x0a#define X \\\x0a  1 \\\x0a  2\x0aX b\x0a  c\x0a
+> loose	data/baseq3/scripts/lines2.c	=#define F(a) a\x0aF(\x0a1\x0a)\x0aafter\x0a
+> loose	data/baseq3/scripts/empty.c	=
+> loose	data/baseq3/scripts/comments.c	=/* a */ x // b\x0a#if 0 /* c\x0a*/\x0ay\x0a#endif\x0az\x0a
+> loose	data/baseq3/scripts/steps.c	=#define V 12\x0a{ name "v" V 1.5 }\x0a
+> loose	data/baseq3/scripts/steps2.c	=#define W b\x0aa W c d ; e\x0a
+> loose	data/baseq3/scripts/steps3.c	=a b "c" d e 1.5 1 0x10 017 0b1 7 9 2L 3U +\x0a
+> loose	data/baseq3/scripts/steps4.c	="s" 1 'c' x n\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> botclock	1000000000
+> pcsource	scripts/macros.c	200
+source	1
+print	^1Error: file scripts/macros.c, line 6: recursive define (removed recursion)\x0a
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	3	4104	2	4000000000000000	9	0	0	2
+token	1	5	29	0	0000000000000000	2	0	0	+
+token	1	3	4104	3	4008000000000000	9	0	1	3
+token	1	5	26	0	0000000000000000	2	0	0	*
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	1	0	0	0000000000000000	0	0	0	"helloworld"q"ab"
+token	1	4	3	0	0000000000000000	9	0	0	foobar
+token	1	4	1	0	0000000000000000	9	0	0	x3
+token	1	1	3	0	0000000000000000	9	0	0	"ab"
+token	1	4	3	0	0000000000000000	9	0	1	end
+print	^3Warning: file scripts/macros.c, line 10: too few define parms\x0a
+token	1	3	4104	1	3ff0000000000000	10	0	0	1
+token	1	5	40	0	0000000000000000	10	0	0	,
+token	1	3	4104	2	4000000000000000	10	0	1	2
+token	1	5	29	0	0000000000000000	2	0	0	+
+token	1	5	26	0	0000000000000000	2	0	0	*
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	5	40	0	0000000000000000	10	0	0	,
+token	1	3	4104	3	4008000000000000	10	0	1	3
+token	1	5	45	0	0000000000000000	10	0	0	)
+print	^3Warning: file scripts/macros.c, line 10: define B has too many parms\x0a
+token	0	4	1	0	0000000000000000	10	0	1	B
+at	scripts/macros.c	10
+> pcsource	scripts/merge1.c	200
+source	1
+print	^1Error: file scripts/merge1.c, line 2: can't merge 1 with 2\x0a
+token	0	4	3	0	0000000000000000	2	1	1	CAT
+at	scripts/merge1.c	2
+> pcsource	scripts/merge2.c	200
+source	1
+print	^1Error: file scripts/merge2.c, line 2: can't merge 1 with x\x0a
+token	0	4	3	0	0000000000000000	2	1	1	CAT
+at	scripts/merge2.c	2
+> pcsource	scripts/merge3.c	200
+source	1
+token	1	4	1	0	0000000000000000	2	0	0	a
+token	1	4	1	0	0000000000000000	2	0	1	bc
+token	1	4	1	0	0000000000000000	2	0	1	d
+print	^3Warning: file scripts/merge3.c, line 3: too many comma's\x0a^1Error: file scripts/merge3.c, line 3: unknown precompiler directive x\x0a
+token	0	5	4	0	0000000000000000	1	0	0	##
+at	scripts/merge3.c	3
+> pcsource	scripts/macros2.c	200
+source	1
+token	1	3	4104	1	3ff0000000000000	2	0	0	1
+print	^1Error: file scripts/macros2.c, line 2: define F missing parms\x0a
+token	0	4	1	0	0000000000000000	2	0	1	F
+at	scripts/macros2.c	2
+> pcsource	scripts/macros3.c	200
+source	1
+print	^3Warning: file scripts/macros3.c, line 2: define H has too many parms\x0a
+token	0	4	1	0	0000000000000000	2	1	1	H
+at	scripts/macros3.c	2
+> pcsource	scripts/macros4.c	200
+source	1
+print	^1Error: file scripts/macros4.c, line 2: define K incomplete\x0a
+token	0	4	1	0	0000000000000000	2	1	1	K
+at	scripts/macros4.c	2
+> pcsource	scripts/macros5.c	200
+source	1
+print	^1Error: file scripts/macros5.c, line 2: define K missing parms\x0a
+token	0	4	1	0	0000000000000000	2	1	1	K
+at	scripts/macros5.c	2
+> pcsource	scripts/defbad1.c	200
+source	1
+print	^1Error: file scripts/defbad1.c, line 1: #define without name\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad1.c	1
+> pcsource	scripts/defbad2.c	200
+source	1
+print	^1Error: file scripts/defbad2.c, line 1: expected name after #define, found 3\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad2.c	1
+> pcsource	scripts/defbad3.c	200
+source	1
+print	^1Error: file scripts/defbad3.c, line 1: two the same define parameters\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad3.c	1
+> pcsource	scripts/defbad4.c	200
+source	1
+print	^1Error: file scripts/defbad4.c, line 1: define not terminated\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad4.c	1
+> pcsource	scripts/defbad5.c	200
+source	1
+print	^1Error: file scripts/defbad5.c, line 1: invalid define parameter\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad5.c	1
+> pcsource	scripts/defbad6.c	200
+source	1
+print	^1Error: file scripts/defbad6.c, line 1: define parameters not terminated\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad6.c	1
+> pcsource	scripts/defbad7.c	200
+source	1
+print	^1Error: file scripts/defbad7.c, line 1: define with misplaced ##\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad7.c	1
+> pcsource	scripts/defbad8.c	200
+source	1
+print	^1Error: file scripts/defbad8.c, line 1: define with misplaced ##\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad8.c	1
+> pcsource	scripts/defbad9.c	200
+source	1
+print	^3Warning: file scripts/defbad9.c, line 2: stringizing operator without define parameter\x0a
+token	1	4	1	0	0000000000000000	1	0	0	y
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/defbad9.c	2
+> pcsource	scripts/defbad10.c	200
+source	1
+print	^3Warning: file scripts/defbad10.c, line 2: too few define parms\x0a^1Error: file scripts/defbad10.c, line 3: found # at end of line\x0a
+token	1	1	4	0	0000000000000000	2	0	0	", "
+token	1	4	1	0	0000000000000000	3	0	0	a
+token	1	5	39	0	0000000000000000	3	0	0	.
+token	1	4	1	0	0000000000000000	3	0	0	bc
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/defbad10.c	3
+> pcsource	scripts/defbad11.c	200
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/defbad11.c	1
+> pcsource	scripts/defbad12.c	200
+source	1
+print	^1Error: file scripts/defbad12.c, line 1: undef without name\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad12.c	1
+> pcsource	scripts/defbad13.c	200
+source	1
+print	^1Error: file scripts/defbad13.c, line 1: expected name, found 3\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/defbad13.c	1
+> pcsource	scripts/defbad14.c	200
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/defbad14.c	1
+> pcsource	scripts/conditions.c	200
+source	1
+token	1	4	4	0	0000000000000000	3	1	1	yes1
+token	1	4	4	0	0000000000000000	10	1	1	yes2
+token	1	4	4	0	0000000000000000	13	1	1	yes3
+token	1	4	3	0	0000000000000000	15	1	1	no3
+token	1	4	4	0	0000000000000000	22	1	1	yes4
+token	1	4	4	0	0000000000000000	27	1	1	yes5
+token	1	1	7	0	0000000000000000	30	1	1	"leakx"
+token	1	4	4	0	0000000000000000	37	1	1	yes6
+token	1	1	11	0	0000000000000000	39	1	1	"afterleak"
+token	1	4	4	0	0000000000000000	41	1	1	yes7
+token	1	4	4	0	0000000000000000	47	1	1	yes9
+token	1	4	5	0	0000000000000000	50	1	1	yes10
+token	1	4	5	0	0000000000000000	53	1	1	yes11
+token	1	4	5	0	0000000000000000	56	1	1	yes12
+token	1	4	5	0	0000000000000000	62	1	1	yes15
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/conditions.c	63
+> pcsource	scripts/cond0.c	200
+source	1
+print	^1Error: file scripts/cond0.c, line 2: no value after #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond0.c	2
+> pcsource	scripts/cond1.c	200
+source	1
+print	^1Error: file scripts/cond1.c, line 2: trailing operator in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond1.c	2
+> pcsource	scripts/cond2.c	200
+source	1
+print	^1Error: file scripts/cond2.c, line 2: too many ( in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond2.c	2
+> pcsource	scripts/cond3.c	200
+source	1
+print	^1Error: file scripts/cond3.c, line 2: too many ) in #if/#elsif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond3.c	2
+> pcsource	scripts/cond4.c	200
+source	1
+print	^1Error: file scripts/cond4.c, line 2: syntax error in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond4.c	2
+> pcsource	scripts/cond5.c	200
+source	1
+print	^1Error: file scripts/cond5.c, line 2: divide by zero in #if/#elif\x0a\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond5.c	2
+> pcsource	scripts/cond6.c	200
+source	1
+print	^1Error: file scripts/cond6.c, line 2: divide by zero in #if/#elif\x0a\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond6.c	2
+> pcsource	scripts/cond7.c	200
+source	1
+print	^1Error: file scripts/cond7.c, line 1: can't evaluate "s"\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond7.c	1
+> pcsource	scripts/cond8.c	200
+source	1
+print	^1Error: file scripts/cond8.c, line 2: invalid operator = in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond8.c	2
+> pcsource	scripts/cond9.c	200
+source	1
+print	^1Error: file scripts/cond9.c, line 1: can't evaluate B, not defined\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond9.c	1
+> pcsource	scripts/cond10.c	200
+source	1
+print	^1Error: file scripts/cond10.c, line 2: defined without name in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond10.c	2
+> pcsource	scripts/cond11.c	200
+source	1
+print	^1Error: file scripts/cond11.c, line 2: defined without ) in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond11.c	2
+> pcsource	scripts/cond12.c	200
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond12.c	2
+> pcsource	scripts/cond13.c	200
+source	1
+print	^1Error: file scripts/cond13.c, line 2: : without ? in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond13.c	2
+> pcsource	scripts/cond14.c	200
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond14.c	2
+> pcsource	scripts/cond15.c	200
+source	1
+print	^1Error: file scripts/cond15.c, line 2: ++ or -- used in #if/#elif\x0a
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond15.c	2
+> pcsource	scripts/cond16.c	200
+source	1
+print	^1Error: file scripts/cond16.c, line 2: ++ or -- used in #if/#elif\x0a
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond16.c	2
+> pcsource	scripts/cond17.c	200
+source	1
+print	^1Error: file scripts/cond17.c, line 2: operator * after operator in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond17.c	2
+> pcsource	scripts/cond18.c	200
+source	1
+print	^1Error: file scripts/cond18.c, line 2: trailing operator in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond18.c	2
+> pcsource	scripts/cond19.c	200
+source	1
+print	^1Error: file scripts/cond19.c, line 1: misplaced #endif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond19.c	1
+> pcsource	scripts/cond20.c	200
+source	1
+print	^1Error: file scripts/cond20.c, line 1: misplaced #else\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond20.c	1
+> pcsource	scripts/cond21.c	200
+source	1
+print	^1Error: file scripts/cond21.c, line 1: misplaced #elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond21.c	1
+> pcsource	scripts/cond22.c	200
+source	1
+print	^1Error: file scripts/cond22.c, line 3: #else after #else\x0a
+token	0	5	51	0	0000000000000000	3	1	1	#
+at	scripts/cond22.c	3
+> pcsource	scripts/cond23.c	200
+source	1
+print	^1Error: file scripts/cond23.c, line 3: misplaced #elif\x0a
+token	0	5	51	0	0000000000000000	3	1	1	#
+at	scripts/cond23.c	3
+> pcsource	scripts/cond24.c	200
+source	1
+token	1	4	4	0	0000000000000000	2	1	1	open
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond24.c	2
+> pcsource	scripts/cond25.c	200
+source	1
+print	^1Error: file scripts/cond25.c, line 1: #ifdef without name\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond25.c	1
+> pcsource	scripts/cond26.c	200
+source	1
+print	^1Error: file scripts/cond26.c, line 1: expected name after #ifdef, found 3\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond26.c	1
+> pcsource	scripts/cond27.c	200
+source	1
+print	^1Error: file scripts/cond27.c, line 1: unknown precompiler directive unknown\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond27.c	1
+> pcsource	scripts/cond28.c	200
+source	1
+print	^1Error: file scripts/cond28.c, line 1: unknown precompiler directive 3\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond28.c	1
+> pcsource	scripts/cond29.c	200
+source	1
+print	^1Error: file scripts/cond29.c, line 1: found # without name\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond29.c	1
+> pcsource	scripts/cond30.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+print	^1Error: file scripts/cond30.c, line 1: unknown precompiler directive unknown\x0a
+token	0	5	52	0	0000000000000000	1	0	1	$
+at	scripts/cond30.c	1
+> pcsource	scripts/cond31.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+print	^1Error: file scripts/cond31.c, line 1: unknown precompiler directive 3\x0a
+token	0	5	52	0	0000000000000000	1	0	1	$
+at	scripts/cond31.c	1
+> pcsource	scripts/cond32.c	200
+source	1
+print	^1Error: file scripts/cond32.c, line 1: #line directive not supported\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond32.c	1
+> pcsource	scripts/cond33.c	200
+source	1
+print	^1Error: file scripts/cond33.c, line 1: #error directive: stop\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond33.c	1
+> pcsource	scripts/cond34.c	200
+source	1
+print	^1Error: file scripts/cond34.c, line 2: #error directive: not\x0a
+token	0	5	51	0	0000000000000000	2	1	1	#
+at	scripts/cond34.c	2
+> pcsource	scripts/cond35.c	200
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond35.c	3
+> pcsource	scripts/cond36.c	200
+source	1
+token	1	4	3	0	0000000000000000	2	1	1	yes
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond36.c	3
+> pcsource	scripts/cond37.c	200
+source	1
+token	1	4	3	0	0000000000000000	2	1	1	yes
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/cond37.c	3
+> pcsource	scripts/cond38.c	200
+source	1
+print	^1Error: file scripts/cond38.c, line 2: ? after ? in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond38.c	2
+> pcsource	scripts/cond39.c	200
+source	1
+print	^1Error: file scripts/cond39.c, line 2: trailing operator in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond39.c	2
+> pcsource	scripts/cond40.c	200
+source	1
+print	^1Error: file scripts/cond40.c, line 2: trailing operator in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond40.c	2
+> pcsource	scripts/cond41.c	200
+source	1
+print	^1Error: file scripts/cond41.c, line 2: syntax error in #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/cond41.c	2
+> pcsource	scripts/eval.c	200
+source	1
+token	1	3	12296	0	0000000000000000	2	0	0	7
+token	1	5	30	0	0000000000000000	3	0	0	-
+token	1	3	12296	0	0000000000000000	3	0	0	2
+token	1	3	12296	0	0000000000000000	4	0	0	0
+token	1	3	12296	0	0000000000000000	5	0	0	1
+token	1	3	10248	0	0000000000000000	6	0	0	4.50
+token	1	5	30	0	0000000000000000	7	0	0	-
+token	1	3	10248	0	0000000000000000	7	0	0	2.25
+token	1	3	10248	0	0000000000000000	8	0	0	2.50
+token	1	3	10248	0	0000000000000000	9	0	0	3.00
+token	1	3	10248	0	0000000000000000	10	0	0	0.33
+token	1	5	30	0	0000000000000000	11	0	0	-
+token	1	3	10248	0	0000000000000000	11	0	0	0.00
+token	1	3	12296	1	3ff0000000000000	11	0	0	1
+token	1	5	30	0	0000000000000000	11	0	0	-
+token	1	3	12296	4294967290	c018000000000000	11	0	0	6
+token	1	3	10248	0	3fd0000000000000	11	0	0	0.25
+token	1	5	30	0	0000000000000000	11	0	0	-
+token	1	3	10248	4294967294	c004000000000000	11	0	0	2.50
+token	1	3	12296	9	4022000000000000	11	0	0	9
+token	1	3	10248	2	4000000000000000	11	0	0	2.00
+token	1	3	12296	2	4000000000000000	12	0	0	2
+token	1	3	10248	2	4006000000000000	12	0	0	2.75
+token	1	3	12296	0	0000000000000000	15	0	0	16
+token	1	3	12296	5	4014000000000000	15	0	0	5
+token	1	3	12296	1	3ff0000000000000	16	0	0	1
+token	1	3	12296	1	3ff0000000000000	16	0	0	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/eval.c	16
+> pcsource	scripts/evalbad1.c	200
+source	1
+print	^1Error: file scripts/evalbad1.c, line 1: no value after #if/#elif\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/evalbad1.c	1
+> pcsource	scripts/evalbad2.c	200
+source	1
+print	^1Error: file scripts/evalbad2.c, line 1: divide by zero in #if/#elif\x0a\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/evalbad2.c	1
+> pcsource	scripts/evalbad3.c	200
+source	1
+print	^1Error: file scripts/evalbad3.c, line 1: nothing to evaluate\x0a
+token	0	5	52	0	0000000000000000	1	0	0	$
+at	scripts/evalbad3.c	1
+> pcsource	scripts/evalbad4.c	200
+source	1
+token	1	3	12296	1	3ff0000000000000	1	0	0	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/evalbad4.c	1
+> pcsource	scripts/evalbad5.c	200
+source	1
+print	^1Error: file scripts/evalbad5.c, line 1: syntax error in #if/#elif\x0a
+token	0	5	52	0	0000000000000000	1	0	0	$
+at	scripts/evalbad5.c	1
+> pcsource	scripts/evalbad6.c	200
+source	1
+print	^1Error: file scripts/evalbad6.c, line 1: trailing operator in #if/#elif\x0a
+token	0	5	52	0	0000000000000000	1	0	0	$
+at	scripts/evalbad6.c	1
+> pcsource	scripts/include.c	200
+source	1
+token	1	4	11	0	0000000000000000	2	1	1	from_header
+token	1	4	8	0	0000000000000000	1	0	0	included
+print	^3Warning: file scripts/inc.h, line 1: redefinition of INC\x0a
+token	1	4	11	0	0000000000000000	2	1	1	from_header
+token	1	4	6	0	0000000000000000	2	1	1	nested
+token	1	4	8	0	0000000000000000	1	0	0	included
+print	^1Error: file scripts/include.c, line 5: file scripts/missing.h not found\x0a
+token	0	5	51	0	0000000000000000	5	1	1	#
+at	scripts/include.c	5
+> pcsource	scripts/include2.c	200
+source	1
+print	^3Warning: file scripts/include2.c, line 1: #include missing trailing >\x0a
+token	1	4	11	0	0000000000000000	2	1	1	from_header
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/include2.c	1
+> pcsource	scripts/include3.c	200
+source	1
+print	^1Error: file scripts/include3.c, line 1: #include without file name\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/include3.c	1
+> pcsource	scripts/include4.c	200
+source	1
+print	^1Error: file scripts/include4.c, line 1: #include without file name\x0a
+token	0	5	51	0	0000000000000000	1	0	0	#
+at	scripts/include4.c	1
+> pcsource	scripts/include5.c	200
+source	1
+print	^1Error: file scripts/self.h, line 1: scripts/self.h recursively included\x0a
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/include5.c	1
+> pcsource	scripts/include6.c	200
+source	1
+token	1	4	11	0	0000000000000000	2	1	1	from_header
+token	1	4	8	0	0000000000000000	1	0	0	included
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/include6.c	4
+> pcsource	scripts/include7.c	200
+source	1
+token	1	4	6	0	0000000000000000	2	1	1	inside
+print	^1Error: file scripts/include7.c, line 3: misplaced #endif\x0a
+token	0	5	51	0	0000000000000000	3	1	1	#
+at	scripts/include7.c	3
+> pcsource	scripts/builtins.c	200	builtins
+source	1
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	4	18	0	0000000000000000	1	0	1	scripts/builtins.c
+token	1	3	4104	2	4000000000000000	2	1	1	2
+token	1	4	13	0	0000000000000000	2	0	1	"Sep  9 2001"
+token	1	4	10	0	0000000000000000	2	0	1	"01:46:40"
+print	^1Error: file scripts/builtins.c, line 3: can't redefine __DATE__\x0a
+token	0	5	51	0	0000000000000000	3	1	1	#
+at	scripts/builtins.c	3
+> pcsource	scripts/nobuiltins.c	200
+source	1
+token	1	4	8	0	0000000000000000	1	0	0	__LINE__
+token	1	4	8	0	0000000000000000	1	0	1	__FILE__
+token	1	4	8	0	0000000000000000	1	0	1	__DATE__
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/nobuiltins.c	1
+> pcsource	scripts/strings.c	200
+source	1
+token	1	1	5	0	0000000000000000	1	0	0	"abc"
+token	1	4	1	0	0000000000000000	2	0	1	x
+print	^1Error: file scripts/strings.c, line 5: string longer than MAX_TOKEN = 1024\x0a
+token	1	1	3	0	0000000000000000	2	0	1	"defe"
+token	1	4	10	0	0000000000000000	5	0	0	hhhhhhhhhh
+print	^1Error: file scripts/strings.c, line 5: missing trailing quote\x0a
+token	0	1	0	0	0000000000000000	5	0	0	"
+at	scripts/strings.c	5
+> pcsource	scripts/strings2.c	200
+source	1
+print	^1Error: file scripts/strings2.c, line 1: string longer than MAX_TOKEN = 1024\x0a
+token	0	1	0	0	0000000000000000	1	0	0	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+at	scripts/strings2.c	1
+> pcsource	scripts/numbers.c	200
+source	1
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	3	4352	16	4030000000000000	1	0	1	0x10
+token	1	3	2056	1	3ff8000000000000	1	0	1	1.5
+token	1	3	4608	15	402e000000000000	1	0	1	017
+token	1	3	5120	3	4008000000000000	1	0	1	0b11
+token	1	3	20488	10	4024000000000000	1	0	1	10
+token	1	3	12296	3	4008000000000000	1	0	1	3
+token	1	5	30	0	0000000000000000	1	0	1	-
+token	1	3	4104	4	4010000000000000	1	0	0	4
+token	1	5	30	0	0000000000000000	1	0	1	-
+token	1	3	4104	4	4010000000000000	1	0	1	4
+token	1	3	4104	4294967295	41efffffffe00000	1	0	1	4294967295
+token	1	3	4104	1	3ff0000000000000	1	0	1	1
+token	1	4	2	0	0000000000000000	1	0	0	e5
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/numbers.c	1
+> pcsource	scripts/directives.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+print	^1Error: file scripts/directives.c, line 1: unknown precompiler directive b\x0a
+token	0	5	4	0	0000000000000000	1	0	1	##
+at	scripts/directives.c	1
+> pcsource	scripts/dollar.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+print	^1Error: file scripts/dollar.c, line 1: unknown precompiler directive b\x0a
+token	0	5	52	0	0000000000000000	1	0	1	$
+at	scripts/dollar.c	1
+> pcsource	scripts/punct.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+token	1	5	24	0	0000000000000000	1	0	0	::
+token	1	4	1	0	0000000000000000	1	0	0	b
+token	1	5	3	0	0000000000000000	1	0	1	...
+token	1	5	23	0	0000000000000000	1	0	1	->
+token	1	5	1	0	0000000000000000	1	0	1	>>=
+token	1	5	25	0	0000000000000000	1	0	1	.*
+token	1	5	50	0	0000000000000000	1	0	1	\\
+token	1	5	50	0	0000000000000000	1	0	0	\\
+token	1	5	41	0	0000000000000000	1	0	1	;
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/punct.c	1
+> pcsource	scripts/punct2.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	x
+print	^1Error: file scripts/punct2.c, line 1: found $ without name\x0a
+token	0	5	52	0	0000000000000000	1	0	1	$
+at	scripts/punct2.c	1
+> pcsource	scripts/lines.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+token	1	3	4104	1	3ff0000000000000	3	0	0	1
+token	1	3	4104	2	4000000000000000	4	0	0	2
+token	1	4	1	0	0000000000000000	5	0	1	b
+token	1	4	1	0	0000000000000000	6	1	1	c
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/lines.c	6
+> pcsource	scripts/lines2.c	200
+source	1
+token	1	3	4104	1	3ff0000000000000	3	1	1	1
+token	1	4	5	0	0000000000000000	5	1	1	after
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/lines2.c	5
+> pcsource	scripts/empty.c	200
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/empty.c	1
+> pcsource	scripts/comments.c	200
+source	1
+token	1	4	1	0	0000000000000000	1	0	1	x
+token	1	4	1	0	0000000000000000	5	1	1	z
+token	0	0	0	0	0000000000000000	0	0	0	
+at	scripts/comments.c	5
+> pcsource	scripts/nothere.c	10
+source	0
+> pcmemory	memory text	50	#define M(a) a a\x0aM("q") 1.5 #x\x0a#if 1\x0ain\x0a
+source	1
+token	1	1	3	0	0000000000000000	2	0	0	"qq"
+token	1	3	2056	1	3ff8000000000000	2	0	1	1.5
+print	^1Error: file memory text, line 2: unknown precompiler directive x\x0a
+token	0	5	51	0	0000000000000000	2	0	1	#
+at	memory text	2
+> pcmemory	unterminated	50	"abc
+source	1
+print	^1Error: file unterminated, line 1: missing trailing quote\x0a
+token	0	1	0	0	0000000000000000	1	0	0	"abc
+at	unterminated	1
+> pcsteps	scripts/steps.c	expect={	type=4,0	type=1,0	type=3,4104	type=3,2048	expect=}	read	any
+source	1
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	4	0	0000000000000000	2	0	1	name
+op	1
+token	1	1	3	0	0000000000000000	2	0	1	"v"
+op	1
+token	1	3	4104	12	4028000000000000	1	0	0	12
+op	1
+token	1	3	2056	1	3ff8000000000000	2	0	1	1.5
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file scripts/steps.c, line 2: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pcsteps	scripts/steps2.c	check=x	check=a	checktype=3,0	checktype=4,0	read	unread	read	skip=;	read	skip=zz	expect=q	type=3,0	any
+source	1
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	1	0	0000000000000000	1	0	0	b
+op	1
+token	1	4	1	0	0000000000000000	2	0	1	c
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	1	0	0000000000000000	2	0	1	c
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	1	0	0000000000000000	2	0	1	e
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file scripts/steps2.c, line 2: couldn't find expected q\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file scripts/steps2.c, line 2: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file scripts/steps2.c, line 2: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pcsteps	scripts/steps3.c	type=1,0	type=2,0	type=3,0	type=4,0	type=5,44	expect=x	type=3,4104	type=3,4352	type=3,512	type=3,1024	type=3,2056	type=3,4104	type=3,8192	type=3,16384	type=5,30
+source	1
+print	^1Error: file scripts/steps3.c, line 1: expected a string, found a\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	0	a
+print	^1Error: file scripts/steps3.c, line 1: expected a literal, found b\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	1	b
+print	^1Error: file scripts/steps3.c, line 1: expected a number, found "c"\x0a
+op	0
+token	0	1	3	0	0000000000000000	1	0	1	"c"
+op	1
+token	1	4	1	0	0000000000000000	1	0	1	d
+print	^1Error: file scripts/steps3.c, line 1: expected a punctuation, found e\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	1	e
+print	^1Error: file scripts/steps3.c, line 1: expected x, found 1.5\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	3	4104	1	3ff0000000000000	1	0	1	1
+op	1
+token	1	3	4352	16	4030000000000000	1	0	1	0x10
+op	1
+token	1	3	4608	15	402e000000000000	1	0	1	017
+op	1
+token	1	3	5120	1	3ff0000000000000	1	0	1	0b1
+print	^1Error: file scripts/steps3.c, line 1: expected decimal float, found 7\x0a
+op	0
+token	0	3	4104	7	401c000000000000	1	0	1	7
+op	1
+token	1	3	4104	9	4022000000000000	1	0	1	9
+op	1
+token	1	3	12296	2	4000000000000000	1	0	1	2
+op	1
+token	1	3	20488	3	4008000000000000	1	0	1	3
+print	^1Error: file scripts/steps3.c, line 1: found +\x0a
+op	0
+token	0	5	29	0	0000000000000000	1	0	1	+
+> pcsteps	scripts/steps4.c	type=1,0	type=1,0	type=2,0	type=2,0	type=4,0	expect=q
+source	1
+op	1
+token	1	1	3	0	0000000000000000	1	0	0	"s"
+print	^1Error: file scripts/steps4.c, line 1: expected a string, found 1\x0a
+op	0
+token	0	3	4104	1	3ff0000000000000	1	0	1	1
+op	1
+token	1	2	3	0	0000000000000000	1	0	1	'c'
+print	^1Error: file scripts/steps4.c, line 1: expected a literal, found x\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	1	x
+op	1
+token	1	4	1	0	0000000000000000	1	0	1	n
+print	^1Error: file scripts/steps4.c, line 1: couldn't find expected q\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	

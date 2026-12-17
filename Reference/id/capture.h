@@ -37,6 +37,7 @@ int RunServerStep( int count, char **field );
 int RunMovementStep( int count, char **field );
 int RunLibraryStep( int count, char **field );
 int RunGameClientStep( int count, char **field );
+int RunBotStep( int count, char **field );
 
 /* Registers every cvar Com_Frame reads, with Com_Init's defaults. */
 void RegisterHostVariables( void );

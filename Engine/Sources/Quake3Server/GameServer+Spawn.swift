@@ -50,17 +50,20 @@ extension GameServer {
         try variables.set("sv_serverid", to: "\(serverID)")
         bridge.world = ServerWorld(map: map)
         bridge.levelEntityText = ScriptTokenizer(bytes: entityText)
+        bridge.bots.entityText = entityText
         bridge.state = .loading
 
         try startGame()
         if let handle = variables.handle(of: "g_gametype") { _ = variables.takeModification(of: handle) }
-        for _ in 0..<Self.settlingFrameCount { try runGameFrame(lasting: Self.settlingFrameTime) }
+        for _ in 0..<Self.settlingFrameCount {
+            try runGameFrame(lasting: Self.settlingFrameTime, isRunningBots: true)
+        }
         try createBaselines()
         let bridge = bridge
         try withGame { machine throws(EngineError) in
             try bridge.reconnectClients(killingBots: isKillingBots, in: &machine)
         }
-        try runGameFrame(lasting: Self.settlingFrameTime)
+        try runGameFrame(lasting: Self.settlingFrameTime, isRunningBots: true)
         try publishFiles()
         try publishInformation()
         bridge.state = .game
@@ -153,6 +156,7 @@ extension GameServer {
     private mutating func startGame() throws(EngineError) {
         try variables.register("bot_enable", defaultValue: "1", flags: .latched)
         printNotices()
+        bridge.bots.isEnabled = variables.integer("bot_enable") != 0
         let bridge = bridge
         if execution == .native {
             game = .native(NativeGame(services: bridge))

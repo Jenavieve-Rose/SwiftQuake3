@@ -70,12 +70,27 @@ public enum ServerVariables {
         ("sv_strictAuth", "1", .archive),
     ]
 
+    /// The bots' variables, made so that they are listed and can be set before the bot library starts
+    /// (`SV_BotInitCvars`, `sv_bot.c`).
+    private static let botVariables: [Definition] = [
+        ("bot_enable", "1", []), ("bot_developer", "0", .cheat), ("bot_debug", "0", .cheat),
+        ("bot_maxdebugpolys", "2", []), ("bot_groundonly", "1", []), ("bot_reachability", "0", []),
+        ("bot_visualizejumppads", "0", .cheat), ("bot_forceclustering", "0", []), ("bot_forcereachability", "0", []),
+        ("bot_forcewrite", "0", []), ("bot_aasoptimize", "0", []), ("bot_saveroutingcache", "0", []),
+        ("bot_thinktime", "100", .cheat), ("bot_reloadcharacters", "0", []), ("bot_testichat", "0", []),
+        ("bot_testrchat", "0", []), ("bot_testsolid", "0", .cheat), ("bot_testclusters", "0", .cheat),
+        ("bot_fastchat", "0", []), ("bot_nochat", "0", []), ("bot_pause", "0", .cheat), ("bot_report", "0", .cheat),
+        ("bot_grapple", "0", []), ("bot_rocketjump", "1", []), ("bot_challenge", "0", []),
+        ("bot_minplayers", "0", []), ("bot_interbreedchar", "", .cheat), ("bot_interbreedbots", "10", .cheat),
+        ("bot_interbreedcycle", "20", .cheat), ("bot_interbreedwrite", "", .cheat),
+    ]
+
     /// Creates the variables, in id's order, which is also that of the texts made from them.
     ///
     /// - Parameter variables: The console's variables.
     /// - Throws: `EngineError.fatal` when there is no room for another variable.
     public static func register(in variables: inout ConsoleVariables) throws(EngineError) {
-        for definition in publicVariables + sharedVariables + privateVariables {
+        for definition in publicVariables + sharedVariables + privateVariables + botVariables {
             try variables.register(definition.name, defaultValue: definition.value, flags: definition.flags)
         }
     }

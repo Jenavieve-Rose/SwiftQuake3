@@ -1,0 +1,4070 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/botfiles/syn.c	=#define CONTEXT_A 1\x0a#define CONTEXT_B 2\x0a#define CONTEXT_C 4\x0aCONTEXT_A\x0a{\x0a\x09[("Rocket Launcher", 1), ("rl", 0.5), ("rocket", 0)]\x0a\x09[("hello", 1), ("hi", 2), ("hey", 0.5)]\x0a\x09CONTEXT_B\x0a\x09{\x0a\x09\x09[("you", 1), ("u", 1), ("ya", 3)]\x0a\x09}\x0a}\x0aCONTEXT_C\x0a{\x0a\x09[("Big Gun", 1), ("bfg", 1), ("gun", 0)]\x0a\x09[("a b", 1), ("ab", 1)]\x0a}\x0a
+> loose	data/baseq3/botfiles/rnd.c	=#define FRIEND 0\x0aGREETING = {\x0a\x09"hello";\x0a\x09"hi there";\x0a\x09"greetings, ", 0, "!";\x0a}\x0aNAMES = {\x0a\x09"Alpha";\x0a\x09"Beta";\x0a\x09GREETING, " friend";\x0a\x09"~Gamma~";\x0a}\x0aWEAPON = {\x0a\x09"rail";\x0a}\x0aEMPTYISH = {\x0a\x09"", "";\x0a}\x0a
+> loose	data/baseq3/botfiles/match.c	=#define MSG_HELLO 1\x0a#define MSG_HELP 2\x0a#define MSG_KILL 3\x0a#define MTCONTEXT_A 1\x0a#define MTCONTEXT_B 2\x0aMTCONTEXT_A\x0a{\x0a\x090, " entered the game" = (MSG_HELLO, 0);\x0a\x09"(", 0, "): help ", 1, " near "|" at ", "the "|"", 2 = (MSG_HELP, 3);\x0a\x09"hello"|"hi"|"hey", " ", 0 = (MSG_HELLO, 1);\x0a\x09"exactly this" = (9, 9);\x0a}\x0aMTCONTEXT_B\x0a{\x0a\x09"kill ", 0 = (MSG_KILL, 0);\x0a\x090, " killed ", 1, " with ", 2 = (6, 7);\x0a\x090, " says: ", 1 = (8, 0);\x0a}\x0a
+> loose	data/baseq3/botfiles/rchat.c	=#define WEAPON_KEY "rail"\x0a["hello", "hi", !"bye"] = 5\x0a{\x0a\x09"hello yourself, ", 0, "!";\x0a\x09"hi ", 1;\x0a\x09"hey";\x0a}\x0a[name, "how are you"] = 7\x0a{\x0a\x09"I'm fine, ", 0, ".";\x0a\x09"good, ", NAMES;\x0a}\x0a[female, "pretty"] = 6\x0a{\x0a\x09"thanks";\x0a}\x0a[male, "pretty"] = 6\x0a{\x0a\x09"I'm handsome";\x0a}\x0a[it, "pretty"] = 6\x0a{\x0a\x09"I'm a machine";\x0a}\x0a[<"Alpha", "Beta">, "who"] = 4\x0a{\x0a\x09"I know ", 0;\x0a}\x0a[("give me ", 0), "please"] = 8\x0a{\x0a\x09"no ", 0, ", I won't give you anything";\x0a}\x0a[&"zz", ("abc")] = 1\x0a{\x0a\x09"zz";\x0a}\x0a["hello there", !"hello"] = 2\x0a{\x0a\x09"there";\x0a}\x0a[("say ", 0), !"say"] = 2\x0a{\x0a\x09"said";\x0a}\x0a[&"must", !"not"] = 3\x0a{\x0a\x09"prefixed";\x0a}\x0a["one", WEAPON_KEY] = 2.5\x0a{\x0a\x09"a ~tilde~ line ", WEAPON;\x0a\x09"line with ", NAMES, " and ", UNKNOWN;\x0a}\x0a
+> loose	data/baseq3/botfiles/bots/alpha_t.c	=chat "alpha"\x0a{\x0a\x09type "game_enter"\x0a\x09{\x0a\x09\x09"hello ", 0, ", I'm ", 1;\x0a\x09\x09"~welcome ~to ", 2, "!";\x0a\x09\x09GREETING, ", ", 0;\x0a\x09}\x0a\x09type "kill_rail"\x0a\x09{\x0a\x09\x09"railed ", 0, " with my ", 1;\x0a\x09\x09"what a shot";\x0a\x09}\x0a\x09type "random"\x0a\x09{\x0a\x09\x09"x", NAMES, "y";\x0a\x09\x09"z", MISSING, "w";\x0a\x09\x09"bad \x01q escape";\x0a\x09}\x0a}\x0achat "beta"\x0a{\x0a\x09type "game_enter"\x0a\x09{\x0a\x09\x09"beta here";\x0a\x09}\x0a}\x0a
+> loose	data/baseq3/botfiles/syn_level.c	=1 { 2 { 3 { 4 { 5 { 6 { 7 { 8 { 9 { 10 { 11 { 12 { 13 { 14 { 15 { 16 { 17 { 18 { 19 { 20 { 21 { 22 { 23 { 24 { 25 { 26 { 27 { 28 { 29 { 30 { 31 { 32 { 33 { } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }\x0a
+> loose	data/baseq3/botfiles/syn_close.c	=1 { [("a", 1), ("b", 1)] } }\x0a
+> loose	data/baseq3/botfiles/syn_empty.c	=1 { [("", 1), ("b", 1)] }\x0a
+> loose	data/baseq3/botfiles/syn_one.c	=1 { [("a", 1)] }\x0a
+> loose	data/baseq3/botfiles/syn_token.c	=1 { foo }\x0a
+> loose	data/baseq3/botfiles/syn_brace.c	=1 [("a", 1), ("b", 1)]\x0a
+> loose	data/baseq3/botfiles/syn_weight.c	=1 { [("a", x), ("b", 1)] }\x0a
+> loose	data/baseq3/botfiles/rnd_name.c	="quoted" = { "a"; }\x0a
+> loose	data/baseq3/botfiles/rnd_brace.c	=NAME { "a"; }\x0a
+> loose	data/baseq3/botfiles/rnd_component.c	=NAME = { "a", 1.5; }\x0a
+> loose	data/baseq3/botfiles/rnd_long.c	=NAME = { "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "yyyyyyyyyy"; }\x0a
+> loose	data/baseq3/botfiles/rnd_comma.c	=NAME = { "a" "b"; }\x0a
+> loose	data/baseq3/botfiles/match_context.c	=foo { "a" = (1, 0); }\x0a
+> loose	data/baseq3/botfiles/match_variables.c	=1 { 0, "a", 1, "b", 2, "c", 3, "d", 4, "e", 5, "f", 6, "g", 7, "h", 8 = (1, 0); }\x0a
+> loose	data/baseq3/botfiles/match_adjacent.c	=1 { 0, 1 = (1, 0); }\x0a
+> loose	data/baseq3/botfiles/match_token.c	=1 { 1.5 = (1, 0); }\x0a
+> loose	data/baseq3/botfiles/match_alternative.c	=1 { "a"| 3 = (1, 0); }\x0a
+> loose	data/baseq3/botfiles/match_type.c	=1 { "a" = (x, 0); }\x0a
+> loose	data/baseq3/botfiles/match_end.c	=1 { "a" = (1, 0) }\x0a
+> loose	data/baseq3/botfiles/match_brace.c	=1 "a" = (1, 0);\x0a
+> loose	data/baseq3/botfiles/rchat_bracket.c	="a" = 1 { "b"; }\x0a
+> loose	data/baseq3/botfiles/rchat_names.c	=[<"a", 1>] = 1 { "b"; }\x0a
+> loose	data/baseq3/botfiles/rchat_names_end.c	=[<"a", "b"] = 1 { "b"; }\x0a
+> loose	data/baseq3/botfiles/rchat_key.c	=[1] = 1 { "b"; }\x0a
+> loose	data/baseq3/botfiles/rchat_priority.c	=["a"] = x { "b"; }\x0a
+> loose	data/baseq3/botfiles/rchat_brace.c	=["a"] = 1 "b";\x0a
+> loose	data/baseq3/botfiles/rchat_line.c	=["a"] = 1 { "b", 1.5; }\x0a
+> loose	data/baseq3/botfiles/rchat_match.c	=[("a", 0, 1)] = 1 { "b"; }\x0a
+> loose	data/baseq3/botfiles/rchat_empty.c	=
+> loose	data/baseq3/botfiles/bots/bad_type_t.c	=chat "x" { kind "a" { "b"; } }\x0a
+> loose	data/baseq3/botfiles/bots/bad_name_t.c	=chat x { }\x0a
+> loose	data/baseq3/botfiles/bots/bad_brace_t.c	=chat "x" type\x0a
+> loose	data/baseq3/botfiles/bots/bad_typename_t.c	=chat "x" { type a { "b"; } }\x0a
+> loose	data/baseq3/botfiles/bots/bad_line_t.c	=chat "x" { type "a" { "b", 2.5; } }\x0a
+> loose	data/baseq3/botfiles/bots/bad_definition_t.c	=other "x" { }\x0a
+> loose	data/baseq3/botfiles/bots/skip_t.c	=chat "other" { type "a" { "b" { } "c"; } }\x0achat "x" { type "a" { "found"; } }\x0a
+> loose	data/baseq3/botfiles/bots/open_t.c	=chat "other" { type "a" {\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> botrandom	5
+> chatdeveloper	1
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> chatshutdown
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> chatshutdown
+> botvar	synfile	syn_level.c
+> chatsetup
+print	^1Error: file syn_level.c, line 1: more than 32 context levels\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	synfile	syn_close.c
+> chatsetup
+print	^1Error: file syn_close.c, line 1: too many }\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	synfile	syn_empty.c
+> chatsetup
+print	^1Error: file syn_empty.c, line 1: empty string\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	synfile	syn_one.c
+> chatsetup
+print	^1Error: file syn_one.c, line 1: synonym must have at least two entries\x0a\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	synfile	syn_token.c
+> chatsetup
+print	loaded syn_token.c\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	synfile	syn_brace.c
+> chatsetup
+print	^1Error: file syn_brace.c, line 1: expected {, found [\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	synfile	syn_weight.c
+> chatsetup
+print	^1Error: file syn_weight.c, line 1: expected a number, found x\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	synfile	syn.c
+> chatshutdown
+> botvar	rndfile	rnd_name.c
+> chatsetup
+print	loaded syn.c\x0a^1Error: file rnd_name.c, line 1: unknown random "quoted"\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	rndfile	rnd.c
+> chatshutdown
+> botvar	rndfile	rnd_brace.c
+> chatsetup
+print	loaded syn.c\x0a^1Error: file rnd_brace.c, line 1: expected =, found {\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	rndfile	rnd.c
+> chatshutdown
+> botvar	rndfile	rnd_component.c
+> chatsetup
+print	loaded syn.c\x0a^1Error: file rnd_component.c, line 1: unknown message component 1.5\x0a\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	rndfile	rnd.c
+> chatshutdown
+> botvar	rndfile	rnd_long.c
+> chatsetup
+print	loaded syn.c\x0a^1Error: file rnd_long.c, line 1: chat message too long\x0a\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	rndfile	rnd.c
+> chatshutdown
+> botvar	rndfile	rnd_comma.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd_comma.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	NAME	1
+string	ab
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	rndfile	rnd.c
+> chatshutdown
+> botvar	matchfile	match_context.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_context.c, line 1: expected integer, found foo\x0a\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_variables.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_variables.c, line 1: can't have more than 8 match variables\x0a\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_adjacent.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_adjacent.c, line 1: not allowed to have adjacent variables\x0a\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_token.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_token.c, line 1: invalid token 1.5\x0a\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_alternative.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_alternative.c, line 1: expected a string, found 3\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_type.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_type.c, line 1: expected a number, found x\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_end.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_end.c, line 1: expected ;, found }\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	matchfile	match_brace.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0a^1Error: file match_brace.c, line 1: expected {, found "a"\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+reply	40200000	2
+key	8	rail
+key	8	one
+line	c2200000	line with \x01rNAMES\x01 and \x01rUNKNOWN\x01
+line	c2200000	a ~tilde~ line \x01rWEAPON\x01
+reply	40400000	1
+key	10	not
+key	9	must
+line	c2200000	prefixed
+reply	40000000	1
+key	10	say
+key	16	-
+piece	string	say 
+piece	variable	0
+line	c2200000	said
+reply	40000000	1
+key	10	hello
+key	8	hello there
+line	c2200000	there
+reply	3f800000	1
+key	16	-
+piece	string	abc
+key	9	zz
+line	c2200000	zz
+reply	41000000	1
+key	8	please
+key	16	-
+piece	string	give me 
+piece	variable	0
+line	c2200000	no \x01v0\x01, I won't give you anything
+reply	40800000	1
+key	8	who
+key	32	Alpha\\Beta
+line	c2200000	I know \x01v0\x01
+reply	40c00000	1
+key	8	pretty
+key	256	-
+line	c2200000	I'm a machine
+reply	40c00000	1
+key	8	pretty
+key	128	-
+line	c2200000	I'm handsome
+reply	40c00000	1
+key	8	pretty
+key	64	-
+line	c2200000	thanks
+reply	40e00000	2
+key	8	how are you
+key	4	-
+line	c2200000	good, \x01rNAMES\x01
+line	c2200000	I'm fine, \x01v0\x01.
+reply	40a00000	3
+key	10	bye
+key	8	hi
+key	8	hello
+line	c2200000	hey
+line	c2200000	hi \x01v1\x01
+line	c2200000	hello yourself, \x01v0\x01!
+> botvar	matchfile	match.c
+> chatshutdown
+> botvar	rchatfile	rchat_bracket.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_bracket.c, line 1: expected [, found "a"\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_names.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_names.c, line 1: expected a string, found 1\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_names_end.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_names_end.c, line 1: expected >, found ]\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_key.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_key.c, line 1: expected a string, found 1\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_priority.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_priority.c, line 1: expected a number, found x\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_brace.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_brace.c, line 1: expected {, found "b"\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_line.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_line.c, line 1: unknown message component 1.5\x0a\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_match.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^1Error: file rchat_match.c, line 1: not allowed to have adjacent variables\x0a\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	rchatfile	rchat_empty.c
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0aloaded rchat_empty.c\x0ano rchats\x0a
+setup	0
+> chatdump
+synonyms	1	3fc00000
+synonym	3f800000	Rocket Launcher
+synonym	3f000000	rl
+synonym	00000000	rocket
+synonyms	1	40600000
+synonym	3f800000	hello
+synonym	40000000	hi
+synonym	3f000000	hey
+synonyms	3	40a00000
+synonym	3f800000	you
+synonym	3f800000	u
+synonym	40400000	ya
+synonyms	4	40000000
+synonym	3f800000	Big Gun
+synonym	3f800000	bfg
+synonym	00000000	gun
+synonyms	4	40000000
+synonym	3f800000	a b
+synonym	3f800000	ab
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	rchatfile	rchat.c
+> chatshutdown
+> botvar	synfile	missing.c
+> botvar	nochat	1
+> chatsetup
+print	^1Error: counldn't load missing.c\x0aloaded rnd.c\x0aloaded match.c\x0a
+setup	0
+> chatdump
+random	GREETING	3
+string	greetings, \x01v0\x01!
+string	hi there
+string	hello
+random	NAMES	4
+string	~Gamma~
+string	\x01rGREETING\x01 friend
+string	Beta
+string	Alpha
+random	WEAPON	1
+string	rail
+random	EMPTYISH	1
+string	
+template	1	1	0
+piece	variable	0
+piece	string	 entered the game
+template	1	2	3
+piece	string	(
+piece	variable	0
+piece	string	): help 
+piece	variable	1
+piece	string	 near 	 at 
+piece	string	the 	
+piece	variable	2
+template	1	1	1
+piece	string	hello	hi	hey
+piece	string	 
+piece	variable	0
+template	1	9	9
+piece	string	exactly this
+template	2	3	0
+piece	string	kill 
+piece	variable	0
+template	2	6	7
+piece	variable	0
+piece	string	 killed 
+piece	variable	1
+piece	string	 with 
+piece	variable	2
+template	2	8	0
+piece	variable	0
+piece	string	 says: 
+piece	variable	1
+> botvar	synfile	syn.c
+> botvar	nochat	0
+> chatshutdown
+> chatdeveloper	0
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatmatch	1	Visor entered the game
+match	1	1	0	Visor entered the game
+variable	0	5	Visor
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	Visor
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	3	(Sarge): help Visor near the Rocket Launcher
+match	1	2	3	(Sarge): help Visor near the Rocket Launcher
+variable	1	5	Sarge
+variable	14	5	Visor
+variable	29	15	Rocket Launcher
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	Sarge
+> chatvariable	1	3
+text	Vi
+> chatvariable	2	1
+text	
+> chatmatch	1	(Sarge): help Visor at Quad\x0a\x0a
+match	1	2	3	(Sarge): help Visor at Quad
+variable	1	5	Sarge
+variable	14	5	Visor
+variable	23	4	Quad
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	Sarge
+> chatvariable	1	3
+text	Vi
+> chatvariable	2	1
+text	
+> chatmatch	1	HI there friend
+match	1	1	1	HI there friend
+variable	3	12	there friend
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	there friend
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	2	kill everyone
+match	1	3	0	kill everyone
+variable	5	8	everyone
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	everyone
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	2	Sarge killed Visor with a rail
+match	1	6	7	Sarge killed Visor with a rail
+variable	0	5	Sarge
+variable	13	5	Visor
+variable	24	6	a rail
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	Sarge
+> chatvariable	1	3
+text	Vi
+> chatvariable	2	1
+text	
+> chatmatch	2	Sarge says: hi says: there
+match	1	8	0	Sarge says: hi says: there
+variable	0	5	Sarge
+variable	12	14	hi says: there
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	Sarge
+> chatvariable	1	3
+text	hi
+> chatvariable	2	1
+text	
+> chatmatch	1	exactly this
+match	1	9	9	exactly this
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	1	exactly this and more
+match	0	0	0	exactly this and more
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	0	Visor entered the game
+match	0	0	0	Visor entered the game
+variable	0	0	
+variable	0	0	
+variable	0	0	
+variable	0	0	
+variable	0	0	
+variable	0	0	
+variable	0	0	
+variable	0	0	
+> chatvariable	0	1024
+text	
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	2	nothing fits
+match	0	0	0	nothing fits
+variable	0	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	4294967295	Visor killed Sarge with  killed  with x
+match	1	6	7	Visor killed Sarge with  killed  with x
+variable	0	5	Visor
+variable	13	5	Sarge
+variable	24	15	 killed  with x
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	Visor
+> chatvariable	1	3
+text	Sa
+> chatvariable	2	1
+text	
+> chatmatch	3	
+match	0	0	0	
+variable	0	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatmatch	3	kill xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+match	1	3	0	kill xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+variable	5	240	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+variable	-1	0	
+> chatvariable	0	1024
+text	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+> chatvariable	1	3
+text	
+> chatvariable	2	1
+text	
+> chatvariable	-1	16
+print	^1Fatal: BotMatchVariable: variable out of range\x0a
+text	
+> chatvariable	8	16
+print	^1Fatal: BotMatchVariable: variable out of range\x0a
+text	
+> chatsyn	1	I have an rl, hi!
+text	I have an Rocket Launcher, hi!
+> chatsyn	3	hey you u ya
+text	hello you you you
+> chatsyn	2	hey you
+text	hey you
+> chatsyn	4	gun bfg ab a b abab
+text	Big Gun Big Gun a b a b abab
+> chatsyn	5	rl hi bfg
+text	Rocket Launcher hello Big Gun
+> chatsyn	0	rl
+text	rl
+> chatsyn	4294967295	this rlx hi-hi rl.
+text	this rlx hi-hi Rocket Launcher.
+> chatsyn	1	RL Rl rocket
+text	Rocket Launcher Rl Rocket Launcher
+> chatunify	  a   b  
+text	a  b
+> chatunify	\x09\x09a\x0a\x0ab\x09
+text	a\x0a b
+> chatunify	
+text	
+> chatunify	   
+text	
+> chatunify	one
+text	one
+> chatcontains	0	Hello World	world
+contains	6
+> chatcontains	1	Hello World	world
+contains	-1
+> chatcontains	1	abc	
+contains	0
+> chatcontains	0	abc	abcd
+contains	-1
+> chatcontains	0	aaab	aab
+contains	1
+> chatalloc
+handle	1
+> chatalloc
+handle	2
+> chatfree	2
+> chatfree	2
+print	^1Fatal: invalid chat state 2\x0a
+> chatfree	0
+print	^1Fatal: chat state handle 0 out of range\x0a
+> chatfree	65
+print	^1Fatal: chat state handle 65 out of range\x0a
+> chatalloc
+handle	2
+> chatfile	1	bots/alpha_t.c	alpha
+print	loaded alpha from bots/alpha_t.c\x0a
+load	0
+> chatchat	1
+type	random	3
+line	c2200000	bad \x01q escape
+line	c2200000	z\x01rMISSING\x01w
+line	c2200000	x\x01rNAMES\x01y
+type	kill_rail	2
+line	c2200000	what a shot
+line	c2200000	railed \x01v0\x01 with my \x01v1\x01
+type	game_enter	3
+line	c2200000	\x01rGREETING\x01, \x01v0\x01
+line	c2200000	~welcome ~to \x01v2\x01!
+line	c2200000	hello \x01v0\x01, I'm \x01v1\x01
+> chatfile	9	bots/alpha_t.c	alpha
+print	^1Fatal: invalid chat state 9\x0a
+load	8
+> chatchat	9
+chat	-
+> chatchat	0
+chat	-
+> chatfile	2	bots/alpha_t.c	alpha
+load	0
+> chatchat	2
+type	random	3
+line	c2200000	bad \x01q escape
+line	c2200000	z\x01rMISSING\x01w
+line	c2200000	x\x01rNAMES\x01y
+type	kill_rail	2
+line	c2200000	what a shot
+line	c2200000	railed \x01v0\x01 with my \x01v1\x01
+type	game_enter	3
+line	c2200000	\x01rGREETING\x01, \x01v0\x01
+line	c2200000	~welcome ~to \x01v2\x01!
+line	c2200000	hello \x01v0\x01, I'm \x01v1\x01
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/alpha_t.c	beta
+print	loaded beta from bots/alpha_t.c\x0a
+load	0
+> chatchat	2
+type	game_enter	1
+line	c2200000	beta here
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/alpha_t.c	ALPHA
+print	loaded ALPHA from bots/alpha_t.c\x0a
+load	0
+> chatchat	2
+type	random	3
+line	c2200000	bad \x01q escape
+line	c2200000	z\x01rMISSING\x01w
+line	c2200000	x\x01rNAMES\x01y
+type	kill_rail	2
+line	c2200000	what a shot
+line	c2200000	railed \x01v0\x01 with my \x01v1\x01
+type	game_enter	3
+line	c2200000	\x01rGREETING\x01, \x01v0\x01
+line	c2200000	~welcome ~to \x01v2\x01!
+line	c2200000	hello \x01v0\x01, I'm \x01v1\x01
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/alpha_t.c	gamma
+print	^1Error: couldn't find chat gamma in bots/alpha_t.c\x0a^1Fatal: couldn't load chat gamma from bots/alpha_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/missing_t.c	x
+print	^1Error: counldn't load bots/missing_t.c\x0a^1Fatal: couldn't load chat x from bots/missing_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/bad_type_t.c	x
+print	^1Error: file bots/bad_type_t.c, line 1: expected type found kind\x0a\x0a^1Fatal: couldn't load chat x from bots/bad_type_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/bad_name_t.c	x
+print	^1Error: file bots/bad_name_t.c, line 1: expected a string, found x\x0a^1Fatal: couldn't load chat x from bots/bad_name_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/bad_brace_t.c	x
+print	^1Error: file bots/bad_brace_t.c, line 1: expected {, found type\x0a^1Fatal: couldn't load chat x from bots/bad_brace_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/bad_typename_t.c	x
+print	^1Error: file bots/bad_typename_t.c, line 1: expected a string, found a\x0a^1Fatal: couldn't load chat x from bots/bad_typename_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/bad_line_t.c	x
+print	^1Error: file bots/bad_line_t.c, line 1: unknown message component 2.5\x0a\x0a^1Fatal: couldn't load chat x from bots/bad_line_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/bad_definition_t.c	x
+print	^1Error: file bots/bad_definition_t.c, line 1: unknown definition other\x0a\x0a^1Fatal: couldn't load chat x from bots/bad_definition_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/skip_t.c	x
+print	loaded x from bots/skip_t.c\x0a
+load	0
+> chatchat	2
+type	a	1
+line	c2200000	found
+> chatfree	2
+> chatalloc
+handle	2
+> chatfile	2	bots/open_t.c	x
+print	^1Error: file bots/open_t.c, line 1: couldn't read expected token\x0a^1Fatal: couldn't load chat x from bots/open_t.c\x0a
+load	8
+> chatchat	2
+chat	-
+> chatfree	2
+> chatalloc
+handle	2
+> botvar	bot_reloadcharacters	1
+> chatdeveloper	1
+> chatfile	2	bots/alpha_t.c	alpha
+print	loaded alpha from bots/alpha_t.c\x0a^1Fatal: BotCheckChatMessageIntegrety: message "bad \x01q escape" invalid escape char\x0a
+load	0
+> chatchat	2
+type	random	3
+line	c2200000	bad \x01q escape
+line	c2200000	z\x01rMISSING\x01w
+line	c2200000	x\x01rNAMES\x01y
+type	kill_rail	2
+line	c2200000	what a shot
+line	c2200000	railed \x01v0\x01 with my \x01v1\x01
+type	game_enter	3
+line	c2200000	\x01rGREETING\x01, \x01v0\x01
+line	c2200000	~welcome ~to \x01v2\x01!
+line	c2200000	hello \x01v0\x01, I'm \x01v1\x01
+> chatfree	2
+> chatalloc
+handle	2
+> botvar	bot_reloadcharacters	0
+> chatdeveloper	0
+> chattime	1.5
+> chatqueue	1	3	first message
+> chattime	2.25
+> chatqueue	1	4	second
+> chatqueue	1	5	third
+> chatcount	1
+count	3
+> chatnext	1
+next	1	1	3fc00000	3	first message
+> chatremove	1	2
+> chatcount	1
+count	2
+> chatnext	1
+next	1	1	3fc00000	3	first message
+> chatremove	1	1
+> chatnext	1
+next	3	3	40100000	5	third
+> chatremove	1	7
+> chatremove	1	3
+> chatnext	1
+next	0	0	00000000	0	
+> chatcount	1
+count	0
+> chatnext	3
+print	^1Fatal: invalid chat state 3\x0a
+next	0	0	00000000	0	
+> chatqueue	3	1	x
+print	^1Fatal: invalid chat state 3\x0a
+> chatcount	0
+print	^1Fatal: chat state handle 0 out of range\x0a
+count	0
+> chatcount	2
+count	0
+> chatqueue	1	0	message 0
+> chatqueue	1	0	message 1
+> chatqueue	1	0	message 2
+> chatqueue	1	0	message 3
+> chatcount	1
+count	4
+> chatfree	1
+> chatalloc
+handle	1
+> chatcount	1
+count	0
+> botrandom	11
+> chatalloc
+handle	3
+> chatfile	3	bots/alpha_t.c	alpha
+load	0
+> chatname	3	Sarge	4
+> chatgender	3	2
+> chatnum	3	game_enter
+count	3
+> chatinitial	3	game_enter	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	hello, Visor
+> chatlength	3
+length	12
+> chatinitial	3	game_enter	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	hi Visor, I'm Rocket Launcher
+> chatlength	3
+length	29
+> chatinitial	3	game_enter	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	~welcome ~to q3dm1!
+> chatlength	3
+length	19
+> chatinitial	3	game_enter	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatlength	3
+length	24
+> chatnum	3	GAME_ENTER
+count	3
+> chatinitial	3	GAME_ENTER	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatlength	3
+length	24
+> chatinitial	3	GAME_ENTER	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatlength	3
+length	24
+> chatinitial	3	GAME_ENTER	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	hello, Visor
+> chatlength	3
+length	12
+> chatinitial	3	GAME_ENTER	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatlength	3
+length	24
+> chatnum	3	kill_rail
+count	2
+> chatinitial	3	kill_rail	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	what a shot
+> chatlength	3
+length	11
+> chatinitial	3	kill_rail	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	railed Visor with my rl
+> chatlength	3
+length	23
+> chatinitial	3	kill_rail	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	what a shot
+> chatlength	3
+length	11
+> chatinitial	3	kill_rail	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	what a shot
+> chatlength	3
+length	11
+> chatnum	3	random
+count	3
+> chatinitial	3	random	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	x~Gamma~y
+> chatlength	3
+length	9
+> chatinitial	3	random	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+print	^1Error: BotConstructChat: unknown random string MISSING\x0a
+message	z~Gamma~y
+> chatlength	3
+length	9
+> chatinitial	3	random	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+print	^1Fatal: BotConstructChat: message "bad \x01q escape" invalid escape char\x0a
+message	bad q escape
+> chatlength	3
+length	12
+> chatinitial	3	random	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+print	^1Fatal: BotConstructChat: message "bad \x01q escape" invalid escape char\x0a
+message	bad q escape
+> chatlength	3
+length	12
+> chatnum	3	missing
+count	0
+> chatinitial	3	missing	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	bad q escape
+> chatlength	3
+length	12
+> chatinitial	3	missing	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	bad q escape
+> chatlength	3
+length	12
+> chatinitial	3	missing	0	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	bad q escape
+> chatlength	3
+length	12
+> chatinitial	3	missing	3	Visor	Rocket Launcher	q3dm1	-	-	-	-	-
+message	bad q escape
+> chatlength	3
+length	12
+> chatinitial	3	game_enter	0	VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV	WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW	-	-	-	-	-	-
+print	^1Error: BotConstructChat: message "greetings, \x01v0\x01!, VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV" too long\x0a
+message	greetings, VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV!, VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+> chatlength	3
+length	256
+> chatinitial	9	game_enter	0	-	-	-	-	-	-	-	-
+print	^1Fatal: invalid chat state 9\x0a
+message	-
+> chatnum	9	game_enter
+print	^1Fatal: invalid chat state 9\x0a
+count	0
+> chatinitial	3	game_enter	0	Visor	-	-	-	-	-	-	-
+message	hi there, Visor
+> chatenter	3	1	0
+command 4	say hi there, Visor
+> chatinitial	3	game_enter	0	Visor	-	-	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatenter	3	1	1
+command 4	say_team greetings, Visor!, Visor
+> chatinitial	3	game_enter	0	Visor	-	-	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatenter	3	6	2
+command 4	tell 6 greetings, Visor!, Visor
+> chatinitial	3	game_enter	0	Visor	-	-	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatenter	3	6	7
+command 4	say greetings, Visor!, Visor
+> chatenter	3	1	0
+> chatinitial	3	game_enter	0	Visor	-	-	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatget	3	1024
+text	greetings, Visor!, Visor
+> chatinitial	3	kill_rail	0	a~b	c	-	-	-	-	-	-
+message	what a shot
+> chatget	3	5
+text	what
+> chatget	3	1
+text	
+> botvar	bot_testichat	1
+> chatinitial	3	game_enter	0	Visor	-	-	-	-	-	-	-
+message	greetings, Visor!, Visor
+> chatenter	3	1	0
+print	greetings, Visor!, Visor\x0a
+> botvar	bot_testichat	0
+> chatenter	9	1	0
+print	^1Fatal: invalid chat state 9\x0a
+> chatgender	3	2
+> chattime	17.5
+> chatreply	3	hello everyone	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	25.0
+> chatreply	3	hi Sarge, how are you	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	good, Beta
+> chatlength	3
+length	10
+> chattime	32.5
+> chatreply	3	you look pretty	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	40.0
+> chatreply	3	Alpha, who is that	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	47.5
+> chatreply	3	give me the rail please	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	no Visor, I won't give you anything
+> chatlength	3
+length	35
+> chattime	55.0
+> chatreply	3	hello there	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	62.5
+> chatreply	3	bye hello	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	70.0
+> chatreply	3	one rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	77.5
+> chatreply	3	one Rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	85.0
+> chatreply	3	none here	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	92.5
+> chatreply	3	must not	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	100.0
+> chatreply	3	zz abc	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chattime	107.5
+> chatreply	3	say what	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm handsome
+> chatlength	3
+length	12
+> chatgender	3	1
+> chattime	115.0
+> chatreply	3	hello everyone	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	122.5
+> chatreply	3	hi Sarge, how are you	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	good, Beta
+> chatlength	3
+length	10
+> chattime	130.0
+> chatreply	3	you look pretty	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	137.5
+> chatreply	3	Alpha, who is that	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	145.0
+> chatreply	3	give me the rail please	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	no Visor, I won't give ya anything
+> chatlength	3
+length	34
+> chattime	152.5
+> chatreply	3	hello there	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	160.0
+> chatreply	3	bye hello	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	167.5
+> chatreply	3	one rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	175.0
+> chatreply	3	one Rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	182.5
+> chatreply	3	none here	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	190.0
+> chatreply	3	must not	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	197.5
+> chatreply	3	zz abc	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chattime	205.0
+> chatreply	3	say what	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	thanks
+> chatlength	3
+length	6
+> chatgender	3	0
+> chattime	212.5
+> chatreply	3	hello everyone	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	220.0
+> chatreply	3	hi Sarge, how are you	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	good, Beta
+> chatlength	3
+length	10
+> chattime	227.5
+> chatreply	3	you look pretty	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	235.0
+> chatreply	3	Alpha, who is that	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	242.5
+> chatreply	3	give me the rail please	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	no Visor, I won't give ya anything
+> chatlength	3
+length	34
+> chattime	250.0
+> chatreply	3	hello there	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	257.5
+> chatreply	3	bye hello	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	265.0
+> chatreply	3	one rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	272.5
+> chatreply	3	one Rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	280.0
+> chatreply	3	none here	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	287.5
+> chatreply	3	must not	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	295.0
+> chatreply	3	zz abc	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	302.5
+> chatreply	3	say what	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chatgender	3	5
+> chattime	310.0
+> chatreply	3	hello everyone	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	317.5
+> chatreply	3	hi Sarge, how are you	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm fine, Visor.
+> chatlength	3
+length	16
+> chattime	325.0
+> chatreply	3	you look pretty	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	332.5
+> chatreply	3	Alpha, who is that	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	340.0
+> chatreply	3	give me the rail please	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	no Visor, I won't give you anything
+> chatlength	3
+length	35
+> chattime	347.5
+> chatreply	3	hello there	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	355.0
+> chatreply	3	bye hello	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	362.5
+> chatreply	3	one rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	370.0
+> chatreply	3	one Rail	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	377.5
+> chatreply	3	none here	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	385.0
+> chatreply	3	must not	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	392.5
+> chatreply	3	zz abc	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chattime	400.0
+> chatreply	3	say what	1	3	Visor	rl hi	-	-	-	-	-	-
+reply	1
+message	I'm a machine
+> chatlength	3
+length	13
+> chatreply	9	hello	1	1	-	-	-	-	-	-	-	-
+print	^1Fatal: invalid chat state 9\x0a
+reply	0
+message	-
+> botvar	bot_testrchat	1
+> chatreply	3	hello	1	1	Visor	-	-	-	-	-	-	-
+print	I'm a machine\x0a
+reply	1
+message	I'm a machine
+> botvar	bot_testrchat	0
+> chatfree	3
+> chatfree	1
+> chatshutdown
+> chatnext	64
+print	^1Fatal: invalid chat state 64\x0a
+next	0	0	00000000	0	
+> botvar	max_messages	2
+> chatsetup
+print	loaded syn.c\x0aloaded rnd.c\x0aloaded match.c\x0a^3Warning: file rchat.c, line 29: variables from the match template(s) could be invalid when outputting one of the chat messages\x0a^3Warning: file rchat.c, line 33: one of the match templates does not leave space for the key zz with the & prefix\x0a^3Warning: file rchat.c, line 37: the key hello with prefix ! is inside the key hello there\x0a^3Warning: file rchat.c, line 41: the key say with prefix ! is inside the match template string say \x0a^3Warning: file rchat.c, line 45: all keys have a & or ! prefix\x0aloaded rchat.c\x0a
+setup	0
+> chatalloc
+handle	1
+> chatqueue	1	0	full 0
+> chatqueue	1	0	full 1
+> chatqueue	1	0	full 2
+print	^1Error: empty console message heap\x0a
+> chatcount	1
+count	2
+> chatnext	1
+next	1	1	43c80000	0	full 0
+> chatalloc
+handle	2
+> chatalloc
+handle	3
+> chatfree	1
+> chatshutdown

@@ -67,6 +67,9 @@ public struct NativeGame: ~Copyable {
     /// to `podium3`, `g_arenas.c`).
     var podiumPlayers: [Int?] = [nil, nil, nil]
 
+    /// The bot AI's bots, clock, variables and lists, which id keeps in the globals of `ai_*.c` and `g_bot.c`.
+    var bots = BotAIState()
+
     /// How many client slots there can be (`MAX_CLIENTS`).
     static let clientLimit = 64
 

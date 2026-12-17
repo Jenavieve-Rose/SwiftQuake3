@@ -137,6 +137,30 @@ extension GameBridge: GameServices {
     /// - Parameter handle: The file's handle.
     func closeFile(_ handle: GameFileHandle) { files.close(handle) }
 
+    /// Lists a folder's files, or the mods for `$modlist`, as many as the module's buffer holds
+    /// (`FS_GetFileList`, `files.c`).
+    ///
+    /// - Parameters:
+    ///   - folder: The folder.
+    ///   - fileExtension: The extension, with its dot, or empty for every file.
+    ///   - capacity: The size of the module's buffer, in bytes.
+    /// - Returns: The names that fit, in the order the buffer holds them.
+    func listFiles(in folder: String, extension fileExtension: String, capacity: Int) -> [String] {
+        let entries: [[String]] =
+            folder.matchesIgnoringCase("$modlist")
+            ? files.mods().map { [$0.folder, $0.title] }
+            : files.listFiles(in: folder, extension: fileExtension).map { [$0] }
+        var used = 0
+        var names: [String] = []
+        for entry in entries {
+            let length = entry.reduce(0) { $0 + $1.gameBytes.count + 1 }
+            guard used + length + entry.count < capacity else { break }
+            used += length
+            names += entry
+        }
+        return names
+    }
+
     /// Sends a reliable command to one client or to all (`SV_GameSendServerCommand`, `sv_game.c`).
     ///
     /// - Parameters:

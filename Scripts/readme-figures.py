@@ -52,6 +52,13 @@ def capture_rows():
                 'World renderer': ['assets-world.txt', 'retail-world.tsv'],
                 'Sound': ['retail-director.txt', 'director-script.txt'],
                 'Films': ['assets-roq.txt', 'retail-roq.tsv'],
+                'Bot scripts': ['bots-script.txt', 'bots-precompiler.txt', 'bots-structures.txt', 'bots-handles.txt',
+                                'retail-bot-scripts.tsv'],
+                'Bot navigation': ['bots-aas.txt', 'bots-routing.txt', 'bots-movement.txt', 'retail-aas.tsv',
+                                   'retail-aas-movement.tsv', 'retail-routing.tsv', 'retail-reach.tsv'],
+                'Bot AI': ['bots-weights.txt', 'bots-chat.txt', 'bots-goals.txt', 'retail-bot-ai.tsv',
+                           'retail-bot-chat.tsv', 'retail-bot-goals.tsv'],
+                'Bots in the game': ['bot-input.tsv', 'bot-library-calls.tsv', 'bot-layouts.txt', 'retail-bot-match.txt'],
                 'Build identity': ['reference-identity.tsv']}
     files = {file.name: file for file in [*ROOT.glob('Engine/Tests/*/Fixtures/*'), *ROOT.glob('Reference/Fixtures/*')]
              if file.suffix in ('.txt', '.tsv')}

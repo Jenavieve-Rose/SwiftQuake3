@@ -43,7 +43,8 @@ extension GameClient {
             .addServer, .removeServer, .serverStatus, .serverPing, .isServerVisible, .compareServers:
             return try performServerListCall(call, arguments, in: &memory)
         case .addGlobalDefine, .loadSource, .freeSource, .readToken, .sourceFileAndLine:
-            throw EngineError.drop("The script parser comes with the bot library in Phase 14: UI call \(call)")
+            return try performScriptCall(
+                Int(call.rawValue - UserInterfaceImport.addGlobalDefine.rawValue), arguments, in: &memory)
         case .playCinematic, .stopCinematic, .runCinematic, .drawCinematic, .setCinematicExtents:
             let first = UserInterfaceImport.playCinematic.rawValue
             return try performCinematicCall(

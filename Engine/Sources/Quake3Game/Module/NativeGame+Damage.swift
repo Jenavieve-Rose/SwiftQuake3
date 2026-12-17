@@ -61,27 +61,33 @@ extension NativeGame {
     ///   - amount: The damage before the handicap and armour.
     ///   - flags: How the damage works.
     ///   - method: What hurt it, for the obituary.
+    /// - Returns: `direction` as id's `G_Damage` leaves the vector it is given: normalised in place once the
+    ///   damage gets past the checks for a target that can't be hurt, the intermission, a mover and a player
+    ///   who is no-clipping, and unchanged before that. A caller that passes the same vector again, as the
+    ///   shotgun's pellets and the railgun's hits pass the shared `forward` in `g_weapon.c`, carries this on,
+    ///   because normalising an already normalised vector can change its last bit.
     /// - Throws: `EngineError` as dying and a mover's use do, and `EngineError.drop` for a pain function, which
     ///   Phase 17 ports.
+    @discardableResult
     mutating func damage(
         _ target: Int, inflictor: Int?, attacker: Int?, direction: Vector3? = nil, point: Vector3? = nil,
         amount: Int32, flags: DamageFlags = [], method: MethodOfDeath
-    ) throws(EngineError) {
-        guard entities[target].takesDamage, level.intermissionQueued == 0 else { return }
+    ) throws(EngineError) -> Vector3? {
+        guard entities[target].takesDamage, level.intermissionQueued == 0 else { return direction }
         let inflictor = inflictor ?? Self.worldEntity
         let attacker = attacker ?? Self.worldEntity
         if entities[target].state.entityType == EntityType.mover.rawValue {
             if let use = entities[target].use, entities[target].moverState == .atFirstPosition {
                 try run(use, of: target, other: inflictor, activator: attacker)
             }
-            return
+            return direction
         }
         var amount = amount
         if let shooter = entities[attacker].client, attacker != target {
             amount = amount &* clients[shooter].playerState[.maximumHealth] / 100
         }
         let client = entities[target].client
-        if let client, clients[client].isNoClipping { return }
+        if let client, clients[client].isNoClipping { return direction }
         var flags = flags
         var direction = direction
         if direction == nil { flags.insert(.noKnockback) } else { direction?.normalize() }
@@ -89,12 +95,14 @@ extension NativeGame {
         if entities[target].flags & Self.noKnockbackFlag != 0 || flags.contains(.noKnockback) { knockback = 0 }
         if knockback != 0, let client, let direction { push(client, along: direction, by: knockback) }
         if !flags.contains(.noProtection) {
-            if target != attacker && areTeamMates(target, attacker) && variable(.friendlyFire).integer == 0 { return }
-            if entities[target].flags & Self.godModeFlag != 0 { return }
+            if target != attacker && areTeamMates(target, attacker) && variable(.friendlyFire).integer == 0 {
+                return direction
+            }
+            if entities[target].flags & Self.godModeFlag != 0 { return direction }
         }
         if let client, clients[client].playerState.powerups[Int(Powerup.battleSuit.rawValue)] != 0 {
             addEvent(EntityEvent.battleSuitSound.rawValue, parameter: 0, to: target)
-            if flags.contains(.radius) || method == .falling { return }
+            if flags.contains(.radius) || method == .falling { return direction }
             amount = Int32(truncating: Float(amount) * 0.5)
         }
         countHit(on: target, by: attacker)
@@ -105,8 +113,9 @@ extension NativeGame {
         noteDamage(
             to: target, by: attacker, taken: take, armourSaved: armourSaved, knockback: knockback,
             direction: direction, method: method)
-        guard take != 0 else { return }
+        guard take != 0 else { return direction }
         try reduceHealth(of: target, by: take, inflictor: inflictor, attacker: attacker, method: method)
+        return direction
     }
 
     /// Records a hurt before the health drops: the `g_debugDamage` line, what the player's view shows of it, who

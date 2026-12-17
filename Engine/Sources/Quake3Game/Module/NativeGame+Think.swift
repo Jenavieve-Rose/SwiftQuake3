@@ -201,6 +201,7 @@ extension NativeGame {
         try services.link(handle(of: number), in: &self)
         if !clients[client].isNoClipping { try touchTriggers(of: number) }
         entities[number].shared.origin = clients[client].playerState.origin
+        try testBotNavigation(at: entities[number].shared.origin)
         try touchImpacts(of: number, touched: move.touchedEntities)
         if clients[client].playerState.eventSequence != oldEventSequence { entities[number].eventTime = level.time }
         clients[client].oldButtons = clients[client].buttons

@@ -27,12 +27,15 @@ extension NativeGame {
         let right = forward.perpendicular
         let up = forward.cross(right)
         var pattern = QuakeRandom(seed: seed)
+        // Each pellet's `G_Damage` normalises the shared `forward` in place, and the next pellet is pushed along
+        // what it left behind.
+        var push = aim.forward
         var hitClient = false
         for _ in 0..<Self.shotgunPelletCount {
             let across = pattern.nextSigned() * Self.shotgunSpread * 16
             let upwards = pattern.nextSigned() * Self.shotgunSpread * 16
             let end = origin + forward * (8192 * 16) + right * across + up * upwards
-            if try firePellet(from: origin, to: end, by: number, aim: aim) && !hitClient {
+            if try firePellet(from: origin, to: end, by: number, aim: aim, push: &push) && !hitClient {
                 hitClient = true
                 if let client = entities[number].client { clients[client].accuracyHits &+= 1 }
             }
@@ -46,18 +49,21 @@ extension NativeGame {
     ///   - start: Where the pellet starts.
     ///   - end: Where it would stop.
     ///   - number: The player's entity.
-    ///   - aim: The shot, whose direction the pellet pushes along.
+    ///   - aim: The shot, whose quad factor scales the damage.
+    ///   - push: The direction the pellet pushes what it hurts: the shot's `forward` as the pellets before have
+    ///     left it, updated to what `G_Damage` leaves behind.
     /// - Returns: Whether it hit a player.
     /// - Throws: `EngineError` when a trace fails or the damage does.
     private mutating func firePellet(
-        from start: Vector3, to end: Vector3, by number: Int, aim: WeaponAim
+        from start: Vector3, to end: Vector3, by number: Int, aim: WeaponAim, push: inout Vector3
     ) throws(EngineError) -> Bool {
         let trace = try shotTrace(from: start, to: end, passing: number)
         let hit = Int(trace.entityNumber)
         guard !trace.result.surfaceFlags.contains(.noImpact), entities[hit].takesDamage else { return false }
-        try damage(
-            hit, inflictor: number, attacker: number, direction: aim.forward, point: trace.result.endPosition,
-            amount: aim.scaled(Self.shotgunDamage), method: .shotgun)
+        push =
+            try damage(
+                hit, inflictor: number, attacker: number, direction: push, point: trace.result.endPosition,
+                amount: aim.scaled(Self.shotgunDamage), method: .shotgun) ?? push
         return isAccuracyHit(on: hit, by: number)
     }
 }

@@ -95,7 +95,8 @@ extension GameClient {
             .currentCommandNumber, .userCommand, .setUserCommandValue:
             return try performStateCall(call, arguments, in: &memory)
         case .addGlobalDefine, .loadSource, .freeSource, .readToken, .sourceFileAndLine:
-            return try performScriptCall(call, arguments, in: &memory)
+            let first = ClientGameImport.addGlobalDefine.rawValue
+            return try performScriptCall(Int(call.rawValue - first), arguments, in: &memory)
         case .playCinematic, .stopCinematic, .runCinematic, .drawCinematic, .setCinematicExtents:
             let first = ClientGameImport.playCinematic.rawValue
             return try performCinematicCall(Int(call.rawValue - first), fromUserInterface: false, arguments, in: memory)
@@ -195,21 +196,5 @@ extension GameClient {
         default: break
         }
         return 0
-    }
-
-    /// Answers the cgame's calls of the script parser, which arrives with the bot library in Phase 14.
-    ///
-    /// Retail `cgame` never makes them: only Team Arena's menus parse scripts.
-    ///
-    /// - Parameters:
-    ///   - call: The call.
-    ///   - arguments: Its arguments.
-    ///   - memory: The cgame's memory.
-    /// - Returns: Never.
-    /// - Throws: `EngineError.drop(_:)` naming the phase.
-    private func performScriptCall(
-        _ call: ClientGameImport, _ arguments: SystemCallArguments, in memory: inout VMMemory
-    ) throws -> Int32 {
-        throw EngineError.drop("The script parser comes with the bot library in Phase 14: cgame call \(call)")
     }
 }

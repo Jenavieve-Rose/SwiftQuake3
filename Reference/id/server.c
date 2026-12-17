@@ -1,9 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
 SwiftQuake3 comparison harness: capture-script verbs for id's server running a game module (sv_init.c, sv_game.c,
-sv_world.c and the rest of the server). The module is the retail bytecode, run by id's interpreter. The bot library
-and the client are not linked (Phase 14 and Phase 8), so what the server asks of them does nothing here, and the
-scripts turn bots off.
+sv_world.c and the rest of the server). The module is the retail bytecode, run by id's interpreter. The client is not
+linked (Phase 8). Nor is the bot library in idcapture-server, so what the server asks of it does nothing there, and its
+scripts turn bots off; idcapture-server-bots builds this file with SQ3_SERVER_BOTS and links sv_bot.c and the whole
+library instead (server_bots.c).
 */
 #include "capture.h"
 #include "server/server.h"
@@ -28,6 +29,7 @@ void CL_ShutdownUI( void ) {}
 void CIN_CloseAllVideos( void ) {}
 void S_StopAllSounds( void ) {}
 
+#ifndef SQ3_SERVER_BOTS
 /* What the server asks of the bot library (sv_bot.c), which is not linked. */
 void SV_BotInitCvars( void ) {}
 void SV_BotInitBotLib( void ) {}
@@ -39,6 +41,7 @@ int bot_enable;
 static int NoNavigation( void ) { return 0; }
 static botlib_export_t noBots = { .aas = { .AAS_Initialized = NoNavigation } };
 botlib_export_t *botlib_export = &noBots;
+#endif
 
 /* The clock stands still at zero, as Sys_Milliseconds does (host.c). */
 sysEvent_t Sys_GetEvent( void ) {
@@ -70,8 +73,13 @@ unsigned Checksum( const void *data, int size ) {
 	return ~sum;
 }
 
-/* The verbs of server_clients.c. */
+/* The verbs of server_clients.c, and of server_bots.c in the program that has the bot library. */
 int RunClientStep( int count, char **field );
+#ifdef SQ3_SERVER_BOTS
+int RunServerBotStep( int count, char **field );
+#else
+static int RunServerBotStep( int count, char **field ) { return 0; }
+#endif
 
 static void WriteVariable( const char *name ) {
 	FlushPrints();
@@ -125,7 +133,7 @@ int RunServerStep( int count, char **field ) {
 		SV_SpawnServer( field[1], qfalse );
 		WriteServer();
 	} else {
-		return RunClientStep( count, field );
+		return RunServerBotStep( count, field ) || RunClientStep( count, field );
 	}
 	return 1;
 }

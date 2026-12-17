@@ -183,7 +183,9 @@ extension NativeGame {
     ///   - trace: The trace that hit.
     ///   - fraction: How far along the frame's move it hit.
     private mutating func bounceMissile(_ number: Int, trace: GameTrace, fraction: Float) {
-        let hitTime = level.previousTime &+ Int32(truncating: Float(level.time &- level.previousTime) * fraction)
+        // id adds in float and truncates the sum, which can round up to the next millisecond.
+        let hitTime = Int32(
+            truncating: Float(level.previousTime) + Float(level.time &- level.previousTime) * fraction)
         let velocity = entities[number].state.position.velocity(at: hitTime)
         let normal = trace.normal
         let dot = velocity.dot(normal)

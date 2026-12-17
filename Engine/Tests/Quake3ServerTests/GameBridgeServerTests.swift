@@ -120,15 +120,14 @@ struct GameBridgeServerTests {
         #expect(try harness.text(at: 0x1000) == "")
     }
 
-    @Test("Debug polygons do nothing, and the bot library's calls and unknown numbers end the call")
+    @Test("Debug polygons do nothing, bots are off until a level latches them on, and unknown numbers end the call")
     func otherCalls() throws {
         var harness = try BridgeHarness(workspace: TemporaryWorkspace())
         #expect(try harness.call(.createDebugPolygon, 1, 3, 0x1000) == 0)
         try harness.call(.deleteDebugPolygon, 1)
-        #expect(
-            harness.failure(of: 200, [])
-                == .host(.drop("The bot library comes in Phase 14: game system trap 200")))
+        #expect(try harness.call(number: 200) == 0)
         #expect(harness.failure(of: 46, []) == .host(.drop("Bad game system trap: 46")))
+        #expect(harness.failure(of: 212, []) == .host(.drop("Bad game system trap: 212")))
         #expect(GameImport.allCases.map(\.rawValue) == Array(0...45))
     }
 }

@@ -39,6 +39,7 @@ extension GameServer {
         bridge.checksumFeedServerID = 0
         bridge.isRestarting = false
         bridge.levelEntityText = ScriptTokenizer(bytes: [])
+        bridge.bots.entityText = []
         bridge.clients = []
         bridge.time = 0
         bridge.nextHeartbeatTime = 0

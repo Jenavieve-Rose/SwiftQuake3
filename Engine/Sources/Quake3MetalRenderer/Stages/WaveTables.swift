@@ -184,30 +184,3 @@ public struct WaveTables: Sendable {
     /// - Returns: `a × (1 − w) + b × w`.
     static func lerp(_ a: Float, _ b: Float, _ w: Float) -> Float { a * (1 - w) + b * w }
 }
-
-/// The generator of `rand` in the C library of id's Windows build: a linear congruence, 15 bits a number.
-///
-/// ```swift
-/// var random = WindowsRandom(seed: 1001)
-/// let first = random.next()
-/// ```
-struct WindowsRandom {
-    /// The largest number ``next()`` returns (`RAND_MAX`).
-    static let maximum: Int32 = 0x7FFF
-
-    /// The generator's state.
-    private var state: UInt32
-
-    /// Creates a generator (`srand`).
-    ///
-    /// - Parameter seed: The seed.
-    init(seed: UInt32) { state = seed }
-
-    /// Returns the next number (`rand`).
-    ///
-    /// - Returns: A number from 0 to ``maximum``.
-    mutating func next() -> Int32 {
-        state = state &* 214_013 &+ 2_531_011
-        return Int32((state >> 16) & 0x7FFF)
-    }
-}

@@ -151,11 +151,11 @@ extension NativeGame {
     /// Runs the touch of each trigger a living player stands in; a spectator touches only teleporters and doors
     /// (`G_TouchTriggers`, `g_active.c`).
     ///
-    /// A player that didn't touch a jump pad in this move forgets the last one.
+    /// A player that didn't touch a jump pad in this move forgets the last one. A bot with a touch of its own runs
+    /// it on each trigger too, as id's bot code allows.
     ///
     /// - Parameter number: The player's entity.
-    /// - Throws: `EngineError` when the server can't list the entities or a touch fails, and `EngineError.drop`
-    ///   for a bot's own touch, which Phase 14 ports.
+    /// - Throws: `EngineError` when the server can't list the entities or a touch fails.
     mutating func touchTriggers(of number: Int) throws(EngineError) {
         guard let client = entities[number].client, clients[client].playerState[.health] > 0 else { return }
         let origin = clients[client].playerState.origin
@@ -179,8 +179,8 @@ extension NativeGame {
                 guard try services.touches(body, entity: handle(of: hit), shape: .box, in: &self) else { continue }
             }
             if let touch = entities[hit].touch { try run(touch, of: hit, by: number) }
-            if entities[number].shared.serverFlags.contains(.bot), entities[number].touch != nil {
-                throw .drop("The bot library comes in Phase 14: a bot's touch")
+            if entities[number].shared.serverFlags.contains(.bot), let touch = entities[number].touch {
+                try run(touch, of: number, by: hit)
             }
         }
         if clients[client].playerState.jumpPadFrame != clients[client].playerState.movementFrameCount {
@@ -212,17 +212,16 @@ extension NativeGame {
 
     /// Runs the touch of each entity a player's move ran into, once each (`ClientImpacts`, `g_active.c`).
     ///
+    /// A bot with a touch of its own runs it on each entity first.
+    ///
     /// - Parameters:
     ///   - number: The player's entity.
     ///   - touched: The entities the move touched, in order, perhaps more than once.
-    /// - Throws: `EngineError` when a touch fails, and `EngineError.drop` for a bot's own touch, which Phase 14
-    ///   ports.
+    /// - Throws: `EngineError` when a touch fails.
     mutating func touchImpacts(of number: Int, touched: [Int32]) throws(EngineError) {
         let isBot = entities[number].shared.serverFlags.contains(.bot)
         for (index, other) in touched.enumerated() where !touched[..<index].contains(other) {
-            if isBot && entities[number].touch != nil {
-                throw .drop("The bot library comes in Phase 14: a bot's touch")
-            }
+            if isBot, let touch = entities[number].touch { try run(touch, of: number, by: Int(other)) }
             if let touch = entities[Int(other)].touch { try run(touch, of: Int(other), by: number) }
         }
     }

@@ -1,0 +1,503 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The bots' characters, fuzzy weights and genetic selection (be_ai_char.c, be_ai_weight.c, be_ai_gen.c):
+# made-up characters and weight files with every kind of value and every mistake id reports. Made by
+# hand-written lists; see bots_weights.c for the verbs.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/botfiles/bots/default_c.c	=#include "chars.h"\x0askill 1\x0a{\x0a\x09CHARACTERISTIC_NAME "Default"\x0a\x091 1\x0a\x092 0.5\x0a\x093 7\x0a\x0910 0.125\x0a\x0920 "default text"\x0a\x0979 0.75\x0a\x0940 3.25\x0a}\x0askill 4\x0a{\x0a\x09CHARACTERISTIC_NAME "Default"\x0a\x091 4\x0a\x092 0.875\x0a\x093 9\x0a\x0910 0.5\x0a\x0920 "default four"\x0a\x0979 1\x0a\x0940 3\x0a}\x0askill 5\x0a{\x0a\x09CHARACTERISTIC_NAME "Default"\x0a\x091 5\x0a\x092 1\x0a\x093 11\x0a\x0910 1\x0a\x0920 "default five"\x0a\x0979 1.5\x0a\x0940 3.5\x0a}\x0a
+loose	data/baseq3/botfiles/chars.h	=#define CHARACTERISTIC_NAME 0\x0a#define CHARACTERISTIC_GENDER 1\x0a
+loose	data/baseq3/botfiles/bots/alpha_c.c	=// alpha: every kind of value, and a block skipped by counting braces\x0askill 2\x0a{\x0a\x095 1 { { } }\x0a}\x0askill 1\x0a{\x0a\x090 "Alpha"\x0a\x092 0.25\x0a\x093 7\x0a\x0911 1.5\x0a\x0912 "\\"quoted\\""\x0a\x0913 2\x0a\x0914 1000.0\x0a\x0915 0x10\x0a\x0980 "past the end"\x0a}\x0askill 4\x0a{\x0a\x090 "Alpha four"\x0a\x092 0.75\x0a\x093 9.75\x0a\x0911 "text now"\x0a\x0912 2.5\x0a\x0913 6\x0a\x0914 2000.5\x0a}\x0askill 5\x0a{\x0a\x090 "Alpha five"\x0a\x092 1\x0a\x093 10\x0a\x0911 3\x0a\x0913 9\x0a\x0914 3000\x0a}\x0a
+loose	data/baseq3/botfiles/bots/beta_c.c	=skill 3\x0a{\x0a\x090 "Beta"\x0a\x092 0.5\x0a}\x0a
+loose	data/baseq3/botfiles/bots/gamma_c.c	=skill 1\x0a{\x0a\x090 "Gamma"\x0a\x092 0.1\x0a}\x0askill 4\x0a{\x0a\x090 "Gamma"\x0a\x092 0.4\x0a}\x0a
+loose	data/baseq3/botfiles/bots/empty_c.c	=// no skills at all\x0a
+loose	data/baseq3/botfiles/bots/bad_c.c	=skill 1\x0a{\x0a\x091.5 3\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad2_c.c	=skill 1\x0a{\x0a\x0981 1\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad3_c.c	=skill 1\x0a{\x0a\x094 1\x0a\x094 2\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad4_c.c	=skill 1\x0a{\x0a\x094 }\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad5_c.c	=color 1\x0a{\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad6_c.c	=skill x\x0a{\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad7_c.c	=skill 1\x0a{\x0a\x09-1 2\x0a}\x0a
+loose	data/baseq3/botfiles/bots/bad8_c.c	=skill 1\x0a{\x0a\x094 -2\x0a}\x0a
+loose	data/baseq3/botfiles/bots/open_c.c	=skill 1\x0a{\x0a\x090 "Open"\x0a\x092 0.5\x0a
+loose	data/baseq3/botfiles/bots/skip_c.c	=skill 3\x0a{\x0a\x090 "Skip" {\x0a
+loose	data/baseq3/botfiles/w_good.c	=#define INVENTORY_A 1\x0aweight "plain" { return 5; }\x0aweight "bal" return balance(10, 5, 20);\x0aweight "sw" { switch(INVENTORY_A) { case 1: return 2; case 3: { return balance(4, 2, 8); } case 200: return 30; default: return balance(1, 0, 2); } }\x0aweight "nested" { switch(2) { case 2: { switch(3) { case 1: return balance(7, 1, 9); default: return 3; } } case 10: switch(4) { case 5: return balance(6, 3, 12); } default: return 1; } }\x0aweight "nodefault" { switch(5) { case 100: return 4; } }\x0aweight "neg" { return -3; }\x0aweight "float" { return 2.5; }\x0aweight "negbal" { return balance(-1, -2, 3); }\x0aweight "deep" { switch(6) { case 2: switch(7) { case 3: switch(8) { case 4: return balance(1, 0, 4); default: return 2; } default: return balance(3, 1, 5); } case 600: return balance(0.5, 0.25, 1.5); default: return 9; } }\x0a
+loose	data/baseq3/botfiles/w_good2.c	=weight "plain" { return 6; }\x0aweight "bal" return balance(12, 2, 14);\x0aweight "sw" { switch(1) { case 1: return 3; case 3: { return balance(6, 5, 7); } case 200: return 31; default: return balance(2, 1, 3); } }\x0aweight "nested" { switch(2) { case 2: { switch(3) { case 1: return balance(9, 8, 10); default: return 4; } } case 10: switch(4) { case 5: return balance(11, 10, 15); } default: return 2; } }\x0aweight "nodefault" { switch(5) { case 100: return 5; } }\x0aweight "neg" { return 3; }\x0aweight "float" { return 3.5; }\x0aweight "negbal" { return balance(2, 1, 4); }\x0aweight "deep" { switch(6) { case 2: switch(7) { case 3: switch(8) { case 4: return balance(3, 2, 5); default: return 1; } default: return balance(4, 3, 6); } case 600: return balance(1, 0.5, 2); default: return 8; } }\x0a
+loose	data/baseq3/botfiles/w_other.c	=weight "only" { return 1; }\x0a
+loose	data/baseq3/botfiles/w_shape.c	=weight "plain" { switch(1) { case 1: return 1; default: return 2; } }\x0aweight "bal" return 4;\x0aweight "sw" { switch(1) { case 1: return 3; default: return 4; } }\x0aweight "nested" { return balance(1, 0, 2); }\x0aweight "nodefault" { switch(5) { case 100: return 5; } }\x0aweight "neg" { return 3; }\x0aweight "float" { return 3.5; }\x0aweight "negbal" { return balance(2, 1, 4); }\x0aweight "deep" { return 1; }\x0a
+loose	data/baseq3/botfiles/w_bad1.c	=weight "x" { switch(1) { case 1: return 1; default: return 2; default: return 3; } }\x0a
+loose	data/baseq3/botfiles/w_bad2.c	=weight "x" { switch(1) { foo 1: return 1; } }\x0a
+loose	data/baseq3/botfiles/w_bad3.c	=weight "x" { return abc; }\x0a
+loose	data/baseq3/botfiles/w_bad4.c	=fuzzy "x" { return 1; }\x0a
+loose	data/baseq3/botfiles/w_bad5.c	=weight x { return 1; }\x0a
+loose	data/baseq3/botfiles/w_bad6.c	=weight "x" { blah }\x0a
+loose	data/baseq3/botfiles/w_bad7.c	=weight "x" { switch(1) { case 1: foo; } }\x0a
+loose	data/baseq3/botfiles/w_bad8.c	=weight "x" { switch(1.5) { default: return 1; } }\x0a
+loose	data/baseq3/botfiles/w_bad9.c	=weight "x" { return balance(1, 2); }\x0a
+loose	data/baseq3/botfiles/w_bad10.c	=weight "x" { switch(1) { case 1: { return 1; ) } }\x0a
+loose	data/baseq3/botfiles/w_bad11.c	=weight "x" { switch(1) { case 1: return 1 } }\x0a
+loose	data/baseq3/botfiles/w_bad12.c	=weight "x" { return 1; 
+loose	data/baseq3/botfiles/w_many.c	=weight "w0" return 0;\x0aweight "w1" return 1;\x0aweight "w2" return 2;\x0aweight "w3" return 3;\x0aweight "w4" return 4;\x0aweight "w5" return 5;\x0aweight "w6" return 6;\x0aweight "w7" return 7;\x0aweight "w8" return 8;\x0aweight "w9" return 9;\x0aweight "w10" return 10;\x0aweight "w11" return 11;\x0aweight "w12" return 12;\x0aweight "w13" return 13;\x0aweight "w14" return 14;\x0aweight "w15" return 15;\x0aweight "w16" return 16;\x0aweight "w17" return 17;\x0aweight "w18" return 18;\x0aweight "w19" return 19;\x0aweight "w20" return 20;\x0aweight "w21" return 21;\x0aweight "w22" return 22;\x0aweight "w23" return 23;\x0aweight "w24" return 24;\x0aweight "w25" return 25;\x0aweight "w26" return 26;\x0aweight "w27" return 27;\x0aweight "w28" return 28;\x0aweight "w29" return 29;\x0aweight "w30" return 30;\x0aweight "w31" return 31;\x0aweight "w32" return 32;\x0aweight "w33" return 33;\x0aweight "w34" return 34;\x0aweight "w35" return 35;\x0aweight "w36" return 36;\x0aweight "w37" return 37;\x0aweight "w38" return 38;\x0aweight "w39" return 39;\x0aweight "w40" return 40;\x0aweight "w41" return 41;\x0aweight "w42" return 42;\x0aweight "w43" return 43;\x0aweight "w44" return 44;\x0aweight "w45" return 45;\x0aweight "w46" return 46;\x0aweight "w47" return 47;\x0aweight "w48" return 48;\x0aweight "w49" return 49;\x0aweight "w50" return 50;\x0aweight "w51" return 51;\x0aweight "w52" return 52;\x0aweight "w53" return 53;\x0aweight "w54" return 54;\x0aweight "w55" return 55;\x0aweight "w56" return 56;\x0aweight "w57" return 57;\x0aweight "w58" return 58;\x0aweight "w59" return 59;\x0aweight "w60" return 60;\x0aweight "w61" return 61;\x0aweight "w62" return 62;\x0aweight "w63" return 63;\x0aweight "w64" return 64;\x0aweight "w65" return 65;\x0aweight "w66" return 66;\x0aweight "w67" return 67;\x0aweight "w68" return 68;\x0aweight "w69" return 69;\x0aweight "w70" return 70;\x0aweight "w71" return 71;\x0aweight "w72" return 72;\x0aweight "w73" return 73;\x0aweight "w74" return 74;\x0aweight "w75" return 75;\x0aweight "w76" return 76;\x0aweight "w77" return 77;\x0aweight "w78" return 78;\x0aweight "w79" return 79;\x0aweight "w80" return 80;\x0aweight "w81" return 81;\x0aweight "w82" return 82;\x0aweight "w83" return 83;\x0aweight "w84" return 84;\x0aweight "w85" return 85;\x0aweight "w86" return 86;\x0aweight "w87" return 87;\x0aweight "w88" return 88;\x0aweight "w89" return 89;\x0aweight "w90" return 90;\x0aweight "w91" return 91;\x0aweight "w92" return 92;\x0aweight "w93" return 93;\x0aweight "w94" return 94;\x0aweight "w95" return 95;\x0aweight "w96" return 96;\x0aweight "w97" return 97;\x0aweight "w98" return 98;\x0aweight "w99" return 99;\x0aweight "w100" return 100;\x0aweight "w101" return 101;\x0aweight "w102" return 102;\x0aweight "w103" return 103;\x0aweight "w104" return 104;\x0aweight "w105" return 105;\x0aweight "w106" return 106;\x0aweight "w107" return 107;\x0aweight "w108" return 108;\x0aweight "w109" return 109;\x0aweight "w110" return 110;\x0aweight "w111" return 111;\x0aweight "w112" return 112;\x0aweight "w113" return 113;\x0aweight "w114" return 114;\x0aweight "w115" return 115;\x0aweight "w116" return 116;\x0aweight "w117" return 117;\x0aweight "w118" return 118;\x0aweight "w119" return 119;\x0aweight "w120" return 120;\x0aweight "w121" return 121;\x0aweight "w122" return 122;\x0aweight "w123" return 123;\x0aweight "w124" return 124;\x0aweight "w125" return 125;\x0aweight "w126" return 126;\x0aweight "w127" return 127;\x0aweight "w128" return 128;\x0aweight "w129" return 129;\x0a
+loose	data/baseq3/botfiles/cache/w000.c	=weight "c0" return 0;\x0a
+loose	data/baseq3/botfiles/cache/w001.c	=weight "c1" return 1;\x0a
+loose	data/baseq3/botfiles/cache/w002.c	=weight "c2" return 2;\x0a
+loose	data/baseq3/botfiles/cache/w003.c	=weight "c3" return 3;\x0a
+loose	data/baseq3/botfiles/cache/w004.c	=weight "c4" return 4;\x0a
+loose	data/baseq3/botfiles/cache/w005.c	=weight "c5" return 5;\x0a
+loose	data/baseq3/botfiles/cache/w006.c	=weight "c6" return 6;\x0a
+loose	data/baseq3/botfiles/cache/w007.c	=weight "c7" return 7;\x0a
+loose	data/baseq3/botfiles/cache/w008.c	=weight "c8" return 8;\x0a
+loose	data/baseq3/botfiles/cache/w009.c	=weight "c9" return 9;\x0a
+loose	data/baseq3/botfiles/cache/w010.c	=weight "c10" return 10;\x0a
+loose	data/baseq3/botfiles/cache/w011.c	=weight "c11" return 11;\x0a
+loose	data/baseq3/botfiles/cache/w012.c	=weight "c12" return 12;\x0a
+loose	data/baseq3/botfiles/cache/w013.c	=weight "c13" return 13;\x0a
+loose	data/baseq3/botfiles/cache/w014.c	=weight "c14" return 14;\x0a
+loose	data/baseq3/botfiles/cache/w015.c	=weight "c15" return 15;\x0a
+loose	data/baseq3/botfiles/cache/w016.c	=weight "c16" return 16;\x0a
+loose	data/baseq3/botfiles/cache/w017.c	=weight "c17" return 17;\x0a
+loose	data/baseq3/botfiles/cache/w018.c	=weight "c18" return 18;\x0a
+loose	data/baseq3/botfiles/cache/w019.c	=weight "c19" return 19;\x0a
+loose	data/baseq3/botfiles/cache/w020.c	=weight "c20" return 20;\x0a
+loose	data/baseq3/botfiles/cache/w021.c	=weight "c21" return 21;\x0a
+loose	data/baseq3/botfiles/cache/w022.c	=weight "c22" return 22;\x0a
+loose	data/baseq3/botfiles/cache/w023.c	=weight "c23" return 23;\x0a
+loose	data/baseq3/botfiles/cache/w024.c	=weight "c24" return 24;\x0a
+loose	data/baseq3/botfiles/cache/w025.c	=weight "c25" return 25;\x0a
+loose	data/baseq3/botfiles/cache/w026.c	=weight "c26" return 26;\x0a
+loose	data/baseq3/botfiles/cache/w027.c	=weight "c27" return 27;\x0a
+loose	data/baseq3/botfiles/cache/w028.c	=weight "c28" return 28;\x0a
+loose	data/baseq3/botfiles/cache/w029.c	=weight "c29" return 29;\x0a
+loose	data/baseq3/botfiles/cache/w030.c	=weight "c30" return 30;\x0a
+loose	data/baseq3/botfiles/cache/w031.c	=weight "c31" return 31;\x0a
+loose	data/baseq3/botfiles/cache/w032.c	=weight "c32" return 32;\x0a
+loose	data/baseq3/botfiles/cache/w033.c	=weight "c33" return 33;\x0a
+loose	data/baseq3/botfiles/cache/w034.c	=weight "c34" return 34;\x0a
+loose	data/baseq3/botfiles/cache/w035.c	=weight "c35" return 35;\x0a
+loose	data/baseq3/botfiles/cache/w036.c	=weight "c36" return 36;\x0a
+loose	data/baseq3/botfiles/cache/w037.c	=weight "c37" return 37;\x0a
+loose	data/baseq3/botfiles/cache/w038.c	=weight "c38" return 38;\x0a
+loose	data/baseq3/botfiles/cache/w039.c	=weight "c39" return 39;\x0a
+loose	data/baseq3/botfiles/cache/w040.c	=weight "c40" return 40;\x0a
+loose	data/baseq3/botfiles/cache/w041.c	=weight "c41" return 41;\x0a
+loose	data/baseq3/botfiles/cache/w042.c	=weight "c42" return 42;\x0a
+loose	data/baseq3/botfiles/cache/w043.c	=weight "c43" return 43;\x0a
+loose	data/baseq3/botfiles/cache/w044.c	=weight "c44" return 44;\x0a
+loose	data/baseq3/botfiles/cache/w045.c	=weight "c45" return 45;\x0a
+loose	data/baseq3/botfiles/cache/w046.c	=weight "c46" return 46;\x0a
+loose	data/baseq3/botfiles/cache/w047.c	=weight "c47" return 47;\x0a
+loose	data/baseq3/botfiles/cache/w048.c	=weight "c48" return 48;\x0a
+loose	data/baseq3/botfiles/cache/w049.c	=weight "c49" return 49;\x0a
+loose	data/baseq3/botfiles/cache/w050.c	=weight "c50" return 50;\x0a
+loose	data/baseq3/botfiles/cache/w051.c	=weight "c51" return 51;\x0a
+loose	data/baseq3/botfiles/cache/w052.c	=weight "c52" return 52;\x0a
+loose	data/baseq3/botfiles/cache/w053.c	=weight "c53" return 53;\x0a
+loose	data/baseq3/botfiles/cache/w054.c	=weight "c54" return 54;\x0a
+loose	data/baseq3/botfiles/cache/w055.c	=weight "c55" return 55;\x0a
+loose	data/baseq3/botfiles/cache/w056.c	=weight "c56" return 56;\x0a
+loose	data/baseq3/botfiles/cache/w057.c	=weight "c57" return 57;\x0a
+loose	data/baseq3/botfiles/cache/w058.c	=weight "c58" return 58;\x0a
+loose	data/baseq3/botfiles/cache/w059.c	=weight "c59" return 59;\x0a
+loose	data/baseq3/botfiles/cache/w060.c	=weight "c60" return 60;\x0a
+loose	data/baseq3/botfiles/cache/w061.c	=weight "c61" return 61;\x0a
+loose	data/baseq3/botfiles/cache/w062.c	=weight "c62" return 62;\x0a
+loose	data/baseq3/botfiles/cache/w063.c	=weight "c63" return 63;\x0a
+loose	data/baseq3/botfiles/cache/w064.c	=weight "c64" return 64;\x0a
+loose	data/baseq3/botfiles/cache/w065.c	=weight "c65" return 65;\x0a
+loose	data/baseq3/botfiles/cache/w066.c	=weight "c66" return 66;\x0a
+loose	data/baseq3/botfiles/cache/w067.c	=weight "c67" return 67;\x0a
+loose	data/baseq3/botfiles/cache/w068.c	=weight "c68" return 68;\x0a
+loose	data/baseq3/botfiles/cache/w069.c	=weight "c69" return 69;\x0a
+loose	data/baseq3/botfiles/cache/w070.c	=weight "c70" return 70;\x0a
+loose	data/baseq3/botfiles/cache/w071.c	=weight "c71" return 71;\x0a
+loose	data/baseq3/botfiles/cache/w072.c	=weight "c72" return 72;\x0a
+loose	data/baseq3/botfiles/cache/w073.c	=weight "c73" return 73;\x0a
+loose	data/baseq3/botfiles/cache/w074.c	=weight "c74" return 74;\x0a
+loose	data/baseq3/botfiles/cache/w075.c	=weight "c75" return 75;\x0a
+loose	data/baseq3/botfiles/cache/w076.c	=weight "c76" return 76;\x0a
+loose	data/baseq3/botfiles/cache/w077.c	=weight "c77" return 77;\x0a
+loose	data/baseq3/botfiles/cache/w078.c	=weight "c78" return 78;\x0a
+loose	data/baseq3/botfiles/cache/w079.c	=weight "c79" return 79;\x0a
+loose	data/baseq3/botfiles/cache/w080.c	=weight "c80" return 80;\x0a
+loose	data/baseq3/botfiles/cache/w081.c	=weight "c81" return 81;\x0a
+loose	data/baseq3/botfiles/cache/w082.c	=weight "c82" return 82;\x0a
+loose	data/baseq3/botfiles/cache/w083.c	=weight "c83" return 83;\x0a
+loose	data/baseq3/botfiles/cache/w084.c	=weight "c84" return 84;\x0a
+loose	data/baseq3/botfiles/cache/w085.c	=weight "c85" return 85;\x0a
+loose	data/baseq3/botfiles/cache/w086.c	=weight "c86" return 86;\x0a
+loose	data/baseq3/botfiles/cache/w087.c	=weight "c87" return 87;\x0a
+loose	data/baseq3/botfiles/cache/w088.c	=weight "c88" return 88;\x0a
+loose	data/baseq3/botfiles/cache/w089.c	=weight "c89" return 89;\x0a
+loose	data/baseq3/botfiles/cache/w090.c	=weight "c90" return 90;\x0a
+loose	data/baseq3/botfiles/cache/w091.c	=weight "c91" return 91;\x0a
+loose	data/baseq3/botfiles/cache/w092.c	=weight "c92" return 92;\x0a
+loose	data/baseq3/botfiles/cache/w093.c	=weight "c93" return 93;\x0a
+loose	data/baseq3/botfiles/cache/w094.c	=weight "c94" return 94;\x0a
+loose	data/baseq3/botfiles/cache/w095.c	=weight "c95" return 95;\x0a
+loose	data/baseq3/botfiles/cache/w096.c	=weight "c96" return 96;\x0a
+loose	data/baseq3/botfiles/cache/w097.c	=weight "c97" return 97;\x0a
+loose	data/baseq3/botfiles/cache/w098.c	=weight "c98" return 98;\x0a
+loose	data/baseq3/botfiles/cache/w099.c	=weight "c99" return 99;\x0a
+loose	data/baseq3/botfiles/cache/w100.c	=weight "c100" return 100;\x0a
+loose	data/baseq3/botfiles/cache/w101.c	=weight "c101" return 101;\x0a
+loose	data/baseq3/botfiles/cache/w102.c	=weight "c102" return 102;\x0a
+loose	data/baseq3/botfiles/cache/w103.c	=weight "c103" return 103;\x0a
+loose	data/baseq3/botfiles/cache/w104.c	=weight "c104" return 104;\x0a
+loose	data/baseq3/botfiles/cache/w105.c	=weight "c105" return 105;\x0a
+loose	data/baseq3/botfiles/cache/w106.c	=weight "c106" return 106;\x0a
+loose	data/baseq3/botfiles/cache/w107.c	=weight "c107" return 107;\x0a
+loose	data/baseq3/botfiles/cache/w108.c	=weight "c108" return 108;\x0a
+loose	data/baseq3/botfiles/cache/w109.c	=weight "c109" return 109;\x0a
+loose	data/baseq3/botfiles/cache/w110.c	=weight "c110" return 110;\x0a
+loose	data/baseq3/botfiles/cache/w111.c	=weight "c111" return 111;\x0a
+loose	data/baseq3/botfiles/cache/w112.c	=weight "c112" return 112;\x0a
+loose	data/baseq3/botfiles/cache/w113.c	=weight "c113" return 113;\x0a
+loose	data/baseq3/botfiles/cache/w114.c	=weight "c114" return 114;\x0a
+loose	data/baseq3/botfiles/cache/w115.c	=weight "c115" return 115;\x0a
+loose	data/baseq3/botfiles/cache/w116.c	=weight "c116" return 116;\x0a
+loose	data/baseq3/botfiles/cache/w117.c	=weight "c117" return 117;\x0a
+loose	data/baseq3/botfiles/cache/w118.c	=weight "c118" return 118;\x0a
+loose	data/baseq3/botfiles/cache/w119.c	=weight "c119" return 119;\x0a
+loose	data/baseq3/botfiles/cache/w120.c	=weight "c120" return 120;\x0a
+loose	data/baseq3/botfiles/cache/w121.c	=weight "c121" return 121;\x0a
+loose	data/baseq3/botfiles/cache/w122.c	=weight "c122" return 122;\x0a
+loose	data/baseq3/botfiles/cache/w123.c	=weight "c123" return 123;\x0a
+loose	data/baseq3/botfiles/cache/w124.c	=weight "c124" return 124;\x0a
+loose	data/baseq3/botfiles/cache/w125.c	=weight "c125" return 125;\x0a
+loose	data/baseq3/botfiles/cache/w126.c	=weight "c126" return 126;\x0a
+loose	data/baseq3/botfiles/cache/w127.c	=weight "c127" return 127;\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+botrandom	7
+character	bots/alpha_c.c	1
+character	bots/alpha_c.c	4
+character	bots/alpha_c.c	2.5
+charload	bots/alpha_c.c	2.5
+character	bots/alpha_c.c	4.7
+charload	bots/alpha_c.c	0
+character	bots/alpha_c.c	9
+charload	bots/alpha_c.c	3.004
+character	bots/beta_c.c	3
+character	bots/gamma_c.c	4.5
+charload	bots/empty_c.c	2
+character	bots/open_c.c	1
+charload	bots/skip_c.c	1
+charload	bots/bad_c.c	1
+charload	bots/bad2_c.c	1
+charload	bots/bad3_c.c	1
+charload	bots/bad4_c.c	1
+charload	bots/bad5_c.c	1
+charload	bots/bad6_c.c	1
+charload	bots/bad7_c.c	1
+charload	bots/bad8_c.c	1
+charload	bots/nothing_c.c	1
+charbound	0	2	0	1
+charbound	65	2	0	1
+charbound	63	2	0	1
+chartext	65	0	16
+chartext	-4	0	16
+charbound	1	2	0.1	0.5
+charbound	1	3	5	8
+charbound	1	3	9	12
+charbound	1	2	0.9	0.1
+charbound	1	0	0	1
+charbound	1	50	0	1
+charbound	99	2	0	1
+chartext	1	0	256
+chartext	1	0	4
+chartext	1	0	1
+chartext	1	2	16
+chartext	1	-1	16
+chartext	1	50	16
+chartext	1	80	16
+chartext	0	0	16
+charfree	1
+charfree	70
+botvar	bot_reloadcharacters	1
+character	bots/alpha_c.c	1
+charload	bots/alpha_c.c	2.5
+charfree	3
+charfree	3
+charfree	0
+charfree	65
+botvar	bot_reloadcharacters	0
+charshutdown
+charload	bots/alpha_c.c	4.7
+botvar	bot_reloadcharacters	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+charload	bots/gamma_c.c	1
+botvar	bot_reloadcharacters	0
+charload	bots/beta_c.c	2
+charshutdown
+weights	0	w_good.c
+weights	1	w_good.c
+weightfind	0	sw
+weightfind	0	deep
+weightfind	0	none
+weighteval	0	1	24
+botrandom	99
+weightundecided	0	2	24
+weightevolve	0
+weightdump	1
+weightevolve	0
+weightevolve	0
+weightevolve	0
+weightdump	0
+weights	2	w_good2.c
+weightbreed	0	2	2
+weightdump	2
+weightbreed	2	0	0
+weightdump	0
+weightbreed	2	2	2
+weightdump	2
+weights	3	w_other.c
+weightbreed	0	3	0
+weightbreed	3	0	0
+weights	4	w_shape.c
+weightbreed	0	4	0
+weightbreed	4	0	0
+weightbreed	0	0	4
+weightdump	4
+weightscale	0	bal	0.3
+weightscale	0	sw	2
+weightscale	0	nested	-1
+weightscale	0	deep	0.6
+weightscale	0	none	0.5
+weightdump	0
+weightrange	0	0.5
+weightdump	0
+weightrange	0	200
+weightdump	0
+weightrange	0	-3
+weightdump	0
+weighteval	0	3	8
+weightundecided	0	4	8
+weights	5	w_bad1.c
+weights	5	w_bad2.c
+weights	5	w_bad3.c
+weights	5	w_bad4.c
+weights	5	w_bad5.c
+weights	5	w_bad6.c
+weights	5	w_bad7.c
+weights	5	w_bad8.c
+weights	5	w_bad9.c
+weights	5	w_bad10.c
+weights	5	w_bad11.c
+weights	5	w_bad12.c
+weights	5	missing.c
+weights	5	w_many.c
+weightfree	0
+weightdump	1
+botvar	bot_reloadcharacters	1
+weights	6	w_good.c
+weightevolve	6
+weightdump	6
+weightdump	1
+weightfree	6
+botvar	bot_reloadcharacters	0
+weightshutdown
+weights	0	w_good.c
+weights	7	cache/w000.c
+weights	7	cache/w001.c
+weights	7	cache/w002.c
+weights	7	cache/w003.c
+weights	7	cache/w004.c
+weights	7	cache/w005.c
+weights	7	cache/w006.c
+weights	7	cache/w007.c
+weights	7	cache/w008.c
+weights	7	cache/w009.c
+weights	7	cache/w010.c
+weights	7	cache/w011.c
+weights	7	cache/w012.c
+weights	7	cache/w013.c
+weights	7	cache/w014.c
+weights	7	cache/w015.c
+weights	7	cache/w016.c
+weights	7	cache/w017.c
+weights	7	cache/w018.c
+weights	7	cache/w019.c
+weights	7	cache/w020.c
+weights	7	cache/w021.c
+weights	7	cache/w022.c
+weights	7	cache/w023.c
+weights	7	cache/w024.c
+weights	7	cache/w025.c
+weights	7	cache/w026.c
+weights	7	cache/w027.c
+weights	7	cache/w028.c
+weights	7	cache/w029.c
+weights	7	cache/w030.c
+weights	7	cache/w031.c
+weights	7	cache/w032.c
+weights	7	cache/w033.c
+weights	7	cache/w034.c
+weights	7	cache/w035.c
+weights	7	cache/w036.c
+weights	7	cache/w037.c
+weights	7	cache/w038.c
+weights	7	cache/w039.c
+weights	7	cache/w040.c
+weights	7	cache/w041.c
+weights	7	cache/w042.c
+weights	7	cache/w043.c
+weights	7	cache/w044.c
+weights	7	cache/w045.c
+weights	7	cache/w046.c
+weights	7	cache/w047.c
+weights	7	cache/w048.c
+weights	7	cache/w049.c
+weights	7	cache/w050.c
+weights	7	cache/w051.c
+weights	7	cache/w052.c
+weights	7	cache/w053.c
+weights	7	cache/w054.c
+weights	7	cache/w055.c
+weights	7	cache/w056.c
+weights	7	cache/w057.c
+weights	7	cache/w058.c
+weights	7	cache/w059.c
+weights	7	cache/w060.c
+weights	7	cache/w061.c
+weights	7	cache/w062.c
+weights	7	cache/w063.c
+weights	7	cache/w064.c
+weights	7	cache/w065.c
+weights	7	cache/w066.c
+weights	7	cache/w067.c
+weights	7	cache/w068.c
+weights	7	cache/w069.c
+weights	7	cache/w070.c
+weights	7	cache/w071.c
+weights	7	cache/w072.c
+weights	7	cache/w073.c
+weights	7	cache/w074.c
+weights	7	cache/w075.c
+weights	7	cache/w076.c
+weights	7	cache/w077.c
+weights	7	cache/w078.c
+weights	7	cache/w079.c
+weights	7	cache/w080.c
+weights	7	cache/w081.c
+weights	7	cache/w082.c
+weights	7	cache/w083.c
+weights	7	cache/w084.c
+weights	7	cache/w085.c
+weights	7	cache/w086.c
+weights	7	cache/w087.c
+weights	7	cache/w088.c
+weights	7	cache/w089.c
+weights	7	cache/w090.c
+weights	7	cache/w091.c
+weights	7	cache/w092.c
+weights	7	cache/w093.c
+weights	7	cache/w094.c
+weights	7	cache/w095.c
+weights	7	cache/w096.c
+weights	7	cache/w097.c
+weights	7	cache/w098.c
+weights	7	cache/w099.c
+weights	7	cache/w100.c
+weights	7	cache/w101.c
+weights	7	cache/w102.c
+weights	7	cache/w103.c
+weights	7	cache/w104.c
+weights	7	cache/w105.c
+weights	7	cache/w106.c
+weights	7	cache/w107.c
+weights	7	cache/w108.c
+weights	7	cache/w109.c
+weights	7	cache/w110.c
+weights	7	cache/w111.c
+weights	7	cache/w112.c
+weights	7	cache/w113.c
+weights	7	cache/w114.c
+weights	7	cache/w115.c
+weights	7	cache/w116.c
+weights	7	cache/w117.c
+weights	7	cache/w118.c
+weights	7	cache/w119.c
+weights	7	cache/w120.c
+weights	7	cache/w121.c
+weights	7	cache/w122.c
+weights	7	cache/w123.c
+weights	7	cache/w124.c
+weights	7	cache/w125.c
+weights	7	cache/w126.c
+weights	7	cache/w127.c
+weights	8	w_good2.c
+weights	9	cache/w005.c
+weightshutdown
+genetic	1	2	3	4
+genetic	0	0	0	0
+genetic	5	-1	3	-1	2
+genetic	1	2
+genetic	-1	-1	0	0	0
+genetic	0.25	0.5	0.125	1e-9	3
+genetic	4	0	0	0	0	0	0	0	0	0
+geneticmany	257	1
+geneticmany	256	0
+geneticmany	3	2

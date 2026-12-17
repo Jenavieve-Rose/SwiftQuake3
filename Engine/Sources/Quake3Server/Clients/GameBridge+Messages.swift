@@ -218,7 +218,7 @@ extension GameBridge {
     ///   - command: The command.
     ///   - game: The game module.
     /// - Throws: `EngineError` when the module fails.
-    private func think<Game: GameModule & ~Copyable>(_ client: Int, by command: UserCommand, in game: inout Game)
+    func think<Game: GameModule & ~Copyable>(_ client: Int, by command: UserCommand, in game: inout Game)
         throws(EngineError)
     {
         clients[client].lastCommand = command

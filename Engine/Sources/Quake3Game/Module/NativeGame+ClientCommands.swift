@@ -16,8 +16,7 @@ extension NativeGame {
     /// ```
     ///
     /// - Parameter number: The client's entity.
-    /// - Throws: `EngineError` when the server stops the module, and `EngineError.drop` for `stats`, which needs
-    ///   Phase 14's bot library.
+    /// - Throws: `EngineError` when the server stops the module.
     mutating func runClientCommand(_ number: Int) throws(EngineError) {
         guard entities[number].client != nil else { return }
         let command = argument(0, capacity: Self.tokenCapacity)
@@ -57,7 +56,7 @@ extension NativeGame {
         case "teamvote": try runTeamVote(number)
         case "gc": try runTeamOrder(number)
         case "setviewpos": try runSetViewPosition(number)
-        case "stats": throw .drop("The bot library comes in Phase 14: stats")
+        case "stats": break  // Cmd_Stats_f is empty in 1.32b.
         default:
             let text = QVMFormat.format("print \"unknown cmd %s\n\"", .string(command))
             try services.sendServerCommand(text, to: number, in: &self)

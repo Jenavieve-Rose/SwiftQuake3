@@ -11,8 +11,7 @@ extension NativeGame {
     /// On a dedicated server anything else is said to every player, as id's does.
     ///
     /// - Returns: `true` if the module ran it; otherwise, `false`.
-    /// - Throws: `EngineError` when an engine call fails, and `EngineError.drop` for `addbot` and `botlist`, which
-    ///   need Phase 14's bot library.
+    /// - Throws: `EngineError` when an engine call fails.
     mutating func runConsoleCommand() throws(EngineError) -> Bool {
         let name = argument(0, capacity: Self.tokenCapacity).lowercasedASCII
         switch name {
@@ -21,7 +20,8 @@ extension NativeGame {
             guard let client = clientForConsole(argument(1, capacity: Self.tokenCapacity)) else { return true }
             try setTeam(of: client, to: argument(2, capacity: Self.tokenCapacity))
         case "abort_podium": abortPodium()
-        case "addbot", "botlist": throw .drop("The bot library comes in Phase 14: \(name)")
+        case "addbot": try runAddBotCommand()
+        case "botlist": listBots()
         case "game_memory":
             print(
                 "Game memory status: %i out of %i bytes allocated\n", .integer(Int32(allocatedBytes)),

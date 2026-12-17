@@ -5,7 +5,7 @@ public import Quake3Foundation
 public import Quake3Networking
 
 /// A type that does for the native game module what the engine does for the bytecode one: the module's imports
-/// (`gameImport_t`, `g_public.h`), as typed calls.
+/// (`gameImport_t`, `g_public.h`), as typed calls; the bot library's calls are ``GameBotServices``.
 ///
 /// The server's bridge conforms, and its bytecode system calls come to the same work, so both modules get the same
 /// answers (design doc D-5). A call about entities gets the module itself, through which the server reads and
@@ -15,7 +15,7 @@ public import Quake3Networking
 /// try services.link(game.entity(3, in: layout), in: &game)
 /// let hit = try services.trace(query, passing: 3, in: &game)
 /// ```
-public protocol GameServices: GameWorldServices {
+public protocol GameServices: GameWorldServices, GameBotServices {
     /// Prints text on the server's console (`trap_Printf`).
     ///
     /// - Parameter text: The text.
@@ -114,6 +114,22 @@ public protocol GameServices: GameWorldServices {
     ///
     /// - Parameter handle: The file's handle.
     func closeFile(_ handle: GameFileHandle)
+
+    /// Lists a folder's files, or the mods for `$modlist` (`trap_FS_GetFileList`).
+    ///
+    /// For the mods each entry is two names: the folder, then its description, as the bytecode's buffer holds
+    /// them one after the other.
+    ///
+    /// ```swift
+    /// let names = services.listFiles(in: "scripts", extension: ".bot", capacity: 1024)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - folder: The folder.
+    ///   - fileExtension: The extension, with its dot, or empty for every file.
+    ///   - capacity: The size of the module's buffer, in bytes; names that would not fit are left out.
+    /// - Returns: The names that fit, in the order the buffer holds them.
+    func listFiles(in folder: String, extension fileExtension: String, capacity: Int) -> [String]
 
     /// Disconnects a client, which the game hears of through ``GameModule/disconnect(client:)``
     /// (`trap_DropClient`).

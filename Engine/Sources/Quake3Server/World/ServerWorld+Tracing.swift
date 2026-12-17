@@ -37,7 +37,7 @@ extension ServerWorld {
 
         var passedOwner: Int32 = -1
         if passed != Self.noEntity {
-            let owner = game.number(.owner, at: try game.entityHandle(Int(passed), in: layout))
+            let owner = try Self.owner(ofPassed: passed, among: layout, in: game)
             if owner != Self.noEntity { passedOwner = owner }
         }
         for number in try entities(in: query.sweptBounds, among: layout, in: game).numbers {
@@ -55,6 +55,35 @@ extension ServerWorld {
             }
         }
         return hit
+    }
+
+    /// Returns the owner of the entity a trace passes, as `SV_ClipMoveToEntities` reads it (`sv_world.c`).
+    ///
+    /// The bot library passes -1, which is no entity, when it drops a floating item to the floor
+    /// (`BotInitLevelItems`, `be_ai_goal.c`). id's `SV_GentityNum` then points before `g_entities`, and the
+    /// server reads the owner from the module's memory there: in the retail `qagame.qvm` that word is 0. A bytecode
+    /// module gives the same word here. The native module keeps nothing before its entities, so a number outside
+    /// them has no owner (`Reference/DIFFERENCES.md`).
+    ///
+    /// ```swift
+    /// let owner = try ServerWorld.owner(ofPassed: -1, among: layout, in: game)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - passed: The entity's number, which isn't ``noEntity``.
+    ///   - layout: Where a bytecode module keeps its entities; a native module's has no stride.
+    ///   - game: The game module's entities.
+    /// - Returns: The owner's number, ``noEntity`` for none.
+    /// - Throws: `VMError.Reason` when a number inside the array has no entity.
+    static func owner<Game: GameState & ~Copyable>(
+        ofPassed passed: Int32, among layout: GameStateLayout, in game: borrowing Game
+    ) throws(VMError.Reason) -> Int32 {
+        if 0..<Int32(EntityState.maximumCount) ~= passed {
+            return game.number(.owner, at: try game.entityHandle(Int(passed), in: layout))
+        }
+        guard layout.entityStride > 0 else { return noEntity }
+        // Bytecode memory masks the address, as the interpreter's own loads do.
+        return game.number(.owner, at: GameEntityHandle(rawValue: layout.entityStart &+ passed &* layout.entityStride))
     }
 
     /// Moves a box against one entity and nothing else (`SV_ClipToEntity`).

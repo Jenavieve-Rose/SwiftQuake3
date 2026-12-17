@@ -51,8 +51,8 @@ let engineModules: [EngineModule] = [
     EngineModule(
         name: "Quake3Game",
         dependencies: [
-            "Quake3Networking", "Quake3Collision", "Quake3Assets", "Quake3FileSystem", "Quake3Commands",
-            "Quake3Foundation",
+            "Quake3BotLibrary", "Quake3Networking", "Quake3Collision", "Quake3Assets", "Quake3FileSystem",
+            "Quake3Commands", "Quake3Foundation",
         ]
     ),
     EngineModule(
@@ -65,8 +65,8 @@ let engineModules: [EngineModule] = [
     EngineModule(
         name: "Quake3Client",
         dependencies: [
-            "Quake3Game", "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets", "Quake3FileSystem",
-            "Quake3Commands", "Quake3Foundation",
+            "Quake3BotLibrary", "Quake3Game", "Quake3Networking", "Quake3VM", "Quake3Collision", "Quake3Assets",
+            "Quake3FileSystem", "Quake3Commands", "Quake3Foundation",
         ]
     ),
     EngineModule(
@@ -101,15 +101,17 @@ let translationTargets = ["TranslatedVM", "TranslatedTestPrograms"]
 /// A phase adds its module here with its first test (audit A0.2).
 let testedModules = [
     "Quake3Foundation", "Quake3Commands", "Quake3FileSystem", "Quake3Assets", "Quake3Collision", "Quake3VM",
-    "Quake3Networking", "Quake3Game", "Quake3Server", "Quake3Client", "Quake3Host", "Quake3MetalRenderer",
-    "Quake3Audio",
+    "Quake3Networking", "Quake3BotLibrary", "Quake3Game", "Quake3Server", "Quake3Client", "Quake3Host",
+    "Quake3MetalRenderer", "Quake3Audio",
 ]
 
 /// Modules a test target uses besides its own module and `Quake3TestSupport`, by tested module.
 ///
 /// The host's tests run whole sessions on the Metal renderer, to compare the pipelined back end with the plain
-/// one (T13.7).
-let extraTestDependencies: [String: [String]] = ["Quake3Host": ["Quake3MetalRenderer"]]
+/// one (T13.7). The bot library's tests answer its calls to the engine with the port's collision code (T14.2).
+let extraTestDependencies: [String: [String]] = [
+    "Quake3Host": ["Quake3MetalRenderer"], "Quake3BotLibrary": ["Quake3Collision"],
+]
 
 /// The names of the tested modules whose test folder has a `Fixtures` folder.
 ///

@@ -1,0 +1,277 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/scripts/full.c	=#define SPEED 2.5\x0a{\x0a  name "first" number -12 unsigned 7 bounded 15 letter 'x' byte 'y' speed SPEED limit 1.25\x0a  vector { 1, 2.5, -3 } list { 4, 5, 6, 7 } inner { a 9 b -0.5 s "deep" }\x0a}\x0a{ number 0x10 speed 3 name "second" }\x0a{}\x0a{ name "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" }\x0a{ vector { 1, 2, 3 } list { 1, 2 } }\x0a
+> loose	data/baseq3/scripts/struct0.c	={ nofield 1 }\x0a
+> loose	data/baseq3/scripts/struct1.c	={ number }\x0a
+> loose	data/baseq3/scripts/struct2.c	={ number x }\x0a
+> loose	data/baseq3/scripts/struct3.c	={ number 1.5 }\x0a
+> loose	data/baseq3/scripts/struct4.c	={ unsigned -1 }\x0a
+> loose	data/baseq3/scripts/struct5.c	={ bounded 25 }\x0a
+> loose	data/baseq3/scripts/struct6.c	={ bounded -11 }\x0a
+> loose	data/baseq3/scripts/struct7.c	={ bounded 20 }\x0a
+> loose	data/baseq3/scripts/struct8.c	={ limit 3 }\x0a
+> loose	data/baseq3/scripts/struct9.c	={ limit -2 }\x0a
+> loose	data/baseq3/scripts/struct10.c	={ limit 2.5 }\x0a
+> loose	data/baseq3/scripts/struct11.c	={ letter "s" }\x0a
+> loose	data/baseq3/scripts/struct12.c	={ letter 65 }\x0a
+> loose	data/baseq3/scripts/struct13.c	={ byte '\\xff' }\x0a
+> loose	data/baseq3/scripts/struct14.c	={ speed "x" }\x0a
+> loose	data/baseq3/scripts/struct15.c	={ name noquote }\x0a
+> loose	data/baseq3/scripts/struct16.c	={ vector 1 2 3 }\x0a
+> loose	data/baseq3/scripts/struct17.c	={ vector { 1 2 3 4 } }\x0a
+> loose	data/baseq3/scripts/struct18.c	={ list { 1, 2, 3, 4, } }\x0a
+> loose	data/baseq3/scripts/struct19.c	={ list { 1, 2, 3, 4, 5 } }\x0a
+> loose	data/baseq3/scripts/struct20.c	={ inner 3 }\x0a
+> loose	data/baseq3/scripts/struct21.c	={ inner { a 1 }\x0a
+> loose	data/baseq3/scripts/struct22.c	=name "x" }\x0a
+> loose	data/baseq3/scripts/struct23.c	={ number 1\x0a
+> loose	data/baseq3/scripts/struct24.c	={ number 99999999999 }\x0a
+> loose	data/baseq3/scripts/struct25.c	={ number -2147483648 }\x0a
+> loose	data/baseq3/scripts/struct26.c	={ speed 1e5 }\x0a
+> loose	data/baseq3/scripts/struct27.c	={ speed - 3 }\x0a
+> loose	data/baseq3/scripts/struct28.c	={ number - - 3 }\x0a
+> loose	data/baseq3/scripts/struct29.c	={ list { 1 2 } }\x0a
+> loose	data/baseq3/scripts/struct30.c	={ number 1 number 2 }\x0a
+> loose	data/baseq3/scripts/struct31.c	={ name "a" "b" }\x0a
+> loose	data/baseq3/scripts/struct32.c	={ inner { s "x" a 2.5 } }\x0a
+> loose	data/baseq3/scripts/struct33.c	={ speed 0x10 } { speed 010 }\x0a
+> loose	data/baseq3/scripts/struct34.c	={ number 3.99 }\x0a
+> loose	data/baseq3/scripts/struct35.c	={ number -3.99 }\x0a
+> loose	data/baseq3/scripts/struct36.c	={ letter '' }\x0a
+> loose	data/baseq3/scripts/struct37.c	={ byte 300 }\x0a
+> loose	data/baseq3/scripts/struct38.c	={ unsigned 4294967295 }\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> pcstruct	scripts/full.c	6
+source	1
+struct	1	first	-12	7	15	120	121	40200000	3fa00000	3f800000 40200000 c0400000	4	5	6	7	9	bf000000	deep
+struct	1	second	16	0	0	0	0	40400000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+struct	1		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+struct	1	nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn	0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+struct	1		0	0	0	0	0	00000000	00000000	3f800000 40000000 40400000	1	2	0	0	0	00000000	
+print	^1Error: file scripts/full.c, line 9: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct0.c	2
+source	1
+print	^1Error: file scripts/struct0.c, line 1: unknown structure field nofield\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct0.c, line 1: expected {, found 1\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct1.c	2
+source	1
+print	^1Error: file scripts/struct1.c, line 1: unexpected punctuation }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct1.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct2.c	2
+source	1
+print	^1Error: file scripts/struct2.c, line 1: expected number, found x\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct2.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct3.c	2
+source	1
+print	^1Error: file scripts/struct3.c, line 1: unexpected float\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct3.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct4.c	2
+source	1
+print	^1Error: file scripts/struct4.c, line 1: expected unsigned value, found -\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct4.c, line 1: expected {, found 1\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct5.c	2
+source	1
+print	^1Error: file scripts/struct5.c, line 1: value 25 out of range [-10, 20]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct5.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct6.c	2
+source	1
+print	^1Error: file scripts/struct6.c, line 1: value -11 out of range [-10, 20]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct6.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct7.c	2
+source	1
+struct	1		0	0	20	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct7.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct8.c	2
+source	1
+print	^1Error: file scripts/struct8.c, line 1: value 3 out of range [-1.500000, 2.500000]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct8.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct9.c	2
+source	1
+print	^1Error: file scripts/struct9.c, line 1: value -2 out of range [-1.500000, 2.500000]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct9.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct10.c	2
+source	1
+struct	1		0	0	0	0	0	00000000	40200000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct10.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct11.c	2
+source	1
+print	^1Error: file scripts/struct11.c, line 1: expected number, found "s"\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct11.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct12.c	2
+source	1
+struct	1		0	0	0	65	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct12.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct13.c	2
+source	1
+struct	1		0	0	0	0	255	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct13.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct14.c	2
+source	1
+print	^1Error: file scripts/struct14.c, line 1: expected number, found "x"\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct14.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct15.c	2
+source	1
+print	^1Error: file scripts/struct15.c, line 1: expected a string, found noquote\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct15.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct16.c	2
+source	1
+print	^1Error: file scripts/struct16.c, line 1: expected {, found 1\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct16.c, line 1: expected {, found 2\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct17.c	2
+source	1
+print	^1Error: file scripts/struct17.c, line 1: expected a comma, found 2\x0a
+struct	0		0	0	0	0	0	00000000	00000000	3f800000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct17.c, line 1: expected {, found 3\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct18.c	2
+source	1
+struct	1		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	1	2	3	4	0	00000000	
+print	^1Error: file scripts/struct18.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct19.c	2
+source	1
+print	^1Error: file scripts/struct19.c, line 1: unknown structure field 5\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	1	2	3	4	0	00000000	
+print	^1Error: file scripts/struct19.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct20.c	2
+source	1
+print	^1Error: file scripts/struct20.c, line 1: expected {, found 3\x0a
+struct	1		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct20.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct21.c	2
+source	1
+print	^1Error: file scripts/struct21.c, line 1: couldn't read expected token\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	1	00000000	
+print	^1Error: file scripts/struct21.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct22.c	2
+source	1
+print	^1Error: file scripts/struct22.c, line 1: expected {, found name\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct22.c, line 1: expected {, found "x"\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct23.c	2
+source	1
+print	^1Error: file scripts/struct23.c, line 1: couldn't read expected token\x0a
+struct	0		1	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct23.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct24.c	2
+source	1
+print	^1Error: file scripts/struct24.c, line 1: value 1215752191 out of range [-32768, 32767]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct24.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct25.c	2
+source	1
+print	^1Error: file scripts/struct25.c, line 1: value -2147483648 out of range [-32768, 32767]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct25.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct26.c	2
+source	1
+print	^1Error: file scripts/struct26.c, line 1: unknown structure field e5\x0a
+struct	0		0	0	0	0	0	3f800000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct26.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct27.c	2
+source	1
+struct	1		0	0	0	0	0	c0400000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct27.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct28.c	2
+source	1
+print	^1Error: file scripts/struct28.c, line 1: expected number, found -\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct28.c, line 1: expected {, found 3\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct29.c	2
+source	1
+print	^1Error: file scripts/struct29.c, line 1: expected a comma, found 2\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	1	0	0	0	0	00000000	
+print	^1Error: file scripts/struct29.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct30.c	2
+source	1
+struct	1		2	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct30.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct31.c	2
+source	1
+struct	1	ab	0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct31.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct32.c	2
+source	1
+print	^1Error: file scripts/struct32.c, line 1: unexpected float\x0a
+struct	1		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	x
+print	^1Error: file scripts/struct32.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct33.c	2
+source	1
+struct	1		0	0	0	0	0	41800000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+struct	1		0	0	0	0	0	41000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct34.c	2
+source	1
+print	^1Error: file scripts/struct34.c, line 1: unexpected float\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct34.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct35.c	2
+source	1
+print	^1Error: file scripts/struct35.c, line 1: unexpected float\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct35.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct36.c	2
+source	1
+struct	1		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct36.c, line 1: couldn't find expected {\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct37.c	2
+source	1
+print	^1Error: file scripts/struct37.c, line 1: value 300 out of range [0, 255]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct37.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+> pcstruct	scripts/struct38.c	2
+source	1
+print	^1Error: file scripts/struct38.c, line 1: value -1 out of range [0, 65535]\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	
+print	^1Error: file scripts/struct38.c, line 1: expected {, found }\x0a
+struct	0		0	0	0	0	0	00000000	00000000	00000000 00000000 00000000	0	0	0	0	0	00000000	

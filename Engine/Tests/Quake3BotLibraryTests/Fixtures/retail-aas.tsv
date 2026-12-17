@@ -1,0 +1,61 @@
+botvar	max_aaslinks	6144	1	0	00000000
+loadmap	maps/q3dm1.bsp	map	73e12e27	1	942	2	2109	113
+aassetup	1	11	0c7bf9ed
+aasload	q3dm1	1	10	21884579
+aaslumps	1	307	9e04fa6e
+aasepairs	1	11268	9455ff85
+aasframe	1	1	11	fe158c24
+aaspoints	100	5000	1	193490	618d2fbc
+aastraces	101	5000	2	-1	1	287507	b9c60ea1
+aastraces	102	5000	4	-1	1	286729	e587d77d
+aastraces	103	1250	2	0	1	71786	19a032ed
+aasareas	104	5000	64	1	360202	15dcb2c7
+aasareas	105	1250	2	1	62166	50e824bd
+aasboxes	106	5000	1	484714	2747099b
+aasinfo	107	1250	1	129663	19799d06
+aasfaces	108	5000	1	0	00000000
+aasentities	50	2000	64	1	49467	0794963c
+aasentity	7	1	255	d45500aa
+aasframe	1.5	1	11	fe158c24
+aasentities	51	200	64	1	9738	8803901f
+aasshutdown	1	0	00000000
+loadmap	maps/q3dm17.bsp	map	83f07bfc	20	424	1	756	32
+aassetup	1	11	0c7bf9ed
+aasload	q3dm17	1	10	21884579
+aaslumps	1	309	c4194d3b
+aasepairs	1	11149	8993781c
+aasframe	2	1	11	fe158c24
+aaspoints	200	5000	1	217751	846eada8
+aastraces	201	5000	2	-1	1	286744	a2b84adf
+aastraces	202	5000	4	-1	1	286667	48ee4ade
+aastraces	203	1250	2	0	1	71728	ff9c56d5
+aasareas	204	5000	64	1	255933	1dbfcb3a
+aasareas	205	1250	2	1	56050	4af6940a
+aasboxes	206	5000	1	124375	db4aa7ea
+aasinfo	207	1250	1	129450	0be79df5
+aasfaces	208	5000	1	0	00000000
+aasentities	150	2000	64	1	68402	40af5041
+aasentity	7	1	255	52c317c1
+aasframe	2.5	1	11	fe158c24
+aasentities	151	200	64	1	11375	04790c5e
+aasshutdown	1	0	00000000
+loadmap	maps/q3tourney2.bsp	map	9dea9981	11	1994	1	4180	206
+aassetup	1	11	0c7bf9ed
+aasload	q3tourney2	1	10	21884579
+aaslumps	1	313	c87634cd
+aasepairs	1	11741	a28418b1
+aasframe	3	1	11	fe158c24
+aaspoints	300	5000	1	189336	8c60e73b
+aastraces	301	5000	2	-1	1	291218	e94b6cb1
+aastraces	302	5000	4	-1	1	290501	cc99de02
+aastraces	303	1250	2	0	1	72897	e475a14c
+aasareas	304	5000	64	1	360792	c7070abb
+aasareas	305	1250	2	1	62762	a8fc0761
+aasboxes	306	5000	1	208361	78594e53
+aasinfo	307	1250	1	128718	b3b2ca7b
+aasfaces	308	5000	1	0	00000000
+aasentities	250	2000	64	1	33634	be33df84
+aasentity	7	1	255	7a4f3961
+aasframe	3.5	1	11	fe158c24
+aasentities	251	200	64	1	4607	8483ffba
+aasshutdown	1	0	00000000

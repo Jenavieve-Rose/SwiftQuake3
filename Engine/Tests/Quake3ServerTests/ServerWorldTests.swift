@@ -144,6 +144,22 @@ struct ServerWorldTests {
         #expect(free.result.fraction == 1)
     }
 
+    @Test("A trace passing -1 takes the owner from the word before entity 0, as id's server reads it")
+    func passingNoEntity() throws {
+        var machine = try machine()
+        var world = ServerWorld(map: map)
+        let owned = try add(1, at: Vector3(0, -100, 64), to: &world, in: &machine.memory)
+        machine.memory.setNumber(.owner, at: owned, to: 5)
+        let query = TraceQuery(start: Vector3(-200, -100, 64), end: Vector3(200, -100, 64), mask: [.solid, .body])
+        let ownerBefore = GameEntityHandle(rawValue: entities.entityStart - entities.entityStride)
+        machine.memory.setNumber(.owner, at: ownerBefore, to: 0)
+        #expect(try world.trace(query, passing: -1, among: entities, in: machine.memory).entity == 1)
+        machine.memory.setNumber(.owner, at: ownerBefore, to: 5)
+        #expect(try world.trace(query, passing: -1, among: entities, in: machine.memory).entity == ServerWorld.noEntity)
+        let native = GameStateLayout(entityCount: 64)
+        #expect(try ServerWorld.owner(ofPassed: -1, among: native, in: machine.memory) == ServerWorld.noEntity)
+    }
+
     @Test("An impossible number and a model the map lacks end the game")
     func faults() throws {
         var machine = try machine()

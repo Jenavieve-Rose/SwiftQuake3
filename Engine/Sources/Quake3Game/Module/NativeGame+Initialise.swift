@@ -16,7 +16,7 @@ extension NativeGame {
     ///
     /// The steps keep id's order, since each can print, set variables or configuration strings, and the bytecode
     /// is the oracle for all of them: variables and bans, the level's globals, the log, the sessions, the entities
-    /// and clients, the bodies, the items, then the map's entities.
+    /// and clients, the bodies, the items, the map's entities, then, with `bot_enable`, the bot AI.
     ///
     /// - Parameters:
     ///   - levelTime: The server's time, in milliseconds, at which the level starts.
@@ -60,7 +60,9 @@ extension NativeGame {
             _ = try soundIndex("sound/player/gurp2.wav")
         }
         if services.variableInteger("bot_enable") != 0 {
-            throw .drop("The bot library comes in Phase 14: BotAISetup")
+            try setUpBotAI(isRestart: isRestart)
+            try loadBotAIMap(isRestart: isRestart)
+            try initialiseBots(isRestart: isRestart)
         }
     }
 
@@ -95,9 +97,7 @@ extension NativeGame {
             services.closeFile(logFile)
         }
         try writeSessionData()
-        if services.variableInteger("bot_enable") != 0 {
-            throw .drop("The bot library comes in Phase 14: BotAIShutdown")
-        }
+        if services.variableInteger("bot_enable") != 0 { try shutDownBotAI(isRestart: isRestart) }
     }
 
     /// Prints a line to the log with the level's time in front, and to the console on a dedicated server

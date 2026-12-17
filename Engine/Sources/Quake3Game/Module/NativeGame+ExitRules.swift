@@ -122,6 +122,7 @@ extension NativeGame {
     ///
     /// - Throws: `EngineError` when the server stops the module, or a variable can't be set.
     mutating func exitLevel() throws(EngineError) {
+        try endInterbreedingMatch()
         if variable(.gameType).integer == GameType.tournament.rawValue {
             if !level.isRestarted {
                 try removeTournamentPlayer(rank: 1)

@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The bot library's script reader (l_script.c): tokens of every kind, escapes, flags, errors, and the expect and
+# check calls, on text in memory and on files, which are compressed first.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/scripts/plain.c	=alpha "b"\x0a#if 1\x0ax
+loose	data/baseq3/scripts/comments.c	=// first line\x0aalpha   beta\x09\x09gamma /* a\x0along\x0acomment */ delta\x0a\x0a\x0a"in // a string" end\x0d\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+psmemory	0	100	name _x9 Z 123 0x1Fa 0XAbF 0xAB 0b101 0B2 017 019 0 1.5 .25 3.14.15 10u 10UL 7l 7lu 1.5u 1.5L 4294967295 4294967296 99999999999 0x123456789
+psmemory	0	100	>>= <<= ... ## && || >= <= == != *= /= %= += -= ++ -- &= |= ^= >> << -> :: .* * / % + - = & | ^ ~ ! > < . , ; : ? ( ) { } [ ] \\ # $
+psmemory	0	20	a>>b c<<=d e->f g.*h
+psmemory	0	10	x >
+psmemory	0	10	y >>
+psmemory	0	20	"one" "two"\x0a  "three" 'l' 'ab' "x"'y'
+psmemory	0	20	"a\\nb\\tc\\x41\\x4g\\65\\400\\\\d\\'e\\"f\\?g\\a\\b\\f\\v\\r"
+psmemory	0	20	"before\\qafter" next
+psmemory	0	20	"abc\x0adef"
+psmemory	0	20	"abc
+psmemory	0	20	a\xe9b\x80c \x7f d
+psmemory	0	20	@ x
+psmemory	0	20	`
+psmemory	0	20	a // comment\x0ab /* block\x0a\x0a */ c /* unterminated
+psmemory	0	20	a // only a comment
+psmemory	4	20	"a" "b" "c"
+psmemory	8	20	"a\\nb" "c"
+psmemory	12	20	"a\\nb" "c"
+psmemory	16	20	foo;bar "x y" 12 a=b+c ;; 3.5 'q'
+psmemory	1	20	"abc
+psmemory	2	20	"\\400" x
+psmemory	1	20	@
+psmemory	0	5	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+psmemory	0	5	11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+psmemory	0	5	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx y
+psmemory	0	30	1\x0a\x0a2\x0d\x0a3 /* \x0a */ 4\x0a// c\x0a5
+pssteps	0	{ name "v" 12 }	expect={	type=4,0	type=1,0	type=3,4104	expect=}	read	any
+pssteps	0	a b c	expect=x	check=b	check=a	check=b	any	unread	any	read
+pssteps	0	1.5 "s" 7 x	checktype=3,2048	checktype=1,0	checktype=3,2048	type=3,4104	type=1,0	skip=zz
+pssteps	0	-5 7 -2.5 3 1.5 x 0x10 -0x10	int	int	float	float	int	int	int	int
+pssteps	0	-7.25 x 9	float	float	float	float
+pssteps	0	abc def ghi	skipto=de	read	skipto=zz	read
+pssteps	0	x y	type=3,0	type=5,44	type=2,0
+pssteps	0	1.5 "a"	type=3,4104	type=4,0	any	any	any
+psfile	scripts/plain.c	20
+psfile	scripts/comments.c	20
+psfile	scripts/missing.c	20

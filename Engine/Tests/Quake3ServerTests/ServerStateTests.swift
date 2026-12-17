@@ -41,7 +41,7 @@ struct ServerStateTests {
         #expect(variables.integer("sv_fps") == 20)
         #expect(variables.integer("protocol") == 68)
         #expect(variables["mapname"]?.flags == [.serverInfo, .readOnly])
-        #expect(variables.all.count == 40)
+        #expect(variables.all.count == 70)
     }
 
     @Test(

@@ -1,0 +1,388 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/scripts/plain.c	=alpha "b"\x0a#if 1\x0ax
+> loose	data/baseq3/scripts/comments.c	=// first line\x0aalpha   beta\x09\x09gamma /* a\x0along\x0acomment */ delta\x0a\x0a\x0a"in // a string" end\x0d\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> psmemory	0	100	name _x9 Z 123 0x1Fa 0XAbF 0xAB 0b101 0B2 017 019 0 1.5 .25 3.14.15 10u 10UL 7l 7lu 1.5u 1.5L 4294967295 4294967296 99999999999 0x123456789
+script	1
+token	1	4	4	0	0000000000000000	1	0	0	name
+token	1	4	3	0	0000000000000000	1	0	1	_x9
+token	1	4	1	0	0000000000000000	1	0	1	Z
+token	1	3	4104	123	405ec00000000000	1	0	1	123
+token	1	3	4352	1	3ff0000000000000	1	0	1	0x1
+token	1	4	2	0	0000000000000000	1	0	0	Fa
+token	1	3	4352	171	4065600000000000	1	0	1	0XAb
+token	1	4	1	0	0000000000000000	1	0	0	F
+token	1	3	4352	10	4024000000000000	1	0	1	0xA
+token	1	4	1	0	0000000000000000	1	0	0	B
+token	1	3	5120	5	4014000000000000	1	0	1	0b101
+token	1	3	5120	0	0000000000000000	1	0	1	0B
+token	1	3	4104	2	4000000000000000	1	0	0	2
+token	1	3	4608	15	402e000000000000	1	0	1	017
+token	1	3	4104	19	4033000000000000	1	0	1	019
+token	1	3	4608	0	0000000000000000	1	0	1	0
+token	1	3	2056	1	3ff8000000000000	1	0	1	1.5
+token	1	3	2056	0	3fd0000000000000	1	0	1	.25
+token	1	3	2056	0	40091eb851eb851f	1	0	1	3.14.15
+token	1	3	20488	10	4024000000000000	1	0	1	10
+token	1	3	28680	10	4024000000000000	1	0	1	10
+token	1	3	12296	7	401c000000000000	1	0	1	7
+token	1	3	28680	7	401c000000000000	1	0	1	7
+token	1	3	2056	1	3ff8000000000000	1	0	1	1.5
+token	1	4	1	0	0000000000000000	1	0	0	u
+token	1	3	10248	1	3ff8000000000000	1	0	1	1.5
+token	1	3	4104	4294967295	41efffffffe00000	1	0	1	4294967295
+token	1	3	4104	0	0000000000000000	1	0	1	4294967296
+token	1	3	4104	1215752191	41d21db9ffc00000	1	0	1	99999999999
+token	1	3	4352	591751049	41c1a2b3c4800000	1	0	1	0x123456789
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	100	>>= <<= ... ## && || >= <= == != *= /= %= += -= ++ -- &= |= ^= >> << -> :: .* * / % + - = & | ^ ~ ! > < . , ; : ? ( ) { } [ ] \\ # $
+script	1
+token	1	5	1	0	0000000000000000	1	0	0	>>=
+token	1	5	2	0	0000000000000000	1	0	1	<<=
+token	1	5	3	0	0000000000000000	1	0	1	...
+token	1	5	4	0	0000000000000000	1	0	1	##
+token	1	5	5	0	0000000000000000	1	0	1	&&
+token	1	5	6	0	0000000000000000	1	0	1	||
+token	1	5	7	0	0000000000000000	1	0	1	>=
+token	1	5	8	0	0000000000000000	1	0	1	<=
+token	1	5	9	0	0000000000000000	1	0	1	==
+token	1	5	10	0	0000000000000000	1	0	1	!=
+token	1	5	11	0	0000000000000000	1	0	1	*=
+token	1	5	12	0	0000000000000000	1	0	1	/=
+token	1	5	13	0	0000000000000000	1	0	1	%=
+token	1	5	14	0	0000000000000000	1	0	1	+=
+token	1	5	15	0	0000000000000000	1	0	1	-=
+token	1	5	16	0	0000000000000000	1	0	1	++
+token	1	5	17	0	0000000000000000	1	0	1	--
+token	1	5	18	0	0000000000000000	1	0	1	&=
+token	1	5	19	0	0000000000000000	1	0	1	|=
+token	1	5	20	0	0000000000000000	1	0	1	^=
+token	1	5	21	0	0000000000000000	1	0	1	>>
+token	1	5	22	0	0000000000000000	1	0	1	<<
+token	1	5	23	0	0000000000000000	1	0	1	->
+token	1	5	24	0	0000000000000000	1	0	1	::
+token	1	5	25	0	0000000000000000	1	0	1	.*
+token	1	5	26	0	0000000000000000	1	0	1	*
+token	1	5	27	0	0000000000000000	1	0	1	/
+token	1	5	28	0	0000000000000000	1	0	1	%
+token	1	5	29	0	0000000000000000	1	0	1	+
+token	1	5	30	0	0000000000000000	1	0	1	-
+token	1	5	31	0	0000000000000000	1	0	1	=
+token	1	5	32	0	0000000000000000	1	0	1	&
+token	1	5	33	0	0000000000000000	1	0	1	|
+token	1	5	34	0	0000000000000000	1	0	1	^
+token	1	5	35	0	0000000000000000	1	0	1	~
+token	1	5	36	0	0000000000000000	1	0	1	!
+token	1	5	37	0	0000000000000000	1	0	1	>
+token	1	5	38	0	0000000000000000	1	0	1	<
+token	1	5	39	0	0000000000000000	1	0	1	.
+token	1	5	40	0	0000000000000000	1	0	1	,
+token	1	5	41	0	0000000000000000	1	0	1	;
+token	1	5	42	0	0000000000000000	1	0	1	:
+token	1	5	43	0	0000000000000000	1	0	1	?
+token	1	5	44	0	0000000000000000	1	0	1	(
+token	1	5	45	0	0000000000000000	1	0	1	)
+token	1	5	46	0	0000000000000000	1	0	1	{
+token	1	5	47	0	0000000000000000	1	0	1	}
+token	1	5	48	0	0000000000000000	1	0	1	[
+token	1	5	49	0	0000000000000000	1	0	1	]
+token	1	5	50	0	0000000000000000	1	0	1	\\
+token	1	5	51	0	0000000000000000	1	0	1	#
+token	1	5	52	0	0000000000000000	1	0	1	$
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	20	a>>b c<<=d e->f g.*h
+script	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+token	1	5	21	0	0000000000000000	1	0	0	>>
+token	1	4	1	0	0000000000000000	1	0	0	b
+token	1	4	1	0	0000000000000000	1	0	1	c
+token	1	5	2	0	0000000000000000	1	0	0	<<=
+token	1	4	1	0	0000000000000000	1	0	0	d
+token	1	4	1	0	0000000000000000	1	0	1	e
+token	1	5	23	0	0000000000000000	1	0	0	->
+token	1	4	1	0	0000000000000000	1	0	0	f
+token	1	4	1	0	0000000000000000	1	0	1	g
+token	1	5	25	0	0000000000000000	1	0	0	.*
+token	1	4	1	0	0000000000000000	1	0	0	h
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	10	x >
+script	1
+token	1	4	1	0	0000000000000000	1	0	0	x
+token	1	5	37	0	0000000000000000	1	0	1	>
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	10	y >>
+script	1
+token	1	4	1	0	0000000000000000	1	0	0	y
+token	1	5	21	0	0000000000000000	1	0	1	>>
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	20	"one" "two"\x0a  "three" 'l' 'ab' "x"'y'
+script	1
+token	1	1	13	0	0000000000000000	1	0	0	"onetwothree"
+token	1	2	5	0	0000000000000000	2	0	1	'lab'
+token	1	1	3	0	0000000000000000	2	0	1	"x"
+token	1	2	3	0	0000000000000000	2	0	0	'y'
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	2
+> psmemory	0	20	"a\\nb\\tc\\x41\\x4g\\65\\400\\\\d\\'e\\"f\\?g\\a\\b\\f\\v\\r"
+script	1
+print	^3Warning: file memory, line 1: too large value in escape character\x0a
+token	1	1	24	0	0000000000000000	1	0	0	"a\x0ab\x09cAPA\xff\\d'e"f?g\x07\x08\x0c\x0b\x0d"
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	20	"before\\qafter" next
+script	1
+print	^1Error: file memory, line 1: unknown escape char\x0a
+token	1	1	15	0	0000000000000000	1	0	0	"before
+token	1	4	4	0	0000000000000000	1	0	1	next
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	20	"abc\x0adef"
+script	1
+print	^1Error: file memory, line 1: newline inside string "abc\x0a
+token	0	1	0	0	0000000000000000	1	0	0	"abc
+end	0	1
+> psmemory	0	20	"abc
+script	1
+print	^1Error: file memory, line 1: missing trailing quote\x0a
+token	0	1	0	0	0000000000000000	1	0	0	"abc
+end	1	1
+> psmemory	0	20	a\xe9b\x80c \x7f d
+script	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+token	1	4	1	0	0000000000000000	1	0	1	b
+token	1	4	1	0	0000000000000000	1	0	1	c
+print	^1Error: file memory, line 1: can't read token\x0a
+token	0	0	0	0	0000000000000000	1	0	1	
+end	0	1
+> psmemory	0	20	@ x
+script	1
+print	^1Error: file memory, line 1: can't read token\x0a
+token	0	0	0	0	0000000000000000	1	0	0	
+end	0	1
+> psmemory	0	20	`
+script	1
+print	^1Error: file memory, line 1: can't read token\x0a
+token	0	0	0	0	0000000000000000	1	0	0	
+end	0	1
+> psmemory	0	20	a // comment\x0ab /* block\x0a\x0a */ c /* unterminated
+script	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+token	1	4	1	0	0000000000000000	2	1	12	b
+token	1	4	1	0	0000000000000000	4	2	15	c
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	4
+> psmemory	0	20	a // only a comment
+script	1
+token	1	4	1	0	0000000000000000	1	0	0	a
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	4	20	"a" "b" "c"
+script	1
+token	1	1	3	0	0000000000000000	1	0	0	"a"
+token	1	1	3	0	0000000000000000	1	0	1	"b"
+token	1	1	3	0	0000000000000000	1	0	1	"c"
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	8	20	"a\\nb" "c"
+script	1
+token	1	1	7	0	0000000000000000	1	0	0	"a\\nbc"
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	12	20	"a\\nb" "c"
+script	1
+token	1	1	6	0	0000000000000000	1	0	0	"a\\nb"
+token	1	1	3	0	0000000000000000	1	0	1	"c"
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	16	20	foo;bar "x y" 12 a=b+c ;; 3.5 'q'
+script	1
+token	1	0	0	0	0000000000000000	1	0	0	foo
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+token	1	0	0	0	0000000000000000	1	0	0	
+end	0	1
+> psmemory	1	20	"abc
+script	1
+token	0	1	0	0	0000000000000000	1	0	0	"abc
+end	1	1
+> psmemory	2	20	"\\400" x
+script	1
+token	1	1	3	0	0000000000000000	1	0	0	"\xff"
+token	1	4	1	0	0000000000000000	1	0	1	x
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	1	20	@
+script	1
+token	0	0	0	0	0000000000000000	1	0	0	
+end	0	1
+> psmemory	0	5	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+script	1
+print	^1Error: file memory, line 1: string longer than MAX_TOKEN = 1024\x0a
+token	0	1	0	0	0000000000000000	1	0	0	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+end	0	1
+> psmemory	0	5	11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+script	1
+print	^1Error: file memory, line 1: number longer than MAX_TOKEN = 1024\x0a
+token	0	3	0	0	0000000000000000	1	0	0	111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+end	0	1
+> psmemory	0	5	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx y
+script	1
+token	1	4	1000	0	0000000000000000	1	0	0	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+token	1	4	1	0	0000000000000000	1	0	1	y
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	1
+> psmemory	0	30	1\x0a\x0a2\x0d\x0a3 /* \x0a */ 4\x0a// c\x0a5
+script	1
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	3	4104	2	4000000000000000	3	2	2	2
+token	1	3	4104	3	4008000000000000	4	1	2	3
+token	1	3	4104	4	4010000000000000	5	1	9	4
+token	1	3	4104	5	4014000000000000	7	2	6	5
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	7
+> pssteps	0	{ name "v" 12 }	expect={	type=4,0	type=1,0	type=3,4104	expect=}	read	any
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	4	0	0000000000000000	1	0	1	name
+op	1
+token	1	1	3	0	0000000000000000	1	0	1	"v"
+op	1
+token	1	3	4104	12	4028000000000000	1	0	1	12
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file memory, line 1: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pssteps	0	a b c	expect=x	check=b	check=a	check=b	any	unread	any	read
+print	^1Error: file memory, line 1: expected x, found a\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	1	0	0000000000000000	1	0	1	c
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	1	0	0000000000000000	1	0	1	c
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pssteps	0	1.5 "s" 7 x	checktype=3,2048	checktype=1,0	checktype=3,2048	type=3,4104	type=1,0	skip=zz
+op	1
+token	1	3	2056	1	3ff8000000000000	1	0	0	1.5
+op	1
+token	1	1	3	0	0000000000000000	1	0	1	"s"
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	3	4104	7	401c000000000000	1	0	1	7
+print	^1Error: file memory, line 1: expected a string, found x\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	1	x
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pssteps	0	-5 7 -2.5 3 1.5 x 0x10 -0x10	int	int	float	float	int	int	int	int
+op	-5
+op	7
+op	c004000000000000
+op	4008000000000000
+op	1
+print	^1Error: file memory, line 1: expected integer value, found x\x0a\x0a
+op	0
+op	16
+op	-16
+> pssteps	0	-7.25 x 9	float	float	float	float
+op	c01d000000000000
+print	^1Error: file memory, line 1: expected float value, found x\x0a\x0a
+op	0000000000000000
+op	4022000000000000
+print	^1Error: file memory, line 1: couldn't read expected token\x0a^1Error: file memory, line 1: expected float value, found \x0a\x0a
+op	0000000000000000
+> pssteps	0	abc def ghi	skipto=de	read	skipto=zz	read
+op	1
+token	1	0	0	0	0000000000000000	0	0	0	
+op	1
+token	1	4	3	0	0000000000000000	1	0	0	def
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pssteps	0	x y	type=3,0	type=5,44	type=2,0
+print	^1Error: file memory, line 1: expected a number, found x\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	0	x
+print	^1Error: file memory, line 1: expected a punctuation, found y\x0a
+op	0
+token	0	4	1	0	0000000000000000	1	0	1	y
+print	^1Error: file memory, line 1: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> pssteps	0	1.5 "a"	type=3,4104	type=4,0	any	any	any
+print	^1Error: file memory, line 1: expected decimal integer, found 1.5\x0a
+op	0
+token	0	3	2056	1	3ff8000000000000	1	0	0	1.5
+print	^1Error: file memory, line 1: expected a name, found "a"\x0a
+op	0
+token	0	1	3	0	0000000000000000	1	0	1	"a"
+print	^1Error: file memory, line 1: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file memory, line 1: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+print	^1Error: file memory, line 1: couldn't read expected token\x0a
+op	0
+token	0	0	0	0	0000000000000000	0	0	0	
+> psfile	scripts/plain.c	20
+script	1
+token	1	4	5	0	0000000000000000	1	0	0	alpha
+token	1	1	3	0	0000000000000000	1	0	1	"b"
+token	1	5	51	0	0000000000000000	2	1	1	#
+token	1	4	2	0	0000000000000000	2	0	0	if
+token	1	3	4104	1	3ff0000000000000	2	0	1	1
+token	1	4	1	0	0000000000000000	3	1	1	x
+token	0	0	0	0	0000000000000000	0	0	0	
+end	1	3
+> psfile	scripts/comments.c	20
+script	1
+token	1	4	5	0	0000000000000000	2	1	1	alpha
+token	1	4	4	0	0000000000000000	2	0	1	beta
+token	1	4	5	0	0000000000000000	2	0	1	gamma
+token	1	4	5	0	0000000000000000	2	0	1	delta
+token	1	1	16	0	0000000000000000	3	1	1	"in // a string"
+token	1	4	3	0	0000000000000000	3	0	1	end
+token	0	0	0	0	0000000000000000	0	0	0	
+end	0	3
+> psfile	scripts/missing.c	20
+script	0

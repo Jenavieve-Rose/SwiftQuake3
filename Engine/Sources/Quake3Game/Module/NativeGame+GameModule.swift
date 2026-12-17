@@ -84,7 +84,7 @@ extension NativeGame: GameModule {
     /// Runs a server console command the engine doesn't know (`GAME_CONSOLE_COMMAND`, `ConsoleCommand`).
     ///
     /// - Returns: `true` if the module ran it; otherwise, `false`.
-    /// - Throws: `EngineError` when the command fails, and `EngineError.drop` for the bot commands until Phase 14.
+    /// - Throws: `EngineError` when the command fails.
     public mutating func consoleCommand() throws(EngineError) -> Bool {
         try runConsoleCommand()
     }
@@ -93,8 +93,8 @@ extension NativeGame: GameModule {
     ///
     /// - Parameter time: The server's time in milliseconds.
     /// - Returns: The bot library's answer.
-    /// - Throws: `EngineError.drop` until Phase 14 brings the bot library.
+    /// - Throws: `EngineError` when the engine, the bot library or the bot AI fails.
     public mutating func startBotFrame(time: Int32) throws(EngineError) -> Int32 {
-        throw .drop("The bot library comes in Phase 14: BotAIStartFrame")
+        try startBotAIFrame(time: time) ? 1 : 0
     }
 }

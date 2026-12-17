@@ -21,6 +21,9 @@ import subprocess
 import sys
 import tempfile
 
+import aasmove
+import aasreach
+import aasroute
 import audio
 import build
 import client
@@ -49,12 +52,26 @@ FIXTURE_FOLDERS = {
         'network.txt', 'protocol-71.txt', 'retail-game-state.txt'],
     ENGINE_TESTS / 'Quake3ServerTests/Fixtures': [
         'world.txt', 'retail-server.txt', 'server-game-state.txt', 'retail-clients.txt', 'retail-snapshots.txt',
-        'retail-commands.txt'],
+        'retail-commands.txt',
+        'retail-bot-match.txt'],
     ENGINE_TESTS / 'Quake3ClientTests/Fixtures': [
         'retail-demo.txt', 'retail-timedemo.txt', 'retail-damaged-demos.txt', 'client-input.txt', 'assets-roq.txt',
         'retail-roq.tsv'],
     ENGINE_TESTS / 'Quake3HostTests/Fixtures': ['host-clock.txt', 'startup.txt'],
     ENGINE_TESTS / 'Quake3AudioTests/Fixtures': ['retail-director.txt', 'director-script.txt'],
+    ENGINE_TESTS / 'Quake3BotLibraryTests/Fixtures': ['bots-aas.txt', 'retail-aas.tsv', 'bots-script.txt',
+        'bots-precompiler.txt', 'bots-structures.txt', 'bots-handles.txt', 'retail-bot-scripts.tsv',
+        'bots-movement.txt',
+        'retail-aas-movement.tsv',
+        'bots-routing.txt',
+        'retail-routing.tsv',
+        'retail-reach.tsv',
+        'bots-weights.txt',
+        'retail-bot-ai.tsv',
+        'bots-chat.txt',
+        'retail-bot-chat.tsv',
+        'bots-goals.txt',
+        'retail-bot-goals.tsv'],
     ENGINE_TESTS / 'Quake3GameTests/Fixtures': ['movement.tsv', 'retail-movement.tsv', 'movement-library.txt'],
     ENGINE_TESTS / 'Quake3MetalRendererTests/Fixtures': ['assets-deforms.txt', 'assets-sky.txt', 'assets-fog.txt', 'assets-portal.txt', 'assets-flares.txt', 'assets-shaders.txt', 'assets-stages.txt', 'assets-textures.txt', 'assets-world.txt', 'retail-materials.tsv',
                                                          'retail-textures.tsv', 'retail-world.tsv'],
@@ -174,6 +191,9 @@ def capture_retail():
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
             server.command_steps())
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        bot_match, bot_match_summary = idcapture.capture_retail_bot_match(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         textures, texture_summary = idcapture.capture_retail_textures(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
@@ -184,6 +204,33 @@ def capture_retail():
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         films, film_summary = idcapture.capture_retail_films(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        navigation, navigation_summary = idcapture.capture_retail_aas(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        predictions, prediction_summary = idcapture.capture_retail_aas(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            aasmove.retail_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        routes, route_summary = idcapture.capture_retail_aas(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work),
+            aasroute.retail_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        reaches, reach_summary = idcapture.capture_retail_aas(
+            HERE / 'build/id/idcapture', [base_game / name for name in aasreach.ARCHIVES], Path(work),
+            aasreach.retail_steps())
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        bot_scripts, bot_script_summary = idcapture.capture_retail_bot_scripts(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        bot_ai, bot_ai_summary = idcapture.capture_retail_bot_ai(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        bot_chat, bot_chat_summary = idcapture.capture_retail_bot_chat(
+            HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
+    with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
+        bot_goals, bot_goal_summary = idcapture.capture_retail_bot_goals(
             HERE / 'build/id/idcapture', [base_game / name for name in ID_ARCHIVES], Path(work))
     with tempfile.TemporaryDirectory(prefix='sq3-retail-') as work:
         movements, movement_summary = idcapture.capture_retail_movement(
@@ -213,7 +260,17 @@ def capture_retail():
     (CAPTURES / 'retail-clients.txt').write_bytes(clients)
     (CAPTURES / 'retail-snapshots.txt').write_bytes(snapshots)
     (CAPTURES / 'retail-commands.txt').write_bytes(commands)
+    # The pinned summary takes this name in captures/, so the whole match keeps a name of its own.
+    (CAPTURES / 'retail-bot-match-whole.txt').write_bytes(bot_match)
     (CAPTURES / 'retail-movement.txt').write_bytes(movements)
+    (CAPTURES / 'retail-aas.txt').write_bytes(navigation)
+    (CAPTURES / 'retail-aas-movement.txt').write_bytes(predictions)
+    (CAPTURES / 'retail-routing.txt').write_bytes(routes)
+    (CAPTURES / 'retail-reach.txt').write_bytes(reaches)
+    (CAPTURES / 'retail-bot-scripts.txt').write_bytes(bot_scripts)
+    (CAPTURES / 'retail-bot-ai.txt').write_bytes(bot_ai)
+    (CAPTURES / 'retail-bot-chat.txt').write_bytes(bot_chat)
+    (CAPTURES / 'retail-bot-goals.txt').write_bytes(bot_goals)
     for name, (whole, _) in client_traces.items():
         (CAPTURES / name.replace('.txt', '-whole.txt')).write_bytes(whole)
     (CAPTURES / 'retail-textures.txt').write_bytes(textures)
@@ -224,9 +281,18 @@ def capture_retail():
             'retail-virtual-machine.txt': machine, 'retail-game-state.txt': game_state,
             'retail-server.txt': server_summary, 'retail-clients.txt': client_summary,
             'retail-snapshots.txt': snapshot_summary, 'retail-commands.txt': command_summary,
+            'retail-bot-match.txt': bot_match_summary,
             'retail-movement.tsv': movement_summary, 'retail-textures.tsv': texture_summary,
             'retail-materials.tsv': material_summary, 'retail-world.tsv': world_summary,
             'retail-roq.tsv': film_summary,
+            'retail-aas.tsv': navigation_summary,
+            'retail-aas-movement.tsv': prediction_summary,
+            'retail-routing.tsv': route_summary,
+            'retail-reach.tsv': reach_summary,
+            'retail-bot-scripts.tsv': bot_script_summary,
+            'retail-bot-ai.tsv': bot_ai_summary,
+            'retail-bot-chat.tsv': bot_chat_summary,
+            'retail-bot-goals.tsv': bot_goal_summary,
             'retail-director.txt': client.director_rows(director),
             'director-script.txt': client.director_rows(director_script)} | {name: summary for name, (_, summary) in client_traces.items()}
 

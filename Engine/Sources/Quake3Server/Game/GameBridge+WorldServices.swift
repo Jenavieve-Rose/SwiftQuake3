@@ -165,7 +165,7 @@ extension GameBridge: GameWorldServices {
     /// - Returns: What the work returns.
     /// - Throws: `EngineError.drop` when there is no map, and the work's error as an `EngineError`: a fault of a
     ///   module's memory becomes a drop.
-    private func withWorld<Answer>(_ body: (inout ServerWorld) throws -> Answer) throws(EngineError) -> Answer {
+    func withWorld<Answer>(_ body: (inout ServerWorld) throws -> Answer) throws(EngineError) -> Answer {
         guard var world = world.take() else { throw .drop("The server has no map") }
         let result = Swift.Result { try body(&world) }
         self.world = consume world

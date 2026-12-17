@@ -197,6 +197,11 @@ int RunVirtualMachineStep( int count, char **field ) { return 0; }
 int RunGameClientStep( int count, char **field ) { return 0; }
 #endif
 
+#ifndef SQ3_BOTS
+/* Only the bot capture program has id's bot library. */
+int RunBotStep( int count, char **field ) { return 0; }
+#endif
+
 static void RunStep( char *line ) {
 	char *field[MAX_FIELDS], *cursor = line;
 	int count = 0, index;
@@ -226,7 +231,8 @@ static void RunStep( char *line ) {
 			&& !RunAssetStep( count, field ) && !RunCollisionStep( count, field )
 			&& !RunVirtualMachineStep( count, field ) && !RunNetworkStep( count, field )
 			&& !RunWorldStep( count, field ) && !RunServerStep( count, field )
-			&& !RunMovementStep( count, field ) && !RunGameClientStep( count, field ) ) {
+			&& !RunMovementStep( count, field ) && !RunGameClientStep( count, field )
+			&& !RunBotStep( count, field ) ) {
 			fprintf( stderr, "idcapture: unknown verb %s\n", field[0] );
 			exit( 1 );
 		}

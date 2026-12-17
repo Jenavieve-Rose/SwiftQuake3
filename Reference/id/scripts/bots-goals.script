@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The bots' goals, movement and weapons without a map (be_ai_goal.c, be_ai_move.c, be_ai_weap.c): made-up item
+# and weapon configurations with every kind of value and every mistake id reports, set up one after another, then
+# weights, weapon choices and the states. Made by hand-written lists; see bots_goals.c for the verbs.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/botfiles/i_good.c	=#define INVENTORY_HEALTH 29\x0aiteminfo "item_health"\x0a{\x0a\x09name "Health"\x0a\x09model "models/health.md3"\x0a\x09modelindex 3\x0a\x09type 3\x0a\x09index INVENTORY_HEALTH\x0a\x09respawntime 35\x0a\x09mins {-15,-15,-15}\x0a\x09maxs {15,15,15}\x0a}\x0aiteminfo "weapon_rocketlauncher"\x0a{\x0a\x09name "Rocket Launcher"\x0a\x09model "models/rocket.md3"\x0a\x09modelindex 7\x0a\x09type 2\x0a\x09index 8\x0a\x09respawntime 5.5\x0a\x09mins {-16,-16,-8}\x0a\x09maxs {16,16,8}\x0a}\x0aiteminfo "item_botroam"\x0a{\x0a\x09name "Roam"\x0a}\x0a
+loose	data/baseq3/botfiles/i_two.c	=iteminfo "a" { name "A" }\x0aiteminfo "b" { name "B" }\x0a
+loose	data/baseq3/botfiles/i_bad1.c	=item "x" { name "X" }\x0a
+loose	data/baseq3/botfiles/i_bad2.c	=iteminfo x { name "X" }\x0a
+loose	data/baseq3/botfiles/i_bad3.c	=iteminfo "x" { colour 1 }\x0a
+loose	data/baseq3/botfiles/i_bad4.c	=iteminfo "x" { mins {1,2} }\x0a
+loose	data/baseq3/botfiles/i_empty.c	=// no items\x0a
+loose	data/baseq3/botfiles/w_good.c	=#define INVENTORY_BULLETS 18\x0aprojectileinfo\x0a{\x0a\x09name "rocket"\x0a\x09model "models/rocketshot.md3"\x0a\x09flags 1\x0a\x09gravity 0.5\x0a\x09damage 100\x0a\x09radius 120\x0a\x09visdamage 100\x0a\x09damagetype 3\x0a\x09healthinc 2\x0a\x09push 1.5\x0a\x09detonation 2.5\x0a\x09bounce 0.25\x0a\x09bouncefric 0.5\x0a\x09bouncestop 0.75\x0a}\x0aweaponinfo\x0a{\x0a\x09name "Gun"\x0a\x09number 1\x0a\x09level 1\x0a\x09model "models/gun.md3"\x0a\x09weaponindex 3\x0a\x09flags 0\x0a\x09projectile "bullet"\x0a\x09numprojectiles 1\x0a\x09hspread 2\x0a\x09vspread 3\x0a\x09speed 0\x0a\x09acceleration 0.125\x0a\x09recoil {1,2,3}\x0a\x09offset {4,5,6}\x0a\x09angleoffset {7,8,9.5}\x0a\x09extrazvelocity 10\x0a\x09ammoamount 1\x0a\x09ammoindex INVENTORY_BULLETS\x0a\x09activate 0.5\x0a\x09reload 0.1\x0a\x09spinup 0.2\x0a\x09spindown 0.3\x0a}\x0aweaponinfo\x0a{\x0a\x09name "Rocket Launcher"\x0a\x09number 5\x0a\x09projectile "rocket"\x0a\x09weaponindex 8\x0a\x09ammoindex 23\x0a\x09speed 900\x0a}\x0aprojectileinfo\x0a{\x0a\x09name "bullet"\x0a\x09damage 7\x0a}\x0aweaponinfo\x0a{\x0a\x09name "Last"\x0a\x09number 31\x0a\x09projectile "bullet"\x0a}\x0a
+loose	data/baseq3/botfiles/w_bad1.c	=weapon { name "x" }\x0a
+loose	data/baseq3/botfiles/w_bad2.c	=projectileinfo { name "p" }\x0aweaponinfo { name "x" number 32 projectile "p" }\x0a
+loose	data/baseq3/botfiles/w_bad3.c	=projectileinfo { name "p" }\x0aweaponinfo { name "x" number -1 projectile "p" }\x0a
+loose	data/baseq3/botfiles/w_bad4.c	=projectileinfo { name "p" }\x0aweaponinfo { number 2 projectile "p" }\x0a
+loose	data/baseq3/botfiles/w_bad5.c	=weaponinfo { name "x" number 2 }\x0a
+loose	data/baseq3/botfiles/w_bad6.c	=projectileinfo { name "p" }\x0aweaponinfo { name "x" number 2 projectile "q" }\x0a
+loose	data/baseq3/botfiles/w_bad7.c	=projectileinfo { name "p" damage x }\x0a
+loose	data/baseq3/botfiles/w_bad8.c	=weaponinfo { name "x" number 2 range 5 }\x0a
+loose	data/baseq3/botfiles/w_projectiles.c	=projectileinfo { name "p" }\x0aprojectileinfo { name "q" }\x0aweaponinfo { name "x" number 2 projectile "q" }\x0a
+loose	data/baseq3/botfiles/w_empty.c	=// no weapons\x0a
+loose	data/baseq3/botfiles/iw_good.c	=weight "item_health" { switch(29) { case 50: return 100; default: return 10; } }\x0aweight "weapon_rocketlauncher" { switch(8) { case 1: return 0; default: return balance(80, 70, 90); } }\x0a
+loose	data/baseq3/botfiles/ww_good.c	=weight "Gun" { switch(18) { case 1: return 0; default: return 50; } }\x0aweight "Rocket Launcher" { switch(8) { case 1: return 0; default: switch(23) { case 1: return 0; default: return balance(80, 70, 90); } } }\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+botrandom	3
+botvar	nochat	1
+botvar	max_weaponinfo	-1
+botvar	max_projectileinfo	-1
+botvar	weaponconfig	nothing.c
+botsetup
+botvar	weaponconfig	w_bad1.c
+botsetup
+botvar	weaponconfig	w_bad2.c
+botsetup
+botvar	weaponconfig	w_bad3.c
+botsetup
+botvar	weaponconfig	w_bad4.c
+botsetup
+botvar	weaponconfig	w_bad5.c
+botsetup
+botvar	weaponconfig	w_bad6.c
+botsetup
+botvar	weaponconfig	w_bad7.c
+botsetup
+botvar	weaponconfig	w_bad8.c
+botsetup
+botvar	max_projectileinfo	1
+botvar	weaponconfig	w_projectiles.c
+botsetup
+botvar	max_projectileinfo	-1
+botsetup
+botvar	max_projectileinfo	32
+botvar	max_weaponinfo	-1
+botvar	weaponconfig	w_good.c
+botsetup
+botvar	max_weaponinfo	32
+botvar	weaponconfig	w_empty.c
+botvar	itemconfig	nothing.c
+botsetup
+botvar	weaponconfig	w_good.c
+botsetup
+botvar	itemconfig	i_bad1.c
+botsetup
+botvar	itemconfig	i_bad2.c
+botsetup
+botvar	itemconfig	i_bad3.c
+botsetup
+botvar	itemconfig	i_bad4.c
+botsetup
+botvar	max_iteminfo	-1
+botvar	itemconfig	i_two.c
+botsetup
+botvar	max_iteminfo	1
+botsetup
+botvar	max_iteminfo	256
+botvar	itemconfig	i_empty.c
+botsetup
+botvar	itemconfig	i_good.c
+botsetup
+iteminfo
+levelitems
+goalstate	1
+goalstate	2
+itemweights	1	iw_good.c
+itemweights	2	nothing.c
+itemweights	9	iw_good.c
+itemweights	0	iw_good.c
+goalavoid	1	2	5
+goalavoid	1	3	0
+goalavoid	7	2	5
+goalchoose	1	4	2
+movestate
+weaponstate
+weaponstate
+weaponweights	1	ww_good.c
+weaponweights	2	nothing.c
+weaponweights	9	ww_good.c
+weaponinfo	1
+weaponinfo	2
+weaponinfo	9
+fightweapon	1	5	40
+fightweapon	2	6	2
+goalmove	1	0	8	1	3	1
+botshutdown

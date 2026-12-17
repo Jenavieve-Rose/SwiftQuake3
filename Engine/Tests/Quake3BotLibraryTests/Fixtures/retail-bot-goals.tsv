@@ -1,0 +1,108 @@
+botrandom	1	0	0	00000000
+botvar	maxclients	64	0	0	00000000
+botvar	maxentities	1024	0	0	00000000
+botvar	g_gametype	0	0	0	00000000
+botsetup	2	162	e8f0a752
+goalstate	1	1	12	b0e21641
+movestate	1	12	3304d2ea
+weaponstate	1	14	64fe54f9
+loadmap	maps/q3dm1.bsp	1	30	5616a16a
+botmap	q3dm1	2	181	d49475aa
+botframe	10	2	35	e48e6627
+botframe	10.1	1	8	96e13b07
+iteminfo	55	7817	cd9c8f07
+levelitems	31	2422	de9c8f35
+goalentities	100	1000	19	1829	cc1a5cb9
+botframe	10.2	1	8	96e13b07
+goalentities	100	1001	20	1951	a872a263
+itemweights	1	bots/sarge_i.c	2	46	eae5ceb8
+goalchoose	1	1010	40	160	16184	e7155095
+weaponweights	1	bots/sarge_w.c	2	48	a5e6a4f4
+fightweapon	1	1020	40	40	560	6b72722d
+itemweights	1	bots/anarki_i.c	2	47	5e0ecc6d
+goalchoose	1	1011	40	160	16155	19023166
+weaponweights	1	bots/anarki_w.c	2	49	b7a74069
+fightweapon	1	1021	40	40	562	abc8fafe
+itemweights	1	bots/doom_i.c	2	45	f981d3a1
+goalchoose	1	1012	40	160	16185	ab3079e3
+weaponweights	1	bots/doom_w.c	2	47	5de07251
+fightweapon	1	1022	40	40	560	f07d4e64
+itemweights	1	bots/klesk_i.c	2	46	8251722b
+goalchoose	1	1013	40	160	16180	faaf4745
+weaponweights	1	bots/klesk_w.c	2	48	3d5dea3e
+fightweapon	1	1023	40	40	560	ca667f4b
+itemweights	1	bots/xaero_i.c	2	46	9a120c03
+goalchoose	1	1014	40	160	16171	afb054b2
+weaponweights	1	bots/xaero_w.c	2	48	d7bd00ec
+fightweapon	1	1024	40	40	561	153d6b84
+goalavoid	1	2	5	1	19	bcfa547f
+goalavoid	1	3	0	1	19	64b4e770
+weaponinfo	1	33	9031	a968fbeb
+goalmove	1	1	1030	24	80	10.2	2221	235533	83ff0421
+loadmap	maps/q3dm17.bsp	1	29	add323c3
+botmap	q3dm17	2	183	36d54a98
+botframe	20	2	35	e48e6627
+botframe	20.1	1	8	96e13b07
+iteminfo	55	7817	cd9c8f07
+levelitems	30	2873	af3b9893
+goalentities	100	2000	30	2929	4db35eef
+botframe	20.2	1	8	96e13b07
+goalentities	100	2001	31	3059	bb0b6e29
+itemweights	1	bots/sarge_i.c	1	14	80256c42
+goalchoose	1	2010	40	160	20214	e7ee4f31
+weaponweights	1	bots/sarge_w.c	1	16	6e361414
+fightweapon	1	2020	40	40	560	793915af
+itemweights	1	bots/anarki_i.c	1	14	80256c42
+goalchoose	1	2011	40	160	20251	cca8aa5f
+weaponweights	1	bots/anarki_w.c	1	16	6e361414
+fightweapon	1	2021	40	40	562	bd48e280
+itemweights	1	bots/doom_i.c	1	14	80256c42
+goalchoose	1	2012	40	160	20237	22b4e728
+weaponweights	1	bots/doom_w.c	1	16	6e361414
+fightweapon	1	2022	40	40	563	0308dbc7
+itemweights	1	bots/klesk_i.c	1	14	80256c42
+goalchoose	1	2013	40	160	20235	e7d80804
+weaponweights	1	bots/klesk_w.c	1	16	6e361414
+fightweapon	1	2023	40	40	560	85d75ee4
+itemweights	1	bots/xaero_i.c	1	14	80256c42
+goalchoose	1	2014	40	160	20225	a53f2608
+weaponweights	1	bots/xaero_w.c	1	16	6e361414
+fightweapon	1	2024	40	40	562	4fcad8bb
+goalavoid	1	2	5	1	19	bcfa547f
+goalavoid	1	3	0	1	19	64b4e770
+weaponinfo	1	33	9031	a968fbeb
+goalmove	1	1	2030	24	80	20.2	2757	293955	e709fceb
+loadmap	maps/q3tourney2.bsp	1	32	67d6544e
+botmap	q3tourney2	2	191	f8bdb803
+botframe	30	2	35	e48e6627
+botframe	30.1	1	8	96e13b07
+iteminfo	55	7817	cd9c8f07
+levelitems	32	3061	6e28acaf
+goalentities	100	3000	32	3120	6cede0bf
+botframe	30.2	1	8	96e13b07
+goalentities	100	3001	33	3244	7adc35fe
+itemweights	1	bots/sarge_i.c	1	14	80256c42
+goalchoose	1	3010	40	160	20917	c5d8f872
+weaponweights	1	bots/sarge_w.c	1	16	6e361414
+fightweapon	1	3020	40	40	563	3ea8e1ec
+itemweights	1	bots/anarki_i.c	1	14	80256c42
+goalchoose	1	3011	40	160	20930	76852bea
+weaponweights	1	bots/anarki_w.c	1	16	6e361414
+fightweapon	1	3021	40	40	563	573bcc45
+itemweights	1	bots/doom_i.c	1	14	80256c42
+goalchoose	1	3012	40	160	20928	ad7e130f
+weaponweights	1	bots/doom_w.c	1	16	6e361414
+fightweapon	1	3022	40	40	562	bbfab656
+itemweights	1	bots/klesk_i.c	1	14	80256c42
+goalchoose	1	3013	40	160	20928	14707cb7
+weaponweights	1	bots/klesk_w.c	1	16	6e361414
+fightweapon	1	3023	40	40	562	482b272d
+itemweights	1	bots/xaero_i.c	1	14	80256c42
+goalchoose	1	3014	40	160	20927	7d17fe79
+weaponweights	1	bots/xaero_w.c	1	16	6e361414
+fightweapon	1	3024	40	40	560	5f6aa005
+goalavoid	1	2	5	1	19	bcfa547f
+goalavoid	1	3	0	1	19	64b4e770
+weaponinfo	1	33	9031	a968fbeb
+goalmove	1	1	3030	24	80	30.2	3059	325503	de772651
+botshutdown	2	35	08645eaa

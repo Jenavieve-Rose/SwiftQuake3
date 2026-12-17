@@ -1,0 +1,207 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The bot library's precompiler (l_precomp.c): defines with parameters, # and ##, every directive, the
+# expression evaluator, #eval and $evalint, includes, the built-in defines, and the expect and check calls.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/scripts/macros.c	=#define A 1\x0a#define B(x, y) x + y * A\x0a#define STR(x) #x\x0a#define CAT(a, b) a ## b\x0a#define EMPTY\x0a#define SELF SELF + 1\x0a#define NOARGS() none\x0a#define SPACED (x) x\x0aA B(2, 3) STR(hello world) STR("q") STR(  a   b  ) CAT(foo, bar) CAT(x, 3) CAT("a", "b") EMPTY end\x0aB((1, 2), 3) B([a, b], {c}) NOARGS() SPACED(4)\x0aSTR(B(1,2)) B(STR(z), A)\x0a#define A 2\x0aA\x0a#undef A\x0aA\x0a#undef A\x0a#undef NOTHING\x0a#define LIST a, b\x0aB(LIST, c)\x0a
+loose	data/baseq3/scripts/merge1.c	=#define CAT(a, b) a ## b\x0aCAT(1, 2)\x0a
+loose	data/baseq3/scripts/merge2.c	=#define CAT(a, b) a ## b\x0aCAT(1, x)\x0a
+loose	data/baseq3/scripts/merge3.c	=#define CAT(a, b) a ## b\x0aCAT(a b, c d)\x0aCAT(, x)\x0aCAT(x, "s")\x0aCAT(+, =)\x0a
+loose	data/baseq3/scripts/macros2.c	=#define F(x) x\x0aF(1 F(2))\x0aF\x0a(3)\x0a#define G(a,b) a b\x0aG(1)\x0a
+loose	data/baseq3/scripts/macros3.c	=#define H(a) a\x0aH(1, 2)\x0aafter\x0a
+loose	data/baseq3/scripts/macros4.c	=#define K(a) a\x0aK(1\x0a
+loose	data/baseq3/scripts/macros5.c	=#define K(a) a\x0aK x\x0a
+loose	data/baseq3/scripts/defbad1.c	=#define\x0a
+loose	data/baseq3/scripts/defbad2.c	=#define 3 x\x0a
+loose	data/baseq3/scripts/defbad3.c	=#define M(a, a) a\x0a
+loose	data/baseq3/scripts/defbad4.c	=#define M(a b) a\x0a
+loose	data/baseq3/scripts/defbad5.c	=#define M(1) a\x0a
+loose	data/baseq3/scripts/defbad6.c	=#define M(a, b\x0a
+loose	data/baseq3/scripts/defbad7.c	=#define M ## a\x0a
+loose	data/baseq3/scripts/defbad8.c	=#define M a ##\x0a
+loose	data/baseq3/scripts/defbad9.c	=#define M(x) #y\x0aM(1)\x0a
+loose	data/baseq3/scripts/defbad10.c	=#define M(x, y) x ## y\x0aM(", ")\x0aM(a.b, c)\x0a
+loose	data/baseq3/scripts/defbad11.c	=#define __LINE__ 3\x0a
+loose	data/baseq3/scripts/defbad12.c	=#undef\x0a
+loose	data/baseq3/scripts/defbad13.c	=#undef 3\x0a
+loose	data/baseq3/scripts/defbad14.c	=#undef __FILE__\x0a
+loose	data/baseq3/scripts/conditions.c	=#define A 1\x0a#ifdef A\x0ayes1\x0a#else\x0ano1\x0a#endif\x0a#ifndef A\x0ano2\x0a#else\x0ayes2\x0a#endif\x0a#if 1 + 2 * 3 == 7 && !0\x0ayes3\x0a#elif 1\x0ano3\x0a#endif\x0a#if 0\x0ano4\x0a#elif 2 - 2\x0ano4b\x0a#elif A\x0ayes4\x0a#else\x0ano4c\x0a#endif\x0a#if defined(A) && defined A && !defined(Z) && !defined Z\x0ayes5\x0a#endif\x0a#if 0\x0a"leak" "x"\x0a#if 1\x0ainner\x0a#endif\x0a#ifdef A\x0a#endif\x0a#else\x0ayes6\x0a#endif\x0a"after" "leak"\x0a#if 5 > 3 ? 10 : 20\x0ayes7\x0a#endif\x0a#if 0 ? 1 : 0\x0ano8\x0a#endif\x0a#if (1 << 4) == 16 && (256 >> 2) == 64 && (7 & 3) == 3 && (4 | 1) == 5 && (6 ^ 3) == 5\x0ayes9\x0a#endif\x0a#if ~0 == -1 && 0 - 3 == -3 && 10 / 3 == 3 && 10 % 3 == 1 && (1 || 0) && !(1 && 0)\x0ayes10\x0a#endif\x0a#if 2 >= 2 && 2 <= 2 && 3 > 2 && 2 < 3 && 1 != 2\x0ayes11\x0a#endif\x0a#if 0x10 == 16 && 010 == 8 && 0b11 == 3\x0ayes12\x0a#endif\x0a#if 1.5 > 1\x0ayes13\x0a#endif\x0a#if 1 ? 2 : 3 == 2\x0ayes15\x0a#endif\x0a
+loose	data/baseq3/scripts/cond0.c	=#if\x0a#endif\x0a
+loose	data/baseq3/scripts/cond1.c	=#if 1 +\x0a#endif\x0a
+loose	data/baseq3/scripts/cond2.c	=#if (1\x0a#endif\x0a
+loose	data/baseq3/scripts/cond3.c	=#if 1)\x0a#endif\x0a
+loose	data/baseq3/scripts/cond4.c	=#if 1 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond5.c	=#if 1 / 0\x0a#endif\x0a
+loose	data/baseq3/scripts/cond6.c	=#if 1 % 0\x0a#endif\x0a
+loose	data/baseq3/scripts/cond7.c	=#if "s"\x0a#endif\x0a
+loose	data/baseq3/scripts/cond8.c	=#if 1 = 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond9.c	=#if defined(A) B\x0a#endif\x0a
+loose	data/baseq3/scripts/cond10.c	=#if defined(3)\x0a#endif\x0a
+loose	data/baseq3/scripts/cond11.c	=#if defined(A\x0a#endif\x0a
+loose	data/baseq3/scripts/cond12.c	=#if 1 ? 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond13.c	=#if 1 : 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond14.c	=#if 1.5 << 1\x0a#endif\x0a
+loose	data/baseq3/scripts/cond15.c	=#if 1 ++ 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond16.c	=#if 1 -- 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond17.c	=#if * 2\x0a#endif\x0a
+loose	data/baseq3/scripts/cond18.c	=#if ()\x0a#endif\x0a
+loose	data/baseq3/scripts/cond19.c	=#endif\x0a
+loose	data/baseq3/scripts/cond20.c	=#else\x0a
+loose	data/baseq3/scripts/cond21.c	=#elif 1\x0a
+loose	data/baseq3/scripts/cond22.c	=#if 1\x0a#else\x0a#else\x0a#endif\x0a
+loose	data/baseq3/scripts/cond23.c	=#if 1\x0a#else\x0a#elif 1\x0a#endif\x0a
+loose	data/baseq3/scripts/cond24.c	=#if 1\x0aopen\x0a
+loose	data/baseq3/scripts/cond25.c	=#ifdef\x0a
+loose	data/baseq3/scripts/cond26.c	=#ifdef 3\x0a#endif\x0a
+loose	data/baseq3/scripts/cond27.c	=#unknown\x0a
+loose	data/baseq3/scripts/cond28.c	=#3\x0a
+loose	data/baseq3/scripts/cond29.c	=#\x0a
+loose	data/baseq3/scripts/cond30.c	=a $unknown b\x0a
+loose	data/baseq3/scripts/cond31.c	=a $ 3\x0a
+loose	data/baseq3/scripts/cond32.c	=#line\x0ax\x0a#pragma anything at all\x0ay\x0a
+loose	data/baseq3/scripts/cond33.c	=#error stop here\x0az\x0a
+loose	data/baseq3/scripts/cond34.c	=#if 0\x0a#error not here\x0a#unknown\x0a#endif\x0az\x0a
+loose	data/baseq3/scripts/cond35.c	=#if 1 > 2 > 0\x0ayes\x0a#endif\x0a
+loose	data/baseq3/scripts/cond36.c	=#if -1 ? -2 : -3\x0ayes\x0a#endif\x0a
+loose	data/baseq3/scripts/cond37.c	=#if 0x7fffffff + 1 < 0\x0ayes\x0a#endif\x0a
+loose	data/baseq3/scripts/cond38.c	=#if 3 ? 0 ? 1 : 2 : 4\x0ayes\x0a#endif\x0a
+loose	data/baseq3/scripts/cond39.c	=#if !\x0a#endif\x0a
+loose	data/baseq3/scripts/cond40.c	=#if -\x0a#endif\x0a
+loose	data/baseq3/scripts/cond41.c	=#if 1 2 3 4\x0a#endif\x0a
+loose	data/baseq3/scripts/eval.c	=#eval 1 + 2 * 3\x0a#eval -4 / 2\x0a#eval 0\x0a#eval 1.9\x0a#evalfloat 1.5 * 3\x0a#evalfloat 0 - 2.25\x0a#evalfloat 10 / 4\x0a#evalfloat 3\x0a#evalfloat 1 / 3\x0a#evalfloat -0.001\x0a$evalint(7 % 3) $evalint(-6) $evalfloat(1 / 4) $evalfloat(-2.5) $evalint((1+2)*3) $evalfloat(2)\x0a$evalint(1.5 + 1.25) $evalfloat(1.5 + 1.25)\x0a#define N 4\x0a#eval N * N\x0a$evalint(N + 1)\x0a$evalint(defined(N)) $evalint(defined N)\x0a
+loose	data/baseq3/scripts/evalbad1.c	=#eval\x0a
+loose	data/baseq3/scripts/evalbad2.c	=#eval 1 / 0\x0a
+loose	data/baseq3/scripts/evalbad3.c	=$evalint 3\x0a
+loose	data/baseq3/scripts/evalbad4.c	=$evalint(1\x0a
+loose	data/baseq3/scripts/evalbad5.c	=$evalfloat(1 2)\x0a
+loose	data/baseq3/scripts/evalbad6.c	=$evalint()\x0a
+loose	data/baseq3/scripts/inc.h	=#define INC included\x0afrom_header\x0a
+loose	data/baseq3/scripts/nested.h	=#include "scripts/inc.h"\x0anested\x0a
+loose	data/baseq3/scripts/self.h	=#include "scripts/self.h"\x0a
+loose	data/baseq3/scripts/include.c	=#include "scripts/inc.h"\x0aINC\x0a#include <scripts/nested.h>\x0aINC\x0a#include "scripts/missing.h"\x0a
+loose	data/baseq3/scripts/include2.c	=#include <scripts/inc.h\x0a
+loose	data/baseq3/scripts/include3.c	=#include scripts\x0a
+loose	data/baseq3/scripts/include4.c	=#include\x0a
+loose	data/baseq3/scripts/include5.c	=#include "scripts/self.h"\x0a
+loose	data/baseq3/scripts/include6.c	=#if 1\x0a#include "scripts/inc.h"\x0a#endif\x0aINC\x0a
+loose	data/baseq3/scripts/include7.c	=#if 1\x0a#include "scripts/open.h"\x0a#endif\x0aafter\x0a
+loose	data/baseq3/scripts/open.h	=#if 1\x0ainside\x0a
+loose	data/baseq3/scripts/builtins.c	=__LINE__ __FILE__\x0a\x0a__LINE__ __DATE__ __TIME__\x0a#define __DATE__ x\x0a
+loose	data/baseq3/scripts/nobuiltins.c	=__LINE__ __FILE__ __DATE__\x0a
+loose	data/baseq3/scripts/strings.c	="a" "b"\x0a"c" x "d"\x0a#define S "e"\x0aS "f" S\x0a"g" "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"\x0a
+loose	data/baseq3/scripts/strings2.c	="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"\x0a
+loose	data/baseq3/scripts/numbers.c	=1 0x10 1.5 017 0b11 10u 3l -4 - 4 4294967295 1e5\x0a
+loose	data/baseq3/scripts/directives.c	=a ## b\x0a#define M(x) x\x0aM(##)\x0a
+loose	data/baseq3/scripts/dollar.c	=a $ b $evalint(1)$evalint(2)\x0a
+loose	data/baseq3/scripts/punct.c	=a::b ... -> >>= .* \\\\ ;\x0a
+loose	data/baseq3/scripts/punct2.c	=x $\x0a
+loose	data/baseq3/scripts/lines.c	=a\x0a\x0a#define X \\\x0a  1 \\\x0a  2\x0aX b\x0a  c\x0a
+loose	data/baseq3/scripts/lines2.c	=#define F(a) a\x0aF(\x0a1\x0a)\x0aafter\x0a
+loose	data/baseq3/scripts/empty.c	=
+loose	data/baseq3/scripts/comments.c	=/* a */ x // b\x0a#if 0 /* c\x0a*/\x0ay\x0a#endif\x0az\x0a
+loose	data/baseq3/scripts/steps.c	=#define V 12\x0a{ name "v" V 1.5 }\x0a
+loose	data/baseq3/scripts/steps2.c	=#define W b\x0aa W c d ; e\x0a
+loose	data/baseq3/scripts/steps3.c	=a b "c" d e 1.5 1 0x10 017 0b1 7 9 2L 3U +\x0a
+loose	data/baseq3/scripts/steps4.c	="s" 1 'c' x n\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+botclock	1000000000
+pcsource	scripts/macros.c	200
+pcsource	scripts/merge1.c	200
+pcsource	scripts/merge2.c	200
+pcsource	scripts/merge3.c	200
+pcsource	scripts/macros2.c	200
+pcsource	scripts/macros3.c	200
+pcsource	scripts/macros4.c	200
+pcsource	scripts/macros5.c	200
+pcsource	scripts/defbad1.c	200
+pcsource	scripts/defbad2.c	200
+pcsource	scripts/defbad3.c	200
+pcsource	scripts/defbad4.c	200
+pcsource	scripts/defbad5.c	200
+pcsource	scripts/defbad6.c	200
+pcsource	scripts/defbad7.c	200
+pcsource	scripts/defbad8.c	200
+pcsource	scripts/defbad9.c	200
+pcsource	scripts/defbad10.c	200
+pcsource	scripts/defbad11.c	200
+pcsource	scripts/defbad12.c	200
+pcsource	scripts/defbad13.c	200
+pcsource	scripts/defbad14.c	200
+pcsource	scripts/conditions.c	200
+pcsource	scripts/cond0.c	200
+pcsource	scripts/cond1.c	200
+pcsource	scripts/cond2.c	200
+pcsource	scripts/cond3.c	200
+pcsource	scripts/cond4.c	200
+pcsource	scripts/cond5.c	200
+pcsource	scripts/cond6.c	200
+pcsource	scripts/cond7.c	200
+pcsource	scripts/cond8.c	200
+pcsource	scripts/cond9.c	200
+pcsource	scripts/cond10.c	200
+pcsource	scripts/cond11.c	200
+pcsource	scripts/cond12.c	200
+pcsource	scripts/cond13.c	200
+pcsource	scripts/cond14.c	200
+pcsource	scripts/cond15.c	200
+pcsource	scripts/cond16.c	200
+pcsource	scripts/cond17.c	200
+pcsource	scripts/cond18.c	200
+pcsource	scripts/cond19.c	200
+pcsource	scripts/cond20.c	200
+pcsource	scripts/cond21.c	200
+pcsource	scripts/cond22.c	200
+pcsource	scripts/cond23.c	200
+pcsource	scripts/cond24.c	200
+pcsource	scripts/cond25.c	200
+pcsource	scripts/cond26.c	200
+pcsource	scripts/cond27.c	200
+pcsource	scripts/cond28.c	200
+pcsource	scripts/cond29.c	200
+pcsource	scripts/cond30.c	200
+pcsource	scripts/cond31.c	200
+pcsource	scripts/cond32.c	200
+pcsource	scripts/cond33.c	200
+pcsource	scripts/cond34.c	200
+pcsource	scripts/cond35.c	200
+pcsource	scripts/cond36.c	200
+pcsource	scripts/cond37.c	200
+pcsource	scripts/cond38.c	200
+pcsource	scripts/cond39.c	200
+pcsource	scripts/cond40.c	200
+pcsource	scripts/cond41.c	200
+pcsource	scripts/eval.c	200
+pcsource	scripts/evalbad1.c	200
+pcsource	scripts/evalbad2.c	200
+pcsource	scripts/evalbad3.c	200
+pcsource	scripts/evalbad4.c	200
+pcsource	scripts/evalbad5.c	200
+pcsource	scripts/evalbad6.c	200
+pcsource	scripts/include.c	200
+pcsource	scripts/include2.c	200
+pcsource	scripts/include3.c	200
+pcsource	scripts/include4.c	200
+pcsource	scripts/include5.c	200
+pcsource	scripts/include6.c	200
+pcsource	scripts/include7.c	200
+pcsource	scripts/builtins.c	200	builtins
+pcsource	scripts/nobuiltins.c	200
+pcsource	scripts/strings.c	200
+pcsource	scripts/strings2.c	200
+pcsource	scripts/numbers.c	200
+pcsource	scripts/directives.c	200
+pcsource	scripts/dollar.c	200
+pcsource	scripts/punct.c	200
+pcsource	scripts/punct2.c	200
+pcsource	scripts/lines.c	200
+pcsource	scripts/lines2.c	200
+pcsource	scripts/empty.c	200
+pcsource	scripts/comments.c	200
+pcsource	scripts/nothere.c	10
+pcmemory	memory text	50	#define M(a) a a\x0aM("q") 1.5 #x\x0a#if 1\x0ain\x0a
+pcmemory	unterminated	50	"abc
+pcsteps	scripts/steps.c	expect={	type=4,0	type=1,0	type=3,4104	type=3,2048	expect=}	read	any
+pcsteps	scripts/steps2.c	check=x	check=a	checktype=3,0	checktype=4,0	read	unread	read	skip=;	read	skip=zz	expect=q	type=3,0	any
+pcsteps	scripts/steps3.c	type=1,0	type=2,0	type=3,0	type=4,0	type=5,44	expect=x	type=3,4104	type=3,4352	type=3,512	type=3,1024	type=3,2056	type=3,4104	type=3,8192	type=3,16384	type=5,30
+pcsteps	scripts/steps4.c	type=1,0	type=1,0	type=2,0	type=2,0	type=4,0	expect=q

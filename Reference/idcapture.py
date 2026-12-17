@@ -30,6 +30,13 @@ import sys
 import zipfile
 import zlib
 
+import aas
+import aasmove
+import aasroute
+import bots_ai
+import bots_chat
+import bots_goals
+import bots_match
 import client
 import collision
 import library
@@ -61,13 +68,26 @@ VIRTUAL_MACHINE_FILES = ['qcommon/vm.c', 'qcommon/vm_interpreted.c']
 NETWORK_FILES = ['qcommon/msg.c', 'qcommon/huffman.c', 'qcommon/net_chan.c', 'client/cl_net_chan.c', 'client/cl_main.c',
                  'server/sv_net_chan.c', 'server/sv_main.c', 'server/sv_client.c']
 WORLD_FILES = ['server/sv_world.c', 'server/sv_game.c']
+# id's bot library, all of it: it reaches the engine only through botlib_import_t, which bots.c gives it.
+BOTLIB_FILES = [f'botlib/{name}.c' for name in (
+    'be_aas_bspq3', 'be_aas_cluster', 'be_aas_debug', 'be_aas_entity', 'be_aas_file', 'be_aas_main', 'be_aas_move',
+    'be_aas_optimize', 'be_aas_reach', 'be_aas_route', 'be_aas_routealt', 'be_aas_sample', 'be_ai_char', 'be_ai_chat',
+    'be_ai_gen', 'be_ai_goal', 'be_ai_move', 'be_ai_weap', 'be_ai_weight', 'be_ea', 'be_interface', 'l_crc', 'l_libvar',
+    'l_log', 'l_memory', 'l_precomp', 'l_script', 'l_struct')]
 SERVER_FILES = ['server/sv_init.c', 'server/sv_snapshot.c', 'server/sv_ccmds.c']
+# The server's side of the bot library, for the match of bots (server_bots.c).
+BOT_SERVER_FILES = ['server/sv_bot.c']
 # The client of the client capture: everything but sound, cinematics and the renderer, which the capture records.
 CLIENT_FILES = [f'client/cl_{name}.c' for name in ('main', 'parse', 'input', 'cgame', 'ui', 'console', 'scrn',
                                                     'net_chan')]
 HEADER_FOLDERS = ['server', 'qcommon', 'game', 'client', 'renderer', 'cgame', 'ui', 'botlib', 'unix', 'jpeg-6']
 # The only edits made to the copies of id's files, each because arm64 clang would otherwise not do what
 # id's shipped builds did (Reference/DIFFERENCES.md, "The id capture program").
+# Put into the bot library's script files after their includes: Windows's conversion of a double to an unsigned
+# long, and `long` as the 32 bits it was there.
+BOT_WINDOWS_LONG = ('static unsigned int Sq3_WindowsUnsignedLong(double value) {\n'
+                    '\tif (!(value >= -9223372036854775808.0 && value < 9223372036854775808.0)) return 0;\n'
+                    '\treturn (unsigned int)(long long)value;\n}\n#define long\n')
 EDITS = {
     # A fog without a visible side leaves fogDepthVector unset and then reads it: id meant every point to be
     # inside ("non-surface fog always has eye inside"), which a zero vector gives.
@@ -180,6 +200,59 @@ EDITS = {
          'ClampChar( Sq3_Truncate( cmd->forwardmove - m_forward->value * my ) )'),
         ('\tbyte\t\tdata[MAX_MSGLEN];\n\tint\t\t\ti, j;', '\tbyte\t\tdata[MAX_MSGLEN] = { 0 };\n\tint\t\t\ti, j;'),
     ],
+    # The bot library's script reader and precompiler (chunk 14.1). `long` was 32 bits in id's Windows build, and a
+    # double became an unsigned long through _ftol, which kept the low 32 bits of a 64-bit truncation; `long double`
+    # was a double. The copies say so (DIFFERENCES.md, "The bot library's scripts").
+    'botlib/l_script.h': [('\tunsigned long int intvalue;', '\tunsigned int intvalue;'),
+                          ('\tlong double floatvalue;', '\tdouble floatvalue;'),
+                          ('signed long int ReadSignedInt(script_t *script);', 'signed int ReadSignedInt(script_t *script);'),
+                          ('long double ReadSignedFloat(script_t *script);', 'double ReadSignedFloat(script_t *script);')],
+    'botlib/l_script.c': [('#include "l_libvar.h"\n', '#include "l_libvar.h"\n' + BOT_WINDOWS_LONG),
+                          ('*intvalue = (unsigned long) *floatvalue;', '*intvalue = Sq3_WindowsUnsignedLong(*floatvalue);')],
+    'botlib/l_struct.c': [('\tlong int intval, intmin = 0, intmax = 0;', '\tint intval, intmin = 0, intmax = 0;')],
+    # Routing (chunk 14.4, DIFFERENCES.md, "Bot routing"). Without an origin, a route through portals returns the
+    # caller's reachability variable unset: the copies start it at 0. AAS_NearestHideArea indexes the area flood's
+    # records, made for the largest cluster, by area number, and keeps its travel times at the first map's size: the
+    # copy makes enough of both. A portal area's reachability index reads past the portals: the copy reads its front
+    # cluster's number, as id meant.
+    'botlib/be_aas_route.c': [
+        ('int traveltime, reachnum;\n\n\tif (AAS_AreaRouteToGoalArea(areanum, origin, goalareanum, travelflags, '
+         '&traveltime, &reachnum))\n\t{\n\t\treturn traveltime;',
+         'int traveltime, reachnum = 0;\n\n\tif (AAS_AreaRouteToGoalArea(areanum, origin, goalareanum, travelflags, '
+         '&traveltime, &reachnum))\n\t{\n\t\treturn traveltime;'),
+        ('int traveltime, reachnum;\n\n\tif (AAS_AreaRouteToGoalArea(areanum, origin, goalareanum, travelflags, '
+         '&traveltime, &reachnum))\n\t{\n\t\treturn reachnum;',
+         'int traveltime, reachnum = 0;\n\n\tif (AAS_AreaRouteToGoalArea(areanum, origin, goalareanum, travelflags, '
+         '&traveltime, &reachnum))\n\t{\n\t\treturn reachnum;'),
+        ('\t\t\t\t\t\t\t\t\tmaxreachabilityareas * sizeof(aas_routingupdate_t));',
+         '\t\t\t\t\t\t\t\t\t(maxreachabilityareas > aasworld.numareas ? maxreachabilityareas : aasworld.numareas)'
+         ' * sizeof(aas_routingupdate_t));'),
+        ('\tif (!hidetraveltimes)\n', '\tif (hidetraveltimes) FreeMemory(hidetraveltimes);\n\tif (1)\n'),
+    ],
+    'botlib/be_aas_sample.c': [
+        ('\t\tcluster = aasworld.portals[-cluster].frontcluster;\n\t\tareanum = aasworld.portals[-cluster].clusterareanum[0];',
+         '\t\tareanum = aasworld.portals[-cluster].clusterareanum[0];\n\t\tcluster = aasworld.portals[-cluster].frontcluster;'),
+    ],
+    'botlib/l_precomp.c': [
+        # __DATE__ and __TIME__ read the capture's clock in universal time (Sq3_BotClock, set by bots_script.c's
+        # `botclock`), and id's free of ctime's static text, which crashes here, goes.
+        ('#include "l_log.h"\n#endif //BOTLIB', '#include "l_log.h"\n'
+         + 'time_t Sq3_BotClock;\nstatic char *Sq3_BotClockText(void) { return asctime(gmtime(&Sq3_BotClock)); }\n'
+         + BOT_WINDOWS_LONG + '#define time(x) 0\n#define ctime(x) Sq3_BotClockText()\n'
+         + '#define free(x) ((void)0)\n#endif //BOTLIB'),
+        ('token.intvalue = (unsigned long) value;', 'token.intvalue = Sq3_WindowsUnsignedLong(value);'),
+        # Tokens id made on the stack with some values unset: a string made by #, the number of #eval and
+        # #evalfloat, and the minus sign before a negative one. The copies start them from zeros, as the port does.
+        ('\tint parmnum, i;\n', '\tint parmnum, i;\n\tmemset(&token, 0, sizeof(token));\n'),
+        ('void UnreadSignToken(source_t *source)\n{\n\ttoken_t token;\n',
+         'void UnreadSignToken(source_t *source)\n{\n\ttoken_t token;\n\tmemset(&token, 0, sizeof(token));\n'),
+        ('int PC_Directive_eval(source_t *source)\n{\n\tsigned long int value;\n\ttoken_t token;\n',
+         'int PC_Directive_eval(source_t *source)\n{\n\tsigned long int value;\n\ttoken_t token;\n'
+         '\tmemset(&token, 0, sizeof(token));\n'),
+        ('int PC_Directive_evalfloat(source_t *source)\n{\n\tdouble value;\n\ttoken_t token;\n',
+         'int PC_Directive_evalfloat(source_t *source)\n{\n\tdouble value;\n\ttoken_t token;\n'
+         '\tmemset(&token, 0, sizeof(token));\n'),
+    ],
 }
 # id's C targets little-endian Linux without assembly; char is signed, as on every machine id shipped for.
 COMPILE = ['xcrun', 'clang', '-arch', 'arm64', '-std=gnu89', '-w', '-O2', '-ffp-contract=off', '-fsigned-char',
@@ -198,6 +271,14 @@ COLLISION_FLAGS = ['-DHunk_Alloc=Sq3_HunkAlloc', '-DNDEBUG']
 # The server's random numbers (the checksum feed, challenges) come from the capture program, which draws them from
 # id's own Q_rand so that a test can draw the same (server_clients.c).
 SERVER_RANDOM = ['-Drand=Sq3_Random']
+
+# The bot library is built as id built it (BOTLIB), and its rand is the Windows C library's, seeded by a verb (bots.c).
+# Uninitialised locals read zero (be_ai_move.c reads some before setting them; DIFFERENCES.md).
+BOT_FLAGS = ['-DBOTLIB', '-Drand=Sq3_BotRandom', '-ftrivial-auto-var-init=zero']
+
+# Each command a bot sends goes through the capture program, which writes it down and runs it (server_bots.c); the
+# library's hunk is the capture program's, as the collision code's is.
+BOT_SERVER_FLAGS = ['-DSV_ExecuteClientCommand=Sq3_BotExecute', '-DHunk_Alloc=Sq3_HunkAlloc']
 
 # tr_main.c defines `tr` and `ri` as assets.c does, both without a value; common symbols let them be one.
 ASSET_FLAGS = ['-fcommon']
@@ -226,7 +307,8 @@ def stage_source(source, staged):
         for header in (source / folder).glob('*.h'):
             shutil.copy2(header, staged / folder / header.name)
     for name in ID_FILES + FILE_SYSTEM_FILES + INCLUDED_FILES + JPEG_FILES + COLLISION_FILES \
-            + VIRTUAL_MACHINE_FILES + NETWORK_FILES + WORLD_FILES + SERVER_FILES + CLIENT_FILES \
+            + VIRTUAL_MACHINE_FILES + NETWORK_FILES + WORLD_FILES + SERVER_FILES + CLIENT_FILES + BOTLIB_FILES \
+            + BOT_SERVER_FILES \
             + [name for name in EDITS if name.endswith('.h')]:
         text = (source / name).read_bytes()
         for old, new in EDITS.get(name, []):
@@ -273,8 +355,9 @@ def link(program, sources, destination, staged, *flags, special=None):
                  VIRTUAL_MACHINE_FLAGS if file.name.startswith('vm') else
                  CLIENT_FLAGS if file.name == 'cl_main.c' and not program.name.endswith('-client') else
                  MEMORY_FLAGS if file.name in ('cl_cgame.c', 'cl_ui.c') else
+                 BOT_FLAGS if file.parent.name == 'botlib' else
                  VIRTUAL_MACHINE_FLAGS + SERVER_RANDOM if file.name == 'sv_init.c' else
-                 SERVER_RANDOM if file.name == 'sv_client.c' and program.name.endswith('-server') else [])
+                 SERVER_RANDOM if file.name == 'sv_client.c' and program.name.endswith(('-server', '-server-bots')) else [])
         file_flags = (special or {}).get(file, [])
         subprocess.run([*COMPILE, *flags, *extra, '-I', staged, '-I', HERE / 'id', *file_flags, '-c', file, '-o', output],
                        check=True)
@@ -286,7 +369,7 @@ def link(program, sources, destination, staged, *flags, special=None):
 
 def build(destination=HERE / 'build/id'):
     """Builds the capture programs and returns the path of the first; the others add `-files`, `-assets`, `-collision`,
-    `-virtual`, `-network`, `-world`, `-server`, `-movement` or `-client`."""
+    `-virtual`, `-network`, `-world`, `-server`, `-server-bots`, `-movement`, `-client` or `-bots`."""
     staged = destination / 'source'
     stage_source(id_source(), staged)
     engine = [staged / name for name in ID_FILES]
@@ -294,8 +377,10 @@ def build(destination=HERE / 'build/id'):
     decoders = sorted((HERE / 'id').glob('assets*.c'))
     own = ('collision.c', 'virtualmachine.c', 'network.c', 'network_connection.c', 'world.c', 'server.c',
            'server_clients.c', 'movement.c', 'library.c', 'client.c', 'client_renderer.c', 'client_sound.c',
-           'client_director.c')
-    verbs = [file for file in sorted((HERE / 'id').glob('*.c')) if file not in decoders and file.name not in own]
+           'client_director.c', 'server_bots.c')
+    bots = sorted((HERE / 'id').glob('bots*.c'))
+    verbs = [file for file in sorted((HERE / 'id').glob('*.c'))
+             if file not in decoders + bots and file.name not in own]
     program = destination / 'idcapture'
     link(program, engine + [file for file in verbs if file.name != 'files.c'], destination, staged)
     link(destination / 'idcapture-files', files + verbs, destination, staged, '-DSQ3_FILE_SYSTEM')
@@ -320,7 +405,16 @@ def build(destination=HERE / 'build/id'):
          + [staged / name for name in COLLISION_FILES + VIRTUAL_MACHINE_FILES + server + WORLD_FILES + SERVER_FILES
             + ['client/cl_net_chan.c']],
          destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_SERVER')
+    link(destination / 'idcapture-server-bots',
+         files + verbs + [HERE / 'id/server.c', HERE / 'id/server_clients.c', HERE / 'id/server_bots.c']
+         + [staged / name for name in COLLISION_FILES + VIRTUAL_MACHINE_FILES + server + WORLD_FILES + SERVER_FILES
+            + ['client/cl_net_chan.c'] + BOT_SERVER_FILES + BOTLIB_FILES],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_SERVER', '-DSQ3_SERVER_BOTS',
+         special={staged / name: BOT_SERVER_FLAGS for name in BOT_SERVER_FILES})
     link_movement(destination, staged, files + verbs)
+    link(destination / 'idcapture-bots',
+         files + verbs + [HERE / 'id/collision.c'] + bots + [staged / name for name in COLLISION_FILES + BOTLIB_FILES],
+         destination, staged, '-DSQ3_FILE_SYSTEM', '-DSQ3_COLLISION', '-DSQ3_BOTS', '-I', staged / 'botlib')
     messages = ['qcommon/msg.c', 'qcommon/huffman.c', 'qcommon/net_chan.c']
     link(destination / 'idcapture-client',
          files + verbs + [HERE / 'id/client.c', HERE / 'id/client_renderer.c', HERE / 'id/client_sound.c',
@@ -393,14 +487,17 @@ def capture(program, work):
                          ('network', network.script), ('world', world.script),
                          ('server-game-state', server.game_state_script), ('movement', movement.script),
                          ('movement-library', library.script),
-                         ('assets-world', render.script), ('assets-roq', roq.script)):
+                         ('assets-world', render.script), ('assets-roq', roq.script),
+                         ('bots-aas', aas.script), ('bots-movement', aasmove.script),
+                         ('bots-routing', aasroute.script), ('bots-chat', bots_chat.script)):
         made.append(work / f'{name}.script')
         made[-1].write_text(script())
     runs = [('math.txt', ['math'])]
     runs += [(f'{script.stem}.txt', ['script', script]) for script in sorted((HERE / 'id/scripts').glob('*.script')) + made]
     for name, arguments in runs:
         output, folder, used = work / name, work, program
-        if name.startswith(('files-', 'assets-', 'collision', 'virtual-', 'network', 'world', 'server-', 'movement')):
+        if name.startswith(('files-', 'assets-', 'collision', 'virtual-', 'network', 'world', 'server-', 'movement',
+                            'bots-')):
             folder, used = work / Path(name).stem, program.with_name(f'idcapture-{re.split("[-.]", name)[0]}')
             folder.mkdir()
             fill_folder(arguments[1], folder)
@@ -666,6 +763,157 @@ def capture_retail_world(program, archives, work):
     return trace, b'\n'.join(summary) + b'\n'
 
 
+def capture_retail_aas(program, archives, work, steps=None):
+    """Loads the area awareness files of three retail maps with id's bot library and asks each 5,000 of every
+    query (aas.py), or runs `steps` instead (aasmove.py's movement predictions).
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of what it wrote, without
+    what id printed. A step that loads a map keeps its `map` row.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+    script, output = work / 'retail.script', work / 'retail-aas.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *(steps or aas.retail_steps())]) + '\n')
+    subprocess.run([program.with_name('idcapture-bots'), 'script', script, output], check=True, timeout=900,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's bot library stopped on a retail map: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        if step.startswith(b'loadmap'):
+            summary.append(b'\t'.join([step, *(row for row in rows if row.startswith(b'map\t'))]))
+        else:
+            summary.append(digest_row(step.decode('latin-1'), [without_messages(rows)]))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
+def retail_bot_script_steps(names):
+    """The steps that read every bot script of the retail archives with id's precompiler, as the bot library does.
+
+    The library reads its files from `botfiles` (`PC_SetBaseFolder` in be_ai_chat.c and the others), so an
+    `#include` finds its file there. A step reads until the end or the first error.
+    """
+    return ['pcbase\tbotfiles'] + [f'pcsource\t{name.removeprefix("botfiles/")}\t1000000' for name in names]
+
+
+def capture_retail_bot_scripts(program, archives, work):
+    """Reads every bot script of the owner's archives (`botfiles/**.c` and `.h`) with id's precompiler (T14.1).
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of everything it wrote,
+    what id printed included, because a warning is part of reading a file.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    names = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            names |= {entry.filename for entry in contents.infolist()
+                      if entry.filename.lower().startswith('botfiles/') and entry.filename.lower().endswith(('.c', '.h'))}
+    script, output = work / 'retail.script', work / 'retail-bot-scripts.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *retail_bot_script_steps(sorted(names, key=str.lower))]) + '\n')
+    subprocess.run([program.with_name('idcapture-bots'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's bot library stopped on a retail script: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        summary.append(digest_row(step.decode('latin-1'), [row + b'\n' for row in rows]))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
+def capture_retail_bot_ai(program, archives, work):
+    """Loads every character and weight file of the owner's archives with id's bot library (T14.5, bots_ai.py).
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of everything it wrote,
+    what id printed included.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    names = set()
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            names |= {entry.filename for entry in contents.infolist()}
+    script, output = work / 'retail.script', work / 'retail-bot-ai.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *bots_ai.retail_steps(names)]) + '\n')
+    subprocess.run([program.with_name('idcapture-bots'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's bot library stopped on a retail character or weight file: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        summary.append(digest_row(step.decode('latin-1'), [row + b'\n' for row in rows]))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
+def capture_retail_bot_chat(program, archives, work):
+    """Reads the retail chat files and builds lines from every retail chat with id's bot library (T14.5, bots_chat.py).
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of everything it wrote,
+    what id printed included.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    chat_files = {}
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+        with zipfile.ZipFile(archive) as contents:
+            for entry in contents.infolist():
+                lower = entry.filename.lower()
+                if lower.startswith('botfiles/bots/') and lower.endswith('_t.c'):
+                    chat_files[entry.filename] = contents.read(entry)
+    script, output = work / 'retail.script', work / 'retail-bot-chat.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *bots_chat.retail_steps(chat_files)]) + '\n')
+    subprocess.run([program.with_name('idcapture-bots'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's bot library stopped on a retail chat file: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        summary.append(digest_row(step.decode('latin-1'), [row + b'\n' for row in rows]))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
+def capture_retail_bot_goals(program, archives, work):
+    """Runs id's bot library's goals, movement and weapons on three retail maps (T14.5, bots_goals.py).
+
+    Returns the whole trace, and a summary of it: a row with each step and the digest of everything it wrote,
+    what id printed included.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+    script, output = work / 'retail.script', work / 'retail-bot-goals.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *bots_goals.retail_steps()]) + '\n')
+    subprocess.run([program.with_name('idcapture-bots'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    trace = output.read_bytes()
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's bot library stopped on a retail map: {failed[0].decode()}")
+    summary = []
+    for block in trace.removeprefix(b'> ').split(b'\n> ')[3:]:
+        step, *rows = block.splitlines()
+        summary.append(digest_row(step.decode('latin-1'), [row + b'\n' for row in rows]))
+    return trace, b'\n'.join(summary) + b'\n'
+
+
 def capture_retail_movement(program, archives, work):
     """Runs the game's movement rules on the owner's maps; returns the whole trace and its summary (movement.py)."""
     folder = work / 'retail'
@@ -751,6 +999,29 @@ def capture_retail_server(program, archives, work, steps=None):
     if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
         sys.exit(f"id's server stopped: {failed[0].decode()}")
     return trace, server.summary(trace)
+
+
+def capture_retail_bot_match(program, archives, work):
+    """Plays the match of three bots on `q3dm1` in id's server with its bot library (bots_match.py, server_bots.c).
+
+    Returns the whole trace, which holds the game's text and is never pinned, and its summary (bots_match.py), which
+    is.
+    """
+    folder = work / 'retail'
+    (folder / 'data/baseq3').mkdir(parents=True)
+    for archive in archives:
+        (folder / 'data/baseq3' / archive.name).symlink_to(archive.resolve())
+    script, output = work / 'retail.script', work / 'retail-bot-match.txt'
+    script.write_text('\n'.join(['force\tfs_basepath\tdata', 'force\tfs_homepath\thome', 'mount',
+                                 *bots_match.steps()]) + '\n')
+    subprocess.run([program.with_name('idcapture-server-bots'), 'script', script, output], check=True, timeout=600,
+                   capture_output=True, cwd=folder, env={**os.environ, 'HOME': str(work)})
+    blocks = output.read_bytes().removeprefix(b'> ').split(b'\n> ')[3:]
+    # As for the server captures: the folder id runs in is a new temporary one each time.
+    trace = (b'> ' + b'\n> '.join(blocks)).replace(str(folder.resolve()).encode(), b'<work>')
+    if failed := re.findall(rb'^(?:fatal|error)\t.*', trace, re.MULTILINE):
+        sys.exit(f"id's server stopped: {failed[0].decode()}")
+    return trace, bots_match.summary(trace)
 
 
 def capture_retail_client(program, archives, work, steps, damaged=False, calls=True):

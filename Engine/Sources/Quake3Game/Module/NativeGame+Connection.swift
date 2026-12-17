@@ -19,8 +19,7 @@ extension NativeGame {
     ///   - isFirstTime: Whether the client is new to the server.
     ///   - isBot: Whether the client is a bot.
     /// - Returns: Why the client is refused, or `nil` when it may connect.
-    /// - Throws: `EngineError` when the server stops the module, and `EngineError.drop` for a bot, whose AI
-    ///   Phase 14 ports.
+    /// - Throws: `EngineError` when the server stops the module or the bot AI fails.
     mutating func connectClient(_ number: Int, isFirstTime: Bool, isBot: Bool) throws(EngineError) -> String? {
         let information = try services.userInfo(of: number)
         let address = Self.value(of: "ip", in: information)
@@ -38,7 +37,11 @@ extension NativeGame {
         clients[number].persistent.connection = .connecting
         if isFirstTime || level.isNewSession { try initialiseSession(of: number, userInformation: information) }
         readSession(of: number)
-        if isBot { throw .drop("The native game module ports bots in Phase 14") }
+        if isBot {
+            entities[number].shared.serverFlags.insert(.bot)
+            entities[number].isInUse = true
+            guard try connectBot(number, isRestart: !isFirstTime) else { return "BotConnectfailed" }
+        }
         try logPrint("ClientConnect: %i\n", .integer(Int32(number)))
         try takeUserInformation(of: number)
         if isFirstTime {
@@ -95,6 +98,7 @@ extension NativeGame {
     /// - Throws: `EngineError` when the server stops the module or there is no free entity for what the player
     ///   drops.
     mutating func disconnectClient(_ number: Int) throws(EngineError) {
+        removeQueuedBotBegin(number)
         guard entities[number].client != nil else { return }
         for other in 0..<level.maximumClients
         where clients[other].session.team == Team.spectator.rawValue
@@ -127,5 +131,6 @@ extension NativeGame {
         clients[number].session.team = Team.free.rawValue
         try services.setConfigurationString("", at: GameConfigurationStrings.players + number, in: &self)
         try calculateRanks()
+        if entities[number].shared.serverFlags.contains(.bot) { try shutDownBotClient(number, isRestart: false) }
     }
 }

@@ -1,0 +1,49 @@
+botvar	forcereachability	1	1	0	00000000
+botvar	grapplereach	1	1	0	00000000
+loadmap	maps/q3tourney5.bsp	map	c363a87c	2	329	1	708	59
+aassetup	1	11	0c7bf9ed
+aasload	q3tourney5	1	10	21884579
+reachbuild	0.05	100000	1	19	fa3aa9eb
+aaslumps	1	326	c4e58f06
+reachfile	home/baseq3/maps/q3tourney5.aas	1	26	f3494708
+aasshutdown	1	0	00000000
+botvar	grapplereach	0	1	0	00000000
+loadmap	maps/q3dm17.bsp	map	83f07bfc	20	424	1	756	32
+aassetup	1	11	0c7bf9ed
+aasload	q3dm17	1	10	21884579
+reachbuild	0.05	100000	1	19	93781148
+aaslumps	1	329	4780f838
+reachfile	home/baseq3/maps/q3dm17.aas	1	27	412cf98a
+aasshutdown	1	0	00000000
+loadmap	maps/q3dm12.bsp	map	73826cc9	64	2463	11	5651	254
+aassetup	1	11	0c7bf9ed
+aasload	q3dm12	1	10	21884579
+reachbuild	0.05	100000	1	20	4d683963
+aaslumps	1	333	43e90f78
+reachfile	home/baseq3/maps/q3dm12.aas	1	27	5d9e1ffe
+aasshutdown	1	0	00000000
+loadmap	maps/q3dm19.bsp	map	8a5eb00f	18	206	1	434	0
+aassetup	1	11	0c7bf9ed
+aasload	q3dm19	1	10	21884579
+reachbuild	0.05	100000	1	20	8634eac6
+aaslumps	1	329	7fb93eeb
+reachfile	home/baseq3/maps/q3dm19.aas	1	27	8ca5b89a
+aasshutdown	1	0	00000000
+loadmap	maps/q3tourney6.bsp	map	2de10130	22	916	1	1459	4
+aassetup	1	11	0c7bf9ed
+aasload	q3tourney6	1	10	21884579
+reachbuild	0.05	100000	1	19	f9bfe18b
+aaslumps	1	330	bb74e07e
+reachfile	home/baseq3/maps/q3tourney6.aas	1	27	c87f6bd5
+aasshutdown	1	0	00000000
+botvar	forcereachability	0	1	0	00000000
+botvar	forceclustering	1	1	0	00000000
+botvar	aasoptimize	1	1	0	00000000
+loadmap	maps/q3tourney5.bsp	map	c363a87c	2	329	1	708	59
+aassetup	1	11	0c7bf9ed
+aasload	q3tourney5	1	10	21884579
+aaslumps	1	326	c4e58f06
+reachbuild	0.05	100	1	17	20c3b468
+aaslumps	1	310	75b21f4e
+reachfile	home/baseq3/maps/q3tourney5.aas	1	26	7d30d317
+aasshutdown	1	0	00000000

@@ -11,10 +11,10 @@ extension GameServer {
     /// Runs the server for the milliseconds since the last frame (`SV_Frame`, `sv_main.c`).
     ///
     /// The game runs in steps of `1000 / sv_fps` milliseconds, keeping the time left over for the next frame. A
-    /// dedicated server waits until a whole step has gone by; a listen server sends snapshots every frame. Before
-    /// the game runs, changed server or system information goes out as configstrings and the pings are worked out;
-    /// after, silent clients are timed out and each client gets its snapshot, built in parallel when
-    /// ``GameServer/isParallel`` is set.
+    /// dedicated server waits until a whole step has gone by; a listen server sends snapshots every frame. The bots
+    /// think first on a listen server, after the pings on a dedicated one. Before the game runs, changed server or
+    /// system information goes out as configstrings and the pings are worked out; after, silent clients are timed
+    /// out and each client gets its snapshot, built in parallel when ``GameServer/isParallel`` is set.
     ///
     /// ```swift
     /// try await server.runFrame(milliseconds: 50)
@@ -33,7 +33,9 @@ extension GameServer {
         if variables.integer("sv_fps") < 1 { try variables.set("sv_fps", to: "10") }
         let step = 1000 / variables.integer("sv_fps")
         bridge.timeResidual &+= milliseconds
-        if variables.integer("dedicated") != 0, bridge.timeResidual < step { return }
+        let isDedicated = variables.integer("dedicated") != 0
+        if !isDedicated { try runBotFrame(time: time &+ bridge.timeResidual) }
+        if isDedicated, bridge.timeResidual < step { return }
         if time > Self.timeLimit {
             try restart(because: "Restarting server due to time wrapping")
             return
@@ -49,6 +51,7 @@ extension GameServer {
         }
         try publishChangedInformation()
         try calculatePings()
+        if isDedicated { try runBotFrame(time: time) }
         while bridge.timeResidual >= step {
             bridge.timeResidual &-= step
             time &+= step

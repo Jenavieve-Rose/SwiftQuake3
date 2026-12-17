@@ -16,7 +16,7 @@
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/Metal-4-8e8e93" alt="Metal 4"></a>
   <a href="https://developer.apple.com/documentation/phase"><img src="https://img.shields.io/badge/audio-PHASE-8e44ad" alt="PHASE audio"></a>
   <a href="COPYING"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-12%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 12 of 18 phases closed"></a>
+  <a href="#current-state"><img src="https://img.shields.io/badge/roadmap-14%20of%2018%20phases%20closed-2ea043" alt="Roadmap: 14 of 18 phases closed"></a>
 </p>
 
 <p align="center">
@@ -42,16 +42,15 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 - **Your game, untouched.** The rules, HUD and menus will run from the bytecode in your own archives, so mods
   can work too. Your game folder is only ever read.
 
-| 12 of 18 | 552 | 250,921 | 0 |
+| 14 of 18 | 627 | 279,235 | 0 |
 | :---: | :---: | :---: | :---: |
 | phases closed | engine tests, all passing | lines of reference captures matched | third-party libraries |
 
 ## Current state
 
 > [!IMPORTANT]
-> **Nothing is playable yet.** The foundation, the console, the file system, the reading of game data, collision, the
-> machine that runs the game's bytecode, network messages, the server, the client, the renderer and the sound are done.
-> The game itself, which puts them together in the app, comes next.
+> **Playable by yourself, against bots.** The app plays the intro, the menus, any map and the single-player tiers
+> against bots, on your own copy of the game. Multiplayer over a network comes next.
 
 **Working today**
 
@@ -92,16 +91,22 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   recording of it, with Doppler, the room's reverb and the map's walls blocking sound; `s_spatialMode classic` is
   the dry 1.32b original. Music runs from its introduction into its loop without a gap. Until the game is
   playable, `q3tool listen --data <folder> four` plays a retail demo's sound in real time.
+- The game in the app: choose your folder, and it plays the intro films, the menus and any map, with the server,
+  client, renderer and sound each on its own core.
+- Bots and single player: id's bot library in Swift, with its navigation files, route finding, movement
+  prediction, goals, chat and fuzzy weights, each checked against id's own code. Three bots play `q3dm1` for 2,000
+  frames to id's positions and scores, and the single-player tiers, awards and unlocks work as in 1.32b. The bots'
+  own AI also runs in Swift beside the bytecode, with the same results in every scenario the tests play.
 
 **Not yet**
 
 - A second player over the network.
-- The game itself, bots and multiplayer.
+- *Team Arena* and mods.
 - Ready-made downloads: you [build it yourself](#getting-started).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 13 are closed, though two tests of Phase 7 and two checks of Phase 13 wait for later phases, and the other four are still to do.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the eighteen phases. Phases 0 to 14 are closed, though two tests of Phase 7 wait for Phase 15, and the other three are still to do.">
 </picture>
 
 <details>
@@ -122,10 +127,10 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
 | 10 | Renderer II: the world | 20 of 20 | Closed |
 | 11 | Renderer III: models and effects | 17 of 17 | Closed |
 | 12 | Audio on PHASE | 23 of 23 | Closed |
-| 13 | Playable game | 23 of 25 | Closed; its Thread Sanitizer and parity runs wait for Phase 14 |
-| 14 | Bots and single player | 0 of 20 | To do |
+| 13 | Playable game | 25 of 25 | Closed; the rest of its Thread Sanitizer run waits for Phase 15 |
+| 14 | Bots and single player | 26 of 26 | Closed; its Thread Sanitizer run waits for Phase 15 |
 | 15 | Multiplayer | 0 of 25 | To do |
-| 16 | Player experience | 0 of 15 | To do |
+| 16 | Player experience | 0 of 13 | To do |
 | 17 | Team Arena, mods and release | 0 of 18 | To do |
 
 </details>
@@ -135,18 +140,17 @@ There is a [snapshot](Docs/DesignDoc.html) in this repository, and an audit reco
 [0](Docs/audit-phase0.md), [1](Docs/audit-phase1.md), [2](Docs/audit-phase2.md), [3](Docs/audit-phase3.md),
 [4](Docs/audit-phase4.md), [5](Docs/audit-phase5.md), [6](Docs/audit-phase6.md), [7](Docs/audit-phase7.md),
 [8](Docs/audit-phase8.md), [9](Docs/audit-phase9.md), [10](Docs/audit-phase10.md),
-[11](Docs/audit-phase11.md), [12](Docs/audit-phase12.md).
+[11](Docs/audit-phase11.md), [12](Docs/audit-phase12.md), [13](Docs/audit-phase13.md), [14](Docs/audit-phase14.md).
 
 ## The app today
 
-This is the whole app for now: a window that finds your copy of the game and says whether it is complete.
+The app starts with a window that finds your copy of the game and says whether it is complete; then it plays.
 
 | Before you choose a folder | With all nine archives found |
 | :---: | :---: |
 | <picture>   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/launch-choose-dark.png">   <img src="Docs/Images/launch-choose-light.png" alt="The launch window asking for the folder of your own copy of Quake III Arena"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/launch-ready-dark.png">   <img src="Docs/Images/launch-ready-light.png" alt="The launch window after the game data was found"> </picture> |
 
-Every other game picture on this page shows the original games, not this port. Its own will come with the renderer, in
-Phases 9 to 11.
+Every other game picture on this page shows the original games, not this port.
 
 ## Getting started
 
@@ -176,7 +180,7 @@ swift test --package-path Engine
 | Command | What it does |
 | --- | --- |
 | `swift test --package-path Engine` | Runs the engine's tests |
-| `Scripts/verify.sh` | Runs everything a phase has to pass: lint, import rules, Debug and Release builds, all tests, and the tests again under Thread Sanitizer |
+| `Scripts/verify.sh` | Runs what a phase has to pass: lint, import rules, Debug and Release builds, and the phase's own tests, optimised and again under Thread Sanitizer (`--all` runs every test) |
 | `Scripts/parity.sh` | Rebuilds the reference programs and checks every pinned capture. Also needs `cmake` and SDL2; see [Reference](Reference/README.md) |
 | `Scripts/translate-qvms.sh` | Turns the bytecode in your copy of the game into Swift for the next build. An optimised build then takes some minutes longer |
 | `Scripts/translate-test-programs.sh` | Does the same for the made-up programs that a test compares |
@@ -453,7 +457,7 @@ is recorded, and the port has to do the same.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/parity-dark.svg">
-  <img src="Docs/Images/parity-light.svg" alt="250,921 lines of reference captures. 11,174 are maths. Of the others the renderer has the most, 102,889; then come sound, 65,704, the server, 17,813, the client and demos, 13,774, the world renderer, the virtual machine, network messages, collision, game data, keys and editing, the file system, films, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
+  <img src="Docs/Images/parity-light.svg" alt="279,235 lines of reference captures. 11,174 are maths. Of the others the renderer has the most, 102,889; then come sound, 65,704, the server, 17,813, the bot AI, 14,548, the client and demos, 13,774, the world renderer, the virtual machine, the bots in the game, network messages, collision, bot navigation, bot scripts, game data, keys and editing, the file system, films, movement, the frame clock, commands and variables, text, and the identity of the reference build.">
 </picture>
 
 - **A gate for every phase.** A phase closes only when all its tests pass and its code audit is clean.
@@ -475,8 +479,8 @@ before version 1.0.
 ## FAQ
 
 **Can I play it?**
-Yes, by yourself: build the app, choose your game folder, and it plays the intro, the menus and any map. Bots
-arrive with Phase 14 and multiplayer with Phase 15.
+Yes, by yourself and against bots: build the app, choose your game folder, and it plays the intro, the menus, any
+map and the single-player tiers. Multiplayer arrives with Phase 15.
 
 **Does it come with Quake III?**
 No. You need your own copy. No game data is in this repository, and none ever will be.

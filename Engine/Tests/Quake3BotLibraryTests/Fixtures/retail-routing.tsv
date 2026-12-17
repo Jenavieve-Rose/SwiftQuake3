@@ -1,0 +1,62 @@
+botvar	max_aaslinks	6144	1	0	00000000
+botvar	max_routingcache	1048576	1	0	00000000
+loadmap	maps/q3dm7.bsp	map	40842d71	8	2333	3	4840	189
+aassetup	1	11	0c7bf9ed
+aasload	q3dm7	1	10	21884579
+routeframe	1	1	27	b4e9d0c9
+routetables	1	76	373d27af
+routes	1000	5000	1	278231	dd06cb50
+routestats	1	44	3c21d5ed
+predicts	1001	1000	1	88048	6e6750d2
+altroutes	1002	100	1	6378	e0700148
+hides	1003	250	1	6314	86905f04
+bestareas	1004	1000	1	103651	15dff2f4
+botrandom	1005	1	0	00000000
+randomgoals	1006	200	1	10912	8058c069
+reachwalk	1007	250	1	23526	8a6e2c44
+jumppads	1008	20	1	740	f91286ab
+routestats	1	44	c8dd5957
+enableareas	1009	40	1	644	87e0e430
+routes	1010	1000	1	55696	27db2b12
+routestats	1	42	a11f56ce
+aasshutdown	1	0	00000000
+loadmap	maps/q3dm1.bsp	map	73e12e27	1	942	2	2109	113
+aassetup	1	11	0c7bf9ed
+aasload	q3dm1	1	10	21884579
+routeframe	2	1	27	b4e9d0c9
+routetables	1	74	3e9468e8
+routes	2000	5000	1	273704	0a9b6980
+routestats	1	44	c8c848ff
+predicts	2001	1000	1	86414	d4c87a32
+altroutes	2002	100	1	6235	0467828a
+hides	2003	250	1	5934	02411495
+bestareas	2004	1000	1	103718	6a63703b
+botrandom	2005	1	0	00000000
+randomgoals	2006	200	1	10852	cff22b7b
+reachwalk	2007	250	1	23103	0bd030e0
+jumppads	2008	20	1	740	e61acdec
+routestats	1	44	6044f183
+enableareas	2009	40	1	615	10c2c346
+routes	2010	1000	1	54805	33024e08
+routestats	1	41	001f198d
+aasshutdown	1	0	00000000
+loadmap	maps/q3dm11.bsp	map	54c134cb	33	3210	3	7110	102
+aassetup	1	11	0c7bf9ed
+aasload	q3dm11	1	10	21884579
+routeframe	3	1	27	b4e9d0c9
+routetables	1	77	ced41cca
+routes	3000	5000	1	279087	3ed59c85
+routestats	1	44	a28dce27
+predicts	3001	1000	1	88670	3fa5b069
+altroutes	3002	100	1	6591	fdbe11d4
+hides	3003	250	1	6356	0dfb347f
+bestareas	3004	1000	1	103722	f0c01ab1
+botrandom	3005	1	0	00000000
+randomgoals	3006	200	1	10951	8867fcd3
+reachwalk	3007	250	1	23202	83a5cb3a
+jumppads	3008	20	1	740	5613f6d8
+routestats	1	49	38993d88
+enableareas	3009	40	1	648	d463c62f
+routes	3010	1000	1	55793	49dd6d1a
+routestats	1	46	327ebbfa
+aasshutdown	1	0	00000000

@@ -60,9 +60,6 @@ extension GameHost {
         ("cl_paused", "0", .readOnly), ("sv_paused", "0", .readOnly), ("sv_running", "0", .readOnly),
         ("cl_running", "0", .readOnly), ("com_buildScript", "0", []), ("com_introplayed", "0", .archive),
         ("com_parallel", "1", .archive),
-        // The bot library comes in Phase 14; until then the game is told there is none, as `bot_enable 0` did.
-        // The server registers the variable with id's default of 1, which keeps this value.
-        ("bot_enable", "0", .latched),
     ]
 
     /// The server's commands, which the client's command buffer hands to the host (`SV_AddOperatorCommands`,

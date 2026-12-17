@@ -15,8 +15,8 @@ import Quake3VM
 /// the client slots, and the places in the module's memory where the entities and players are. The machine is not
 /// part of it: each call receives the machine, so the bridge can read and write its memory and call it again.
 ///
-/// Calls go first to `SharedSystemCall`, then to ``GameImport``, over which the switch has no default. The bot
-/// library's calls, from 200 on, end the call until Phase 14 brings that library.
+/// Calls go first to `SharedSystemCall`, then to ``GameImport``, then to the bot library's ``BotLibraryCall``; the
+/// switches over them have no default. The bridge also owns the bot library (``bots``).
 ///
 /// ```swift
 /// let bridge = GameBridge(variables: variables, files: files, environment: .stopped)
@@ -110,6 +110,9 @@ final class GameBridge: SystemCallHandler {
     /// The text printed since it was last taken.
     private var output = ""
 
+    /// The bot library and what the server keeps for bots.
+    var bots: ServerBots
+
     /// Creates the bridge of a server without a map.
     ///
     /// - Parameters:
@@ -120,6 +123,7 @@ final class GameBridge: SystemCallHandler {
         self.variables = variables
         self.files = files
         self.environment = environment
+        bots = ServerBots(files: files)
     }
 
     /// Prints text on the console (`Com_Printf`).
@@ -186,15 +190,11 @@ final class GameBridge: SystemCallHandler {
         if let call = SharedSystemCall(number: number, in: .game) {
             return try call.perform(arguments, in: &machine.memory)
         }
-        guard let call = GameImport(rawValue: number) else {
-            if number == GameImport.isNavigationLoadedCall { return 0 }
-            guard number < GameImport.firstBotLibraryCall else {
-                throw .host(.drop("The bot library comes in Phase 14: game system trap \(number)"))
-            }
-            throw .host(.drop("Bad game system trap: \(number)"))
-        }
         do {
-            return try perform(call, arguments, in: &machine)
+            if let call = GameImport(rawValue: number) { return try perform(call, arguments, in: &machine) }
+            if let call = BotLibraryCall(number: number) {
+                return try performBotLibraryCall(call, arguments, in: &machine)
+            }
         } catch let error as VMError.Reason {
             throw error
         } catch let error as EngineError {
@@ -202,6 +202,7 @@ final class GameBridge: SystemCallHandler {
         } catch {
             throw .host(.drop("\(error)"))
         }
+        throw .host(.drop("Bad game system trap: \(number)"))
     }
 
     /// Carries out one of the game's own calls.

@@ -22,6 +22,7 @@ extension NativeGame {
         let spawn = try chooseSpawnPoint(for: number)
         try resetClient(client, entity: number)
         makePlayerBody(number)
+        clients[client].playerState.clientNumber = Int32(number)
         equip(client)
         entities[number].health = clients[client].playerState[.health]
         setOrigin(of: number, to: spawn.origin)

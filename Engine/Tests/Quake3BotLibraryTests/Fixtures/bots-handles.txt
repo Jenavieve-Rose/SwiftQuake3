@@ -1,0 +1,499 @@
+> loose	data/baseq3/default.cfg	=unbindall\x0a
+> loose	data/baseq3/ui/menu.txt	=#include "ui/defs.h"\x0a{ itemDef { name "button" rect 0 0 WIDTH 20 text "Click" value GLOBAL } }\x0aSQUARE(3) -2 1.5 'c' 0x20 FLAG\x0a#ifdef GLOBAL\x0aglobal_on\x0a#endif\x0a
+> loose	data/baseq3/ui/defs.h	=#define WIDTH 640\x0a#define SQUARE(x) x * x\x0a
+> loose	data/baseq3/ui/bad.txt	=one "two\x0a
+> loose	data/baseq3/ui/eof.txt	=#if 1\x0alast\x0a
+> force	fs_basepath	data
+> force	fs_homepath	home
+> mount
+print	----- FS_Startup -----\x0aCurrent search path:\x0ahome/baseq3\x0adata/baseq3\x0a\x0a----------------------\x0a0 files in pk3 files\x0a
+> pcdefine	GLOBAL 7
+define	1
+> pcdefine	FLAG(x) x
+define	1
+> pcdefine	FLAG 1
+define	1
+> pcdefine	TWICE(a) a a
+define	1
+> pcdefine	3 bad
+define	0
+print	^1Error: file *extern, line 1: expected name after #define, found 3\x0a
+> pcdefine	LONG(a, b
+define	0
+print	^1Error: file *extern, line 1: define parameters not terminated\x0a
+> pcdefine	
+define	0
+print	^1Error: file *extern, line 1: #define without name\x0a
+> pcdefine	GLOBAL 8
+define	1
+> pcload	ui/menu.txt
+handle	1
+> pcline	1
+file	1	ui/menu.txt	1
+> pcread	1	9
+token	1	5	46	0	00000000	{
+token	1	4	7	0	00000000	itemDef
+token	1	5	46	0	00000000	{
+token	1	4	4	0	00000000	name
+token	1	1	8	0	00000000	button
+token	1	4	4	0	00000000	rect
+token	1	3	4608	0	00000000	0
+token	1	3	4608	0	00000000	0
+token	1	3	4104	640	44200000	640
+> pcline	1
+file	1	ui/menu.txt	2
+> pcread	1	200
+token	1	3	4104	20	41a00000	20
+token	1	4	4	0	00000000	text
+token	1	1	7	0	00000000	Click
+token	1	4	5	0	00000000	value
+token	1	3	4104	7	40e00000	7
+token	1	5	47	0	00000000	}
+token	1	5	47	0	00000000	}
+token	1	3	4104	3	40400000	3
+token	1	5	26	0	00000000	*
+token	1	3	4104	3	40400000	3
+token	1	5	30	0	00000000	-
+token	1	3	4104	2	40000000	2
+token	1	3	2056	1	3fc00000	1.5
+token	1	2	3	0	00000000	'c'
+token	1	3	4352	32	42000000	0x20
+print	^1Error: file ui/menu.txt, line 4: define FLAG missing parms\x0a
+token	0	4	4	0	00000000	FLAG
+> pcline	1
+file	1	ui/menu.txt	4
+> pcread	1	2
+token	1	4	9	0	00000000	global_on
+token	0	0	0	0	00000000	
+> pcload	ui/missing.txt
+handle	0
+> pcload	ui/bad.txt
+handle	2
+> pcread	2	10
+token	1	4	3	0	00000000	one
+print	^1Error: file ui/bad.txt, line 1: newline inside string "two\x0a
+token	0	1	0	0	00000000	two
+> pcline	2
+file	1	ui/bad.txt	1
+> pcfree	2
+free	1
+> pcfree	2
+free	0
+> pcread	2	1
+token	0	0	0	0	00000000	
+> pcline	2
+file	0		-1
+> pcload	ui/eof.txt
+handle	2
+> pcread	2	5
+token	1	4	4	0	00000000	last
+token	0	0	0	0	00000000	
+> pcread	0	1
+token	0	0	0	0	00000000	
+> pcread	64	1
+token	0	0	0	0	00000000	
+> pcread	-1	1
+token	0	0	0	0	00000000	
+> pcline	0
+file	0		-1
+> pcline	64
+file	0		-1
+> pcfree	0
+free	0
+> pcfree	64
+free	0
+> pcfree	9
+free	0
+> pccheck
+print	^1Error: file ui/menu.txt still open in precompiler\x0a^1Error: file ui/eof.txt still open in precompiler\x0a
+> pcclear
+> pcload	ui/menu.txt
+handle	3
+> pcread	3	40
+token	1	5	46	0	00000000	{
+token	1	4	7	0	00000000	itemDef
+token	1	5	46	0	00000000	{
+token	1	4	4	0	00000000	name
+token	1	1	8	0	00000000	button
+token	1	4	4	0	00000000	rect
+token	1	3	4608	0	00000000	0
+token	1	3	4608	0	00000000	0
+token	1	3	4104	640	44200000	640
+token	1	3	4104	20	41a00000	20
+token	1	4	4	0	00000000	text
+token	1	1	7	0	00000000	Click
+token	1	4	5	0	00000000	value
+token	1	4	6	0	00000000	GLOBAL
+token	1	5	47	0	00000000	}
+token	1	5	47	0	00000000	}
+token	1	3	4104	3	40400000	3
+token	1	5	26	0	00000000	*
+token	1	3	4104	3	40400000	3
+token	1	5	30	0	00000000	-
+token	1	3	4104	2	40000000	2
+token	1	3	2056	1	3fc00000	1.5
+token	1	2	3	0	00000000	'c'
+token	1	3	4352	32	42000000	0x20
+token	1	4	4	0	00000000	FLAG
+token	0	0	0	0	00000000	
+> pcfree	3
+free	1
+> pcdefine	WIDTH 1
+define	1
+> pcdefine	TWICE(a) a a
+define	1
+> pcmemory	globals	20	WIDTH TWICE(q) GLOBAL\x0a#define WIDTH 2\x0aWIDTH\x0a
+source	1
+token	1	3	4104	1	3ff0000000000000	1	0	0	1
+token	1	4	1	0	0000000000000000	1	0	0	q
+token	1	4	1	0	0000000000000000	1	0	0	q
+token	1	4	6	0	0000000000000000	1	0	1	GLOBAL
+print	^3Warning: file globals, line 2: redefinition of WIDTH\x0a
+token	1	3	4104	2	4000000000000000	2	0	0	2
+token	0	0	0	0	0000000000000000	0	0	0	
+at	globals	4
+> pcclear
+> pcbase	ui
+> pcsource	defs.h	20
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	defs.h	2
+> pcsource	ui/defs.h	20
+source	0
+> pcload	ui/defs.h
+handle	3
+> pcsource	defs.h	20
+source	0
+> pcfree	3
+free	1
+> pcbase	ui
+> pcsource	defs.h	1
+source	1
+token	0	0	0	0	0000000000000000	0	0	0	
+at	defs.h	2
+> pcbase
+> pcload	ui/defs.h
+handle	3
+> pcload	ui/defs.h
+handle	4
+> pcload	ui/defs.h
+handle	5
+> pcload	ui/defs.h
+handle	6
+> pcload	ui/defs.h
+handle	7
+> pcload	ui/defs.h
+handle	8
+> pcload	ui/defs.h
+handle	9
+> pcload	ui/defs.h
+handle	10
+> pcload	ui/defs.h
+handle	11
+> pcload	ui/defs.h
+handle	12
+> pcload	ui/defs.h
+handle	13
+> pcload	ui/defs.h
+handle	14
+> pcload	ui/defs.h
+handle	15
+> pcload	ui/defs.h
+handle	16
+> pcload	ui/defs.h
+handle	17
+> pcload	ui/defs.h
+handle	18
+> pcload	ui/defs.h
+handle	19
+> pcload	ui/defs.h
+handle	20
+> pcload	ui/defs.h
+handle	21
+> pcload	ui/defs.h
+handle	22
+> pcload	ui/defs.h
+handle	23
+> pcload	ui/defs.h
+handle	24
+> pcload	ui/defs.h
+handle	25
+> pcload	ui/defs.h
+handle	26
+> pcload	ui/defs.h
+handle	27
+> pcload	ui/defs.h
+handle	28
+> pcload	ui/defs.h
+handle	29
+> pcload	ui/defs.h
+handle	30
+> pcload	ui/defs.h
+handle	31
+> pcload	ui/defs.h
+handle	32
+> pcload	ui/defs.h
+handle	33
+> pcload	ui/defs.h
+handle	34
+> pcload	ui/defs.h
+handle	35
+> pcload	ui/defs.h
+handle	36
+> pcload	ui/defs.h
+handle	37
+> pcload	ui/defs.h
+handle	38
+> pcload	ui/defs.h
+handle	39
+> pcload	ui/defs.h
+handle	40
+> pcload	ui/defs.h
+handle	41
+> pcload	ui/defs.h
+handle	42
+> pcload	ui/defs.h
+handle	43
+> pcload	ui/defs.h
+handle	44
+> pcload	ui/defs.h
+handle	45
+> pcload	ui/defs.h
+handle	46
+> pcload	ui/defs.h
+handle	47
+> pcload	ui/defs.h
+handle	48
+> pcload	ui/defs.h
+handle	49
+> pcload	ui/defs.h
+handle	50
+> pcload	ui/defs.h
+handle	51
+> pcload	ui/defs.h
+handle	52
+> pcload	ui/defs.h
+handle	53
+> pcload	ui/defs.h
+handle	54
+> pcload	ui/defs.h
+handle	55
+> pcload	ui/defs.h
+handle	56
+> pcload	ui/defs.h
+handle	57
+> pcload	ui/defs.h
+handle	58
+> pcload	ui/defs.h
+handle	59
+> pcload	ui/defs.h
+handle	60
+> pcload	ui/defs.h
+handle	61
+> pcload	ui/defs.h
+handle	62
+> pcload	ui/defs.h
+handle	63
+> pcload	ui/defs.h
+handle	0
+> pcload	ui/defs.h
+handle	0
+> pcload	ui/defs.h
+handle	0
+> pccheck
+print	^1Error: file ui/menu.txt still open in precompiler\x0a^1Error: file ui/eof.txt still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a^1Error: file ui/defs.h still open in precompiler\x0a
+> pcfree	1
+free	1
+> pcfree	2
+free	1
+> pcfree	3
+free	1
+> pcfree	4
+free	1
+> pcfree	5
+free	1
+> pcfree	6
+free	1
+> pcfree	7
+free	1
+> pcfree	8
+free	1
+> pcfree	9
+free	1
+> pcfree	10
+free	1
+> pcfree	11
+free	1
+> pcfree	12
+free	1
+> pcfree	13
+free	1
+> pcfree	14
+free	1
+> pcfree	15
+free	1
+> pcfree	16
+free	1
+> pcfree	17
+free	1
+> pcfree	18
+free	1
+> pcfree	19
+free	1
+> pcfree	20
+free	1
+> pcfree	21
+free	1
+> pcfree	22
+free	1
+> pcfree	23
+free	1
+> pcfree	24
+free	1
+> pcfree	25
+free	1
+> pcfree	26
+free	1
+> pcfree	27
+free	1
+> pcfree	28
+free	1
+> pcfree	29
+free	1
+> pcfree	30
+free	1
+> pcfree	31
+free	1
+> pcfree	32
+free	1
+> pcfree	33
+free	1
+> pcfree	34
+free	1
+> pcfree	35
+free	1
+> pcfree	36
+free	1
+> pcfree	37
+free	1
+> pcfree	38
+free	1
+> pcfree	39
+free	1
+> pcfree	40
+free	1
+> pcfree	41
+free	1
+> pcfree	42
+free	1
+> pcfree	43
+free	1
+> pcfree	44
+free	1
+> pcfree	45
+free	1
+> pcfree	46
+free	1
+> pcfree	47
+free	1
+> pcfree	48
+free	1
+> pcfree	49
+free	1
+> pcfree	50
+free	1
+> pcfree	51
+free	1
+> pcfree	52
+free	1
+> pcfree	53
+free	1
+> pcfree	54
+free	1
+> pcfree	55
+free	1
+> pcfree	56
+free	1
+> pcfree	57
+free	1
+> pcfree	58
+free	1
+> pcfree	59
+free	1
+> pcfree	60
+free	1
+> pcfree	61
+free	1
+> pcfree	62
+free	1
+> pcfree	63
+free	1
+> pccheck
+> libvarget	nothing
+libvarget	0		00000000	0
+> libvar	maxclients	4
+libvar	1	4	40800000	1
+> libvar	maxclients	8
+libvar	1	4	40800000	1
+> libvarset	maxclients	16
+> libvarget	MAXCLIENTS
+libvarget	1	16	41800000	1
+> libvarnotmod	maxclients
+> libvarget	maxclients
+libvarget	1	16	41800000	0
+> libvarset	maxclients	16
+> libvarget	maxclients
+libvarget	1	16	41800000	1
+> libvarset	new	value
+> libvarget	new
+libvarget	1	value	00000000	1
+> libvar	new	other
+libvar	1	value	00000000	1
+> libvarset	num	12.75
+> libvarget	num
+libvarget	1	12.75	414c0000	1
+> libvarset	num	-3
+> libvarget	num
+libvarget	1	-3	00000000	1
+> libvarset	num	1.2.3
+> libvarget	num
+libvarget	1	1.2.3	00000000	1
+> libvarset	num	.5
+> libvarget	num
+libvarget	1	.5	3f000000	1
+> libvarset	num	7.
+> libvarget	num
+libvarget	1	7.	400ccccc	1
+> libvarset	num	12abc
+> libvarget	num
+libvarget	1	12abc	00000000	1
+> libvarset	num	
+> libvarget	num
+libvarget	1		00000000	1
+> libvarset	num	0.001
+> libvarget	num
+libvarget	1	0.001	3a83126f	1
+> libvarset	num	123456789.123
+> libvarget	num
+libvarget	1	123456789.123	4ceb79a3	1
+> libvarset	num	- 5
+> libvarget	num
+libvarget	1	- 5	00000000	1
+> libvarset	num	--5
+> libvarget	num
+libvarget	1	--5	00000000	1
+> libvarset	num	3.14159265358979
+> libvarget	num
+libvarget	1	3.14159265358979	40490fd9	1
+> libvarset	dup	1
+> libvarset	DUP	2
+> libvarget	dup
+libvarget	1	2	40000000	1
+> libvarnotmod	missing
+> libvarclear
+> libvarget	maxclients
+libvarget	0		00000000	0
+> libvar	maxclients	2
+libvar	1	2	40000000	1
+> libvarget	maxclients
+libvarget	1	2	40000000	1

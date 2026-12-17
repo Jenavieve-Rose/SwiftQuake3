@@ -1,0 +1,837 @@
+botrandom	1	0	0	00000000
+character	bots/anarki_c.c	1	162	10258	c38136ef
+character	bots/anarki_c.c	2.5	162	10365	adc0cc28
+character	bots/anarki_c.c	3	162	10393	f5005276
+character	bots/anarki_c.c	4	162	10286	52fbd42d
+character	bots/anarki_c.c	4.7	162	10365	673695cf
+character	bots/anarki_c.c	5	162	10286	1640206b
+charshutdown	0	0	00000000
+character	bots/angel_c.c	1	162	10254	15d6cad4
+character	bots/angel_c.c	2.5	162	10360	a3cdb0b7
+character	bots/angel_c.c	3	162	10388	33cd3ef9
+character	bots/angel_c.c	4	162	10282	a8c94f33
+character	bots/angel_c.c	4.7	162	10360	261b045b
+character	bots/angel_c.c	5	162	10282	b63e2c5a
+charshutdown	0	0	00000000
+character	bots/biker_c.c	1	162	10252	976ab419
+character	bots/biker_c.c	2.5	162	10358	f2b1d2b7
+character	bots/biker_c.c	3	162	10386	29adb20f
+character	bots/biker_c.c	4	162	10280	30cf9946
+character	bots/biker_c.c	4.7	162	10358	38d2bfd4
+character	bots/biker_c.c	5	162	10280	e1397d6a
+charshutdown	0	0	00000000
+character	bots/bitterman_c.c	1	162	10276	62074945
+character	bots/bitterman_c.c	2.5	162	10386	7efe0602
+character	bots/bitterman_c.c	3	162	10414	f185664e
+character	bots/bitterman_c.c	4	162	10304	bcd85378
+character	bots/bitterman_c.c	4.7	162	10386	ad29791f
+character	bots/bitterman_c.c	5	162	10304	3e696f92
+charshutdown	0	0	00000000
+character	bots/bones_c.c	1	162	10252	6e8e554a
+character	bots/bones_c.c	2.5	162	10358	95483bc8
+character	bots/bones_c.c	3	162	10386	5f1f0101
+character	bots/bones_c.c	4	162	10280	0cdc5cba
+character	bots/bones_c.c	4.7	162	10358	020fbfcb
+character	bots/bones_c.c	5	162	10280	805645b5
+charshutdown	0	0	00000000
+character	bots/cadaver_c.c	1	162	10264	51e937b7
+character	bots/cadaver_c.c	2.5	162	10443	763ab29f
+character	bots/cadaver_c.c	3	162	10457	7c52375b
+character	bots/cadaver_c.c	4	162	10342	c5c6894f
+character	bots/cadaver_c.c	4.7	162	10493	998d11e6
+character	bots/cadaver_c.c	5	162	10342	711bfbc9
+charshutdown	0	0	00000000
+character	bots/cadavre_c.c	1	162	10264	c69d5925
+character	bots/cadavre_c.c	2.5	162	10372	28165545
+character	bots/cadavre_c.c	3	162	10400	1c769c72
+character	bots/cadavre_c.c	4	162	10292	ca9e4634
+character	bots/cadavre_c.c	4.7	162	10372	57b3ca95
+character	bots/cadavre_c.c	5	162	10292	be461d36
+charshutdown	0	0	00000000
+character	bots/crash_c.c	1	162	10254	a9a5769b
+character	bots/crash_c.c	2.5	162	10360	8f868b00
+character	bots/crash_c.c	3	162	10388	4affb697
+character	bots/crash_c.c	4	162	10282	8d96840e
+character	bots/crash_c.c	4.7	162	10360	ae0727b9
+character	bots/crash_c.c	5	162	10282	04982919
+charshutdown	0	0	00000000
+character	bots/daemia_c.c	1	162	10260	5aa95507
+character	bots/daemia_c.c	2.5	162	10367	c3f3ed01
+character	bots/daemia_c.c	3	162	10395	4f7051ac
+character	bots/daemia_c.c	4	162	10288	2207ffa4
+character	bots/daemia_c.c	4.7	162	10367	a4003a70
+character	bots/daemia_c.c	5	162	10288	8a812c95
+charshutdown	0	0	00000000
+character	bots/default_c.c	1	162	10270	be815caf
+character	bots/default_c.c	2.5	162	10378	9e436676
+character	bots/default_c.c	3	162	10392	1e02b6ed
+character	bots/default_c.c	4	162	10285	fc010852
+character	bots/default_c.c	4.7	162	10379	4476cb33
+character	bots/default_c.c	5	162	10285	ba60b6d6
+charshutdown	0	0	00000000
+character	bots/didcotmassif_c.c	1	162	10294	110aaab3
+character	bots/didcotmassif_c.c	2.5	162	10407	b0947785
+character	bots/didcotmassif_c.c	3	162	10435	e660108a
+character	bots/didcotmassif_c.c	4	162	10322	f805d377
+character	bots/didcotmassif_c.c	4.7	162	10407	39d1de18
+character	bots/didcotmassif_c.c	5	162	10322	14357a39
+charshutdown	0	0	00000000
+character	bots/doom_c.c	1	162	10246	ac123982
+character	bots/doom_c.c	2.5	162	10351	0168a207
+character	bots/doom_c.c	3	162	10379	e84c6b4f
+character	bots/doom_c.c	4	162	10274	e8ee5335
+character	bots/doom_c.c	4.7	162	10351	c0589a4e
+character	bots/doom_c.c	5	162	10274	1cba6d84
+charshutdown	0	0	00000000
+character	bots/fritzkrieg_c.c	1	162	10282	b0d2b908
+character	bots/fritzkrieg_c.c	2.5	162	10393	ea7d23cf
+character	bots/fritzkrieg_c.c	3	162	10421	3163fd78
+character	bots/fritzkrieg_c.c	4	162	10310	e641ec5a
+character	bots/fritzkrieg_c.c	4.7	162	10393	d747b4e5
+character	bots/fritzkrieg_c.c	5	162	10310	ea74897f
+charshutdown	0	0	00000000
+character	bots/gorre_c.c	1	162	10252	8878aa3b
+character	bots/gorre_c.c	2.5	162	10358	1e42b104
+character	bots/gorre_c.c	3	162	10386	f63a5f80
+character	bots/gorre_c.c	4	162	10280	7564bb7f
+character	bots/gorre_c.c	4.7	162	10358	0cdbfb64
+character	bots/gorre_c.c	5	162	10280	ce13d5b2
+charshutdown	0	0	00000000
+character	bots/grunt_c.c	1	162	10251	0179ea4c
+character	bots/grunt_c.c	2.5	162	10357	397dcd13
+character	bots/grunt_c.c	3	162	10385	50d915c9
+character	bots/grunt_c.c	4	162	10280	6e4b85e0
+character	bots/grunt_c.c	4.7	162	10358	4241f85a
+character	bots/grunt_c.c	5	162	10280	9d2110c7
+charshutdown	0	0	00000000
+character	bots/hossman_c.c	1	162	10264	684a01cc
+character	bots/hossman_c.c	2.5	162	10372	ce34ae16
+character	bots/hossman_c.c	3	162	10400	d423f912
+character	bots/hossman_c.c	4	162	10292	c1bd280c
+character	bots/hossman_c.c	4.7	162	10372	160cb1ad
+character	bots/hossman_c.c	5	162	10292	c51a0ab2
+charshutdown	0	0	00000000
+character	bots/hunter_c.c	1	162	10259	262e00c6
+character	bots/hunter_c.c	2.5	162	10366	123fa806
+character	bots/hunter_c.c	3	162	10394	8c929685
+character	bots/hunter_c.c	4	162	10287	9a7482ef
+character	bots/hunter_c.c	4.7	162	10366	93b6894d
+character	bots/hunter_c.c	5	162	10288	2e7115cb
+charshutdown	0	0	00000000
+character	bots/keel_c.c	1	162	10245	1272e3df
+character	bots/keel_c.c	2.5	162	10350	b8ce348f
+character	bots/keel_c.c	3	162	10378	674ea9af
+character	bots/keel_c.c	4	162	10274	db4ff048
+character	bots/keel_c.c	4.7	162	10351	c245e268
+character	bots/keel_c.c	5	162	10274	8b6df3d7
+charshutdown	0	0	00000000
+character	bots/klesk_c.c	1	162	10249	7602a6aa
+character	bots/klesk_c.c	2.5	162	10355	eafc4716
+character	bots/klesk_c.c	3	162	10383	a1b4ba28
+character	bots/klesk_c.c	4	162	10278	7e503644
+character	bots/klesk_c.c	4.7	162	10356	e52ffea8
+character	bots/klesk_c.c	5	162	10278	6a820f03
+charshutdown	0	0	00000000
+character	bots/lucy_c.c	1	162	10248	13d6a49b
+character	bots/lucy_c.c	2.5	162	10353	b6b2eff4
+character	bots/lucy_c.c	3	162	10381	bdfdc52f
+character	bots/lucy_c.c	4	162	10276	aba7a34a
+character	bots/lucy_c.c	4.7	162	10353	64b3595b
+character	bots/lucy_c.c	5	162	10276	fa33822a
+charshutdown	0	0	00000000
+character	bots/major_c.c	1	162	10253	12f43b14
+character	bots/major_c.c	2.5	162	10359	c2c21aeb
+character	bots/major_c.c	3	162	10387	60aed76f
+character	bots/major_c.c	4	162	10282	b6759820
+character	bots/major_c.c	4.7	162	10360	519e963d
+character	bots/major_c.c	5	162	10282	5162320f
+charshutdown	0	0	00000000
+character	bots/malaki_c.c	1	162	10325	7cb9ca5b
+character	bots/malaki_c.c	2.5	162	10488	ac01ca98
+character	bots/malaki_c.c	3	162	10502	7a971736
+character	bots/malaki_c.c	4	162	10340	9ab2d467
+character	bots/malaki_c.c	4.7	162	10419	027d2479
+character	bots/malaki_c.c	5	162	10286	4f807480
+charshutdown	0	0	00000000
+character	bots/mynx_c.c	1	162	10248	80c62bc0
+character	bots/mynx_c.c	2.5	162	10353	2be63e81
+character	bots/mynx_c.c	3	162	10381	51c01157
+character	bots/mynx_c.c	4	162	10276	115dea94
+character	bots/mynx_c.c	4.7	162	10353	20b4e4a9
+character	bots/mynx_c.c	5	162	10276	e2949b7c
+charshutdown	0	0	00000000
+character	bots/orbb_c.c	1	162	10244	cef26b63
+character	bots/orbb_c.c	2.5	162	10349	72b476ad
+character	bots/orbb_c.c	3	162	10377	bfa1943c
+character	bots/orbb_c.c	4	162	10272	a9c2fae4
+character	bots/orbb_c.c	4.7	162	10349	ce634d62
+character	bots/orbb_c.c	5	162	10272	78e41cd3
+charshutdown	0	0	00000000
+character	bots/patriot_c.c	1	162	10264	a07cb898
+character	bots/patriot_c.c	2.5	162	10372	5f93b11d
+character	bots/patriot_c.c	3	162	10400	dc27daef
+character	bots/patriot_c.c	4	162	10292	00153815
+character	bots/patriot_c.c	4.7	162	10372	3ebd2e8a
+character	bots/patriot_c.c	5	162	10292	4d6d0804
+charshutdown	0	0	00000000
+character	bots/phobos_c.c	1	162	10257	26871374
+character	bots/phobos_c.c	2.5	162	10364	2f63144f
+character	bots/phobos_c.c	3	162	10392	99549663
+character	bots/phobos_c.c	4	162	10286	84cfdec5
+character	bots/phobos_c.c	4.7	162	10365	5b43eecf
+character	bots/phobos_c.c	5	162	10286	7b54294e
+charshutdown	0	0	00000000
+character	bots/pi_c.c	1	162	10236	a1f2272f
+character	bots/pi_c.c	2.5	162	10339	9feb1253
+character	bots/pi_c.c	3	162	10367	97bd2f28
+character	bots/pi_c.c	4	162	10264	7d020267
+character	bots/pi_c.c	4.7	162	10339	581e77b3
+character	bots/pi_c.c	5	162	10264	4148b327
+charshutdown	0	0	00000000
+character	bots/ranger_c.c	1	162	10257	aa056ee1
+character	bots/ranger_c.c	2.5	162	10364	ecda961e
+character	bots/ranger_c.c	3	162	10392	1541b463
+character	bots/ranger_c.c	4	162	10286	658e41bc
+character	bots/ranger_c.c	4.7	162	10365	bd211ec3
+character	bots/ranger_c.c	5	162	10286	d5099561
+charshutdown	0	0	00000000
+character	bots/razor_c.c	1	162	10252	cb56aa3f
+character	bots/razor_c.c	2.5	162	10358	59e5e5e0
+character	bots/razor_c.c	3	162	10386	a24cea93
+character	bots/razor_c.c	4	162	10280	3467578d
+character	bots/razor_c.c	4.7	162	10358	fa4f3e39
+character	bots/razor_c.c	5	162	10280	b29f965f
+charshutdown	0	0	00000000
+character	bots/sarge_c.c	1	162	10252	6150d2da
+character	bots/sarge_c.c	2.5	162	10358	ca241163
+character	bots/sarge_c.c	3	162	10386	896c59ec
+character	bots/sarge_c.c	4	162	10280	dbe7edf7
+character	bots/sarge_c.c	4.7	162	10358	c124772a
+character	bots/sarge_c.c	5	162	10280	9fc4bea4
+charshutdown	0	0	00000000
+character	bots/slash_c.c	1	162	10254	5e4d3f97
+character	bots/slash_c.c	2.5	162	10360	f85d7aba
+character	bots/slash_c.c	3	162	10388	facc2b41
+character	bots/slash_c.c	4	162	10282	2cb2e481
+character	bots/slash_c.c	4.7	162	10360	1938bbee
+character	bots/slash_c.c	5	162	10282	0e2640ab
+charshutdown	0	0	00000000
+character	bots/sorlag_c.c	1	162	10260	5240f10b
+character	bots/sorlag_c.c	2.5	162	10367	7d976937
+character	bots/sorlag_c.c	3	162	10395	997cf065
+character	bots/sorlag_c.c	4	162	10288	c8151f8d
+character	bots/sorlag_c.c	4.7	162	10367	21f39fbf
+character	bots/sorlag_c.c	5	162	10288	9f3eca0f
+charshutdown	0	0	00000000
+character	bots/stripe_c.c	1	162	10257	0b9e7213
+character	bots/stripe_c.c	2.5	162	10364	d95fc23d
+character	bots/stripe_c.c	3	162	10392	1d33a2c2
+character	bots/stripe_c.c	4	162	10286	235f13d4
+character	bots/stripe_c.c	4.7	162	10365	22d2c356
+character	bots/stripe_c.c	5	162	10286	341bc75f
+charshutdown	0	0	00000000
+character	bots/taa_c.c	1	162	10242	c5755ce2
+character	bots/taa_c.c	2.5	162	10346	7708dd32
+character	bots/taa_c.c	3	162	10374	e0bda826
+character	bots/taa_c.c	4	162	10270	749be8fe
+character	bots/taa_c.c	4.7	162	10346	3eb033ae
+character	bots/taa_c.c	5	162	10270	556faea2
+charshutdown	0	0	00000000
+character	bots/tad_c.c	1	162	10242	26217d19
+character	bots/tad_c.c	2.5	162	10346	d536258f
+character	bots/tad_c.c	3	162	10374	4196804f
+character	bots/tad_c.c	4	162	10270	b06ef9bc
+character	bots/tad_c.c	4.7	162	10346	eaf3a210
+character	bots/tad_c.c	5	162	10270	b7d71d84
+charshutdown	0	0	00000000
+character	bots/tankjr_c.c	1	162	10258	5ce5a0f4
+character	bots/tankjr_c.c	2.5	162	10365	31edb23a
+character	bots/tankjr_c.c	3	162	10393	52155a88
+character	bots/tankjr_c.c	4	162	10286	1fd7238f
+character	bots/tankjr_c.c	4.7	162	10365	37f1ed95
+character	bots/tankjr_c.c	5	162	10286	0cc55529
+charshutdown	0	0	00000000
+character	bots/tao_c.c	1	162	10242	04cb4cae
+character	bots/tao_c.c	2.5	162	10346	53e22a11
+character	bots/tao_c.c	3	162	10374	bfce7633
+character	bots/tao_c.c	4	162	10270	bd91aa38
+character	bots/tao_c.c	4.7	162	10346	a5df4c00
+character	bots/tao_c.c	5	162	10270	953d2c33
+charshutdown	0	0	00000000
+character	bots/tim_c.c	1	162	10240	f95a81fc
+character	bots/tim_c.c	2.5	162	10344	75887245
+character	bots/tim_c.c	3	162	10372	ff5063c7
+character	bots/tim_c.c	4	162	10268	f2bcd529
+character	bots/tim_c.c	4.7	162	10344	9f2cd743
+character	bots/tim_c.c	5	162	10268	1aed815a
+charshutdown	0	0	00000000
+character	bots/trillian_c.c	1	162	10272	41127c58
+character	bots/trillian_c.c	2.5	162	10381	19e7d1ac
+character	bots/trillian_c.c	3	162	10409	d9cf9db9
+character	bots/trillian_c.c	4	162	10300	85138c32
+character	bots/trillian_c.c	4.7	162	10381	73267746
+character	bots/trillian_c.c	5	162	10300	51b1549f
+charshutdown	0	0	00000000
+character	bots/uriel_c.c	1	162	10252	c7078779
+character	bots/uriel_c.c	2.5	162	10358	a2a87a32
+character	bots/uriel_c.c	3	162	10386	fda16df7
+character	bots/uriel_c.c	4	162	10280	d9c33b9d
+character	bots/uriel_c.c	4.7	162	10358	cd9a5fcf
+character	bots/uriel_c.c	5	162	10280	13ef744f
+charshutdown	0	0	00000000
+character	bots/visor_c.c	1	162	10252	9e2622c0
+character	bots/visor_c.c	2.5	162	10358	ba3a922e
+character	bots/visor_c.c	3	162	10386	251ebe93
+character	bots/visor_c.c	4	162	10280	56652364
+character	bots/visor_c.c	4.7	162	10358	95c722ad
+character	bots/visor_c.c	5	162	10280	b2fcd19e
+charshutdown	0	0	00000000
+character	bots/wrack_c.c	1	162	10251	db55feda
+character	bots/wrack_c.c	2.5	162	10357	b155c353
+character	bots/wrack_c.c	3	162	10385	04d4445f
+character	bots/wrack_c.c	4	162	10280	72144310
+character	bots/wrack_c.c	4.7	162	10358	f8bcf628
+character	bots/wrack_c.c	5	162	10280	28c6f168
+charshutdown	0	0	00000000
+character	bots/xaero_c.c	1	162	10252	2f65bba8
+character	bots/xaero_c.c	2.5	162	10358	ffc53007
+character	bots/xaero_c.c	3	162	10386	e600c444
+character	bots/xaero_c.c	4	162	10280	0d18655b
+character	bots/xaero_c.c	4.7	162	10358	ca1b4e9a
+character	bots/xaero_c.c	5	162	10280	490424ad
+charshutdown	0	0	00000000
+character	bots/xian_c.c	1	162	10245	963d9c70
+character	bots/xian_c.c	2.5	162	10350	21cc1a41
+character	bots/xian_c.c	3	162	10378	0fd823e9
+character	bots/xian_c.c	4	162	10274	6ff47250
+character	bots/xian_c.c	4.7	162	10351	47d076d6
+character	bots/xian_c.c	5	162	10274	3c99dc32
+charshutdown	0	0	00000000
+weights	0	bots/anarki_i.c	53	15134	a3e24742
+weighteval	0	1	12	12	5606	d613c525
+weightundecided	0	1	12	12	5654	b8641967
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	8151eb1b
+weightshutdown	0	0	00000000
+weights	0	bots/anarki_w.c	15	2231	d60a6fdc
+weighteval	0	2	12	12	1502	79f5b206
+weightundecided	0	2	12	12	1550	41cdc5cb
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	64aacf79
+weightshutdown	0	0	00000000
+weights	0	bots/angel_i.c	53	15132	8d83adfc
+weighteval	0	3	12	12	5606	65593af3
+weightundecided	0	3	12	12	5654	df93198c
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	13a90962
+weightshutdown	0	0	00000000
+weights	0	bots/angel_w.c	15	2229	39fbcbe5
+weighteval	0	4	12	12	1502	8805fd22
+weightundecided	0	4	12	12	1550	9760d587
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	5ed87ea8
+weightshutdown	0	0	00000000
+weights	0	bots/biker_i.c	53	15132	ac4a766d
+weighteval	0	5	12	12	5606	5b55c12a
+weightundecided	0	5	12	12	5654	079fc432
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	e3e0f0e7
+weightshutdown	0	0	00000000
+weights	0	bots/biker_w.c	15	2229	36323623
+weighteval	0	6	12	12	1502	cee53092
+weightundecided	0	6	12	12	1550	169a8697
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	ca792156
+weightshutdown	0	0	00000000
+weights	0	bots/bitterman_i.c	53	15140	ba67525a
+weighteval	0	7	12	12	5606	8a6ff5bc
+weightundecided	0	7	12	12	5654	01ee32c7
+weightevolve	0	0	0	00000000
+weightdump	0	52	15104	82e7e163
+weightshutdown	0	0	00000000
+weights	0	bots/bitterman_w.c	15	2237	8642337e
+weighteval	0	8	12	12	1502	fd955f6e
+weightundecided	0	8	12	12	1550	14357a6d
+weightevolve	0	0	0	00000000
+weightdump	0	14	2201	6dc94da8
+weightshutdown	0	0	00000000
+weights	0	bots/bones_i.c	53	15132	51c76e8a
+weighteval	0	9	12	12	5606	a52adbe7
+weightundecided	0	9	12	12	5654	faa7b046
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	ec8f9ed3
+weightshutdown	0	0	00000000
+weights	0	bots/bones_w.c	15	2229	d328bf65
+weighteval	0	10	12	12	1502	05d71346
+weightundecided	0	10	12	12	1550	3e2fc1ba
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	9f557b8c
+weightshutdown	0	0	00000000
+weights	0	bots/cadaver_i.c	2	159	d664da56
+weighteval	0	11	12	0	0	00000000
+weightundecided	0	11	12	0	0	00000000
+weightevolve	0	0	0	00000000
+weightdump	0	1	10	c163dbaf
+weightshutdown	0	0	00000000
+weights	0	bots/cadaver_w.c	15	2233	785314d4
+weighteval	0	12	12	12	1502	2613f4a8
+weightundecided	0	12	12	12	1550	05afecfe
+weightevolve	0	0	0	00000000
+weightdump	0	14	2199	1d77e745
+weightshutdown	0	0	00000000
+weights	0	bots/cadavre_i.c	53	15136	40c246e8
+weighteval	0	13	12	12	5606	92f18e2c
+weightundecided	0	13	12	12	5654	81031a7c
+weightevolve	0	0	0	00000000
+weightdump	0	52	15102	3609d7ba
+weightshutdown	0	0	00000000
+weights	0	bots/cadavre_w.c	15	2233	88c4a52e
+weighteval	0	14	12	12	1502	cd4413fd
+weightundecided	0	14	12	12	1550	81bd7e64
+weightevolve	0	0	0	00000000
+weightdump	0	14	2199	282e044e
+weightshutdown	0	0	00000000
+weights	0	bots/crash_i.c	53	15132	5a3ae5f1
+weighteval	0	15	12	12	5606	259e64ec
+weightundecided	0	15	12	12	5654	0bc7f402
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	9e45efbe
+weightshutdown	0	0	00000000
+weights	0	bots/crash_w.c	15	2229	7fa886f1
+weighteval	0	16	12	12	1502	7a1c4acd
+weightundecided	0	16	12	12	1550	96561ce3
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	07af2c4a
+weightshutdown	0	0	00000000
+weights	0	bots/daemia_i.c	53	15134	617d8cc3
+weighteval	0	17	12	12	5606	10fea169
+weightundecided	0	17	12	12	5654	ace79c33
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	15d5c6af
+weightshutdown	0	0	00000000
+weights	0	bots/daemia_w.c	15	2231	5bc2f8b7
+weighteval	0	18	12	12	1502	22eb10fc
+weightundecided	0	18	12	12	1550	e2ad661a
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	69cc3afd
+weightshutdown	0	0	00000000
+weights	0	bots/didcotmassif_i.c	53	15146	36330817
+weighteval	0	19	12	12	5606	82a2ca17
+weightundecided	0	19	12	12	5654	acd8d23c
+weightevolve	0	0	0	00000000
+weightdump	0	52	15107	b045839c
+weightshutdown	0	0	00000000
+weights	0	bots/didcotmassif_w.c	15	2243	10b91677
+weighteval	0	20	12	12	1502	f6bb4ddc
+weightundecided	0	20	12	12	1550	3eb68a5f
+weightevolve	0	0	0	00000000
+weightdump	0	14	2204	9a54ff0a
+weightshutdown	0	0	00000000
+weights	0	bots/doom_i.c	53	15130	e4932553
+weighteval	0	21	12	12	5606	9708f0bb
+weightundecided	0	21	12	12	5654	531431e2
+weightevolve	0	0	0	00000000
+weightdump	0	52	15099	ae0cb703
+weightshutdown	0	0	00000000
+weights	0	bots/doom_w.c	15	2227	7bab2fea
+weighteval	0	22	12	12	1502	62f980a1
+weightundecided	0	22	12	12	1550	db4703ce
+weightevolve	0	0	0	00000000
+weightdump	0	14	2196	49e8de52
+weightshutdown	0	0	00000000
+weights	0	bots/fritzkrieg_i.c	53	15142	d7ebd39e
+weighteval	0	23	12	12	5606	745fed4b
+weightundecided	0	23	12	12	5654	19b753a6
+weightevolve	0	0	0	00000000
+weightdump	0	52	15105	bdaaa46f
+weightshutdown	0	0	00000000
+weights	0	bots/fritzkrieg_w.c	15	2239	e70bba76
+weighteval	0	24	12	12	1502	3e280c71
+weightundecided	0	24	12	12	1550	1cda9958
+weightevolve	0	0	0	00000000
+weightdump	0	14	2202	b7e303c8
+weightshutdown	0	0	00000000
+weights	0	bots/gorre_i.c	53	15132	b23790e3
+weighteval	0	25	12	12	5606	7b2b8aed
+weightundecided	0	25	12	12	5654	cef12bbe
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	d5549bbd
+weightshutdown	0	0	00000000
+weights	0	bots/gorre_w.c	15	2229	6ab44bf9
+weighteval	0	26	12	12	1502	093eb247
+weightundecided	0	26	12	12	1550	e2899844
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	75e8ed57
+weightshutdown	0	0	00000000
+weights	0	bots/grunt_i.c	53	15132	bda3e352
+weighteval	0	27	12	12	5606	1e17239c
+weightundecided	0	27	12	12	5654	57cece83
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	ed7f9458
+weightshutdown	0	0	00000000
+weights	0	bots/grunt_w.c	15	2229	0ac64f98
+weighteval	0	28	12	12	1502	5cc771a4
+weightundecided	0	28	12	12	1550	4ac9e1b4
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	894dad24
+weightshutdown	0	0	00000000
+weights	0	bots/hossman_i.c	53	15136	00948295
+weighteval	0	29	12	12	5606	e183ed73
+weightundecided	0	29	12	12	5654	4f0a8242
+weightevolve	0	0	0	00000000
+weightdump	0	52	15102	1cdfdf20
+weightshutdown	0	0	00000000
+weights	0	bots/hossman_w.c	15	2233	25261e11
+weighteval	0	30	12	12	1502	18cf11a2
+weightundecided	0	30	12	12	1550	dd8483db
+weightevolve	0	0	0	00000000
+weightdump	0	14	2199	c4b94737
+weightshutdown	0	0	00000000
+weights	0	bots/hunter_i.c	53	15134	707340ad
+weighteval	0	31	12	12	5606	c24629a6
+weightundecided	0	31	12	12	5654	4c18159d
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	1f001c57
+weightshutdown	0	0	00000000
+weights	0	bots/hunter_w.c	15	2231	935504b3
+weighteval	0	32	12	12	1502	c2e8380b
+weightundecided	0	32	12	12	1550	99b4a11d
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	7693c329
+weightshutdown	0	0	00000000
+weights	0	bots/keel_i.c	53	15130	005ee49b
+weighteval	0	33	12	12	5606	aef2bc9f
+weightundecided	0	33	12	12	5654	44894dc5
+weightevolve	0	0	0	00000000
+weightdump	0	52	15099	a0b54076
+weightshutdown	0	0	00000000
+weights	0	bots/keel_w.c	15	2227	2ec5af9b
+weighteval	0	34	12	12	1502	9eb4063c
+weightundecided	0	34	12	12	1550	fbaa7011
+weightevolve	0	0	0	00000000
+weightdump	0	14	2196	a43e70d8
+weightshutdown	0	0	00000000
+weights	0	bots/klesk_i.c	53	15132	f81edc37
+weighteval	0	35	12	12	5606	ccafb650
+weightundecided	0	35	12	12	5654	7f33d86a
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	63cca1c7
+weightshutdown	0	0	00000000
+weights	0	bots/klesk_w.c	15	2229	2e553522
+weighteval	0	36	12	12	1502	eb417c11
+weightundecided	0	36	12	12	1550	bf7cd923
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	0d1de5bc
+weightshutdown	0	0	00000000
+weights	0	bots/lucy_i.c	53	15130	2ed2bf65
+weighteval	0	37	12	12	5606	d585b0a0
+weightundecided	0	37	12	12	5654	e0019810
+weightevolve	0	0	0	00000000
+weightdump	0	52	15099	0537881e
+weightshutdown	0	0	00000000
+weights	0	bots/lucy_w.c	15	2227	f5728637
+weighteval	0	38	12	12	1502	e2039653
+weightundecided	0	38	12	12	1550	9d5cdd8f
+weightevolve	0	0	0	00000000
+weightdump	0	14	2196	74f7b70d
+weightshutdown	0	0	00000000
+weights	0	bots/major_i.c	53	15132	4ce557b0
+weighteval	0	39	12	12	5606	414064c0
+weightundecided	0	39	12	12	5654	d66795fa
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	73b111aa
+weightshutdown	0	0	00000000
+weights	0	bots/major_w.c	15	2229	5af42429
+weighteval	0	40	12	12	1502	b9daa23f
+weightundecided	0	40	12	12	1550	9d415290
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	d74d7365
+weightshutdown	0	0	00000000
+weights	0	bots/malaki_i.c	53	15134	b4993367
+weighteval	0	41	12	12	5606	9f4a2c5a
+weightundecided	0	41	12	12	5654	1e12dd7e
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	c8f78cab
+weightshutdown	0	0	00000000
+weights	0	bots/malaki_w.c	15	2231	72662ef6
+weighteval	0	42	12	12	1502	ba006c62
+weightundecided	0	42	12	12	1550	57937b5d
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	a769e135
+weightshutdown	0	0	00000000
+weights	0	bots/mynx_i.c	53	15130	caa1ac4f
+weighteval	0	43	12	12	5606	4f94785f
+weightundecided	0	43	12	12	5654	0a92861a
+weightevolve	0	0	0	00000000
+weightdump	0	52	15099	14693424
+weightshutdown	0	0	00000000
+weights	0	bots/mynx_w.c	15	2227	17734074
+weighteval	0	44	12	12	1502	08316b50
+weightundecided	0	44	12	12	1550	7fd84064
+weightevolve	0	0	0	00000000
+weightdump	0	14	2196	79eca1a3
+weightshutdown	0	0	00000000
+weights	0	bots/orbb_i.c	53	15130	c45d8161
+weighteval	0	45	12	12	5606	c8785875
+weightundecided	0	45	12	12	5654	47bcfbf0
+weightevolve	0	0	0	00000000
+weightdump	0	52	15099	8f8148a1
+weightshutdown	0	0	00000000
+weights	0	bots/orbb_w.c	15	2227	53753362
+weighteval	0	46	12	12	1502	a79b82fe
+weightundecided	0	46	12	12	1550	18f879be
+weightevolve	0	0	0	00000000
+weightdump	0	14	2196	00312beb
+weightshutdown	0	0	00000000
+weights	0	bots/patriot_i.c	53	15136	34bb4324
+weighteval	0	47	12	12	5606	80010d7d
+weightundecided	0	47	12	12	5654	996fe33d
+weightevolve	0	0	0	00000000
+weightdump	0	52	15102	d8f4d20a
+weightshutdown	0	0	00000000
+weights	0	bots/patriot_w.c	15	2233	c8d2c496
+weighteval	0	48	12	12	1502	e9d18640
+weightundecided	0	48	12	12	1550	aad2330f
+weightevolve	0	0	0	00000000
+weightdump	0	14	2199	27c513d2
+weightshutdown	0	0	00000000
+weights	0	bots/phobos_i.c	53	15134	5a40221d
+weighteval	0	49	12	12	5606	94715d32
+weightundecided	0	49	12	12	5654	e93bf080
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	1f29d828
+weightshutdown	0	0	00000000
+weights	0	bots/phobos_w.c	15	2231	7ccdf9fc
+weighteval	0	50	12	12	1502	a1139443
+weightundecided	0	50	12	12	1550	c158a887
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	8a607eb5
+weightshutdown	0	0	00000000
+weights	0	bots/pi_i.c	53	15126	9d83a4d7
+weighteval	0	51	12	12	5606	33e1fa4b
+weightundecided	0	51	12	12	5654	acbaec3e
+weightevolve	0	0	0	00000000
+weightdump	0	52	15097	62696e33
+weightshutdown	0	0	00000000
+weights	0	bots/pi_w.c	15	2223	ef1a200d
+weighteval	0	52	12	12	1502	b1a63dfa
+weightundecided	0	52	12	12	1550	df33b385
+weightevolve	0	0	0	00000000
+weightdump	0	14	2194	3fc38f13
+weightshutdown	0	0	00000000
+weights	0	bots/ranger_i.c	53	15134	dff712c4
+weighteval	0	53	12	12	5606	c4f2ddce
+weightundecided	0	53	12	12	5654	6d964add
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	e3b1c60d
+weightshutdown	0	0	00000000
+weights	0	bots/ranger_w.c	15	2231	23175819
+weighteval	0	54	12	12	1502	fe899281
+weightundecided	0	54	12	12	1550	fc12a645
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	188aa2f4
+weightshutdown	0	0	00000000
+weights	0	bots/razor_i.c	53	15132	71b7771f
+weighteval	0	55	12	12	5606	d8d6705c
+weightundecided	0	55	12	12	5654	7ded9c26
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	0f0effc5
+weightshutdown	0	0	00000000
+weights	0	bots/razor_w.c	15	2229	8762d91f
+weighteval	0	56	12	12	1502	125eab67
+weightundecided	0	56	12	12	1550	54015182
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	e38c044d
+weightshutdown	0	0	00000000
+weights	0	bots/sarge_i.c	53	15132	67597939
+weighteval	0	57	12	12	5606	aa0f7725
+weightundecided	0	57	12	12	5654	ad3ba780
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	1eca868d
+weightshutdown	0	0	00000000
+weights	0	bots/sarge_w.c	15	2229	b5e96698
+weighteval	0	58	12	12	1502	e754d246
+weightundecided	0	58	12	12	1550	eea66282
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	47187c92
+weightshutdown	0	0	00000000
+weights	0	bots/slash_i.c	53	15132	f6809b00
+weighteval	0	59	12	12	5606	fc09ebbf
+weightundecided	0	59	12	12	5654	81a74ebd
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	db3dbc4b
+weightshutdown	0	0	00000000
+weights	0	bots/slash_w.c	15	2229	d37c2acf
+weighteval	0	60	12	12	1502	ecc40f67
+weightundecided	0	60	12	12	1550	1a0e9d93
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	17ce98e1
+weightshutdown	0	0	00000000
+weights	0	bots/sorlag_i.c	53	15134	e8d71de9
+weighteval	0	61	12	12	5606	43b3eb9a
+weightundecided	0	61	12	12	5654	7c9a57a8
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	82d4b8ef
+weightshutdown	0	0	00000000
+weights	0	bots/sorlag_w.c	15	2231	dfc4d331
+weighteval	0	62	12	12	1502	9ba2f298
+weightundecided	0	62	12	12	1550	47f34e36
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	e511205d
+weightshutdown	0	0	00000000
+weights	0	bots/stripe_i.c	53	15134	800b6e7a
+weighteval	0	63	12	12	5606	e6d8f76c
+weightundecided	0	63	12	12	5654	0cd4a39a
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	247e5449
+weightshutdown	0	0	00000000
+weights	0	bots/stripe_w.c	15	2231	ba44761d
+weighteval	0	64	12	12	1502	e1176966
+weightundecided	0	64	12	12	1550	912d0547
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	988f9741
+weightshutdown	0	0	00000000
+weights	0	bots/taa_i.c	53	15128	1dfad1c4
+weighteval	0	65	12	12	5606	578642d5
+weightundecided	0	65	12	12	5654	3d0fa751
+weightevolve	0	0	0	00000000
+weightdump	0	52	15098	d561fbea
+weightshutdown	0	0	00000000
+weights	0	bots/taa_w.c	15	2225	6dc9ac36
+weighteval	0	66	12	12	1502	c4585cf4
+weightundecided	0	66	12	12	1550	f29a311d
+weightevolve	0	0	0	00000000
+weightdump	0	14	2195	3661196e
+weightshutdown	0	0	00000000
+weights	0	bots/tad_i.c	53	15128	4c0e6142
+weighteval	0	67	12	12	5606	38ff99a3
+weightundecided	0	67	12	12	5654	705fcf55
+weightevolve	0	0	0	00000000
+weightdump	0	52	15098	5d7581b8
+weightshutdown	0	0	00000000
+weights	0	bots/tad_w.c	15	2225	d664c708
+weighteval	0	68	12	12	1502	d10572e4
+weightundecided	0	68	12	12	1550	15fc288d
+weightevolve	0	0	0	00000000
+weightdump	0	14	2195	eef7a92a
+weightshutdown	0	0	00000000
+weights	0	bots/tankjr_i.c	53	15134	6f9186bb
+weighteval	0	69	12	12	5606	74c6106d
+weightundecided	0	69	12	12	5654	8aceb3a7
+weightevolve	0	0	0	00000000
+weightdump	0	52	15101	3751fe0f
+weightshutdown	0	0	00000000
+weights	0	bots/tankjr_w.c	15	2231	3b4c5f9b
+weighteval	0	70	12	12	1502	1c51f714
+weightundecided	0	70	12	12	1550	f44fdee1
+weightevolve	0	0	0	00000000
+weightdump	0	14	2198	fe58e5ff
+weightshutdown	0	0	00000000
+weights	0	bots/tao_i.c	53	15128	a4071fdb
+weighteval	0	71	12	12	5606	424cf7a2
+weightundecided	0	71	12	12	5654	c5f16e0e
+weightevolve	0	0	0	00000000
+weightdump	0	52	15098	eb7dd34d
+weightshutdown	0	0	00000000
+weights	0	bots/tao_w.c	15	2225	be3795cb
+weighteval	0	72	12	12	1502	213e1a93
+weightundecided	0	72	12	12	1550	79ce2435
+weightevolve	0	0	0	00000000
+weightdump	0	14	2195	e90e2290
+weightshutdown	0	0	00000000
+weights	0	bots/tim_i.c	53	15128	24c520cd
+weighteval	0	73	12	12	5606	d9e6f78d
+weightundecided	0	73	12	12	5654	ee6c6212
+weightevolve	0	0	0	00000000
+weightdump	0	52	15098	d12a09e9
+weightshutdown	0	0	00000000
+weights	0	bots/tim_w.c	15	2225	3e236f34
+weighteval	0	74	12	12	1502	3253c517
+weightundecided	0	74	12	12	1550	4eaa44c5
+weightevolve	0	0	0	00000000
+weightdump	0	14	2195	a7f60322
+weightshutdown	0	0	00000000
+weights	0	bots/trillian_i.c	53	15138	b81d8acf
+weighteval	0	75	12	12	5606	80f4d7ba
+weightundecided	0	75	12	12	5654	aec1556a
+weightevolve	0	0	0	00000000
+weightdump	0	52	15103	eb29a109
+weightshutdown	0	0	00000000
+weights	0	bots/trillian_w.c	15	2235	0cd45856
+weighteval	0	76	12	12	1502	3a8d03d6
+weightundecided	0	76	12	12	1550	5eece3ef
+weightevolve	0	0	0	00000000
+weightdump	0	14	2200	9e03232b
+weightshutdown	0	0	00000000
+weights	0	bots/uriel_i.c	53	15132	26e32b3a
+weighteval	0	77	12	12	5606	661f1c74
+weightundecided	0	77	12	12	5654	108623ff
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	c5237cce
+weightshutdown	0	0	00000000
+weights	0	bots/uriel_w.c	15	2229	43d10de6
+weighteval	0	78	12	12	1502	d276fdf8
+weightundecided	0	78	12	12	1550	06dc76da
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	1059c5e2
+weightshutdown	0	0	00000000
+weights	0	bots/visor_i.c	53	15132	9861ffbf
+weighteval	0	79	12	12	5606	81aa18e9
+weightundecided	0	79	12	12	5654	c2007fa1
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	e2a2d547
+weightshutdown	0	0	00000000
+weights	0	bots/visor_w.c	15	2229	bc25b022
+weighteval	0	80	12	12	1502	86874f10
+weightundecided	0	80	12	12	1550	b2a90946
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	21082712
+weightshutdown	0	0	00000000
+weights	0	bots/wrack_i.c	53	15132	31d973f7
+weighteval	0	81	12	12	5606	9ba7dad6
+weightundecided	0	81	12	12	5654	c0fcd8a9
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	91fa85e7
+weightshutdown	0	0	00000000
+weights	0	bots/wrack_w.c	15	2229	15127200
+weighteval	0	82	12	12	1502	bcf6f883
+weightundecided	0	82	12	12	1550	3f327679
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	42b406ac
+weightshutdown	0	0	00000000
+weights	0	bots/xaero_i.c	53	15132	b892a3cb
+weighteval	0	83	12	12	5606	151da6a0
+weightundecided	0	83	12	12	5654	66fd71e2
+weightevolve	0	0	0	00000000
+weightdump	0	52	15100	8c5bd3cc
+weightshutdown	0	0	00000000
+weights	0	bots/xaero_w.c	15	2229	157189f4
+weighteval	0	84	12	12	1502	dfe6acd0
+weightundecided	0	84	12	12	1550	3197e993
+weightevolve	0	0	0	00000000
+weightdump	0	14	2197	340bb8db
+weightshutdown	0	0	00000000
+weights	0	bots/xian_i.c	53	15130	0a247ff6
+weighteval	0	85	12	12	5606	87c041a7
+weightundecided	0	85	12	12	5654	2f7c0c17
+weightevolve	0	0	0	00000000
+weightdump	0	52	15099	13ff7414
+weightshutdown	0	0	00000000
+weights	0	bots/xian_w.c	15	2227	69a0d9b9
+weighteval	0	86	12	12	1502	d0233d7d
+weightundecided	0	86	12	12	1550	87ade667
+weightevolve	0	0	0	00000000
+weightdump	0	14	2196	55048311
+weightshutdown	0	0	00000000
+weights	0	fw_items.c	2	96	b10bd22d
+weighteval	0	87	12	0	0	00000000
+weightundecided	0	87	12	0	0	00000000
+weightevolve	0	0	0	00000000
+weightdump	0	1	10	c163dbaf
+weightshutdown	0	0	00000000
+weights	0	fw_weap.c	2	98	5db9e46f
+weighteval	0	88	12	0	0	00000000
+weightundecided	0	88	12	0	0	00000000
+weightevolve	0	0	0	00000000
+weightdump	0	1	10	c163dbaf
+weightshutdown	0	0	00000000

@@ -1,0 +1,235 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# What the modules reach of the precompiler (l_precomp.c): global defines, source handles, tokens as
+# pc_token_t, file names and lines, the base folder; and the bot library's variables (l_libvar.c).
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/ui/menu.txt	=#include "ui/defs.h"\x0a{ itemDef { name "button" rect 0 0 WIDTH 20 text "Click" value GLOBAL } }\x0aSQUARE(3) -2 1.5 'c' 0x20 FLAG\x0a#ifdef GLOBAL\x0aglobal_on\x0a#endif\x0a
+loose	data/baseq3/ui/defs.h	=#define WIDTH 640\x0a#define SQUARE(x) x * x\x0a
+loose	data/baseq3/ui/bad.txt	=one "two\x0a
+loose	data/baseq3/ui/eof.txt	=#if 1\x0alast\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+pcdefine	GLOBAL 7
+pcdefine	FLAG(x) x
+pcdefine	FLAG 1
+pcdefine	TWICE(a) a a
+pcdefine	3 bad
+pcdefine	LONG(a, b
+pcdefine	
+pcdefine	GLOBAL 8
+pcload	ui/menu.txt
+pcline	1
+pcread	1	9
+pcline	1
+pcread	1	200
+pcline	1
+pcread	1	2
+pcload	ui/missing.txt
+pcload	ui/bad.txt
+pcread	2	10
+pcline	2
+pcfree	2
+pcfree	2
+pcread	2	1
+pcline	2
+pcload	ui/eof.txt
+pcread	2	5
+pcread	0	1
+pcread	64	1
+pcread	-1	1
+pcline	0
+pcline	64
+pcfree	0
+pcfree	64
+pcfree	9
+pccheck
+pcclear
+pcload	ui/menu.txt
+pcread	3	40
+pcfree	3
+pcdefine	WIDTH 1
+pcdefine	TWICE(a) a a
+pcmemory	globals	20	WIDTH TWICE(q) GLOBAL\x0a#define WIDTH 2\x0aWIDTH\x0a
+pcclear
+pcbase	ui
+pcsource	defs.h	20
+pcsource	ui/defs.h	20
+pcload	ui/defs.h
+pcsource	defs.h	20
+pcfree	3
+pcbase	ui
+pcsource	defs.h	1
+pcbase
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pcload	ui/defs.h
+pccheck
+pcfree	1
+pcfree	2
+pcfree	3
+pcfree	4
+pcfree	5
+pcfree	6
+pcfree	7
+pcfree	8
+pcfree	9
+pcfree	10
+pcfree	11
+pcfree	12
+pcfree	13
+pcfree	14
+pcfree	15
+pcfree	16
+pcfree	17
+pcfree	18
+pcfree	19
+pcfree	20
+pcfree	21
+pcfree	22
+pcfree	23
+pcfree	24
+pcfree	25
+pcfree	26
+pcfree	27
+pcfree	28
+pcfree	29
+pcfree	30
+pcfree	31
+pcfree	32
+pcfree	33
+pcfree	34
+pcfree	35
+pcfree	36
+pcfree	37
+pcfree	38
+pcfree	39
+pcfree	40
+pcfree	41
+pcfree	42
+pcfree	43
+pcfree	44
+pcfree	45
+pcfree	46
+pcfree	47
+pcfree	48
+pcfree	49
+pcfree	50
+pcfree	51
+pcfree	52
+pcfree	53
+pcfree	54
+pcfree	55
+pcfree	56
+pcfree	57
+pcfree	58
+pcfree	59
+pcfree	60
+pcfree	61
+pcfree	62
+pcfree	63
+pccheck
+libvarget	nothing
+libvar	maxclients	4
+libvar	maxclients	8
+libvarset	maxclients	16
+libvarget	MAXCLIENTS
+libvarnotmod	maxclients
+libvarget	maxclients
+libvarset	maxclients	16
+libvarget	maxclients
+libvarset	new	value
+libvarget	new
+libvar	new	other
+libvarset	num	12.75
+libvarget	num
+libvarset	num	-3
+libvarget	num
+libvarset	num	1.2.3
+libvarget	num
+libvarset	num	.5
+libvarget	num
+libvarset	num	7.
+libvarget	num
+libvarset	num	12abc
+libvarget	num
+libvarset	num	
+libvarget	num
+libvarset	num	0.001
+libvarget	num
+libvarset	num	123456789.123
+libvarget	num
+libvarset	num	- 5
+libvarget	num
+libvarset	num	--5
+libvarget	num
+libvarset	num	3.14159265358979
+libvarget	num
+libvarset	dup	1
+libvarset	DUP	2
+libvarget	dup
+libvarnotmod	missing
+libvarclear
+libvarget	maxclients
+libvar	maxclients	2
+libvarget	maxclients

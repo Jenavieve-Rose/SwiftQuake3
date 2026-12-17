@@ -3,9 +3,9 @@
 /// A system call that the game module makes of the server (`gameImport_t`, `g_public.h`).
 ///
 /// The raw value is the call's number. These are the calls below 100. From 100 on come the calls that every module
-/// has (`SharedSystemCall`), and from 200 on those of the bot library, which arrives in Phase 14. ``GameBridge``
-/// asks `SharedSystemCall` first, then this type, and switches over it with no default, so a call that is added
-/// here must be handled there.
+/// has (`SharedSystemCall`), and from 200 on those of the bot library (``BotLibraryCall``). ``GameBridge`` asks
+/// `SharedSystemCall` first, then this type, and switches over it with no default, so a call that is added here
+/// must be handled there.
 ///
 /// ```swift
 /// guard let call = GameImport(rawValue: number) else { throw .unknownSystemCall(number) }
@@ -150,15 +150,6 @@ enum GameImport: Int32, CaseIterable, Sendable {
 
     /// Moves in a file: the handle, the offset and where it is counted from.
     case seekFile = 45
-
-    /// The first number of the bot library's calls, which come in Phase 14 (`BOTLIB_SETUP`).
-    static let firstBotLibraryCall: Int32 = 200
-
-    /// The bot library's call that asks whether a map for bots is loaded (`BOTLIB_AAS_INITIALIZED`).
-    ///
-    /// The game asks it as a player joins, even with bots off. Until Phase 14 the answer is no, which id's library
-    /// gives too while `bot_enable` is 0.
-    static let isNavigationLoadedCall: Int32 = 304
 }
 
 /// A call that the server makes of the game module (`gameExport_t`, `g_public.h`).

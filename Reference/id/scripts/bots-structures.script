@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The bot library's structure reader (l_struct.c): a structure with a field of every kind, arrays, a
+# structure inside it, bounds, and every error.
+loose	data/baseq3/default.cfg	=unbindall\x0a
+loose	data/baseq3/scripts/full.c	=#define SPEED 2.5\x0a{\x0a  name "first" number -12 unsigned 7 bounded 15 letter 'x' byte 'y' speed SPEED limit 1.25\x0a  vector { 1, 2.5, -3 } list { 4, 5, 6, 7 } inner { a 9 b -0.5 s "deep" }\x0a}\x0a{ number 0x10 speed 3 name "second" }\x0a{}\x0a{ name "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" }\x0a{ vector { 1, 2, 3 } list { 1, 2 } }\x0a
+loose	data/baseq3/scripts/struct0.c	={ nofield 1 }\x0a
+loose	data/baseq3/scripts/struct1.c	={ number }\x0a
+loose	data/baseq3/scripts/struct2.c	={ number x }\x0a
+loose	data/baseq3/scripts/struct3.c	={ number 1.5 }\x0a
+loose	data/baseq3/scripts/struct4.c	={ unsigned -1 }\x0a
+loose	data/baseq3/scripts/struct5.c	={ bounded 25 }\x0a
+loose	data/baseq3/scripts/struct6.c	={ bounded -11 }\x0a
+loose	data/baseq3/scripts/struct7.c	={ bounded 20 }\x0a
+loose	data/baseq3/scripts/struct8.c	={ limit 3 }\x0a
+loose	data/baseq3/scripts/struct9.c	={ limit -2 }\x0a
+loose	data/baseq3/scripts/struct10.c	={ limit 2.5 }\x0a
+loose	data/baseq3/scripts/struct11.c	={ letter "s" }\x0a
+loose	data/baseq3/scripts/struct12.c	={ letter 65 }\x0a
+loose	data/baseq3/scripts/struct13.c	={ byte '\\xff' }\x0a
+loose	data/baseq3/scripts/struct14.c	={ speed "x" }\x0a
+loose	data/baseq3/scripts/struct15.c	={ name noquote }\x0a
+loose	data/baseq3/scripts/struct16.c	={ vector 1 2 3 }\x0a
+loose	data/baseq3/scripts/struct17.c	={ vector { 1 2 3 4 } }\x0a
+loose	data/baseq3/scripts/struct18.c	={ list { 1, 2, 3, 4, } }\x0a
+loose	data/baseq3/scripts/struct19.c	={ list { 1, 2, 3, 4, 5 } }\x0a
+loose	data/baseq3/scripts/struct20.c	={ inner 3 }\x0a
+loose	data/baseq3/scripts/struct21.c	={ inner { a 1 }\x0a
+loose	data/baseq3/scripts/struct22.c	=name "x" }\x0a
+loose	data/baseq3/scripts/struct23.c	={ number 1\x0a
+loose	data/baseq3/scripts/struct24.c	={ number 99999999999 }\x0a
+loose	data/baseq3/scripts/struct25.c	={ number -2147483648 }\x0a
+loose	data/baseq3/scripts/struct26.c	={ speed 1e5 }\x0a
+loose	data/baseq3/scripts/struct27.c	={ speed - 3 }\x0a
+loose	data/baseq3/scripts/struct28.c	={ number - - 3 }\x0a
+loose	data/baseq3/scripts/struct29.c	={ list { 1 2 } }\x0a
+loose	data/baseq3/scripts/struct30.c	={ number 1 number 2 }\x0a
+loose	data/baseq3/scripts/struct31.c	={ name "a" "b" }\x0a
+loose	data/baseq3/scripts/struct32.c	={ inner { s "x" a 2.5 } }\x0a
+loose	data/baseq3/scripts/struct33.c	={ speed 0x10 } { speed 010 }\x0a
+loose	data/baseq3/scripts/struct34.c	={ number 3.99 }\x0a
+loose	data/baseq3/scripts/struct35.c	={ number -3.99 }\x0a
+loose	data/baseq3/scripts/struct36.c	={ letter '' }\x0a
+loose	data/baseq3/scripts/struct37.c	={ byte 300 }\x0a
+loose	data/baseq3/scripts/struct38.c	={ unsigned 4294967295 }\x0a
+force	fs_basepath	data
+force	fs_homepath	home
+mount
+pcstruct	scripts/full.c	6
+pcstruct	scripts/struct0.c	2
+pcstruct	scripts/struct1.c	2
+pcstruct	scripts/struct2.c	2
+pcstruct	scripts/struct3.c	2
+pcstruct	scripts/struct4.c	2
+pcstruct	scripts/struct5.c	2
+pcstruct	scripts/struct6.c	2
+pcstruct	scripts/struct7.c	2
+pcstruct	scripts/struct8.c	2
+pcstruct	scripts/struct9.c	2
+pcstruct	scripts/struct10.c	2
+pcstruct	scripts/struct11.c	2
+pcstruct	scripts/struct12.c	2
+pcstruct	scripts/struct13.c	2
+pcstruct	scripts/struct14.c	2
+pcstruct	scripts/struct15.c	2
+pcstruct	scripts/struct16.c	2
+pcstruct	scripts/struct17.c	2
+pcstruct	scripts/struct18.c	2
+pcstruct	scripts/struct19.c	2
+pcstruct	scripts/struct20.c	2
+pcstruct	scripts/struct21.c	2
+pcstruct	scripts/struct22.c	2
+pcstruct	scripts/struct23.c	2
+pcstruct	scripts/struct24.c	2
+pcstruct	scripts/struct25.c	2
+pcstruct	scripts/struct26.c	2
+pcstruct	scripts/struct27.c	2
+pcstruct	scripts/struct28.c	2
+pcstruct	scripts/struct29.c	2
+pcstruct	scripts/struct30.c	2
+pcstruct	scripts/struct31.c	2
+pcstruct	scripts/struct32.c	2
+pcstruct	scripts/struct33.c	2
+pcstruct	scripts/struct34.c	2
+pcstruct	scripts/struct35.c	2
+pcstruct	scripts/struct36.c	2
+pcstruct	scripts/struct37.c	2
+pcstruct	scripts/struct38.c	2
