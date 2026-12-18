@@ -52,6 +52,9 @@ extension ViewFrontEnd {
                 if let row, row[row.startIndex + node.cluster >> 3] & UInt8(1 << (node.cluster & 7)) == 0 {
                     return false
                 }
+                // id reads `areamask[-1]` for a leaf in area -1 (two in q3tourney4): the top byte of
+                // `rdflags`, whose bit 7 is never set, so such a leaf is always open.
+                guard areaMask.indices.contains(node.area >> 3) else { return true }
                 return areaMask[node.area >> 3] & UInt8(1 << (node.area & 7)) == 0
             }
         }
