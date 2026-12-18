@@ -54,7 +54,8 @@ extension MetalSceneRenderer {
             ("r_lodCurveError", "250", [.archive, .cheat]), ("r_lodbias", "0", .archive),
             ("r_flares", "0", .archive), ("r_znear", "4", .cheat), ("r_ignoreGLErrors", "1", .archive),
             ("r_fastsky", "0", .archive), ("r_inGameVideo", "1", .archive), ("r_drawSun", "0", .archive),
-            ("r_dynamiclight", "1", .archive), ("r_dlightBacks", "1", .archive), ("r_finish", "0", .archive),
+            ("r_dynamiclight", "1", .archive), ("r_lateLatch", "0", .archive), ("r_dlightBacks", "1", .archive),
+            ("r_finish", "0", .archive),
             ("r_textureMode", "GL_LINEAR_MIPMAP_NEAREST", .archive), ("r_swapInterval", "0", .archive),
             ("r_gamma", "1", .archive), ("r_facePlaneCull", "1", .archive), ("r_railWidth", "16", .archive),
             ("r_railCoreWidth", "6", .archive), ("r_railSegmentLength", "32", .archive),
@@ -215,6 +216,7 @@ extension MetalSceneRenderer {
         worldSettings.directedScale = variables.number("r_directedScale")
         worldSettings.nearDistance = variables.number("r_znear")
         worldSettings.usesFastSky = isOn("r_fastsky")
+        worldSettings.latchesView = isOn("r_lateLatch")
         worldSettings.showsSky = isOn("r_showsky")
         worldSettings.drawsPortals = !isOn("r_noportals")
         worldSettings.drawsPortalOnly = isOn("r_portalOnly")

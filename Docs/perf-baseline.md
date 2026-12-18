@@ -341,3 +341,14 @@ owner's call.
   samples after any earlier frame). At the owner's `r_fastsky 0` nothing changes.
 - **The screen pass** (0.16 ms) stays a pass of its own: folding it into the main pass means taking the drawable
   before the frame's work instead of after it, which the drawable fix (+10%) undid on purpose.
+
+### Late latching (18 December 2026, owner's call)
+
+`r_lateLatch 1`, which the app's host starts at (the renderer's default 0 is id's), turns the player's own view by
+the mouse movement that came after the frame took its events, just before the frame's transforms are copied to the
+GPU: `ViewLatch` (`Quake3Foundation`, counted by `HostLink`, rates from the client's `CL_MouseMove`), `LatchedView`
+(planner), applied in `FrameEncoder.encode`. At most 5° either way; the latched view culls with a frustum 5° wider.
+With `r_smp 1` the encode runs on the render thread after planning, so the picture takes mouse movement from about
+one client frame and one plan later than the game's own angles. Frame rate is unchanged by design; the gain is
+latency, which the timedemo can't show. Tests: `ViewLatchTests`, `LateLatchTests` (a latched 3° turn draws within
+8/255 of the frame drawn 3° round on more than 99% of pixels, q3dm1).

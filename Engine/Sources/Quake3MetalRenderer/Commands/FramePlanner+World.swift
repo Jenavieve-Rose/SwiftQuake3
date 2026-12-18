@@ -91,6 +91,13 @@ extension FramePlanner {
             fieldOfViewX: parameters.fieldOfView.x, fieldOfViewY: parameters.fieldOfView.y,
             zNear: worldSettings.nearDistance, zFar: parameters.farDistance)
         let viewMatrix = Calibration.viewMatrix(origin: parameters.origin, axis: parameters.axis)
+        if worldSettings.latchesView, frame.latch == nil, let latchBasis, !parameters.isPortal, !parameters.isMirror,
+            rendered.view.flags & ViewFrontEnd.noWorldModel == 0
+        {
+            frame.latch = LatchedView(
+                view: viewIndex, basis: latchBasis, projection: projection, origin: parameters.origin,
+                axis: parameters.axis)
+        }
         beginVolumetricFog(for: rendered, view: viewIndex)
         beginModelShadows(for: rendered, view: viewIndex)
         speeds.surfaces += rendered.draws.count
@@ -181,6 +188,9 @@ extension FramePlanner {
                 SIMD4(axis.forward, 0), SIMD4(axis.left, 0), SIMD4(axis.up, 0), SIMD4(orientation.origin, 1)
             ))
         frame.transforms.append(projection * viewMatrix * model)
+        if frame.latch?.view == view, depthRange != .weapon {
+            frame.latch?.transforms.append(frame.transforms.count - 1)
+        }
         frame.clipPlanes.append(Self.clipPlane(rendered.parameters.portalPlane, in: orientation))
         batchPlacement = BatchPlacement(
             transform: frame.transforms.count - 1, view: view, viewOrigin: orientation.viewOrigin,

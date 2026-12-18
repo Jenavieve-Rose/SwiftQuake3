@@ -178,6 +178,7 @@ extension MetalSceneRenderer {
             planner.polygons = scene.polygons
             planner.world = world
             planner.worldSettings = worldSettings
+            planner.latchBasis = worldSettings.latchesView ? viewLatch?.basis() : nil
             planner.screenSize = SIMD2(renderer.targets.size.width, renderer.targets.size.height)
             encoder.polygonOffset = (worldSettings.offsetFactor, worldSettings.offsetUnits)
             encoder.isParallel = worldSettings.isParallel

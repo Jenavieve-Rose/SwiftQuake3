@@ -73,6 +73,13 @@ public struct WorldSettings: Equatable, Sendable {
     /// drawn (`r_fastsky`).
     public var usesFastSky = false
 
+    /// A Boolean value that indicates whether the player's view is turned by the mouse movement that comes after
+    /// the frame took its events, just before the GPU gets it (`r_lateLatch`, the port's own; ``LatchedView``).
+    ///
+    /// While it is set, the first view of the world in a frame culls with a frustum ``LatchedView/limit`` wider on
+    /// every side, so that turning the picture shows nothing that wasn't drawn.
+    public var latchesView = false
+
     /// A Boolean value that indicates whether the sky is drawn in front of everything, to show how much of it a
     /// view draws (`r_showsky`).
     public var showsSky = false

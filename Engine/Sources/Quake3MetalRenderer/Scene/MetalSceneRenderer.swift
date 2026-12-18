@@ -131,6 +131,22 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// once one has started, even when ``isPipelined`` is set.
     var hasShaderFilms = false
 
+    /// The latch whose mouse movement turns the player's view just before the GPU gets a frame
+    /// (`r_lateLatch`, ``LatchedView``), or `nil` for a renderer that never turns it.
+    ///
+    /// The app gives the renderer its host's latch before the first frame. Setting it waits for the back end
+    /// and hands it to the encoder, which reads it as it copies each frame to the GPU.
+    ///
+    /// ```swift
+    /// scene.viewLatch = link.viewLatch
+    /// ```
+    public var viewLatch: ViewLatch? {
+        didSet {
+            syncBackEnd()
+            encoder.viewLatch = viewLatch
+        }
+    }
+
     /// The back end that runs frames when ``isPipelined`` is set.
     let backEnd = RenderBackEnd()
 

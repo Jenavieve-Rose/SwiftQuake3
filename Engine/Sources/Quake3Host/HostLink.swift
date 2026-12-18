@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+public import Quake3Foundation
 import Synchronization
 
 /// The one channel between the app's main actor and the host: input and ticks in, the host's status out.
@@ -37,6 +38,12 @@ public final class HostLink: Sendable {
     /// The moment the link was made, from which ``milliseconds()`` counts.
     private let start = ContinuousClock.now
 
+    /// The pointer movement frames haven't seen yet, which the renderer turns the view by (`r_lateLatch`).
+    ///
+    /// Every mouse movement posted is counted in it, and every ``takeEvents()`` marks what has been taken; the
+    /// app gives the same latch to the scene renderer, and the host to the client.
+    public let viewLatch = ViewLatch()
+
     /// A clock that replaces the real one, or `nil` for the real clock.
     private let clock: (@Sendable () -> Int32)?
 
@@ -63,14 +70,24 @@ public final class HostLink: Sendable {
 
     /// Posts an event for the host (`Sys_QueEvent`).
     ///
+    /// A mouse movement is also counted in ``viewLatch``.
+    ///
     /// - Parameter event: The event, stamped with ``milliseconds()``.
-    public func post(_ event: SystemEvent) { inbox.withLock { $0.append(event) } }
+    public func post(_ event: SystemEvent) {
+        inbox.withLock { inbox in
+            inbox.append(event)
+            if case .mouseMoved(let horizontal, let vertical) = event.kind {
+                viewLatch.addPointer(horizontal: horizontal, vertical: vertical)
+            }
+        }
+    }
 
-    /// Takes every event posted so far, oldest first.
+    /// Takes every event posted so far, oldest first, and marks their mouse movement taken in ``viewLatch``.
     ///
     /// - Returns: The events.
     func takeEvents() -> [SystemEvent] {
         inbox.withLock { events in
+            viewLatch.markTaken()
             defer { events = [] }
             return events
         }

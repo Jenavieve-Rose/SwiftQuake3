@@ -52,6 +52,8 @@ enum EngineLauncher {
                 renderer: unsafe parts.renderer, assets: GameAssets(files: files),
                 milliseconds: { Int(link.milliseconds()) })
             scene.sizeRequest = sizeRequest
+            // The mouse movement after a frame's events turns its view (r_lateLatch, owner's call, 18 Dec 2026).
+            scene.viewLatch = link.viewLatch
             let sound = DirectedSoundSystem(
                 read: { path throws(MalformedDataError) in try files.contents(of: path) },
                 milliseconds: { link.milliseconds() },

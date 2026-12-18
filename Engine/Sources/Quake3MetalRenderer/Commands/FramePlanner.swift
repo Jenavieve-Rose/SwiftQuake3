@@ -104,6 +104,12 @@ public struct FramePlanner {
     /// How the world is drawn: `r_lodCurveError`, `r_fastsky` and the rest.
     public var worldSettings = WorldSettings()
 
+    /// The pointer movement and rates the frame's commands were made with; `nil` when the mouse doesn't turn the view.
+    ///
+    /// The scene renderer sets it as it finishes a frame. Under `r_lateLatch` the first view of the
+    /// world gets a ``LatchedView`` from it (``FramePlan/latch``).
+    public var latchBasis: ViewLatch.Basis?
+
     /// The loaded world's volumetric fog, or `nil` when fog isn't volumetric or the world has none.
     ///
     /// The scene renderer sets it when a world loads; the planner then plans each frame's ``FramePlan/volume``,

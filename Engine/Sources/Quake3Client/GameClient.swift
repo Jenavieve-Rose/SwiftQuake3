@@ -146,6 +146,12 @@ public final class GameClient: KeyCommandContext, VMCommandContext, FileCommandC
     /// The host sets it each frame to the time of the last event it passed on.
     public var eventTime: Int32 = 0
 
+    /// The latch the client tells how far a mouse count turns the view, or `nil` when the renderer doesn't latch.
+    ///
+    /// The host sets it to its link's latch. Each command the client builds sets its rates
+    /// (``ViewLatch/setRates(yaw:pitch:)``), zero whenever the picture doesn't follow the player's own mouse.
+    public var viewLatch: ViewLatch?
+
     /// The CD key: 16 characters, then 16 more for a mod whose user interface keeps its own (`cl_cdkey`).
     var cdKey = String(repeating: " ", count: 32)
 

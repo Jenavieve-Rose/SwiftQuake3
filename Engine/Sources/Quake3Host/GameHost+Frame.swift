@@ -101,6 +101,8 @@ extension GameHost {
                 try await runEventLoop()
                 try await runCommands()
                 record(.clientFrame(frame.milliseconds))
+                // The command the frame builds says how the mouse turns its view; without one it turns nothing.
+                link.viewLatch.setRates(yaw: 0, pitch: 0)
                 try client.runFrame(milliseconds: frame.milliseconds)
                 sendClientPackets()
                 frameCount += 1

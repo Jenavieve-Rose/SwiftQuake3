@@ -131,6 +131,22 @@ public struct ViewParameters: Equatable, Sendable {
         ]
     }
 
+    /// Widens the frustum on every side, keeping the field of view the picture is drawn with.
+    ///
+    /// Late latching (`r_lateLatch`, ``LatchedView``) turns the picture by up to ``LatchedView/limit`` after the
+    /// view is culled; culling with the wider frustum keeps what the turn brings into the picture.
+    ///
+    /// - Parameter degrees: The angle to add on each side, in degrees.
+    public mutating func widenFrustum(byDegrees degrees: Float) {
+        let wider = fieldOfView + SIMD2(repeating: 2 * degrees)
+        frustum = [
+            Self.side(origin, axis.forward, axis.left, wider.x, 1),
+            Self.side(origin, axis.forward, axis.left, wider.x, -1),
+            Self.side(origin, axis.forward, axis.up, wider.y, 1),
+            Self.side(origin, axis.forward, axis.up, wider.y, -1),
+        ]
+    }
+
     /// Returns one plane of the frustum, tilted from the view's forward axis by half the field of view.
     ///
     /// id works the angle in double precision and keeps its sine and cosine as floats.

@@ -74,13 +74,15 @@ extension GameHost {
     /// and volumetric (`r_fog 2`, owner's call of the same day, doc D-21; the renderer's default is id's fog), and
     /// models cast shadow-mapped shadows (`cg_shadows 4`, owner's call of the same day, doc D-22; id's default 1 is
     /// a blob). The native menus show the port's own settings pages (`ui_extendedOptions 1`, owner's call of the same
-    /// day, doc D-24; unset, they are id's). A value the configuration file sets wins over these, as over any default.
+    /// day, doc D-24; unset, they are id's). The renderer turns the player's view by the mouse movement that comes
+    /// after the frame took its events (`r_lateLatch 1`, owner's call, 18 December 2026; the renderer's default 0 is
+    /// id's). A value the configuration file sets wins over these, as over any default.
     static let qualityVariables: [(name: String, value: String, flags: ConsoleVariableFlags)] = [
         ("r_picmip", "0", [.archive, .latched]), ("r_textureMode", "GL_LINEAR_MIPMAP_LINEAR", .archive),
         ("r_ext_texture_filter_anisotropic", "1", [.archive, .latched]),
         ("r_ext_max_anisotropy", "16", [.archive, .latched]), ("r_ext_multisample", "4", [.archive, .latched]),
         ("r_fog", "2", [.archive, .latched]), ("cg_shadows", "4", .archive),
-        ("ui_extendedOptions", "1", .archive),
+        ("ui_extendedOptions", "1", .archive), ("r_lateLatch", "1", .archive),
     ]
 
     /// The server's commands, which the client's command buffer hands to the host (`SV_AddOperatorCommands`,
@@ -120,6 +122,7 @@ extension GameHost {
         let client = GameClient(
             files: setup.files, renderer: renderer, sound: sound,
             environment: ClientEnvironment(milliseconds: { link.milliseconds() }), translations: setup.translations)
+        client.viewLatch = link.viewLatch
         var shell = client
         shell.print("\(EngineIdentity.banner) MACOS-arm64\n")
         shell.registerVariableCommands()

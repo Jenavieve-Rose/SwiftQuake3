@@ -67,6 +67,10 @@ public final class FrameEncoder {
     /// moving things and lights after the stage maths.
     public internal(set) var fogShadows: ShadowMaps?
 
+    /// The latch a frame with a ``FramePlan/latch`` measures its view's turn from as it is copied to the GPU, or
+    /// `nil` when no view is turned; the scene renderer sets it (``MetalSceneRenderer/viewLatch``).
+    var viewLatch: ViewLatch?
+
     /// The maps of shadow-mapped model shadows, or `nil` when the loaded world was loaded without `cg_shadows 4`.
     ///
     /// The scene renderer sets it when a world loads (doc D-22); each frame with model shadows then draws their maps
@@ -161,6 +165,9 @@ public final class FrameEncoder {
 
     /// Records a plan's passes into a frame's command buffer.
     ///
+    /// A plan with a ``FramePlan/latch`` first has its view turned by the mouse movement since it took its events
+    /// (``viewLatch``), as late as the frame can still change.
+    ///
     /// - Parameters:
     ///   - plan: The frame's passes.
     ///   - slot: The frame slot, whose buffers are free.
@@ -186,6 +193,12 @@ public final class FrameEncoder {
             throw EngineError.fatal(
                 "A frame passed its limits: \(plan.vertices.count) vertices, \(plan.indices.count) indices, "
                     + "\(outputCount) stage outputs, \(plan.draws.count) passes, \(cinematicBytes) bytes of films")
+        }
+        var plan = plan
+        if let latch = plan.latch, let viewLatch {
+            // Late latching: the mouse movement since the frame took its events turns the player's view.
+            plan.transforms = latch.turned(
+                plan.transforms, by: viewLatch.turn(since: latch.basis, limit: LatchedView.limit))
         }
         frame.fill(plan)
         activeLanes = 0

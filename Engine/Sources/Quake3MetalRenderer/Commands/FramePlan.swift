@@ -98,6 +98,10 @@ public struct FramePlan: Sendable {
     /// The matrices from each batch's space to clip space: one for each entity of each 3D view.
     public var transforms: [simd_float4x4] = []
 
+    /// The player's view, which the encoder turns by the mouse movement since the frame took its events, or `nil`
+    /// for a frame whose view doesn't follow the mouse or without `r_lateLatch`.
+    public var latch: LatchedView?
+
     /// The clip plane of each of ``transforms``, in the same space as its matrix; (0, 0, 0, 1) outside a portal
     /// view.
     public var clipPlanes: [SIMD4<Float>] = []

@@ -130,10 +130,11 @@ extension GameClient {
                 "\(Double(rate).fixedPointText(fractionDigits: 6)) : \(Double(sensitivity).fixedPointText(fractionDigits: 6))\n"
             )
         }
+        let isStrafing = input.isActive(.strafe)
+        if let viewLatch { setLatchRates(viewLatch, sensitivity: sensitivity, isStrafing: isStrafing) }
         x *= sensitivity
         y *= sensitivity
         guard x != 0 || y != 0 else { return }
-        let isStrafing = input.isActive(.strafe)
         if isStrafing {
             command.right = Self.clamp(Self.add(Int32(command.right), variables.number("m_side") * x))
         } else {
@@ -145,6 +146,42 @@ extension GameClient {
             command.forward = Self.clamp(Self.add(Int32(command.forward), -(variables.number("m_forward") * y)))
         }
     }
+
+    /// Tells the latch how many degrees a mouse count turns the view in this frame, or that it doesn't turn it.
+    ///
+    /// The rates are `mouseMove(_:)`'s own: `m_yaw` and `m_pitch` times the frame's sensitivity, pitch only with
+    /// mouse look. They are zero, and the renderer turns nothing, while the mouse goes to the console, a menu or
+    /// the cgame, during a demo, with `m_filter` or `cl_mouseAccel` (whose turn isn't proportional to the
+    /// counts), and whenever the snapshot's player isn't moved by this client's commands: dead, frozen, at the
+    /// intermission or following someone (`PMF_FOLLOW`).
+    ///
+    /// - Parameters:
+    ///   - latch: The latch.
+    ///   - sensitivity: The degrees-per-count scale `mouseMove(_:)` worked out, before `m_yaw` and `m_pitch`.
+    ///   - isStrafing: A Boolean value that indicates whether the strafe button turns sideways movement into
+    ///     strafing instead of turning.
+    private func setLatchRates(_ latch: ViewLatch, sensitivity: Float, isStrafing: Bool) {
+        let player = level.snapshot.player
+        let followsMouse =
+            keyCatchers.isEmpty && !connection.isPlayingDemo && state == .active && !isStrafing
+            && variables.integer("m_filter") == 0 && variables.number("cl_mouseAccel") == 0
+            && Self.mouseTurnedTypes.contains(player.movementType) && player.movementFlags & Self.followFlag == 0
+        guard followsMouse else {
+            latch.setRates(yaw: 0, pitch: 0)
+            return
+        }
+        let looks = input.isMouseLooking || variables.integer("cl_freelook") != 0
+        latch.setRates(
+            yaw: -variables.number("m_yaw") * sensitivity,
+            pitch: looks ? variables.number("m_pitch") * sensitivity : 0)
+    }
+
+    /// The movement types whose view the player's own commands turn: normal, no-clip and spectator
+    /// (`PM_NORMAL`, `PM_NOCLIP`, `PM_SPECTATOR`, `bg_public.h`).
+    static let mouseTurnedTypes: Set<Int32> = [0, 1, 2]
+
+    /// The movement flag of a spectator following another player (`PMF_FOLLOW`, `bg_public.h`).
+    static let followFlag: Int32 = 4096
 
     /// Turns the view or moves by the joystick's axes (`CL_JoystickMove`).
     ///

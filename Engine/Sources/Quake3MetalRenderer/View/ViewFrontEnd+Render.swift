@@ -43,6 +43,7 @@ extension ViewFrontEnd {
             origin: view.origin, axis: view.axis,
             fieldOfView: SIMD2(view.horizontalFieldOfView, view.verticalFieldOfView),
             viewport: SIMD4(view.x, screenHeight - (view.y + view.height), view.width, view.height))
+        if hasWorld, settings.latchesView { parameters.widenFrustum(byDegrees: LatchedView.limit) }
         guard view.width > 0, view.height > 0 else { return nil }
         return try renderParameters(
             view, scene: scene, world: hasWorld ? world : nil, materials: materials, models: models,
