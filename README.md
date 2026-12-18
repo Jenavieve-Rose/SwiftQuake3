@@ -97,6 +97,12 @@ Apple Silicon Macs. It brings none of the game: you need your own copy.
   prediction, goals, chat and fuzzy weights, each checked against id's own code. Three bots play `q3dm1` for 2,000
   frames to id's positions and scores, and the single-player tiers, awards and unlocks work as in 1.32b. The bots'
   own AI also runs in Swift beside the bytecode, with the same results in every scenario the tests play.
+- Beyond 1.32b, and on in the app from the start: lit volumetric fog with light shafts, shadow-mapped model shadows
+  and repaired volume shadows, 4× multisampling with 16× anisotropic filtering, the port's own graphics and sound
+  option pages, and late latching, which turns your view by the mouse movement that comes in while a frame is
+  being drawn. Each setting at id's value gives id's picture back. With all of them on, the retail `four` timedemo
+  runs at about 475 frames a second on the development Mac, up from 406 before the latest round of frame-time work
+  ([numbers](Docs/perf-baseline.md)).
 
 **Not yet**
 
