@@ -88,7 +88,7 @@ struct BackEndFrame: @unsafe @unchecked Sendable {
 /// Runs frames' back halves on the ``RenderActor`` one at a time, and lets the front end wait for the last
 /// (`GLimp_FrontEndSleep`, `R_SyncRenderThread`).
 ///
-/// ``MetalSceneRenderer`` owns one. It calls ``start(_:)`` with a frame, goes on with the next frame's game and
+/// ``MetalSceneRenderer`` owns one. It calls `start(_:)` with a frame, planned or not, goes on with the next frame's game and
 /// front end, and calls ``wait()`` before it next touches the back end's objects: at the end of the next frame,
 /// at a registration, a resize, a gamma change and shutdown. A failure of the back end comes out of that wait, a
 /// frame later than it would without the pipeline.
@@ -97,6 +97,7 @@ struct BackEndFrame: @unsafe @unchecked Sendable {
 /// if let error = backEnd.wait() { pendingError = error }
 /// unsafe backEnd.start(frame)
 /// ```
+@safe
 final class RenderBackEnd: Sendable {
     /// The last frame's failure, kept until ``wait()`` takes it.
     private let failure = Mutex<EngineError?>(nil)
@@ -104,9 +105,12 @@ final class RenderBackEnd: Sendable {
     /// Signalled once when each started frame is done.
     private let finished = DispatchSemaphore(value: 0)
 
+    /// What the last frame planned on the render actor handed back, kept until ``takePlanned()`` takes it.
+    private let planned = unsafe Mutex<PlannedFrame?>(nil)
+
     /// Starts a frame's back half on the render actor.
     ///
-    /// - Precondition: The frame before it was waited for: each ``start(_:)`` is followed by one ``wait()``.
+    /// - Precondition: The frame before it was waited for: each start is followed by one ``wait()``.
     /// - Parameter frame: The frame.
     func start(_ frame: BackEndFrame) {
         Task { @RenderActor in
@@ -116,6 +120,31 @@ final class RenderBackEnd: Sendable {
                 failure.withLock { $0 = $0 ?? error }
             }
             finished.signal()
+        }
+    }
+
+    /// Starts a frame's planning and drawing on the render actor.
+    ///
+    /// - Precondition: The frame before it was waited for: each start is followed by one ``wait()``.
+    /// - Parameter frame: The frame, with the scene renderer's planner.
+    func start(_ frame: UnplannedFrame) {
+        Task { @RenderActor in
+            let result = unsafe frame.planAndDraw()
+            if let error = unsafe result.error { failure.withLock { $0 = $0 ?? error } }
+            unsafe planned.withLock { unsafe $0 = unsafe result }
+            finished.signal()
+        }
+    }
+
+    /// Returns what the last frame planned on the render actor handed back, and forgets it.
+    ///
+    /// Call it after ``wait()``.
+    ///
+    /// - Returns: The planner and the plan's notices, or `nil` when the last frame was planned by the caller.
+    func takePlanned() -> PlannedFrame? {
+        unsafe planned.withLock { planned in
+            defer { unsafe planned = nil }
+            return unsafe planned
         }
     }
 

@@ -86,8 +86,16 @@ public final class FrameEncoder {
     /// The command buffers that follow the lanes and record what comes after a split pass.
     ///
     /// Metal drops, without an error, work recorded after a resuming render pass in the same command buffer, so
-    /// the screen pass and any read-back after a split pass go here instead.
+    /// film uploads and read-backs after a split pass go here instead. The screen pass goes in ``presentation``.
     let tail: EncodingLane
+
+    /// The command buffers that hold only the screen pass, committed on their own once the window's drawable is
+    /// in hand.
+    ///
+    /// The frame's other work goes to the GPU before the renderer asks for a drawable, so the GPU draws the scene
+    /// while the drawable is on its way back from the display, and the frame holds the drawable only for the
+    /// screen pass that copies the finished picture into it.
+    let presentation: EncodingLane
 
     /// The current frame's passes with their bindings looked up, kept between frames for their storage.
     var resolved: [ResolvedDraw] = []
@@ -139,6 +147,7 @@ public final class FrameEncoder {
             try EncodingLane(device: renderer.device, index: index)
         }
         tail = try EncodingLane(device: renderer.device, index: Self.laneCount)
+        presentation = try EncodingLane(device: renderer.device, index: Self.laneCount + 1)
         computeArguments.setAddress(kernel.tables.gpuAddress, index: StageKernel.Binding.tables.rawValue)
         // Films, dynamic lights, beams, the sky box, volume shadows, model shadows and flares' tests are drawn with
         // these whatever materials are registered.

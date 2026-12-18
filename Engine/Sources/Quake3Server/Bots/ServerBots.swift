@@ -32,6 +32,12 @@ struct ServerBots {
     /// that reaches the library again from inside, through a command the library runs for a bot, finds this set.
     var isLibraryInUse = false
 
+    /// A library that is never set up, which stands in for ``library`` while a call has taken it out.
+    ///
+    /// It is made once, with the server, because making a library builds its preprocessor, movement and chat
+    /// systems: a new one for every call cost about 4.5 ms, ten times a second, even with no bots in the game.
+    let standIn: BotLibrary
+
     /// The commands the library ran for bots, each with what the server printed before it, when a test asks for
     /// them by setting this to an empty array; `nil`, the default, keeps nothing.
     ///
@@ -44,6 +50,7 @@ struct ServerBots {
     /// - Parameter files: The game's files, which the library reads.
     init(files: GameFileSystem) {
         library = BotLibrary(files: files)
+        standIn = BotLibrary(files: files)
     }
 }
 

@@ -22,6 +22,7 @@ extension MetalSceneRenderer {
                 name, loading: { path throws(MalformedDataError) in try files.contents(of: path) },
                 materials: &materials, notices: &notices)
             self.materials = materials
+            syncBackEnd()
             planner?.models = models
             try sendToGPU()
             return handle
@@ -44,6 +45,7 @@ extension MetalSceneRenderer {
                 name, loading: { path throws(MalformedDataError) in try files.contents(of: path) },
                 materials: &materials, notices: &notices)
             self.materials = materials
+            syncBackEnd()
             planner?.models = models
             try sendToGPU()
             return handle
@@ -86,6 +88,7 @@ extension MetalSceneRenderer {
         notices += loaded.notices
         world = loaded
         models.addBrushModels(count: loaded.submodels.count)
+        syncBackEnd()
         planner?.models = models
         frontEnd.settings = worldSettings
         frontEnd.load(loaded)

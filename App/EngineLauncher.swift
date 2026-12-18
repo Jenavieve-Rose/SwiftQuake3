@@ -55,8 +55,12 @@ enum EngineLauncher {
             let sound = DirectedSoundSystem(
                 read: { path throws(MalformedDataError) in try files.contents(of: path) },
                 milliseconds: { link.milliseconds() },
-                makeOutput: { mode throws(EngineError) in AudioActorOutput(wrapping: try PHASEAudioOutput(mode: mode)) }
-            )
+                makeOutput: { mode throws(EngineError) in
+                    // At most 250 PHASE updates a second (owner's call, 18 Dec 2026).
+                    AudioActorOutput(
+                        wrapping: try PHASEAudioOutput(
+                            mode: mode, updateInterval: PHASEAudioOutput.cappedUpdateInterval))
+                })
             let host = try await GameHost.start(setup, renderer: scene, sound: sound) { client throws(EngineError) in
                 try scene.attach(to: client)
                 try sound.attach(to: client)

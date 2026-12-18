@@ -87,15 +87,31 @@ public final class PHASEAudioOutput: AudioOutput {
     /// When the output last tried to start a stopped engine.
     var lastRestartAttempt = Date.distantPast
 
+    /// The shortest time between two updates of the engine in ``play(_:)``; zero updates it on every frame.
+    ///
+    /// PHASE's update recomputes every submix, so updating on every client frame spends about half a core at a few
+    /// hundred frames a second. Changes made between updates wait for the next one (owner's call, 18 Dec 2026).
+    let updateInterval: Duration
+
+    /// When ``play(_:)`` last updated the engine, or `nil` before the first time.
+    var lastUpdate: ContinuousClock.Instant?
+
+    /// The interval the app uses: at most 250 updates a second, so a sound starts at most 4 ms later.
+    public static let cappedUpdateInterval = Duration.milliseconds(4)
+
     /// The number of times the output started a stopped engine again.
     public internal(set) var restartCount = 0
 
     /// Creates an output and starts its engine.
     ///
-    /// - Parameter mode: How sounds are placed and how they fade.
+    /// - Parameters:
+    ///   - mode: How sounds are placed and how they fade.
+    ///   - updateInterval: The shortest time between two updates of the engine in ``play(_:)``; zero, the default,
+    ///     updates it on every frame. The app passes ``cappedUpdateInterval``.
     /// - Throws: `EngineError.fatal` when PHASE can't start, so the caller can carry on without sound as id did.
-    public init(mode: SpatialMode = .spatial) throws(EngineError) {
+    public init(mode: SpatialMode = .spatial, updateInterval: Duration = .zero) throws(EngineError) {
         self.mode = mode
+        self.updateInterval = updateInterval
         let engine = PHASEEngine(updateMode: .manual)
         engine.unitsPerMeter = AudioSpace.unitsPerMeter
         engine.defaultReverbPreset = mode == .spatial ? .mediumRoom : .none
@@ -125,6 +141,9 @@ public final class PHASEAudioOutput: AudioOutput {
     /// Loads the frame's new sounds, carries out its commands, places the listener and each channel's source, and
     /// moves the engine on.
     ///
+    /// The engine is updated only when ``updateInterval`` has passed since the last update; until then the frame's
+    /// changes wait in PHASE's objects for the next frame that updates it.
+    ///
     /// - Parameter frame: The director's frame.
     public func play(_ frame: AudioFrame) {
         apply(frame.settings)
@@ -139,6 +158,9 @@ public final class PHASEAudioOutput: AudioOutput {
         playLoops(frame)
         playStreams(frame)
         finishingEvents.removeAll { event in event.renderingState == .stopped }
+        let now = ContinuousClock.now
+        if let lastUpdate, now - lastUpdate < updateInterval { return }
+        lastUpdate = now
         engine.update()
     }
 

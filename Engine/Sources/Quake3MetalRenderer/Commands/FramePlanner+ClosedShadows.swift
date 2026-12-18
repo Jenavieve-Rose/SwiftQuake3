@@ -32,6 +32,9 @@ extension FramePlanner {
     /// a wall behind it. Batches of any size cast, as ioquake3's renderer lets them; id dropped those of 500 points
     /// or more.
     ///
+    /// The triangles facing away from the light are found here; the rest of the volume is built in a
+    /// ``ClosedShadowJob`` that ``finishClosedShadows()`` runs with the frame's others.
+    ///
     /// ```swift
     /// if worldSettings.shadows == 5 { addClosedShadowVolume(placement: placement) }
     /// ```
@@ -43,82 +46,61 @@ extension FramePlanner {
         guard count > 0 else { return }
         let light = placement.entity.lightDirection
         let points = batchVertices.map(\.point)
-        var triangles: [(Int, Int, Int)] = []
-        var darkEdges = Set<SIMD2<Int32>>()
+        var triangles: [SIMD3<UInt32>] = []
         for first in stride(from: 0, to: batchIndices.count / 3 * 3, by: 3) {
-            let (a, b, c) = (Int(batchIndices[first]), Int(batchIndices[first + 1]), Int(batchIndices[first + 2]))
-            let normal = (points[b] - points[a]).cross(points[c] - points[a])
+            let (a, b, c) = (batchIndices[first], batchIndices[first + 1], batchIndices[first + 2])
+            let normal = (points[Int(b)] - points[Int(a)]).cross(points[Int(c)] - points[Int(a)])
             guard normal.dot(light) <= 0 else { continue }
-            triangles.append((a, b, c))
-            for (start, end) in [(a, b), (b, c), (c, a)] { darkEdges.insert(SIMD2(Int32(start), Int32(end))) }
+            triangles.append(SIMD3(a, b, c))
         }
         guard !triangles.isEmpty else { return }
-        let far = { (index: Int) in UInt32(index + count) }
-        var indices: [UInt32] = []
-        for (a, b, c) in triangles {
-            // The near end, turned round to face the light; the far end as it was.
-            indices += [UInt32(a), UInt32(c), UInt32(b), far(a), far(b), far(c)]
-            for (start, end) in [(a, b), (b, c), (c, a)] where !darkEdges.contains(SIMD2(Int32(end), Int32(start))) {
-                indices += [UInt32(start), UInt32(end), far(end), UInt32(start), far(end), far(start)]
-            }
-        }
-        let lengths = closedShadowLengths(points, light: light, placement: placement)
-        let vertexStart = frame.vertices.count
-        let indexStart = frame.indices.count
-        let grey = SIMD4<UInt8>(51, 51, 51, 255)
-        frame.vertices += points.map { SurfaceVertex(position: $0, normal: .zero, colour: grey) }
-        frame.vertices += zip(points, lengths).map {
-            SurfaceVertex(position: $0 - light * $1, normal: .zero, colour: grey)
-        }
-        frame.indices += indices
         let scene = StageScene(
             time: batchTime, identityLight: identityLight, viewOrigin: placement.viewOrigin,
             worldViewOrigin: placement.worldViewOrigin, entity: placement.entity)
+        closedShadowJobs.append(
+            ClosedShadowJob(
+                firstDraw: frame.draws.count, points: points, triangles: triangles, light: light,
+                worldFromEntity: placement.worldFromEntity))
         // Hidden faces turned away from the viewer add, then hidden faces toward it take away; as in
         // ``addShadowVolume(placement:)``, Quake's winding makes the faces toward the viewer the ones culled as
-        // ``MaterialDefinition/Culling/front`` leaves them out.
+        // ``MaterialDefinition/Culling/front`` leaves them out. Their points and indexes come from the job, in
+        // ``finishClosedShadows()``.
         for (culling, stencil) in [
             (MaterialDefinition.Culling.back, StencilUse.incrementHidden), (.front, .decrementHidden),
         ] {
             frame.draws.append(
                 StageDraw(
                     material: registry.shadowMaterial, stage: 0,
-                    program: .constant(grey, scene: scene, vertexCount: 2 * count), key: Self.unchangedColourKey,
-                    writesDepth: false, depthTest: .lessOrEqual, culling: culling,
-                    texture0: registry.textures.builtIn.white, texture1: nil, film: nil,
-                    vertices: vertexStart..<frame.vertices.count, indices: indexStart..<frame.indices.count,
-                    transform: placement.transform, view: placement.view, depthRange: placement.depthRange,
-                    stencil: stencil))
+                    program: .constant(ClosedShadowJob.colour, scene: scene, vertexCount: 2 * count),
+                    key: Self.unchangedColourKey, writesDepth: false, depthTest: .lessOrEqual, culling: culling,
+                    texture0: registry.textures.builtIn.white, texture1: nil, film: nil, vertices: 0..<0,
+                    indices: 0..<0, transform: placement.transform, view: placement.view,
+                    depthRange: placement.depthRange, stencil: stencil))
         }
     }
 
-    /// Returns how far each point of a `cg_shadows 5` volume is pushed away from the light, in the entity's units.
+    /// Builds the frame's `cg_shadows 5` volumes, on several cores when `com_parallel` is on, and puts them in the
+    /// frame in the order their batches came.
     ///
-    /// The pushes are ``ShadowCasters/volumeLengths(of:towardLight:within:margin:minimum:)``'s, worked out in
-    /// the world and scaled back into the entity's space.
-    ///
-    /// - Parameters:
-    ///   - points: The batch's points, in the entity's space.
-    ///   - light: The unit direction toward the light, in the entity's space.
-    ///   - placement: The batch's placement.
-    /// - Returns: One distance for each point: ``closedShadowMargin`` past the plane of the first world surface
-    ///   under the batch's centre, from ``closedShadowMinimum`` to 512 units; 512 for each without such a surface.
-    func closedShadowLengths(_ points: [Vector3], light: Vector3, placement: BatchPlacement) -> [Float] {
-        let fallback = [Float](repeating: Self.shadowLength, count: points.count)
-        guard let world = modelShadowWorld else { return fallback }
-        let matrix = placement.worldFromEntity
-        let turned = matrix * SIMD4(light, 0)
-        let scale = simd_length(Vector3(turned.x, turned.y, turned.z))
-        guard scale > 0 else { return fallback }
-        let worldPoints = points.map { point in
-            let placed = matrix * SIMD4(point, 1)
-            return Vector3(placed.x, placed.y, placed.z)
+    /// ``addClosedShadowVolume(placement:)`` leaves each volume's two draws without points and records a
+    /// ``ClosedShadowJob``; each job depends only on its own batch and the world's casters, so the volumes come out
+    /// the same whichever core builds them. Their points and indexes go at the end of the frame's buffers, and the
+    /// two draws are given their ranges. ``plan(_:)`` calls this once, when the frame's commands are planned.
+    mutating func finishClosedShadows() {
+        guard !closedShadowJobs.isEmpty else { return }
+        let jobs = closedShadowJobs
+        closedShadowJobs.removeAll(keepingCapacity: true)
+        let world = modelShadowWorld
+        let volumes = ParallelStage.mapNow(jobs, isParallel: worldSettings.isParallel) { job in job.volume(in: world) }
+        for (job, volume) in zip(jobs, volumes) {
+            let vertices = frame.vertices.count..<(frame.vertices.count + volume.vertices.count)
+            let indices = frame.indices.count..<(frame.indices.count + volume.indices.count)
+            frame.vertices += volume.vertices
+            frame.indices += volume.indices
+            for draw in job.firstDraw..<(job.firstDraw + 2) {
+                frame.draws[draw].vertices = vertices
+                frame.draws[draw].indices = indices
+            }
         }
-        guard
-            let lengths = world.volumeLengths(
-                of: worldPoints, towardLight: Vector3(turned.x, turned.y, turned.z) / scale,
-                within: Self.shadowLength, margin: Self.closedShadowMargin, minimum: Self.closedShadowMinimum)
-        else { return fallback }
-        return lengths.map { $0 / scale }
     }
 }

@@ -13,7 +13,7 @@ extension MetalSceneRenderer {
     /// client's actor: registration in ``beginRegistration()`` and drawing in ``endFrame()``, so the client is
     /// reached directly. The renderer holds the client weakly, as ``attach(to:)`` does. An error the client raises
     /// (all sixteen film slots in use, as `CIN_HandleForVideo` drops) is kept for ``takeError()``, as the
-    /// renderer's own are.
+    /// renderer's own are. Once a film has started, ``hasShaderFilms`` keeps frames planned on the client's actor.
     ///
     /// ```swift
     /// connectFilms(to: client)
@@ -24,7 +24,9 @@ extension MetalSceneRenderer {
         startCinematic = { [weak self, weak client] name in
             guard let client else { return nil }
             do throws(EngineError) {
-                return try client.startShaderCinematic(name)
+                let film = try client.startShaderCinematic(name)
+                if film != nil { self?.hasShaderFilms = true }
+                return film
             } catch {
                 self?.pendingError = error
                 return nil

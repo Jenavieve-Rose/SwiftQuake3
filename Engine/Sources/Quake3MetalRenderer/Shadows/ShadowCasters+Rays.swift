@@ -6,7 +6,9 @@ extension ShadowCasters {
     /// Returns where a ray first crosses one of the world's casting triangles, from either side.
     ///
     /// The repaired volume shadows of `cg_shadows 5` (doc D-23) end at the first surface under their model. Only
-    /// surfaces whose box is near the ray are tested, each triangle with the Möller–Trumbore test.
+    /// surfaces whose box the ray's segment passes through are tested, found through ``tree`` and cut short by the
+    /// nearest hit so far, each triangle with the Möller–Trumbore test. Of hits at the same distance the one earliest
+    /// in ``indices`` wins.
     ///
     /// ```swift
     /// if let hit = casters.firstHit(from: centre, along: -light, within: 512) { … }
@@ -18,35 +20,54 @@ extension ShadowCasters {
     ///   - maximum: The longest distance looked at, in world units.
     /// - Returns: The distance to the nearest crossing and the plane normal of the triangle crossed (unit length,
     ///   either side), or `nil` when there is none within `maximum`.
-    /// - Complexity: O(*n*) in the triangles of the surfaces near the ray.
+    /// - Complexity: About O(log *s* + *n*): the tree's boxes along the ray, then the triangles of the surfaces the
+    ///   ray passes through.
     public func firstHit(from origin: Vector3, along direction: Vector3, within maximum: Float)
         -> (distance: Float, normal: Vector3)?
     {
-        let middle = origin + direction * (maximum / 2)
         var best: (distance: Float, normal: Vector3)?
-        for surface in surfaces where surface.isNear(middle, radius: maximum / 2) {
+        // Where the best hit's triangle starts in ``indices``: of hits at the same distance the first in that order
+        // wins, as when every surface was scanned in order.
+        var bestFirst = Int.max
+        tree.visit(from: origin, along: direction, within: maximum, margin: Self.rayMargin) { index in
+            let surface = surfaces[index]
             for first in stride(from: surface.indices.lowerBound, to: surface.indices.upperBound, by: 3) {
-                let corners = (0..<3).map { offset in
-                    let point = points[Int(indices[first + offset])]
-                    return Vector3(point.x, point.y, point.z)
-                }
-                let edge1 = corners[1] - corners[0]
-                let edge2 = corners[2] - corners[0]
+                let corners = (corner(at: first), corner(at: first + 1), corner(at: first + 2))
+                let edge1 = corners.1 - corners.0
+                let edge2 = corners.2 - corners.0
                 let cross = simd_cross(direction, edge2)
                 let determinant = simd_dot(edge1, cross)
                 guard abs(determinant) > 1e-6 else { continue }
-                let offset = origin - corners[0]
+                let offset = origin - corners.0
                 let u = simd_dot(offset, cross) / determinant
                 guard u >= 0, u <= 1 else { continue }
                 let q = simd_cross(offset, edge1)
                 let v = simd_dot(direction, q) / determinant
                 guard v >= 0, u + v <= 1 else { continue }
                 let distance = simd_dot(edge2, q) / determinant
-                guard distance > 0, distance <= maximum, distance < best?.distance ?? .infinity else { continue }
+                guard distance > 0, distance <= maximum else { continue }
+                if let current = best?.distance {
+                    guard distance < current || (distance == current && first < bestFirst) else { continue }
+                }
                 best = (distance, simd_normalize(simd_cross(edge1, edge2)))
+                bestFirst = first
             }
+            return best?.distance ?? maximum
         }
         return best
+    }
+
+    /// The distance by which ``firstHit(from:along:within:)`` widens each surface's box before testing the ray against
+    /// it, in world units: enough that rounding in the box test never skips a surface the ray hits.
+    static let rayMargin: Float = 1
+
+    /// Returns the corner of the casters' triangles that the index at `position` names.
+    ///
+    /// - Parameter position: A position in ``indices``.
+    /// - Returns: The corner, in world units.
+    private func corner(at position: Int) -> Vector3 {
+        let point = points[Int(indices[position])]
+        return Vector3(point.x, point.y, point.z)
     }
 
     /// Returns how far to push each point of a model's shadow volume away from the light so the volume ends just

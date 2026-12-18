@@ -35,6 +35,10 @@ extension MetalRenderer {
     /// (`Calibration.screenMatrix`). Waits only when every frame slot is still on the GPU, or for the frame itself
     /// when it takes a screenshot.
     ///
+    /// The frame's passes are committed before the window's drawable is asked for, and the screen pass that
+    /// copies the picture into the drawable is committed on its own after them. The GPU draws the scene while the
+    /// drawable comes back from the display, and the frame holds the drawable only for the screen pass.
+    ///
     /// ```swift
     /// let plan = try planner.plan(list.takeCommands())
     /// try renderer.drawFrame(plan, encoder: frameEncoder, textures: cache, registry: registry.textures)
@@ -61,7 +65,6 @@ extension MetalRenderer {
         frameNumber += 1
         slots[slotIndex].begin(frame: frameNumber)
         let commandBuffer = slots[slotIndex].commandBuffer
-        var target: PresentationTarget?
         do {
             if frameNeedsClear {
                 try encodeClear(into: commandBuffer, colour: [0, 0, 0, 1])
@@ -73,28 +76,25 @@ extension MetalRenderer {
                     clipFromWorld: Calibration.screenMatrix(width: Float(size.width), height: Float(size.height))))
             try encoder.encode(
                 plan, slot: slotIndex, into: commandBuffer, uniforms: uniforms, textures: textures, registry: registry)
-            if plan.isShown {
-                target = surface.nextTarget()
-                if let target {
-                    let uniforms = try slots[slotIndex].push(ScreenUniforms(ramp: displayRamp))
-                    let screenPass = screenPass
-                    let frame = targets.frame
-                    try encoder.recordTail(main: commandBuffer, slot: slotIndex) { buffer throws(EngineError) in
-                        try screenPass.encode(into: buffer, frame: frame, target: target.texture, uniforms: uniforms)
-                    }
-                }
-            }
         } catch {
             encoder.abandonLanes(slot: slotIndex)
             commandBuffer.endCommandBuffer()
             queue.signalEvent(frameEvent, value: frameNumber)
             throw error
         }
-        encoder.finish(main: commandBuffer, slot: slotIndex) { buffers in
-            submit(buffers, drawable: target?.drawable)
-        }
+        // The scene goes to the GPU before the drawable is asked for, so the GPU draws it while the drawable comes
+        // back from the display, and the frame holds the drawable only for the screen pass.
+        encoder.finish(main: commandBuffer, slot: slotIndex) { buffers in commit(buffers) }
         statistics.framesDrawn += 1
-        if plan.isShown && target == nil { statistics.framesNotShown += 1 }
+        if plan.isShown {
+            do {
+                try presentFrame(slot: slotIndex, encoder: encoder)
+            } catch {
+                queue.signalEvent(frameEvent, value: frameNumber)
+                throw error
+            }
+        }
+        queue.signalEvent(frameEvent, value: frameNumber)
         guard let request = plan.screenshot?.request else { return nil }
         // A screenshot is the one time a frame waits for the GPU, as id's qglReadPixels did.
         guard frameEvent.wait(untilSignaledValue: frameNumber, timeoutMS: Self.gpuTimeout) else {
@@ -105,5 +105,33 @@ extension MetalRenderer {
         let count = size.width * size.height * 4
         let pixels = unsafe [UInt8](UnsafeRawBufferPointer(start: targets.readback.contents(), count: count))
         return Screenshot(request: request, width: size.width, height: size.height, pixels: pixels)
+    }
+
+    /// Takes the window's drawable, draws the finished frame into it with the screen pass, and presents it.
+    ///
+    /// The frame's other work is already committed; the screen pass goes in the slot's presentation command
+    /// buffer and starts with a queue barrier, so it waits for it on the GPU. An offscreen target has no drawable
+    /// to present; without a target at all the frame counts as not shown.
+    ///
+    /// - Parameters:
+    ///   - slot: The frame's slot.
+    ///   - encoder: The frame encoder, which owns the presentation command buffers.
+    /// - Throws: `EngineError.fatal` when the screen pass's uniforms or encoder can't be made.
+    private func presentFrame(slot: Int, encoder: FrameEncoder) throws(EngineError) {
+        guard let target = surface.nextTarget() else {
+            statistics.framesNotShown += 1
+            return
+        }
+        let uniforms = try slots[slot].push(ScreenUniforms(ramp: displayRamp))
+        let screenPass = screenPass
+        let frame = targets.frame
+        let buffer = try encoder.recordPresentation(slot: slot) { buffer throws(EngineError) in
+            try screenPass.encode(into: buffer, frame: frame, target: target.texture, uniforms: uniforms)
+        }
+        if let drawable = target.drawable {
+            present([buffer], drawable: drawable)
+        } else {
+            commit([buffer])
+        }
     }
 }

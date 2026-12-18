@@ -110,6 +110,10 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// Both give the same pictures; the pipeline shows each one a frame later and overlaps the game with the
     /// GPU's encoding (design doc 13.8, D-11).
     ///
+    /// Pipelined, the render thread also plans each frame (``UnplannedFrame``) unless a material plays a film
+    /// (``hasShaderFilms``), so the planner's notices and errors reach the client a frame later, as with id's
+    /// render thread (owner's call, 18 Dec 2026).
+    ///
     /// Once ``attach(to:)`` is called, each registration reads it from `r_smp`, which is latched as in id.
     public var isPipelined = false
 
@@ -120,6 +124,12 @@ public final class MetalSceneRenderer: SceneRenderer {
     /// The samples a pixel is asked to have, which each registration reads from `r_ext_multisample` and the
     /// renderer lowers to what the device supports; 0 and 1 are no multisampling, as in 1.32b.
     public var requestedSampleCount = 1
+
+    /// A Boolean value that indicates whether a material of this registration plays a film.
+    ///
+    /// A film's frames are decoded by the client as a stage is drawn, so frames are planned on the client's actor
+    /// once one has started, even when ``isPipelined`` is set.
+    var hasShaderFilms = false
 
     /// The back end that runs frames when ``isPipelined`` is set.
     let backEnd = RenderBackEnd()
@@ -278,6 +288,7 @@ public final class MetalSceneRenderer: SceneRenderer {
         scene.beginFrame()
         frontEnd = ViewFrontEnd(settings: worldSettings)
         planner = nil
+        hasShaderFilms = false
         fonts.removeAll()
         _ = commands.takeCommands()
         isRegistered = false

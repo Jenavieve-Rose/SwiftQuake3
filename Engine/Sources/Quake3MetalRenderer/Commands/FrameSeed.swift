@@ -74,6 +74,32 @@ struct FrameSeed {
         }
     }
 
+    /// Returns `true` if a run of passes needs the latest picture in its samples; otherwise, `false`.
+    ///
+    /// The seed keeps what id's colour buffer kept where a frame draws nothing (outside the map, under a 2D
+    /// picture with holes). A run whose first pass begins a view that clears the colour of the whole screen
+    /// (`r_fastsky` on a full-screen world view) overwrites every sample before anything reads it, so the seed
+    /// would only cost a full-screen draw; the picture is the same without it.
+    ///
+    /// ```swift
+    /// if FrameSeed.isNeeded(for: run, views: layout.views, size: renderer.targets.size) { … }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - run: The run of passes.
+    ///   - views: The frame's views, which `run.views` indexes.
+    ///   - size: The size of the targets in pixels.
+    /// - Returns: `false` when the run's first pass begins a view that clears the whole screen's colour.
+    static func isNeeded(for run: PassRun, views: [PlannedView], size: PixelSize) -> Bool {
+        guard !run.draws.isEmpty, let first = run.views.first, views.indices.contains(first) else { return true }
+        let view = views[first]
+        let clearsAll =
+            view.clearsColour && view.firstDraw == run.draws.lowerBound && view.viewport.x <= 0
+            && view.viewport.y <= 0 && view.viewport.x + view.viewport.z >= size.width
+            && view.viewport.y + view.viewport.w >= size.height
+        return !clearsAll
+    }
+
     /// Encodes the copy of the latest picture into the samples, first in a pass; nothing without multisampling.
     ///
     /// It waits for the earlier passes' fragment work, which resolved the picture it reads, and leaves the

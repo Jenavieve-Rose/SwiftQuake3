@@ -123,6 +123,10 @@ public struct FramePlanner {
     /// The plan being made.
     var frame = FramePlan()
 
+    /// The frame's `cg_shadows 5` volumes still to build, in the order their batches came
+    /// (``finishClosedShadows()``).
+    var closedShadowJobs: [ClosedShadowJob] = []
+
     /// The cloud dome's texture coordinates for each cloud height drawn so far (``SkyMaths/cloudCoordinates(height:)``).
     var cloudTables: [Float: [[SIMD2<Float>]]] = [:]
 
@@ -151,6 +155,7 @@ public struct FramePlanner {
     /// - Throws: `EngineError.drop` for a stage id's back end stopped the game at.
     public mutating func plan(_ commands: [RenderCommand]) throws(EngineError) -> FramePlan {
         frame.removeAll()
+        closedShadowJobs.removeAll(keepingCapacity: true)
         speeds = BackEndSpeeds()
         flares.beginFrame(results: flareResults)
         flareResults = []
@@ -179,6 +184,7 @@ public struct FramePlanner {
             }
         }
         try endBatch()
+        finishClosedShadows()
         return frame
     }
 

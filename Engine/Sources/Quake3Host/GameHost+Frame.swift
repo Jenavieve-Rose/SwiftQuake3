@@ -14,9 +14,11 @@ extension GameHost {
     ///
     /// With `r_swapInterval` set, a frame runs on each of the link's ticks, which the display link sends at each
     /// refresh. Without it the loop doesn't wait for ticks: it tries a frame again and again, as id's `Com_Frame`
-    /// loop did, so the frame rate is limited only by `com_maxfps` and the engine's millisecond clock (owner's
-    /// call, 17 December 2026). Between tries that are too soon it sleeps a fifth of a millisecond. While the app
-    /// holds the frames (``HostLink/holdFrames(_:)``), the loop waits for ticks and runs none.
+    /// loop did, so the frame rate is limited only by `com_maxfps` (owner's call, 17 December 2026). Under a limit
+    /// it sleeps until the next start of its ``FrameSchedule``, which spaces frames exactly `1/com_maxfps` seconds
+    /// apart where id's millisecond clock rounded the interval down; between tries that are still too soon for the
+    /// millisecond clock it sleeps a fifth of a millisecond. While the app holds the frames
+    /// (``HostLink/holdFrames(_:)``), the loop waits for ticks and runs none.
     ///
     /// A quit then shuts the server and the client down (``shutDown()``). The console's text goes to standard
     /// output after each frame, and the last status published says the host stopped.
@@ -26,13 +28,20 @@ extension GameHost {
     /// ```
     public func run() async {
         var ticks = link.ticks.makeAsyncIterator()
+        var schedule = FrameSchedule()
         while !link.isFinished {
             let isWaitingForTicks = isSynchronizedToDisplay || link.areFramesHeld
             if isWaitingForTicks {
                 guard await ticks.next() != nil else { break }
             }
             if link.areFramesHeld { continue }
+            let interval = isWaitingForTicks ? nil : FramePacing(variables: client.variables).frameInterval
+            if let start = schedule.start(now: .now, interval: interval) {
+                try? await Task.sleep(until: start, tolerance: Self.scheduleTolerance, clock: .continuous)
+            }
+            let attempt = ContinuousClock.now
             let hasRun = await runFrame(at: link.milliseconds())
+            if hasRun { schedule.frameRan(now: attempt) }
             writeOutput()
             if isQuitRequested || fatalError != nil { break }
             if !isWaitingForTicks, !hasRun { try? await Task.sleep(for: Self.untimedRetryDelay) }
@@ -46,6 +55,10 @@ extension GameHost {
 
     /// How long the loop sleeps after a try that was too soon for a frame, when frames don't wait for ticks.
     private static let untimedRetryDelay = Duration.microseconds(200)
+
+    /// How late the system may wake the loop for a scheduled frame: a twentieth of a millisecond, small against
+    /// the 4 to 17 ms between frames that `com_maxfps` 60 to 240 asks for.
+    private static let scheduleTolerance = Duration.microseconds(50)
 
     /// Writes the console's text since the last call to standard output, as id's `Sys_Print` did on the Mac and
     /// Linux (`unix_main.c`), and forgets it.

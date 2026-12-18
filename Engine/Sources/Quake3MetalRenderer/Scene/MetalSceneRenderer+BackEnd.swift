@@ -19,12 +19,19 @@ extension MetalSceneRenderer {
     /// Waits for the frame the back end is drawing, if any, and keeps its failure for ``takeError()``
     /// (`R_SyncRenderThread`, `tr_init.c`).
     ///
-    /// Everything that touches the renderer, the encoder or the texture cache calls it first, so that only one
-    /// thread uses them at a time.
+    /// Everything that touches the renderer, the encoder, the texture cache or ``planner`` calls it first, so that
+    /// only one thread uses them at a time. A frame the render thread planned gives back the planner here, with
+    /// its notices and its `r_speeds` texture bytes.
     func syncBackEnd() {
         guard isBackEndBusy else { return }
         isBackEndBusy = false
-        if let error = backEnd.wait(), pendingError == nil { pendingError = error }
+        let error = backEnd.wait()
+        if let planned = unsafe backEnd.takePlanned() {
+            planner = unsafe planned.planner
+            notices += unsafe planned.notices
+            if let bytes = unsafe planned.imageBytes { lastImageBytes = bytes }
+        }
+        if let error, pendingError == nil { pendingError = error }
     }
 
     /// Sends what registrations made since the last call to the GPU: new textures, and pipelines for new keys.

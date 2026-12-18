@@ -48,6 +48,9 @@ public struct ShadowCasters: Sendable {
     /// The box around every point, or ``Bounds/empty`` when nothing casts.
     public private(set) var bounds = Bounds.empty
 
+    /// The tree of boxes over ``surfaces``, which ``firstHit(from:along:within:)`` walks.
+    public private(set) var tree = ShadowCasterTree(surfaces: [])
+
     /// Collects the shadow-casting triangles of a world.
     ///
     /// - Parameters:
@@ -71,6 +74,7 @@ public struct ShadowCasters: Sendable {
             }
             if indices.count > first { surfaces.append(Surface(bounds: box, indices: first..<indices.count)) }
         }
+        tree = ShadowCasterTree(surfaces: surfaces)
     }
 
     /// Returns `true` if a material's surfaces cast shadows; otherwise, `false`.

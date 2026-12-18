@@ -136,6 +136,9 @@ extension GameBridge: GameBotServices {
     /// Runs work on the bot library with a world that answers through a closure, the library taken out of the
     /// bridge meanwhile.
     ///
+    /// The bridge holds ``ServerBots/standIn`` until the work is done, so the work changes the only copy of the
+    /// library, and nothing is made or freed for the call.
+    ///
     /// - Parameters:
     ///   - ask: Answers the world's questions that need the module; it is called only while the work runs.
     ///   - body: The work, called once with the library and the world.
@@ -148,7 +151,7 @@ extension GameBridge: GameBotServices {
         try withoutActuallyEscaping(ask) { (ask) throws(EngineError) -> Result in
             let world = ServerBotWorld(bridge: self, answer: ask)
             var library = bots.library
-            bots.library = BotLibrary(files: files)
+            bots.library = bots.standIn
             bots.isLibraryInUse = true
             defer {
                 bots.library = library

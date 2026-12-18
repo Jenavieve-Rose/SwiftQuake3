@@ -95,6 +95,44 @@ extension MetalRenderer {
     ///   - commandBuffers: The frame's own command buffer, then any encoding lanes' buffers, all ended.
     ///   - drawable: The drawable the screen pass drew into, or `nil` for an offscreen frame or none.
     func submit(_ commandBuffers: [any MTL4CommandBuffer], drawable: (any MTLDrawable)?) {
+        if let drawable {
+            present(commandBuffers, drawable: drawable)
+        } else {
+            commit(commandBuffers)
+        }
+        queue.signalEvent(frameEvent, value: frameNumber)
+    }
+
+    /// Commits command buffers of the current frame together, recording any fault the GPU reports for them.
+    ///
+    /// The buffers run in the order given; a render pass split over several of them is stitched back into one.
+    /// The frame's completion isn't signalled: the caller signals ``frameEvent`` once the frame's last buffer is
+    /// committed.
+    ///
+    /// - Parameter commandBuffers: The buffers, all ended.
+    func commit(_ commandBuffers: [any MTL4CommandBuffer]) {
+        queue.commit(commandBuffers, options: faultReportingOptions())
+    }
+
+    /// Commits command buffers that draw into `drawable`, then presents it.
+    ///
+    /// The order is Metal 4's: wait for the drawable on the queue, commit, signal the drawable, present. The
+    /// frame's completion isn't signalled here.
+    ///
+    /// - Parameters:
+    ///   - commandBuffers: The buffers, all ended; the last draws into the drawable.
+    ///   - drawable: The window's drawable.
+    func present(_ commandBuffers: [any MTL4CommandBuffer], drawable: any MTLDrawable) {
+        queue.waitForDrawable(drawable)
+        queue.commit(commandBuffers, options: faultReportingOptions())
+        queue.signalDrawable(drawable)
+        drawable.present()
+    }
+
+    /// Returns commit options whose feedback handler records a GPU error against the current frame's number.
+    ///
+    /// - Returns: The options.
+    private func faultReportingOptions() -> MTL4CommitOptions {
         let options = MTL4CommitOptions()
         let faults = faults
         let frame = frameNumber
@@ -103,12 +141,6 @@ extension MetalRenderer {
                 faults.record("Frame \(frame): \(error.localizedDescription)")
             }
         }
-        if let drawable { queue.waitForDrawable(drawable) }
-        queue.commit(commandBuffers, options: options)
-        if let drawable {
-            queue.signalDrawable(drawable)
-            drawable.present()
-        }
-        queue.signalEvent(frameEvent, value: frameNumber)
+        return options
     }
 }

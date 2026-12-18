@@ -137,7 +137,9 @@ extension FrameEncoder {
             throw EngineError.fatal("Couldn't begin the frame's passes")
         }
         encoder.label = "Passes"
-        seed.encode(into: encoder, targets: renderer.targets)
+        if FrameSeed.isNeeded(for: run, views: layout.views, size: renderer.targets.size) {
+            seed.encode(into: encoder, targets: renderer.targets)
+        }
         ResolvedDraw.record(
             resolved[run.draws], views: run.views, layout: layout, encoder: encoder, arguments: renderArguments)
         encoder.endEncoding()
@@ -203,7 +205,9 @@ extension FrameEncoder {
             encoders.append(encoder)
         }
         // The samples start each pass undefined: the first piece draws the latest picture into them first.
-        seed.encode(into: encoders[0], targets: renderer.targets)
+        if FrameSeed.isNeeded(for: run, views: layout.views, size: renderer.targets.size) {
+            seed.encode(into: encoders[0], targets: renderer.targets)
+        }
         let shared = unsafe LanePieces(encoders: encoders, tables: tables)
         let draws = resolved
         DispatchQueue.concurrentPerform(iterations: pieces.count) { index in
@@ -218,8 +222,8 @@ extension FrameEncoder {
     /// tail's once the frame's passes went to lanes.
     ///
     /// ```swift
-    /// try encoder.recordTail(main: commandBuffer, slot: slot) { buffer throws(EngineError) in
-    ///     try screenPass.encode(into: buffer, frame: frame, target: target.texture, uniforms: uniforms)
+    /// try recordTail(main: commandBuffer, slot: slot) { buffer throws(EngineError) in
+    ///     try encodeReadback(into: buffer)
     /// }
     /// ```
     ///
@@ -232,6 +236,34 @@ extension FrameEncoder {
         main: any MTL4CommandBuffer, slot: Int, _ body: (any MTL4CommandBuffer) throws(EngineError) -> Void
     ) throws(EngineError) {
         try body(activeLanes > 0 ? tail.buffers[slot] : main)
+    }
+
+    /// Records the work that draws into the window's drawable in the slot's presentation command buffer, and
+    /// ends it.
+    ///
+    /// Call it after ``finish(main:slot:submit:)`` has committed the rest of the frame, then commit the buffer it
+    /// returns with the drawable's wait and present. The work must start with a queue barrier, as the screen
+    /// pass does, since it reads what the frame's committed passes drew.
+    ///
+    /// ```swift
+    /// let buffer = try encoder.recordPresentation(slot: slot) { buffer throws(EngineError) in
+    ///     try screenPass.encode(into: buffer, frame: frame, target: target.texture, uniforms: uniforms)
+    /// }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - slot: The frame slot, whose previous frame the GPU has finished.
+    ///   - body: Records the work into the command buffer it is given.
+    /// - Returns: The presentation command buffer, ended and ready to commit.
+    /// - Throws: What `body` throws, after the buffer is ended.
+    public func recordPresentation(
+        slot: Int, _ body: (any MTL4CommandBuffer) throws(EngineError) -> Void
+    ) throws(EngineError) -> any MTL4CommandBuffer {
+        presentation.begin(slot: slot)
+        let buffer = presentation.buffers[slot]
+        defer { buffer.endCommandBuffer() }
+        try body(buffer)
+        return buffer
     }
 
     /// Ends the frame's command buffers and hands them to `submit` in the order they must be committed: the

@@ -166,6 +166,8 @@ struct WorldViewProbe {
 
     /// Draws one frame holding the world and any entities, as `sq3_view` does, and returns its pixels.
     ///
+    /// When the renderer is pipelined, the frame is waited for before its pixels are read.
+    ///
     /// - Parameters:
     ///   - view: The viewpoint.
     ///   - fieldOfView: The horizontal and vertical fields of view in degrees.
@@ -195,6 +197,8 @@ struct WorldViewProbe {
         }
         scene.renderScene(refdef)
         scene.endFrame()
+        // Pipelined (r_smp 1), the render thread plans and draws the frame: wait for it first.
+        scene.syncBackEnd()
         if let error = scene.takeError() { throw error }
         try scene.renderer.waitUntilIdle()
         let bytes = surface.readPixels()

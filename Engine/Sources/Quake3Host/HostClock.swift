@@ -64,6 +64,13 @@ public struct FramePacing: Equatable, Sendable {
     /// The least time from one frame to the next, in milliseconds.
     public let minimumFrameTime: Int32
 
+    /// The time from one frame's start to the next that `com_maxfps` asks for, or `nil` when the rate isn't
+    /// limited (`com_maxfps` 0, a timedemo or a dedicated server).
+    ///
+    /// ``FrameSchedule`` spaces frames by this exact interval; ``minimumFrameTime`` is the same limit in id's
+    /// whole milliseconds, rounded down.
+    public let frameInterval: Duration?
+
     /// The length every frame counts as, or 0 for its real length (`fixedtime`).
     private let fixedTime: Int32
 
@@ -91,6 +98,7 @@ public struct FramePacing: Equatable, Sendable {
         let frameRate = variables.integer("com_maxfps")
         let isLimited = !isDedicated && frameRate > 0 && variables.integer("timedemo") == 0
         minimumFrameTime = isLimited ? 1000 / frameRate : 1
+        frameInterval = isLimited ? .seconds(1) / Int(frameRate) : nil
     }
 
     /// Returns the time a frame lasts for the game (`Com_ModifyMsec`, `common.c`).

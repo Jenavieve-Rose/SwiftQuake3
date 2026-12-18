@@ -174,7 +174,6 @@ extension MetalSceneRenderer {
             }
             if let report = speedsReport(imageBytes: lastImageBytes) { notices.append(report) }
             guard var planner, let materials else { return }
-            planner.flareResults = try renderer.flareResults(count: planner.pendingFlareTests, encoder: encoder)
             planner.drawSurfaces = frontEnd.drawSurfaces
             planner.polygons = scene.polygons
             planner.world = world
@@ -182,6 +181,19 @@ extension MetalSceneRenderer {
             planner.screenSize = SIMD2(renderer.targets.size.width, renderer.targets.size.height)
             encoder.polygonOffset = (worldSettings.offsetFactor, worldSettings.offsetUnits)
             encoder.isParallel = worldSettings.isParallel
+            if isPipelined && !hasShaderFilms {
+                // RB_RenderThread runs the whole command list, planning included, while the game goes on; the
+                // planner comes back at the next syncBackEnd().
+                let frame = unsafe UnplannedFrame(
+                    renderer: renderer, encoder: encoder, cache: cache, registry: materials.textures,
+                    files: assets.files, planner: planner, commands: commands.takeCommands(),
+                    measuresImages: worldSettings.speeds == 1)
+                self.planner = nil
+                unsafe backEnd.start(frame)
+                isBackEndBusy = true
+                return
+            }
+            planner.flareResults = try renderer.flareResults(count: planner.pendingFlareTests, encoder: encoder)
             let plan = try planner.plan(commands.takeCommands())
             notices += plan.notices
             planner.drawSurfaces = []
